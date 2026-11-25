@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './auth/AuthProvider';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { ProtectedRoute } from './auth/ProtectedRoute';
@@ -78,12 +78,23 @@ const ActivityRecordsPlaceholderPage = lazy(() =>
   }))
 );
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  React.useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+
+  return null;
+}
+
 export const App: React.FC = () => {
   return (
     <LanguageProvider>
       <AuthProvider>
         <UploadModalProvider>
           <BrowserRouter>
+          <ScrollToTop />
             {/* PCの音の録音はページをまたいで続くので、ルートの外側で持つ */}
             <SystemRecordingProvider>
             <Suspense fallback={<PageState kind="loading" />}>
