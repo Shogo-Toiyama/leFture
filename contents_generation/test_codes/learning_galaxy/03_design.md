@@ -56,7 +56,7 @@
   ▼
 【Stage 2: 作画役 (The Celestial Artist)】
   決定された具象モチーフに基づき、ネオン調のシンプルなSVG線画（パスデータ）を出力。
-  （※ゼロからAIが描く方式と、30〜50種の美麗モチーフテンプレートから選ぶ方式の2通りを検証）
+  （2026-11-24: テンプレート集は使わず、ゼロから描かせる。テンプレートを渡すと LLM はその形しか使わなくなるため）
   │
   ▼
 【Stage 3: 配置・結線役 (The Astrologer)】
@@ -64,6 +64,11 @@
   骨格となるエッジ（結線）データを生成して星座を完成させる。
   ※個別の星に「左目」などの部位名を厳密に固定する必要はなく、スロットへ自然に割り当てる。
 ```
+
+### 星座が育つとき（2026-11-24 決定）
+- 似たコンセプトの星が後から増えたら、**新しい星座を作らず、同じ星座に加える**。形（SVG）はそのままで、Stage 3 だけをやり直し、星を SVG の上にバランスよく配置し直す。
+- 星が1〜2個増えても形は崩れない。星座の星は **5〜12個**。超えたら重要な内容を持つ星から選ぶので、一度に10個増えて形が崩れることもない。
+- 未決: 「重要な星」の選び方、同じ星座に加えるか新しい星座にするかの境目（`concept/01_open_questions.md`）。
 
 ### 3. Level 3: 恒星View（ミクロ）
 - **役割**: 個々の学び・経験を表す「星そのもの」を詳細に見る。
@@ -101,6 +106,7 @@
 - 各段階に届く「集めた星の合計」は、**想定する1日の獲得数 × 到達させたい日数**（小さい7日 / 中くらい27日 / 大きい365日 / 巨大900日）で決める。
   - 想定する1日の獲得数は **約20個**（2026-11-22 の暫定の目安。開発者が実際にこの使い方をして見直す）。講義: 1トピック1個 × 1講義平均4.5トピック × 1日平均1〜1.5講義 ＝ 5〜6個。チャット: 1回20〜30個 × 2日に1回 ＝ 10〜15個。
   - 1日20個なら各段階は 0 / 140 / 540 / 7,300 / 18,000 個。
+  - **実測（2026-11-24、`experiments/2026-11-24_daily_star_yield/`）**: 講義は1日2.2〜3.6個（1講義のトピック数は想定どおり3.7〜4.8個だが、講義は1日0.6〜0.7本）。チャットは開発者で今1日6.7個、今の1.5〜2倍に増える見込みで10〜13個。合計は約14〜17個。目安は当面20個のまま、リリース後に直す。
 - 「1年で2万個」は、獲得する星ではなく銀河の見た目（描画する星）の目標。
 
 ### 3. Stats の数字と気持ちよさ
@@ -120,11 +126,11 @@
 - **データ源（すべて生成済みの資産を活用）**:
   - `CORE_EXTRACTION`: トピックタイトル（大星候補）、トピック要約、キーワード（定義付き、各3〜6個）。
   - `REVIEW_CARD_GENERATION`: `micro_topics`（各3〜5個、タイトル＋要約）、`gotcha`（要点・Aha体験）。
-- **抽出・アセンブル内容**（※2026-11-22 最終決定: 獲得する星はトピックの数だけ。下の子星は大星の中身として持つが、星の数には数えない）:
-  - **大星（3〜5個）**: 各トピックの核心コンセプト。
-  - **子星（各トピック10〜15個）**:
-    - キーワード群（定義付き）: 3〜6個
-    - MicroTopics群: 3〜5個
+- **抽出・アセンブル内容**（2026-11-22 最終決定: 獲得する星はトピックの数だけ。2026-11-24: 小星は廃止）:
+  - **星（1講義あたり実測 平均3.7〜4.8個）**: トピック1つ＝星1個。トピックの核心コンセプト。
+  - **星の中身（詳細画面で見せる。星にはコピーせず、元の講義のトピックを参照する）**:
+    - キーワード（定義付き）: 3〜6個
+    - MicroTopics: 3〜5個
     - Gotcha / Hook の要点: 2〜4個
 - **メリット**: **追加のLLMコストほぼゼロ・超高速**。すでに高精度に生成されたテキストを整形して `galaxy_stars` にINSERTするだけで完了。
 
@@ -198,12 +204,13 @@
   - 図鑑: 名前のある星だけを並べる。名前のない星を個別に一覧に出さない。
   - 銀河View: チャットから生まれた星は腕の上の明るい塊（星形成領域）として見える。
   - 恒星View: 名前のある星の周りに名前のない星が小さく瞬く（太陽系のように回す見せ方も可）。
-- **データモデルへの影響**:
-  - 大星＋小星の親子構造はそのまま。
+- **データモデルへの影響**（2026-11-24 更新: 小星は廃止。名前のある星1つ＝1行）:
   - 名前のない星は根拠の種類ごとの数（例: `{"own_words": 14, "emotion": 6, "experience": 3, "future": 9, "revisit": 6}`）と、根拠の参照（メッセージID・目標・過去の星ID）を持つ。見た目は名前のある星の `visual_attributes` とシード値から描画時に作り、DBには保存しない。
 - **リアルタイム処理**:
+  - **抽出はメッセージごと**（2026-11-24 決定）。
   - ルーターは「内面から出た発言か」だけを判定する（軽い判定）。
   - 星はその場で生み、名前・説明と根拠の数は裏で走るLLM抽出の完了時に埋める。
+- **似た発言の星はまとめない**（2026-11-24 決定）: スレッドの中でもスレッドをまたいでも、別の星として残す。毎回違う気持ち・違う言い回しで言っているため。「過去の自分とのつながり」は星をまとめるのではなく根拠として数えるので、そのまま使う。
 
 ### 3. 将来拡張（ロードマップ）
 - **自由セッション録音**: 講義に限らず、「思考の独り言・アイデア出し」「TAとのディスカッション（ザワザワしたQAやまとめ）」「特別セミナー・ゲスト講義」「スライドのみの読込」など、雑多に詰め込める自由度の高い録音機能。
@@ -213,10 +220,65 @@
 
 ## データモデル（方針）
 
-### 1. 「大星（親星）」と「小星（従属星群）」の親子構造
-2万個の星を個別のDB行としてフラットに管理するのではなく、**「主要テーマを司る大星（親）」の中に「5〜20個の小星（子）」を内包する階層構造**を採用する。
+### 1. 星1つ＝1行（2026-11-24 決定）
+- 小星（`micro_stars`）は廃止。1日に約20個なら1週間で100個を超え、星を一粒ずつ開いて見る人はいないため。
+- DBの1行は、**講義のトピック1つ** または **チャットの名前のある星1つ**。
+- 名前のない星は行にしない。根拠の種類ごとの数（`evidence_counts`）として、名前のある星の行に持つ。見た目は描画時にシード値から作る。
+- 講義の星の中身（キーワード・MicroTopics・Gotcha）はコピーせず、`source_id` と `source_ref`（トピックの番号）で元データを参照する。
+- 講義・チャット・今後の日記など、どこから生まれた星も同じテーブルに入れる。出どころは text 型の `source` で区別する（enum にしない。出どころは今後増えるため）。
+- **集めた星の数** = 全行の `star_count` の合計。`star_count` = 1 ＋ 名前のない星の数。「過去の自分とのつながり」で後から増えるので、保存時に計算して持つ。
 
-### 2. Supabase テーブル定義ドラフト (`galaxy_stars`)
+### 2. Supabase テーブル定義ドラフト (`galaxy_stars`、2026-11-24 更新)
+
+```sql
+CREATE TABLE public.galaxy_stars (
+    id uuid DEFAULT gen_random_uuid() NOT NULL PRIMARY KEY,
+    user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
+
+    -- 星の基本情報
+    title text NOT NULL,
+    description text DEFAULT ''::text NOT NULL,
+    kind text NOT NULL,                                 -- 'learning' | 'insight' | 'emotion' | 'interest' | 'experience' など
+    tags text[] DEFAULT '{}'::text[] NOT NULL,
+
+    -- 出どころ
+    source text NOT NULL,                               -- 'lecture' | 'chat' | 'diary' | ...（text。今後増える）
+    source_id uuid,                                     -- lectures.id / chat_threads.id など
+    source_ref jsonb DEFAULT '{}'::jsonb NOT NULL,      -- 講義: {"topic_index": 2} / チャット: {"message_ids": ["..."]}
+    source_quote text,                                  -- 本人の言葉（チャット）
+    occurred_at timestamp with time zone NOT NULL,      -- 講義の日時 / 発言の日時
+
+    -- 名前のない星（根拠の数）
+    evidence_counts jsonb DEFAULT '{}'::jsonb NOT NULL, -- {"own_words": 4, "emotion": 2, "experience": 0, "future": 1, "revisit": 1}
+    evidence_refs jsonb DEFAULT '[]'::jsonb NOT NULL,   -- [{"type": "revisit", "star_id": "..."}, {"type": "own_words", "message_id": "..."}]
+    star_count integer DEFAULT 1 NOT NULL,              -- 1 + evidence_counts の合計。集めた星の数はこの列の合計
+
+    -- 見た目（恒星View）
+    visual_attributes jsonb DEFAULT '{}'::jsonb NOT NULL,
+
+    -- 星雲・星座用
+    embedding extensions.vector(768),
+    embedding_model text,
+
+    metadata jsonb DEFAULT '{}'::jsonb NOT NULL,
+    deleted_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now()
+);
+
+CREATE INDEX idx_galaxy_stars_user_active ON public.galaxy_stars (user_id, occurred_at) WHERE deleted_at IS NULL;
+CREATE INDEX idx_galaxy_stars_source ON public.galaxy_stars (source, source_id);
+CREATE INDEX idx_galaxy_stars_embedding ON public.galaxy_stars
+    USING hnsw (embedding extensions.vector_cosine_ops)
+    WHERE deleted_at IS NULL;
+```
+
+- 列名と型は仮。フェーズ5（本番 DB）で migration を書くときに確定する。
+- 星座・星雲のテーブルは、フェーズ2の結果を見てから設計する。
+
+### 3. 旧ドラフト（2026-11-21、大星＋小星。2026-11-24 に廃止。経緯として残す）
+
+2万個の星を個別のDB行としてフラットに管理するのではなく、**「主要テーマを司る大星（親）」の中に「5〜20個の小星（子）」を内包する階層構造**を採用する。
 
 ```sql
 CREATE TABLE public.galaxy_stars (
