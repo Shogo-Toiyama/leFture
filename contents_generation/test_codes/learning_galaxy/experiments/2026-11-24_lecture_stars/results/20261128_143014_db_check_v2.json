@@ -1,0 +1,107 @@
+{
+ "lecture_id": "3c5ca517-a8e1-4d1b-b506-a1452829567c",
+ "children": 7,
+ "embedding_tokens": 191,
+ "checks": [
+  {
+   "check": "new columns exist",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "old-shape test rows removed",
+   "ok": true,
+   "detail": "rows for developer=0"
+  },
+  {
+   "check": "one parent row per lecture",
+   "ok": true,
+   "detail": "rows=1"
+  },
+  {
+   "check": "returns and stores star_count = 1 + children",
+   "ok": true,
+   "detail": "returned 8, star_count 8, children 7"
+  },
+  {
+   "check": "fields are right",
+   "ok": true,
+   "detail": "embedding dims=768, model=gemini/gemini-embedding-2"
+  },
+  {
+   "check": "rebuild keeps one row (new id)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fewer children -> star_count 3",
+   "ok": true,
+   "detail": 3
+  },
+  {
+   "check": "more children again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "failed rebuild is rolled back",
+   "ok": true,
+   "detail": "failed=True, rows=1"
+  },
+  {
+   "check": "counts grow by 1 + children",
+   "ok": true,
+   "detail": {
+    "total_stars": 8,
+    "star_rows": 1,
+    "by_source": {
+     "lecture": 8
+    }
+   }
+  },
+  {
+   "check": "trashed lecture's star is not counted",
+   "ok": true,
+   "detail": {
+    "total_stars": 8,
+    "star_rows": 1,
+    "by_source": {
+     "lecture": 8
+    }
+   }
+  },
+  {
+   "check": "cleanup: trashed-lecture test star removed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "chat star counted as 1 + children",
+   "ok": true,
+   "detail": {
+    "total_stars": 11,
+    "star_rows": 2,
+    "by_source": {
+     "chat": 3,
+     "lecture": 8
+    }
+   }
+  },
+  {
+   "check": "same message + topic_idx cannot be stored twice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "cleanup: chat test star removed",
+   "ok": true,
+   "detail": {
+    "total_stars": 8,
+    "star_rows": 1,
+    "by_source": {
+     "lecture": 8
+    }
+   }
+  }
+ ]
+}
