@@ -6168,6 +6168,8 @@
   "@galaxyStageLarge": {"description": "Galaxy growth stage preset: large galaxy (about one year of use)."},
   "galaxyStageHuge": "Huge",
   "@galaxyStageHuge": {"description": "Galaxy growth stage preset: huge galaxy (several years of use)."},
+  "galaxyStageBeyond": "60k stars",
+  "@galaxyStageBeyond": {"description": "Dev tuner preset: a galaxy drawn with 60,000 stars, larger than the huge preset, to check drawing performance."},
   "galaxyGrowthEarned": "{count} stars collected · about {days} days at {perDay}/day",
   "@galaxyGrowthEarned": {"description": "Growth preview label: how many stars the user has collected, and roughly how many days that takes at the expected pace.", "placeholders": {"count": {"type": "String"}, "days": {"type": "String"}, "perDay": {"type": "String"}}},
   "galaxyGrowthPlay": "Play growth",

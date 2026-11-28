@@ -1347,6 +1347,7 @@
   "galaxyStageMedium": "中くらいの銀河",
   "galaxyStageLarge": "大きい銀河",
   "galaxyStageHuge": "巨大な銀河",
+  "galaxyStageBeyond": "6万粒",
   "galaxyGrowthEarned": "集めた星 {count}・1日{perDay}個なら約{days}日",
   "galaxyGrowthPlay": "成長を再生",
   "galaxyGrowthPause": "一時停止",

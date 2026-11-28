@@ -8114,6 +8114,12 @@ abstract class AppLocalizations {
   /// **'Huge'**
   String get galaxyStageHuge;
 
+  /// Dev tuner preset: a galaxy drawn with 60,000 stars, larger than the huge preset, to check drawing performance.
+  ///
+  /// In en, this message translates to:
+  /// **'60k stars'**
+  String get galaxyStageBeyond;
+
   /// Growth preview label: how many stars the user has collected, and roughly how many days that takes at the expected pace.
   ///
   /// In en, this message translates to:

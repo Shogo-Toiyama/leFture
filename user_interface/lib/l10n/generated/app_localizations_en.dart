@@ -4680,6 +4680,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get galaxyStageHuge => 'Huge';
 
   @override
+  String get galaxyStageBeyond => '60k stars';
+
+  @override
   String galaxyGrowthEarned(String count, String days, String perDay) {
     return '$count stars collected · about $days days at $perDay/day';
   }

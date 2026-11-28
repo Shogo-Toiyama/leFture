@@ -173,7 +173,64 @@ const Map<GalaxyStage, int> galaxyStageEarnedStars = {
 
 /// 集めた星の数から銀河の見た目を求める。段階の間は log(1 + 星の数) で補間し、
 /// 巨大な銀河より先は巨大な銀河のまま。
+///
+/// 描く星の数だけは、1本のべき乗の式 [galaxyDrawnStarsForEarned] で決める(2026-11-28、試し中)。
+/// 半径・中心の光・星の大きさなど、ほかの値は段階の間の補間のまま。
 GalaxyLook galaxyLookForEarnedStars(int earnedStars) {
+  final look = _interpolatedLookForEarnedStars(earnedStars);
+  return GalaxyLook(
+    totalStars: galaxyDrawnStarsForEarned(earnedStars),
+    bulgeShare: look.bulgeShare,
+    radius: _radiusForEarnedStars(earnedStars, look.radius),
+    bulgeRadiusNorm: look.bulgeRadiusNorm,
+    nebulaCount: look.nebulaCount,
+    glow: look.glow,
+    starScale: look.starScale,
+    arms: look.arms,
+    thickness: look.thickness,
+    innerDiskHoleNorm: look.innerDiskHoleNorm,
+    bgStarCount: look.bgStarCount,
+  );
+}
+
+/// 巨大より先は、星の密度が巨大のまま変わらないように半径を広げる: 半径 = 巨大の半径 × √(描く星の数 ÷ 巨大の描く星の数)。
+/// (星が増えて半径が同じだと、どんどん詰まって1つの塊に見えるため。2026-11-28、試し中)
+/// 巨大までは、段階の間の補間のまま。6万粒で約2.3(巨大1.6の約1.4倍)。
+double _radiusForEarnedStars(int earnedStars, double interpolatedRadius) {
+  final hugeEarned = galaxyStageEarnedStars[GalaxyStage.huge]!;
+  if (earnedStars <= hugeEarned) return interpolatedRadius;
+  final hugeDrawn = galaxyDrawnStarsForEarned(hugeEarned);
+  final scale = math.sqrt(galaxyDrawnStarsForEarned(earnedStars) / hugeDrawn);
+  return galaxyStageLooks[GalaxyStage.huge]!.radius * scale;
+}
+
+/// 集めた星の数から、銀河に描く星の数を求める: 描く星 = a × 集めた星^b。
+///
+/// 段階の間を区間ごとに補間すると、段階の境目で増え方が急に変わる(140個を境に約30倍)ので、
+/// 描く星の数は1本の式にする。a と b は「中くらい」と「巨大」の2点を通るように、段階の値から求める
+/// (今の値で a ≈ 154.2、b ≈ 0.536。集めた星 0個 → 0、1個 → 154、140個 → 2,182、540個 → 4,500、
+/// 18,000個 → 29,500)。2点の描く星の数は、段階の星の数から生まれたての500を引いたもの(0個なら0個にするため)。
+/// 巨大より先も、同じ式で増え続ける(2026-11-28。36,500個(1日20個で5年) → 約43,100、73,000個(10年) → 約62,500)。
+/// 半径・中心の光などは、巨大より先は巨大のまま。
+int galaxyDrawnStarsForEarned(int earnedStars) {
+  final n = math.max(0, earnedStars);
+  if (n == 0) return 0;
+  final base = galaxyStageLooks[GalaxyStage.newborn]!.totalStars;
+  final n1 = galaxyStageEarnedStars[GalaxyStage.medium]!;
+  final n2 = galaxyStageEarnedStars[GalaxyStage.huge]!;
+  final d1 = galaxyStageLooks[GalaxyStage.medium]!.totalStars - base;
+  final d2 = galaxyStageLooks[GalaxyStage.huge]!.totalStars - base;
+  final b = math.log(d2 / d1) / math.log(n2 / n1);
+  final a = d1 / math.pow(n1, b);
+  return (a * math.pow(n, b)).round();
+}
+
+/// 開発用: 巨大より大きな銀河(描く星が約6万粒)になる集めた星の数。
+/// 巨大(29,500粒)より先でも描画が重くならないかを確かめるためのもの。
+/// 1日20個なら約9年、1日で1週間分使う人なら約1年3か月で届く。
+const int galaxyEarnedStarsForBeyond = 67650;
+
+GalaxyLook _interpolatedLookForEarnedStars(int earnedStars) {
   final n = math.max(0, earnedStars);
   const stages = GalaxyStage.values;
   for (var k = 0; k < stages.length - 1; k++) {

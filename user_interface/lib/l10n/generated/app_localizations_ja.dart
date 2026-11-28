@@ -4475,6 +4475,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get galaxyStageHuge => '巨大な銀河';
 
   @override
+  String get galaxyStageBeyond => '6万粒';
+
+  @override
   String galaxyGrowthEarned(String count, String days, String perDay) {
     return '集めた星 $count・1日$perDay個なら約$days日';
   }

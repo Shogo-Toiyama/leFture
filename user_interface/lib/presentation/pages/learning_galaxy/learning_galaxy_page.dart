@@ -620,8 +620,8 @@ class _TunerPanel extends StatelessWidget {
                 valueText: v.radius.toStringAsFixed(2),
                 value: v.radius,
                 min: 0.4,
-                max: 1.6,
-                divisions: 24,
+                max: 3.0,
+                divisions: 52,
                 update: (x) => v.copyWith(radius: x),
               ),
               slider(
@@ -976,6 +976,12 @@ class _GrowthCard extends StatelessWidget {
                   ),
                   const SizedBox(width: 6),
                 ],
+                // 巨大より大きな銀河(描く星 6万粒)。重さを確かめるための開発用
+                _TunerChip(
+                  label: l10n.galaxyStageBeyond,
+                  selected: earned == galaxyEarnedStarsForBeyond,
+                  onTap: () => onApply(galaxyEarnedStarsForBeyond),
+                ),
               ],
             ),
           ),
