@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { GALAXY_STARS_CHANGED } from '../lib/galaxyStars';
 import { supabase } from '../lib/supabase';
 
-export function useGalaxyStarCount(userId: string | undefined): number {
+/** Returns null until the current account has a confirmed count. */
+export function useGalaxyStarCount(userId: string | undefined): number | null {
   const [result, setResult] = useState<{ userId: string; count: number }>();
 
   useEffect(() => {
@@ -38,5 +39,5 @@ export function useGalaxyStarCount(userId: string | undefined): number {
     };
   }, [userId]);
 
-  return result && result.userId === userId ? result.count : 0;
+  return result && result.userId === userId ? result.count : null;
 }

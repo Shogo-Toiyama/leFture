@@ -30,7 +30,7 @@ function Chat({ id, paper = false }: { id: string; paper?: boolean }) {
     <div className="chat-input-row"><ChatStarBurst burst={chat.starBurst} /></div>
   </section>;
 }
-let count: number;
+let count: number | null;
 function Home({ user }: { user: string }) {
   count = useGalaxyStarCount(user);
   return <GalaxyView earnedStars={count} seed={galaxySeedForUser(user)} />;
@@ -96,8 +96,8 @@ async function run() {
   const galaxy = document.querySelector('canvas')!;
   for (let i = 1; i <= 110; i++) frame(base + i * 34);
   performance.now = timing;
-  results.zeroStarMatchesLegacy = checksum(galaxy) === legacyPixels;
-  results.zeroStarChecksum = legacyPixels;
+  results.unknownCountMatchesLegacy = checksum(galaxy) === legacyPixels;
+  results.legacyChecksum = legacyPixels;
   window.galaxySnapshots = { legacy: galaxy.toDataURL() };
   const seed = galaxySeedForUser('synthetic-user');
   const visuals: Record<number, number> = {};
@@ -108,7 +108,7 @@ async function run() {
     window.galaxySnapshots[name] = galaxy.toDataURL();
   }
   results.galaxyChecksums = visuals;
-  results.distinctGrowthFrames = new Set([results.zeroStarChecksum, ...Object.values(visuals)]).size === 4;
+  results.distinctGrowthFrames = new Set([results.legacyChecksum, ...Object.values(visuals)]).size === 4;
   results.drawCounts = [0, 1, 540, 18000].map(galaxyDrawnStarsForEarned);
   results.seed = seed;
   const perf: Record<number, number> = {};
@@ -129,7 +129,7 @@ async function run() {
   results.canvasFrameP95Ms = perf;
 
   await act(async () => { root.render(<Home user="user-one" />); });
-  results.zeroBeforeCount = count === 0;
+  results.unknownBeforeCount = count === null;
   await act(async () => { requests[0].respond('10'); });
   results.initialCount = count;
   notifyGalaxyStarsChanged();
@@ -142,7 +142,7 @@ async function run() {
   results.failedRefreshKeptCount = count === 14;
   await act(async () => { root.render(<Home user="user-two" />); });
   results.requestCancelledAtAccountSwitch = requests[3].signal.aborted;
-  results.zeroAtAccountSwitch = count === 0;
+  results.unknownAtAccountSwitch = count === null;
   await act(async () => { requests[4].respond(6); });
   results.secondAccountCount = count;
 
@@ -150,10 +150,10 @@ async function run() {
     readyAtDone: true, duplicateNotificationIgnored: true, sendingAfterFirstClosed: true,
     firstMessageCount: 3, burstCanvas: [328, 290, false], burstHasPixels: true,
     switchedStreamAborted: true, noOldBurstAfterSwitch: true, savedCountAfterReturn: 3,
-    paperBurstHasPixels: true, burstHiddenAfterEnd: true, zeroStarMatchesLegacy: true,
+    paperBurstHasPixels: true, burstHiddenAfterEnd: true, unknownCountMatchesLegacy: true,
     distinctGrowthFrames: true, drawCounts: [0, 154, 4500, 29500], seed: 236837340,
-    zeroBeforeCount: true, initialCount: 10, staleRequestIgnored: true, failedRefreshKeptCount: true,
-    requestCancelledAtAccountSwitch: true, zeroAtAccountSwitch: true, secondAccountCount: 6,
+    unknownBeforeCount: true, initialCount: 10, staleRequestIgnored: true, failedRefreshKeptCount: true,
+    requestCancelledAtAccountSwitch: true, unknownAtAccountSwitch: true, secondAccountCount: 6,
   };
   for (const [check, value] of Object.entries(expected)) {
     if (JSON.stringify(results[check]) !== JSON.stringify(value)) throw new Error('Failed: ' + check);

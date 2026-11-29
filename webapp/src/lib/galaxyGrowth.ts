@@ -20,6 +20,7 @@ const mediumDrawn = medium.totalStars - newborn.totalStars;
 const hugeDrawn = huge.totalStars - newborn.totalStars;
 const exponent = Math.log(hugeDrawn / mediumDrawn) / Math.log(huge.earned / medium.earned);
 const coefficient = mediumDrawn / Math.pow(medium.earned, exponent);
+const FIRST_STAR_LIMIT = 10;
 
 export function galaxyDrawnStarsForEarned(earned: number): number {
   return Math.round(coefficient * Math.pow(Math.max(0, earned), exponent));
@@ -32,13 +33,19 @@ export function galaxyLookForEarnedStars(earned: number) {
   const upper = stages[upperIndex];
   const t = (Math.log1p(n) - Math.log1p(lower.earned)) / (Math.log1p(upper.earned) - Math.log1p(lower.earned));
   const lerp = (from: number, to: number) => from + (to - from) * t;
-  const totalStars = galaxyDrawnStarsForEarned(earned);
+  const target = galaxyDrawnStarsForEarned(earned);
+  const firstStars = Math.min(n, FIRST_STAR_LIMIT);
+  const progress = Math.min(1, Math.log(Math.max(n, FIRST_STAR_LIMIT) / FIRST_STAR_LIMIT) /
+    Math.log(small.earned / FIRST_STAR_LIMIT));
+  const dustBlend = progress * progress * (3 - 2 * progress);
 
   return {
-    totalStars,
+    totalStars: firstStars + Math.round((target - firstStars) * dustBlend),
+    firstStars,
+    dustBlend,
     bulgeShare: lerp(lower.bulgeShare, upper.bulgeShare),
     bulgeRadiusNorm: lerp(lower.bulgeRadiusNorm, upper.bulgeRadiusNorm),
-    radius: earned <= huge.earned ? lerp(lower.radius, upper.radius) : huge.radius * Math.sqrt(totalStars / hugeDrawn),
+    radius: earned <= huge.earned ? lerp(lower.radius, upper.radius) : huge.radius * Math.sqrt(target / hugeDrawn),
     glow: lerp(lower.glow, upper.glow),
     starScale: lerp(lower.starScale, upper.starScale),
   };

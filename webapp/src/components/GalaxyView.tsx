@@ -96,8 +96,9 @@ interface BgStars {
   count: number;
 }
 
-function buildStars(counts: Counts, growth?: { seed: number; bulgeRadiusNorm: number }): Stars {
-  const total = counts.bulge + counts.disk;
+function buildStars(counts: Counts, growth?: { seed: number; bulgeRadiusNorm: number; firstStars: number }): Stars {
+  const firstStars = growth?.firstStars ?? 0;
+  const total = counts.bulge + counts.disk + firstStars;
   const x = new Float32Array(total);
   const y = new Float32Array(total);
   const z = new Float32Array(total);
@@ -119,9 +120,10 @@ function buildStars(counts: Counts, growth?: { seed: number; bulgeRadiusNorm: nu
   const arms = 3;
   const spiralTightness = 5.0;
 
-  let i = 0;
-
-  for (let n = 0; n < counts.bulge; n++, i++) {
+  let firstStarSize = 0;
+  // Sample the same bulge star even before enough dust exists to draw it.
+  const bulgeSamples = Math.max(counts.bulge, firstStars > 0 ? 1 : 0);
+  for (let i = 0; i < bulgeSamples; i++) {
     const uOuter = 0.75 * (1 - Math.pow(rnd(), 2.6));
     const uInner = Math.pow(rnd(), 1.7);
     const u = rnd() < 0.28 ? uInner : uOuter;
@@ -131,12 +133,16 @@ function buildStars(counts: Counts, growth?: { seed: number; bulgeRadiusNorm: nu
     const theta = rnd() * Math.PI * 2;
     const phi = Math.acos(2 * rnd() - 1) - Math.PI / 2;
 
+    const distNorm = r / maxR;
+    const bulgeSize = (0.7 + Math.pow(1 - distNorm, 1.4) * 1.8 + rnd() * 0.6) * 2;
+    if (i === 0) firstStarSize = bulgeSize * 1.14;
+    if (i === counts.bulge) break;
+
     x[i] = r * Math.cos(phi) * Math.cos(theta);
     y[i] = r * Math.sin(phi) * 0.45;
     z[i] = r * Math.cos(phi) * Math.sin(theta);
 
-    const distNorm = r / maxR;
-    size[i] = (0.7 + Math.pow(1 - distNorm, 1.4) * 1.8 + rnd() * 0.6) * 2;
+    size[i] = bulgeSize;
     bright[i] = 0.55 + Math.pow(1 - distNorm, 1.2) * 0.45;
 
     const p = rnd();
@@ -145,6 +151,7 @@ function buildStars(counts: Counts, growth?: { seed: number; bulgeRadiusNorm: nu
 
   // Give the grown galaxy's disk its own stream so new bulge stars do not reposition the disk.
   if (growth) rnd = mulberry32(growth.seed ^ 0x9e3779b9);
+  let i = counts.bulge;
   for (let n = 0; n < counts.disk; n++, i++) {
     const u = Math.pow(rnd(), 1.4);
     const minR = radius * innerDiskHoleNorm;
@@ -170,6 +177,17 @@ function buildStars(counts: Counts, growth?: { seed: number; bulgeRadiusNorm: nu
 
     const p = rnd();
     type[i] = p < 0.32 ? 1 : p < 0.65 ? 0 : p < 0.88 ? 2 : 3;
+  }
+
+  for (let n = 0; n < firstStars; n++, i++) {
+    // Keep the compact placement from Flutter and the standalone simulator.
+    const r = 0.047 + n * 0.002;
+    const angle = 0.68 + n * 2.399963;
+    x[i] = r * Math.cos(angle);
+    y[i] = 0.008 * Math.sin(n * 1.8);
+    z[i] = r * Math.sin(angle);
+    size[i] = firstStarSize;
+    bright[i] = 0.95;
   }
 
   return { x, y, z, size, bright, type, count: total };
@@ -298,19 +316,19 @@ interface ShootingStar {
 interface GalaxyViewProps {
   className?: string;
   enableShootingStars?: boolean;
-  earnedStars?: number;
+  earnedStars?: number | null;
   seed?: number;
 }
 
 export const GalaxyView: React.FC<GalaxyViewProps> = ({
   className,
   enableShootingStars = false,
-  earnedStars = 0,
+  earnedStars = null,
   seed = 42,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const updateGrowthRef = useRef<((earned: number, seed: number) => void) | null>(null);
+  const updateGrowthRef = useRef<((earned: number | null, seed: number) => void) | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -332,10 +350,13 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     let radiusScale = 1;
     let glow = 1;
     let starScale = 1;
+    let dustBlend = 1;
+    let firstStars = 0;
     const nebula = buildNebula(counts.nebula);
     const bgStars = buildBgStars(counts.bg);
 
     const starSprites = STAR_PALETTE.map((c) => makeSprite(c, 40));
+    const firstStarSprite = makeSprite('#FFE0A4', 40);
     const nebulaSprites = NEBULA_PALETTE.map((c) => makeNebulaSprite(c, 192));
     const whiteSprite = starSprites[0];
 
@@ -443,7 +464,8 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
       const bgScale = Math.min(1.4, Math.max(1.0, Math.min(width, height) / 400));
       const bgShiftX = -pointerX * 32;
       const bgShiftY = -pointerY * 26;
-      for (let i = 0; i < bgStars.count; i++) {
+      const backgroundCount = Math.round(bgStars.count * (0.4 + 0.6 * dustBlend));
+      for (let i = 0; i < backgroundCount; i++) {
         const x = bgStars.x01[i] * width + bgShiftX;
         const y = bgStars.y01[i] * height + bgShiftY;
         const dx = x - centerX;
@@ -459,7 +481,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
 
       const tilt = Math.abs(sp);
       const haze = 1.35 - 0.55 * z01;
-      const coreRadius = scale * 0.33 * haze;
+      const coreRadius = scale * 0.33 * haze * (0.3 + 0.7 * dustBlend);
 
       ctx!.globalAlpha = 1;
       ctx!.globalCompositeOperation = 'screen';
@@ -498,7 +520,8 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
       const sizeFade = 0.6 + 0.4 * z01;
 
       ctx!.globalCompositeOperation = 'screen';
-      for (let i = 0; i < nebula.count; i++) {
+      const nebulaCount = Math.round(nebula.count * dustBlend);
+      for (let i = 0; i < nebulaCount; i++) {
         const px = nebula.x[i];
         const py = nebula.y[i];
         const pz = nebula.z[i];
@@ -530,6 +553,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
       const zoomT = clamp01((zoom - 0.6) / 2.4);
       const zoomBoost = 0.55 + 0.9 * Math.pow(zoomT, 2.2);
       const baseAlphaFactor = 0.6 + 0.5 * z01;
+      const dustOpacity = 0.35 + 0.65 * dustBlend;
 
       for (let i = 0; i < stars.count; i++) {
         const px = stars.x[i];
@@ -562,8 +586,9 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
           (0.35 + 0.65 * coreFade);
 
         const r = sizePx * 1.4 * (0.7 + 0.3 * coreFade);
-        ctx!.globalAlpha = a;
-        ctx!.drawImage(starSprites[stars.type[i]], x - r, y - r, r * 2, r * 2);
+        const isFirstStar = i >= stars.count - firstStars;
+        ctx!.globalAlpha = isFirstStar ? a + (1 - dustBlend) * 0.22 : a * dustOpacity;
+        ctx!.drawImage(isFirstStar ? firstStarSprite : starSprites[stars.type[i]], x - r, y - r, r * 2, r * 2);
       }
 
       if (enableShootingStars && !reduced) {
@@ -652,26 +677,31 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     updateGrowthRef.current = (earned, userSeed) => {
-      if (earned > 0) {
+      if (earned !== null) {
         const look = galaxyLookForEarnedStars(earned);
-        const bulge = Math.round(look.totalStars * look.bulgeShare);
+        firstStars = look.firstStars;
+        dustBlend = look.dustBlend;
+        const dustCount = look.totalStars - firstStars;
+        const bulge = Math.round(dustCount * look.bulgeShare);
         stars = buildStars(
           {
             ...counts,
             bulge: Math.min(bulge, MAX_BULGE_STARS),
-            disk: Math.min(look.totalStars - bulge, MAX_DISK_STARS),
+            disk: Math.min(dustCount - bulge, MAX_DISK_STARS - firstStars),
           },
-          { seed: userSeed, bulgeRadiusNorm: look.bulgeRadiusNorm },
+          { seed: userSeed, bulgeRadiusNorm: look.bulgeRadiusNorm, firstStars },
         );
         // The Home card uses a fixed camera. Partially compensate for radius growth to keep the center in frame.
         radiusScale = Math.pow(Math.min(look.radius, MAX_HOME_RADIUS), 0.35);
-        glow = look.glow;
+        glow = 0.75 + (look.glow - 0.75) * dustBlend;
         starScale = look.starScale;
       } else {
         stars = originalStars;
         radiusScale = 1;
         glow = 1;
         starScale = 1;
+        dustBlend = 1;
+        firstStars = 0;
       }
       if (reduced) render(0);
     };
