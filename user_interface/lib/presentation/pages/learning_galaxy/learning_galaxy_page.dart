@@ -38,8 +38,9 @@ class LearningGalaxyPage extends HookConsumerWidget {
     final autoRotate = ref.watch(galaxyStateProvider.select((s) => s.autoRotate));
 
     // Homeと同じ見た目の銀河(集めた星の数で育つ。まだ数が分からないあいだは既定の銀河)
-    final look = earned == null ? null : galaxyLookForEarnedStars(earned);
-    final config = look?.toConfig(seed: galaxySeedForUser(userId)).copyWith(stableGrowth: true) ?? defaultGalaxyConfig;
+    // 数がまだ分からないあいだは、銀河を出さない(規定の大きな銀河を一瞬出して、本当の銀河に変わる動きを避ける)
+    final look = galaxyLookForEarnedStars(earned ?? 0);
+    final config = look.toConfig(seed: galaxySeedForUser(userId)).copyWith(stableGrowth: true);
 
     // カメラはHomeの状態をそのまま引き継ぎ、出るときに元の倍率に戻す。
     // 開いたらすぐ、Statsの内容(集めた星・授業・チャット)をすべて取りに行く。取れなければ今の値のまま、
@@ -65,12 +66,16 @@ class LearningGalaxyPage extends HookConsumerWidget {
           Positioned.fill(
             child: Hero(
               tag: 'galaxy',
-              child: GalaxyView(
-                config: config,
-                glowScale: look?.glow ?? 1.0,
-                starScale: look?.starScale ?? 1.0,
-                minZoom: look != null ? defaultGalaxyZoomRule.minZoomFor(look.radius) : 1.0,
-                maxZoom: look != null ? defaultGalaxyZoomRule.maxZoomFor(look.radius) : 8.0,
+              child: AnimatedOpacity(
+                duration: const Duration(milliseconds: 600),
+                opacity: earned == null ? 0.0 : 1.0,
+                child: GalaxyView(
+                  config: config,
+                  glowScale: look.glow,
+                  starScale: look.starScale,
+                  minZoom: defaultGalaxyZoomRule.minZoomFor(look.radius),
+                  maxZoom: defaultGalaxyZoomRule.maxZoomFor(look.radius),
+                ),
               ),
             ),
           ),

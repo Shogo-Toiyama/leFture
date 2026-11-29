@@ -63,10 +63,11 @@ class HomePage extends HookConsumerWidget {
     // 開発ビルド: Learning Galaxyページで選んだ銀河(成長の段階など)をHomeにも出す。本番では常にnull
     final galaxyPreview = kGalaxyPageEnabled ? ref.watch(galaxyHomePreviewProvider) : null;
 
-    // 集計済みの0個は中心光だけを描く。集計値がまだない間は既定の銀河を表示する。
+    // 集計済みの0個は中心光だけを描く。集計値がまだない間は、銀河を出さない(規定の大きな銀河を一瞬出して、
+    // 本当の銀河に変わる動きを避ける)。数が分かったら、ふわっと出す。
     final earnedStars = ref.watch(galaxyStarCountProvider);
     final userId = ref.watch(currentUserProvider)?.id;
-    final grownLook = galaxyPreview == null && earnedStars != null ? galaxyLookForEarnedStars(earnedStars) : null;
+    final grownLook = galaxyPreview == null ? galaxyLookForEarnedStars(earnedStars ?? 0) : null;
     final grownConfig = grownLook?.toConfig(seed: galaxySeedForUser(userId)).copyWith(stableGrowth: true);
     // 育った銀河の大きさに合わせた既定の画角にする(大きさが変わったときだけ)
     final grownRadius = grownLook?.radius;
@@ -351,7 +352,10 @@ class HomePage extends HookConsumerWidget {
               height: isTransitioning.value ? screenHeight : galaxyHeight,
               child: Hero(
                 tag: 'galaxy',
-                child: GalaxyView(
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 600),
+                  opacity: galaxyPreview == null && earnedStars == null ? 0.0 : 1.0,
+                  child: GalaxyView(
                   key: galaxyKey,
                   config: galaxyPreview?.config ?? grownConfig ?? defaultGalaxyConfig,
                   glowScale: galaxyPreview?.look.glow ?? grownLook?.glow ?? 1.0,
@@ -361,6 +365,7 @@ class HomePage extends HookConsumerWidget {
                       (grownLook != null ? defaultGalaxyZoomRule.minZoomFor(grownLook.radius) : 1.0),
                   maxZoom: galaxyPreview?.maxZoom ??
                       (grownLook != null ? defaultGalaxyZoomRule.maxZoomFor(grownLook.radius) : 8.0),
+                ),
                 ),
               ),
             ),
