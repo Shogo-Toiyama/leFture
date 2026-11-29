@@ -22,6 +22,7 @@ import {
 import { AttachmentListModal } from './AttachmentListModal';
 import { AttachmentViewerModal, viewableFromAttachment, type ViewableAttachment } from './AttachmentViewerModal';
 import { ChatComposer, type ChatInsertRequest } from './ChatComposer';
+import { notifyGalaxyStarsChanged } from '../../lib/galaxyStars';
 import { ChatMessageItem } from './ChatMessageItem';
 import { LaunchGateBackdrop, type ChatWorld } from './LaunchGateBackdrop';
 
@@ -133,11 +134,12 @@ export const ChatConversation: React.FC<ChatConversationProps> = ({
     send,
     stop,
     stopping,
+    starBurst,
     retry,
     discard,
     reload,
     removeAttachment,
-  } = useChatConversation(threadId, { onThreadCreated });
+  } = useChatConversation(threadId, { onThreadCreated, onStarsBorn: notifyGalaxyStarsChanged });
   // 資料の一覧は、ヘッダーのクリップのボタン(親が開く)と、＋メニューの「既存の資料を選ぶ」(ここで開く)の両方から開く
   const [localListOpen, setLocalListOpen] = useState(false);
   const listOpen = attachmentListOpen || localListOpen;
@@ -615,6 +617,7 @@ export const ChatConversation: React.FC<ChatConversationProps> = ({
           disabled={sending || selectedTooLong}
           onStop={sending ? stop : undefined}
           stopping={stopping}
+          starBurst={starBurst}
           editingLabel={
             editInfo
               ? editInfo.turns === 0

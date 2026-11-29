@@ -875,6 +875,8 @@ export const en = {
   chatDetailNoCharge: 'None',
   chatDetailSources: 'Sources used',
   chatDetailSourcesCount: '{count}',
+  chatDetailStars: 'Stars created',
+  chatDetailStarsCount: '{count}',
   chatShowMore: 'Show more',
   chatShowLess: 'Show less',
   chatActionEdit: 'Edit',

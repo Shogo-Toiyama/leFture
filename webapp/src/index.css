@@ -17137,6 +17137,20 @@ body.is-resizing-chat iframe {
   box-shadow: 0 0 0 3px rgba(255, 179, 0, 0.12);
 }
 
+.chat-star-burst {
+  position: absolute;
+  top: -240px;
+  left: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 240px);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chat-star-burst[hidden] {
+  display: none;
+}
+
 .chat-input-row.is-over {
   border-color: rgba(229, 57, 53, 0.6);
 }

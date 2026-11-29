@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { galaxyLookForEarnedStars } from '../lib/galaxyGrowth';
 
 /**
  * Home画面の「ミニ銀河」。website/src/components/home/GalaxyCanvas.tsx をそのまま移植したもの
@@ -25,6 +26,10 @@ const CORE_PINK_SCALE = 0.8;
 const CORE_BLUE_OPACITY = 0.8;
 const CORE_BLUE_SCALE = 1.0;
 const STAR_SCALE = 1.7;
+// Separate budgets keep each population from shrinking as the bulge share changes.
+const MAX_BULGE_STARS = 2000;
+const MAX_DISK_STARS = 10000;
+const MAX_HOME_RADIUS = 1.6;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -91,7 +96,7 @@ interface BgStars {
   count: number;
 }
 
-function buildStars(counts: Counts, seed = 42): Stars {
+function buildStars(counts: Counts, growth?: { seed: number; bulgeRadiusNorm: number }): Stars {
   const total = counts.bulge + counts.disk;
   const x = new Float32Array(total);
   const y = new Float32Array(total);
@@ -100,7 +105,7 @@ function buildStars(counts: Counts, seed = 42): Stars {
   const bright = new Float32Array(total);
   const type = new Uint8Array(total);
 
-  const rnd = mulberry32(seed);
+  let rnd = mulberry32(growth?.seed ?? 42);
   const randNorm = () => {
     const u1 = Math.max(rnd(), 1e-9);
     const u2 = rnd();
@@ -109,7 +114,7 @@ function buildStars(counts: Counts, seed = 42): Stars {
 
   const radius = 1.0;
   const thickness = 0.05;
-  const bulgeRadiusNorm = 0.2;
+  const bulgeRadiusNorm = growth?.bulgeRadiusNorm ?? 0.2;
   const innerDiskHoleNorm = 0.14;
   const arms = 3;
   const spiralTightness = 5.0;
@@ -138,6 +143,8 @@ function buildStars(counts: Counts, seed = 42): Stars {
     type[i] = p < 0.32 ? 0 : p < 0.68 ? 2 : p < 0.88 ? 1 : 3;
   }
 
+  // Give the grown galaxy's disk its own stream so new bulge stars do not reposition the disk.
+  if (growth) rnd = mulberry32(growth.seed ^ 0x9e3779b9);
   for (let n = 0; n < counts.disk; n++, i++) {
     const u = Math.pow(rnd(), 1.4);
     const minR = radius * innerDiskHoleNorm;
@@ -291,11 +298,19 @@ interface ShootingStar {
 interface GalaxyViewProps {
   className?: string;
   enableShootingStars?: boolean;
+  earnedStars?: number;
+  seed?: number;
 }
 
-export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootingStars = false }) => {
+export const GalaxyView: React.FC<GalaxyViewProps> = ({
+  className,
+  enableShootingStars = false,
+  earnedStars = 0,
+  seed = 42,
+}) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const updateGrowthRef = useRef<((earned: number, seed: number) => void) | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -312,7 +327,11 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootin
     let height = container.clientHeight;
 
     const counts = pickCounts(width);
-    const stars = buildStars(counts);
+    const originalStars = buildStars(counts);
+    let stars = originalStars;
+    let radiusScale = 1;
+    let glow = 1;
+    let starScale = 1;
     const nebula = buildNebula(counts.nebula);
     const bgStars = buildBgStars(counts.bg);
 
@@ -414,7 +433,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootin
 
       const centerX = width * 0.5 - pointerX * 24;
       const centerY = height * 0.4 - pointerY * 18;
-      const scale = Math.max(width, height) * 0.7 * zoom;
+      const scale = Math.max(width, height) * 0.7 * zoom * radiusScale;
       const densityScale = Math.min(2.4, Math.max(1, scale / 800));
       const z01 = clamp01((zoom - 1) / 7);
 
@@ -451,8 +470,8 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootin
       ctx!.scale(1, 0.35 + 0.65 * tilt);
       const blueRadius = coreRadius * CORE_BLUE_SCALE;
       const outerGlow = ctx!.createRadialGradient(0, 0, 0, 0, 0, blueRadius);
-      outerGlow.addColorStop(0, `rgba(224, 246, 255, ${0.72 * CORE_BLUE_OPACITY})`);
-      outerGlow.addColorStop(0.32, `rgba(115, 210, 255, ${0.36 * CORE_BLUE_OPACITY})`);
+      outerGlow.addColorStop(0, `rgba(224, 246, 255, ${0.72 * CORE_BLUE_OPACITY * glow})`);
+      outerGlow.addColorStop(0.32, `rgba(115, 210, 255, ${0.36 * CORE_BLUE_OPACITY * glow})`);
       outerGlow.addColorStop(0.82, 'rgba(30, 27, 46, 0)');
       ctx!.fillStyle = outerGlow;
       ctx!.beginPath();
@@ -466,8 +485,8 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootin
       ctx!.scale(1, 0.75 + 0.25 * tilt);
       const pinkRadius = coreRadius * 0.52 * CORE_PINK_SCALE;
       const innerCore = ctx!.createRadialGradient(0, 0, 0, 0, 0, pinkRadius);
-      innerCore.addColorStop(0, `rgba(255, 190, 120, ${0.45 * CORE_PINK_OPACITY})`);
-      innerCore.addColorStop(0.48, `rgba(255, 88, 170, ${0.25 * CORE_PINK_OPACITY})`);
+      innerCore.addColorStop(0, `rgba(255, 190, 120, ${0.45 * CORE_PINK_OPACITY * glow})`);
+      innerCore.addColorStop(0.48, `rgba(255, 88, 170, ${0.25 * CORE_PINK_OPACITY * glow})`);
       innerCore.addColorStop(1, 'rgba(255, 88, 170, 0)');
       ctx!.fillStyle = innerCore;
       ctx!.beginPath();
@@ -535,7 +554,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootin
         const distFromCenter = Math.hypot(x - centerX, y - centerY);
         const coreFade = smoothstep(coreRadius * 0.1, coreRadius * 0.65, distFromCenter);
 
-        const sizePx = (stars.size[i] / depth) * zoomBoost * densityScale * STAR_SCALE;
+        const sizePx = (stars.size[i] / depth) * zoomBoost * densityScale * STAR_SCALE * starScale;
         if (sizePx < 0.22) continue;
 
         const a =
@@ -632,7 +651,33 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootin
     }
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    updateGrowthRef.current = (earned, userSeed) => {
+      if (earned > 0) {
+        const look = galaxyLookForEarnedStars(earned);
+        const bulge = Math.round(look.totalStars * look.bulgeShare);
+        stars = buildStars(
+          {
+            ...counts,
+            bulge: Math.min(bulge, MAX_BULGE_STARS),
+            disk: Math.min(look.totalStars - bulge, MAX_DISK_STARS),
+          },
+          { seed: userSeed, bulgeRadiusNorm: look.bulgeRadiusNorm },
+        );
+        // The Home card uses a fixed camera. Partially compensate for radius growth to keep the center in frame.
+        radiusScale = Math.pow(Math.min(look.radius, MAX_HOME_RADIUS), 0.35);
+        glow = look.glow;
+        starScale = look.starScale;
+      } else {
+        stars = originalStars;
+        radiusScale = 1;
+        glow = 1;
+        starScale = 1;
+      }
+      if (reduced) render(0);
+    };
+
     return () => {
+      updateGrowthRef.current = null;
       cancelAnimationFrame(rafId);
       cancelAnimationFrame(resizeRaf);
       resizeObserver.disconnect();
@@ -640,7 +685,11 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({ className, enableShootin
       container!.removeEventListener('pointermove', handlePointerMove);
       container!.removeEventListener('pointerleave', handlePointerLeave);
     };
-  }, []);
+  }, [enableShootingStars]);
+
+  useEffect(() => {
+    updateGrowthRef.current?.(earnedStars, seed);
+  }, [earnedStars, seed, enableShootingStars]);
 
   return (
     <div ref={containerRef} className={`galaxy-view ${className ?? ''}`} aria-hidden="true">

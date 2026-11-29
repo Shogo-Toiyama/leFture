@@ -873,6 +873,8 @@ export const ja: Record<keyof typeof en, string> = {
   chatDetailNoCharge: 'なし',
   chatDetailSources: '参照した出典',
   chatDetailSourcesCount: '{count}件',
+  chatDetailStars: '星生成',
+  chatDetailStarsCount: '{count}個',
   chatShowMore: 'もっと見る',
   chatShowLess: '閉じる',
   chatActionEdit: '編集',

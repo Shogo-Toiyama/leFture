@@ -1,0 +1,10 @@
+[
+  {
+    "check": "galaxy_stars_column",
+    "http_status": 200
+  },
+  {
+    "check": "star_count_rpc",
+    "http_status": 200
+  }
+]
