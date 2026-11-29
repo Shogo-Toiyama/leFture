@@ -14023,12 +14023,38 @@ class $LocalGalaxyStatesTable extends LocalGalaxyStates
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _activityStatsJsonMeta = const VerificationMeta(
+    'activityStatsJson',
+  );
+  @override
+  late final GeneratedColumn<String> activityStatsJson =
+      GeneratedColumn<String>(
+        'activity_stats_json',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _activityCountedAtMeta = const VerificationMeta(
+    'activityCountedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> activityCountedAt =
+      GeneratedColumn<DateTime>(
+        'activity_counted_at',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
   @override
   List<GeneratedColumn> get $columns => [
     userId,
     totalStars,
     bySourceJson,
     countedAt,
+    activityStatsJson,
+    activityCountedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -14075,6 +14101,24 @@ class $LocalGalaxyStatesTable extends LocalGalaxyStates
     } else if (isInserting) {
       context.missing(_countedAtMeta);
     }
+    if (data.containsKey('activity_stats_json')) {
+      context.handle(
+        _activityStatsJsonMeta,
+        activityStatsJson.isAcceptableOrUnknown(
+          data['activity_stats_json']!,
+          _activityStatsJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('activity_counted_at')) {
+      context.handle(
+        _activityCountedAtMeta,
+        activityCountedAt.isAcceptableOrUnknown(
+          data['activity_counted_at']!,
+          _activityCountedAtMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -14100,6 +14144,14 @@ class $LocalGalaxyStatesTable extends LocalGalaxyStates
         DriftSqlType.dateTime,
         data['${effectivePrefix}counted_at'],
       )!,
+      activityStatsJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}activity_stats_json'],
+      ),
+      activityCountedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}activity_counted_at'],
+      ),
     );
   }
 
@@ -14115,11 +14167,15 @@ class LocalGalaxyState extends DataClass
   final int totalStars;
   final String bySourceJson;
   final DateTime countedAt;
+  final String? activityStatsJson;
+  final DateTime? activityCountedAt;
   const LocalGalaxyState({
     required this.userId,
     required this.totalStars,
     required this.bySourceJson,
     required this.countedAt,
+    this.activityStatsJson,
+    this.activityCountedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -14128,6 +14184,12 @@ class LocalGalaxyState extends DataClass
     map['total_stars'] = Variable<int>(totalStars);
     map['by_source_json'] = Variable<String>(bySourceJson);
     map['counted_at'] = Variable<DateTime>(countedAt);
+    if (!nullToAbsent || activityStatsJson != null) {
+      map['activity_stats_json'] = Variable<String>(activityStatsJson);
+    }
+    if (!nullToAbsent || activityCountedAt != null) {
+      map['activity_counted_at'] = Variable<DateTime>(activityCountedAt);
+    }
     return map;
   }
 
@@ -14137,6 +14199,12 @@ class LocalGalaxyState extends DataClass
       totalStars: Value(totalStars),
       bySourceJson: Value(bySourceJson),
       countedAt: Value(countedAt),
+      activityStatsJson: activityStatsJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(activityStatsJson),
+      activityCountedAt: activityCountedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(activityCountedAt),
     );
   }
 
@@ -14150,6 +14218,12 @@ class LocalGalaxyState extends DataClass
       totalStars: serializer.fromJson<int>(json['totalStars']),
       bySourceJson: serializer.fromJson<String>(json['bySourceJson']),
       countedAt: serializer.fromJson<DateTime>(json['countedAt']),
+      activityStatsJson: serializer.fromJson<String?>(
+        json['activityStatsJson'],
+      ),
+      activityCountedAt: serializer.fromJson<DateTime?>(
+        json['activityCountedAt'],
+      ),
     );
   }
   @override
@@ -14160,6 +14234,8 @@ class LocalGalaxyState extends DataClass
       'totalStars': serializer.toJson<int>(totalStars),
       'bySourceJson': serializer.toJson<String>(bySourceJson),
       'countedAt': serializer.toJson<DateTime>(countedAt),
+      'activityStatsJson': serializer.toJson<String?>(activityStatsJson),
+      'activityCountedAt': serializer.toJson<DateTime?>(activityCountedAt),
     };
   }
 
@@ -14168,11 +14244,19 @@ class LocalGalaxyState extends DataClass
     int? totalStars,
     String? bySourceJson,
     DateTime? countedAt,
+    Value<String?> activityStatsJson = const Value.absent(),
+    Value<DateTime?> activityCountedAt = const Value.absent(),
   }) => LocalGalaxyState(
     userId: userId ?? this.userId,
     totalStars: totalStars ?? this.totalStars,
     bySourceJson: bySourceJson ?? this.bySourceJson,
     countedAt: countedAt ?? this.countedAt,
+    activityStatsJson: activityStatsJson.present
+        ? activityStatsJson.value
+        : this.activityStatsJson,
+    activityCountedAt: activityCountedAt.present
+        ? activityCountedAt.value
+        : this.activityCountedAt,
   );
   LocalGalaxyState copyWithCompanion(LocalGalaxyStatesCompanion data) {
     return LocalGalaxyState(
@@ -14184,6 +14268,12 @@ class LocalGalaxyState extends DataClass
           ? data.bySourceJson.value
           : this.bySourceJson,
       countedAt: data.countedAt.present ? data.countedAt.value : this.countedAt,
+      activityStatsJson: data.activityStatsJson.present
+          ? data.activityStatsJson.value
+          : this.activityStatsJson,
+      activityCountedAt: data.activityCountedAt.present
+          ? data.activityCountedAt.value
+          : this.activityCountedAt,
     );
   }
 
@@ -14193,13 +14283,22 @@ class LocalGalaxyState extends DataClass
           ..write('userId: $userId, ')
           ..write('totalStars: $totalStars, ')
           ..write('bySourceJson: $bySourceJson, ')
-          ..write('countedAt: $countedAt')
+          ..write('countedAt: $countedAt, ')
+          ..write('activityStatsJson: $activityStatsJson, ')
+          ..write('activityCountedAt: $activityCountedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(userId, totalStars, bySourceJson, countedAt);
+  int get hashCode => Object.hash(
+    userId,
+    totalStars,
+    bySourceJson,
+    countedAt,
+    activityStatsJson,
+    activityCountedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -14207,7 +14306,9 @@ class LocalGalaxyState extends DataClass
           other.userId == this.userId &&
           other.totalStars == this.totalStars &&
           other.bySourceJson == this.bySourceJson &&
-          other.countedAt == this.countedAt);
+          other.countedAt == this.countedAt &&
+          other.activityStatsJson == this.activityStatsJson &&
+          other.activityCountedAt == this.activityCountedAt);
 }
 
 class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
@@ -14215,12 +14316,16 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
   final Value<int> totalStars;
   final Value<String> bySourceJson;
   final Value<DateTime> countedAt;
+  final Value<String?> activityStatsJson;
+  final Value<DateTime?> activityCountedAt;
   final Value<int> rowid;
   const LocalGalaxyStatesCompanion({
     this.userId = const Value.absent(),
     this.totalStars = const Value.absent(),
     this.bySourceJson = const Value.absent(),
     this.countedAt = const Value.absent(),
+    this.activityStatsJson = const Value.absent(),
+    this.activityCountedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   LocalGalaxyStatesCompanion.insert({
@@ -14228,6 +14333,8 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
     required int totalStars,
     this.bySourceJson = const Value.absent(),
     required DateTime countedAt,
+    this.activityStatsJson = const Value.absent(),
+    this.activityCountedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : userId = Value(userId),
        totalStars = Value(totalStars),
@@ -14237,6 +14344,8 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
     Expression<int>? totalStars,
     Expression<String>? bySourceJson,
     Expression<DateTime>? countedAt,
+    Expression<String>? activityStatsJson,
+    Expression<DateTime>? activityCountedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -14244,6 +14353,8 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
       if (totalStars != null) 'total_stars': totalStars,
       if (bySourceJson != null) 'by_source_json': bySourceJson,
       if (countedAt != null) 'counted_at': countedAt,
+      if (activityStatsJson != null) 'activity_stats_json': activityStatsJson,
+      if (activityCountedAt != null) 'activity_counted_at': activityCountedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -14253,6 +14364,8 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
     Value<int>? totalStars,
     Value<String>? bySourceJson,
     Value<DateTime>? countedAt,
+    Value<String?>? activityStatsJson,
+    Value<DateTime?>? activityCountedAt,
     Value<int>? rowid,
   }) {
     return LocalGalaxyStatesCompanion(
@@ -14260,6 +14373,8 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
       totalStars: totalStars ?? this.totalStars,
       bySourceJson: bySourceJson ?? this.bySourceJson,
       countedAt: countedAt ?? this.countedAt,
+      activityStatsJson: activityStatsJson ?? this.activityStatsJson,
+      activityCountedAt: activityCountedAt ?? this.activityCountedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -14279,6 +14394,12 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
     if (countedAt.present) {
       map['counted_at'] = Variable<DateTime>(countedAt.value);
     }
+    if (activityStatsJson.present) {
+      map['activity_stats_json'] = Variable<String>(activityStatsJson.value);
+    }
+    if (activityCountedAt.present) {
+      map['activity_counted_at'] = Variable<DateTime>(activityCountedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -14292,6 +14413,8 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
           ..write('totalStars: $totalStars, ')
           ..write('bySourceJson: $bySourceJson, ')
           ..write('countedAt: $countedAt, ')
+          ..write('activityStatsJson: $activityStatsJson, ')
+          ..write('activityCountedAt: $activityCountedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -21420,6 +21543,8 @@ typedef $$LocalGalaxyStatesTableCreateCompanionBuilder =
       required int totalStars,
       Value<String> bySourceJson,
       required DateTime countedAt,
+      Value<String?> activityStatsJson,
+      Value<DateTime?> activityCountedAt,
       Value<int> rowid,
     });
 typedef $$LocalGalaxyStatesTableUpdateCompanionBuilder =
@@ -21428,6 +21553,8 @@ typedef $$LocalGalaxyStatesTableUpdateCompanionBuilder =
       Value<int> totalStars,
       Value<String> bySourceJson,
       Value<DateTime> countedAt,
+      Value<String?> activityStatsJson,
+      Value<DateTime?> activityCountedAt,
       Value<int> rowid,
     });
 
@@ -21457,6 +21584,16 @@ class $$LocalGalaxyStatesTableFilterComposer
 
   ColumnFilters<DateTime> get countedAt => $composableBuilder(
     column: $table.countedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get activityStatsJson => $composableBuilder(
+    column: $table.activityStatsJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get activityCountedAt => $composableBuilder(
+    column: $table.activityCountedAt,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -21489,6 +21626,16 @@ class $$LocalGalaxyStatesTableOrderingComposer
     column: $table.countedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get activityStatsJson => $composableBuilder(
+    column: $table.activityStatsJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get activityCountedAt => $composableBuilder(
+    column: $table.activityCountedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$LocalGalaxyStatesTableAnnotationComposer
@@ -21515,6 +21662,16 @@ class $$LocalGalaxyStatesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get countedAt =>
       $composableBuilder(column: $table.countedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get activityStatsJson => $composableBuilder(
+    column: $table.activityStatsJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get activityCountedAt => $composableBuilder(
+    column: $table.activityCountedAt,
+    builder: (column) => column,
+  );
 }
 
 class $$LocalGalaxyStatesTableTableManager
@@ -21561,12 +21718,16 @@ class $$LocalGalaxyStatesTableTableManager
                 Value<int> totalStars = const Value.absent(),
                 Value<String> bySourceJson = const Value.absent(),
                 Value<DateTime> countedAt = const Value.absent(),
+                Value<String?> activityStatsJson = const Value.absent(),
+                Value<DateTime?> activityCountedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LocalGalaxyStatesCompanion(
                 userId: userId,
                 totalStars: totalStars,
                 bySourceJson: bySourceJson,
                 countedAt: countedAt,
+                activityStatsJson: activityStatsJson,
+                activityCountedAt: activityCountedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -21575,12 +21736,16 @@ class $$LocalGalaxyStatesTableTableManager
                 required int totalStars,
                 Value<String> bySourceJson = const Value.absent(),
                 required DateTime countedAt,
+                Value<String?> activityStatsJson = const Value.absent(),
+                Value<DateTime?> activityCountedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LocalGalaxyStatesCompanion.insert(
                 userId: userId,
                 totalStars: totalStars,
                 bySourceJson: bySourceJson,
                 countedAt: countedAt,
+                activityStatsJson: activityStatsJson,
+                activityCountedAt: activityCountedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

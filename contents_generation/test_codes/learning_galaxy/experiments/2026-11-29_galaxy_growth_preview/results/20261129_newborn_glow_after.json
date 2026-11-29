@@ -1,0 +1,34 @@
+{
+  "zero": {
+    "earned": 0,
+    "galaxyStars": 0,
+    "sprites": 660,
+    "center": [
+      114,
+      132,
+      157
+    ],
+    "outside": [
+      12,
+      16,
+      32
+    ]
+  },
+  "one": {
+    "earned": 1,
+    "galaxyStars": 154,
+    "sprites": 815,
+    "center": [
+      255,
+      255,
+      255
+    ],
+    "outside": [
+      12,
+      16,
+      32
+    ]
+  },
+  "zeroHasCenterGlow": true,
+  "firstStarAddsSprites": true
+}

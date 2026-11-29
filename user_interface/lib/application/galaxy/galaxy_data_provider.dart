@@ -20,6 +20,7 @@ class GalaxyStar {
     required this.size,
     required this.bright,
     required this.type,
+    this.opacity = 1.0,
   });
 
   final String id;
@@ -27,6 +28,7 @@ class GalaxyStar {
   final double size;
   final double bright;
   final int type;
+  final double opacity;
 }
 
 class GalaxyNebulaPuff {
@@ -85,6 +87,8 @@ class GalaxyConfig {
     this.nebulaCount = 40,
     this.bgStarCount = 3200,
     this.stableGrowth = false,
+    this.firstStarCount = 0,
+    this.dustOpacity = 1.0,
   });
 
   /// 乱数シード。同じ値なら毎回同じ銀河が生成される。
@@ -122,6 +126,8 @@ class GalaxyConfig {
   /// 位置が入れ替わらず、新しい星が足されるだけになる(成長のシミュレーション用)。
   /// false(既定)は従来どおりの1本の乱数列で、Homeの銀河の見た目を変えないために残している。
   final bool stableGrowth;
+  final int firstStarCount;
+  final double dustOpacity;
 
   GalaxyConfig copyWith({
     int? seed,
@@ -135,6 +141,8 @@ class GalaxyConfig {
     int? nebulaCount,
     int? bgStarCount,
     bool? stableGrowth,
+    int? firstStarCount,
+    double? dustOpacity,
   }) {
     return GalaxyConfig(
       seed: seed ?? this.seed,
@@ -148,6 +156,8 @@ class GalaxyConfig {
       nebulaCount: nebulaCount ?? this.nebulaCount,
       bgStarCount: bgStarCount ?? this.bgStarCount,
       stableGrowth: stableGrowth ?? this.stableGrowth,
+      firstStarCount: firstStarCount ?? this.firstStarCount,
+      dustOpacity: dustOpacity ?? this.dustOpacity,
     );
   }
 
@@ -165,7 +175,9 @@ class GalaxyConfig {
           innerDiskHoleNorm == other.innerDiskHoleNorm &&
           nebulaCount == other.nebulaCount &&
           bgStarCount == other.bgStarCount &&
-          stableGrowth == other.stableGrowth);
+          stableGrowth == other.stableGrowth &&
+          firstStarCount == other.firstStarCount &&
+          dustOpacity == other.dustOpacity);
 
   @override
   int get hashCode => Object.hash(
@@ -180,6 +192,8 @@ class GalaxyConfig {
         nebulaCount,
         bgStarCount,
         stableGrowth,
+        firstStarCount,
+        dustOpacity,
       );
 }
 
@@ -197,6 +211,8 @@ Future<GalaxyData> galaxyData(Ref ref, GalaxyConfig config) async {
     bulgeRadiusNorm: config.bulgeRadiusNorm,
     innerDiskHoleNorm: config.innerDiskHoleNorm,
     stableGrowth: config.stableGrowth,
+    firstStarCount: config.firstStarCount,
+    dustOpacity: config.dustOpacity,
   );
 
   final nebula = _generateNebula(
@@ -315,6 +331,8 @@ List<GalaxyStar> _generateSpiralGalaxy({
   double bulgeRadiusNorm = 0.2,
   double innerDiskHoleNorm = 0.14,
   bool stableGrowth = false,
+  int firstStarCount = 0,
+  double dustOpacity = 1.0,
 }) {
   var rnd = math.Random(seed);
   final stars = <GalaxyStar>[];
@@ -327,7 +345,7 @@ List<GalaxyStar> _generateSpiralGalaxy({
   }
 
   // --- Bulge ---
-  for (int i = 0; i < bulgeCount; i++) {
+  GalaxyStar generateBulgeStar(int i) {
     const mix = 0.28;
     final uOuter = 0.75 * (1 - math.pow(rnd.nextDouble(), 2.6));
     final uInner = math.pow(rnd.nextDouble(), 1.7).toDouble();
@@ -354,14 +372,28 @@ List<GalaxyStar> _generateSpiralGalaxy({
     final p = rnd.nextDouble();
     final type = (p < 0.55) ? 2 : (p < 0.95) ? 0 : 1;
 
-    stars.add(GalaxyStar(
+    return GalaxyStar(
       id: "bulge_$i", pos: v.Vector3(x, z, y), size: size, bright: bright, type: type,
-    ));
+      opacity: dustOpacity,
+    );
+  }
+
+  // The first earned stars keep the same size relative to the seeded bulge.
+  final reference = bulgeCount > 0 || firstStarCount > 0 ? generateBulgeStar(0) : null;
+  if (bulgeCount > 0) {
+    stars.add(reference!);
+    for (int i = 1; i < bulgeCount; i++) {
+      stars.add(generateBulgeStar(i));
+    }
   }
 
   // --- Disk ---
   // stableGrowth: 中心の星の数が変わっても腕の星が入れ替わらないよう、腕は別の乱数列から作る
-  if (stableGrowth) rnd = math.Random(seed + 7919);
+  if (stableGrowth) {
+    rnd = math.Random(seed + 7919);
+  } else if (bulgeCount == 0 && reference != null) {
+    rnd = math.Random(seed);
+  }
   for (int i = 0; i < diskCount; i++) {
     final t = rnd.nextDouble();
     final rNormRaw = math.pow(t, 0.85).toDouble();
@@ -389,6 +421,20 @@ List<GalaxyStar> _generateSpiralGalaxy({
 
     stars.add(GalaxyStar(
       id: "disk_$i", pos: v.Vector3(x, z, y), size: size, bright: bright, type: type,
+      opacity: dustOpacity,
+    ));
+  }
+
+  for (int i = 0; i < firstStarCount; i++) {
+    // Same compact spiral around the glow as in the standalone simulator.
+    final r = radius * (0.047 + i * 0.002);
+    final angle = 0.68 + i * 2.399963;
+    stars.add(GalaxyStar(
+      id: 'first_$i',
+      pos: v.Vector3(r * math.cos(angle), radius * 0.008 * math.sin(i * 1.8), r * math.sin(angle)),
+      size: reference!.size * 1.14,
+      bright: 0.95,
+      type: 2,
     ));
   }
 

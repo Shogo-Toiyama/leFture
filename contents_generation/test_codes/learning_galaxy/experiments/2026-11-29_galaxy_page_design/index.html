@@ -1,0 +1,335 @@
+<title>銀河ページの試作</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* レイアウト: 全面の銀河の上に、上部の見出し(タイトル・星の数)と下部のStatsカードを重ねる。宇宙の世界だけの単一テーマ。 */
+:root {
+  --void: #070a14;
+  --ink: #eef1f7;
+  --muted: #93a0b5;
+  --line: rgba(79, 168, 255, 0.2);
+  --glass: rgba(10, 14, 26, 0.66);
+  --gold: #ffb300;
+  --blue: #7aa2ff;
+  --page: #0b0d17;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-num: "Space Grotesk", "Noto Sans JP", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  padding-block: 20px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.stage { max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: center; }
+.side { flex: 1 1 260px; max-width: 360px; min-width: 0; }
+.side h1 { font-size: 15px; margin: 0 0 6px; font-weight: 700; }
+.side p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.group { margin-bottom: 18px; }
+.group > .label { font-size: 11px; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 13px; color: var(--ink); background: transparent;
+  border: 1px solid #2c3354; border-radius: 999px; padding: 7px 14px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: #1b2342; border-color: var(--blue); }
+.chip:focus-visible, .close:focus-visible, .more:focus-visible, .back:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.note { font-size: 12px; color: var(--muted); }
+.note b { color: var(--ink); font-weight: 500; }
+
+/* 端末の枠 */
+.phone {
+  position: relative; flex: 0 1 390px; width: 390px; max-width: 100%; height: 780px;
+  border-radius: 34px; overflow: hidden; background: var(--void);
+  border: 1px solid #262c47; isolation: isolate;
+}
+.phone canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.phone canvas:active { cursor: grabbing; }
+
+.top {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2; pointer-events: none;
+  padding: 18px 20px 56px 16px;
+  background: linear-gradient(180deg, rgba(5, 7, 15, 0.78), rgba(5, 7, 15, 0));
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.back {
+  pointer-events: auto; flex: none; width: 44px; height: 44px; border-radius: 50%;
+  background: rgba(10, 14, 26, 0.6); border: 1px solid var(--line); color: var(--ink);
+  display: grid; place-items: center; cursor: pointer; padding: 0;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.heading { min-width: 0; padding-top: 2px; }
+.galaxy-title { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .14em; color: var(--muted); }
+.count { display: flex; align-items: baseline; gap: 8px; margin-top: 2px; }
+.count .num { font-family: var(--font-num); font-weight: 700; font-size: 40px; line-height: 1.1; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.count .unit { font-size: 14px; color: var(--gold); font-weight: 500; }
+.extras { display: flex; gap: 16px; margin-top: 4px; flex-wrap: wrap; }
+.extras span { font-size: 13px; color: var(--muted); }
+.extras b { font-family: var(--font-num); font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 3px; }
+
+.bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 16px 20px; }
+.card {
+  background: var(--glass); border: 1px solid var(--line); border-radius: 24px; padding: 14px 16px 12px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.card-head span { font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.more {
+  font: inherit; font-size: 12px; color: var(--blue); background: none; border: 0; cursor: pointer;
+  padding: 4px 0 4px 8px; display: inline-flex; align-items: center; gap: 2px;
+}
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 0; }
+.stat { padding: 2px 12px; min-width: 0; border-left: 1px solid rgba(255, 255, 255, 0.08); }
+.stat:first-child { padding-left: 0; border-left: 0; }
+.stat .name { font-size: 12px; color: var(--muted); }
+.stat .val { font-family: var(--font-num); font-weight: 700; font-size: 24px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.stat .val small { font-family: var(--font-body); font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 3px; }
+.stat .sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stat .sub b { font-family: var(--font-num); color: var(--ink); font-weight: 500; }
+
+/* Stats 詳細 */
+.sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; max-height: 82%;
+  background: #0d1222; border-top: 1px solid var(--line); border-radius: 26px 26px 0 0;
+  padding: 10px 20px 28px; overflow-y: auto; transform: translateY(102%);
+  transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+}
+.sheet[data-open="true"] { transform: none; }
+.scrim { position: absolute; inset: 0; z-index: 3; background: rgba(2, 4, 10, .5); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.scrim[data-open="true"] { opacity: 1; pointer-events: auto; }
+.grab { width: 38px; height: 4px; border-radius: 4px; background: #2c3354; margin: 0 auto 12px; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.sheet-head h2 { margin: 0; font-size: 17px; }
+.close { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; padding: 6px 0 6px 10px; }
+.sec { margin-top: 18px; }
+.sec h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .1em; color: var(--muted); font-weight: 500; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+.row:last-child { border-bottom: 0; }
+.row .k { min-width: 0; }
+.row .v { font-family: var(--font-num); font-weight: 700; font-size: 17px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.row .v small { font-family: var(--font-body); font-weight: 400; font-size: 12px; color: var(--muted); margin-left: 3px; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.badge { position: absolute; z-index: 5; right: 12px; top: 12px; font-size: 10px; letter-spacing: .08em; color: var(--muted); border: 1px solid #2c3354; border-radius: 999px; padding: 2px 8px; background: rgba(7, 10, 20, .7); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sheet, .scrim { transition: none; } }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+
+<div class="stage">
+  <section class="side" aria-label="試作の操作">
+    <h1>銀河ページの試作</h1>
+    <p>ドラッグで銀河を回せます。自動回転とカメラのリセットは置いていません。数字はすべてサンプルです。</p>
+
+    <div class="group">
+      <div class="label">集めた星の数(サンプル)</div>
+      <div class="chips" id="states" role="group" aria-label="集めた星の数"></div>
+    </div>
+    <div class="group">
+      <div class="label">将来の項目</div>
+      <div class="chips">
+        <button type="button" class="chip" id="future" aria-pressed="false">日記・星座・星雲ができた後</button>
+      </div>
+      <p class="note" style="margin-top:8px">いまは「データのある項目だけ」を並べます。できた機能は、同じ形の項目を1つ足すだけで入ります。</p>
+    </div>
+    <p class="note"><b>時間数</b>は、音声の長さが分かっている講義だけの合計です。詳細ページに一言添えています。</p>
+  </section>
+
+  <div class="phone" id="phone">
+    <canvas id="gx" aria-label="あなたの銀河。ドラッグで回転できます"></canvas>
+    <span class="badge">サンプル</span>
+
+    <header class="top">
+      <button type="button" class="back" aria-label="戻る">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="heading">
+        <h2 class="galaxy-title">あなたの銀河</h2>
+        <div class="count"><span class="num" id="total">0</span><span class="unit">個の星</span></div>
+        <div class="extras" id="extras" hidden></div>
+      </div>
+    </header>
+
+    <div class="bottom">
+      <div class="card">
+        <div class="card-head">
+          <span>これまでの活動</span>
+          <button type="button" class="more" id="open-detail" aria-haspopup="dialog">くわしく
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-open="false">
+      <div class="grab"></div>
+      <div class="sheet-head"><h2 id="sheet-title">Stats</h2><button type="button" class="close" id="close">閉じる</button></div>
+      <div id="detail"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 5段階の見た目の値(アプリの galaxy_growth.dart の段階に合わせた簡略版)
+  var STATES = [
+    { id: "s0", label: "3個", earned: 3,    radius: 0.4, glow: 0.1, scale: 3,   lec: 1,   hours: 0.8,   msgs: 6,    byLec: 3,    byChat: 0 },
+    { id: "s1", label: "140個", earned: 140,  radius: 0.5, glow: 0.2, scale: 2.2, lec: 6,   hours: 5.5,   msgs: 62,   byLec: 28,   byChat: 112 },
+    { id: "s2", label: "540個", earned: 540,  radius: 0.7, glow: 0.4, scale: 1.5, lec: 24,  hours: 21.5,  msgs: 240,  byLec: 110,  byChat: 430 },
+    { id: "s3", label: "7,300個", earned: 7300, radius: 1.0, glow: 1.0, scale: 1,   lec: 220, hours: 196.5, msgs: 3100, byLec: 1800, byChat: 5500 }
+  ];
+  var cur = STATES[2];
+  var future = false;
+  var nf = new Intl.NumberFormat("ja-JP");
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- 銀河(簡易の3D描画) ----------
+  var canvas = $("gx"), ctx = canvas.getContext("2d");
+  var yaw = 0.6, pitch = 0.95, dpr = 1, W = 0, H = 0;
+  var pts = [];
+
+  function rng(seed) { return function () { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function gauss(r) { var u = Math.max(r(), 1e-9), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  // 描く星の数。10個までは1個ずつ、それ以降は a × 集めた星^b(アプリと同じ式)で、試作の重さに合わせて上限を置く
+  function drawnFor(n) {
+    if (n <= 10) return n;
+    var b = Math.log((30000 - 500) / (5000 - 500)) / Math.log(18000 / 540), a = (5000 - 500) / Math.pow(540, b);
+    return Math.min(5200, Math.round(a * Math.pow(n, b)));
+  }
+  function build() {
+    var r = rng(236837340), total = drawnFor(cur.earned), out = [];
+    var first = Math.min(total, 10);
+    for (var i = 0; i < first; i++) {
+      var ang = 0.68 + i * 2.39996, rad = 0.047 + i * 0.002;
+      out.push({ x: Math.cos(ang) * rad * cur.radius * 1.6, y: 0, z: Math.sin(ang) * rad * cur.radius * 1.6, s: 2.2, a: 1, c: 0 });
+    }
+    var rest = total - first, bulge = Math.round(rest * 0.22);
+    for (var j = 0; j < bulge; j++) {
+      var q = gauss(r) * 0.07 * cur.radius * 1.6, w = gauss(r) * 0.07 * cur.radius * 1.6, e = gauss(r) * 0.03 * cur.radius * 1.6;
+      out.push({ x: q, y: e, z: w, s: 0.6 + r() * 0.9, a: 0.45 + r() * 0.4, c: r() < 0.6 ? 2 : 1 });
+    }
+    for (var k = 0; k < rest - bulge; k++) {
+      var t = Math.pow(r(), 0.85), arm = Math.floor(r() * 3), rr = (0.12 + t * 0.88) * cur.radius * 1.6;
+      var th = arm * (2 * Math.PI / 3) + t * 5.2 + gauss(r) * (0.14 + 0.2 * (1 - t));
+      out.push({ x: Math.cos(th) * rr, y: gauss(r) * 0.018 * cur.radius * 1.6, z: Math.sin(th) * rr, s: 0.5 + r() * 1.0, a: 0.3 + r() * 0.55, c: r() < 0.15 ? 1 : (r() < 0.5 ? 2 : 0) });
+    }
+    pts = out;
+  }
+  var COLORS = ["255,246,230", "170,210,255", "255,214,150"];
+  function render() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#070a14"; ctx.fillRect(0, 0, W, H);
+    // 背景の星
+    var br = rng(7);
+    for (var i = 0; i < 160; i++) { ctx.fillStyle = "rgba(220,230,255," + (0.15 + br() * 0.4).toFixed(2) + ")"; ctx.fillRect(br() * W, br() * H, 1, 1); }
+    var cx = W * 0.5, cy = H * 0.44, base = Math.min(W, H * 0.7) * 0.42;
+    var cp = Math.cos(pitch), sp = Math.sin(pitch), cyw = Math.cos(yaw), syw = Math.sin(yaw);
+    // 中心の光
+    var gr = base * (0.35 + 0.55 * cur.glow);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 0.55 + 0.45 * cp);
+    var g1 = ctx.createRadialGradient(0, 0, 0, 0, 0, gr);
+    g1.addColorStop(0, "rgba(224,246,255," + (0.62 * Math.max(cur.glow, 0.12)).toFixed(3) + ")");
+    g1.addColorStop(0.3, "rgba(115,210,255," + (0.3 * Math.max(cur.glow, 0.12)).toFixed(3) + ")");
+    g1.addColorStop(1, "rgba(30,27,46,0)");
+    ctx.fillStyle = g1; ctx.beginPath(); ctx.arc(0, 0, gr, 0, 6.2832); ctx.fill();
+    var g2 = ctx.createRadialGradient(0, 0, 0, 0, 0, gr * 0.5);
+    g2.addColorStop(0, "rgba(255,190,120," + (0.4 * Math.max(cur.glow, 0.12)).toFixed(3) + ")");
+    g2.addColorStop(1, "rgba(255,88,170,0)");
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(0, 0, gr * 0.5, 0, 6.2832); ctx.fill();
+    ctx.restore();
+    ctx.globalCompositeOperation = "lighter";
+    for (var n = 0; n < pts.length; n++) {
+      var p = pts[n];
+      var x1 = p.x * cyw - p.z * syw, z1 = p.x * syw + p.z * cyw;
+      var y2 = p.y * cp - z1 * sp;
+      var sx = cx + x1 * base * 2.1, sy = cy + y2 * base * 2.1;
+      var sz = p.s * cur.scale * 0.8;
+      ctx.fillStyle = "rgba(" + COLORS[p.c] + "," + Math.min(1, p.a).toFixed(2) + ")";
+      ctx.beginPath(); ctx.arc(sx, sy, sz, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+  }
+  function fit() {
+    var b = canvas.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = b.width; H = b.height; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); render();
+  }
+  var drag = null;
+  canvas.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    yaw += (e.clientX - drag.x) * 0.008; pitch = Math.max(0.25, Math.min(1.45, pitch + (e.clientY - drag.y) * 0.006));
+    drag = { x: e.clientX, y: e.clientY }; render();
+  });
+  function end() { drag = null; }
+  canvas.addEventListener("pointerup", end); canvas.addEventListener("pointercancel", end);
+  new ResizeObserver(fit).observe(canvas);
+
+  // ---------- Stats ----------
+  // 項目はデータのあるものだけを並べる。将来の項目は同じ形で足す
+  function items() {
+    var list = [
+      { name: "受けた授業", val: nf.format(cur.lec), unit: "回", sub: "<b>" + cur.hours.toLocaleString("ja-JP", { maximumFractionDigits: 1 }) + "</b> 時間" },
+      { name: "チャット", val: nf.format(cur.msgs), unit: "メッセージ", sub: "自分が送った数" }
+    ];
+    if (future) list.push({ name: "日記", val: nf.format(Math.round(cur.msgs / 14)), unit: "件", sub: "書いた数" });
+    return list;
+  }
+  function renderStats() {
+    $("total").textContent = nf.format(cur.earned);
+    var ex = $("extras");
+    if (future) {
+      ex.hidden = false;
+      ex.innerHTML = "<span><b>" + Math.max(1, Math.round(cur.earned / 90)) + "</b>星座</span><span><b>" + Math.max(1, Math.round(cur.earned / 260)) + "</b>星雲</span>";
+    } else { ex.hidden = true; ex.innerHTML = ""; }
+    $("stats").innerHTML = items().map(function (it) {
+      return '<div class="stat"><div class="name">' + it.name + '</div><div class="val">' + it.val + '<small>' + it.unit + '</small></div><div class="sub">' + it.sub + '</div></div>';
+    }).join("");
+    var rows = function (arr) { return arr.map(function (r) { return '<div class="row"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + '<small>' + r[2] + '</small></span></div>'; }).join(""); };
+    var html =
+      '<div class="sec"><h3>星</h3>' + rows([["集めた星", nf.format(cur.earned), "個"], ["講義から", nf.format(cur.byLec), "個"], ["チャットから", nf.format(cur.byChat), "個"]]) + '</div>' +
+      '<div class="sec"><h3>講義</h3>' + rows([["受けた授業", nf.format(cur.lec), "回"], ["授業の時間", cur.hours.toLocaleString("ja-JP", { maximumFractionDigits: 1 }), "時間"]]) +
+      '<p class="hint">時間は、音声の長さが分かっている講義だけの合計です。</p></div>' +
+      '<div class="sec"><h3>チャット</h3>' + rows([["送ったメッセージ", nf.format(cur.msgs), "件"]]) + '</div>';
+    if (future) {
+      html += '<div class="sec"><h3>日記</h3>' + rows([["書いた日記", nf.format(Math.round(cur.msgs / 14)), "件"]]) + '</div>' +
+        '<div class="sec"><h3>星座・星雲</h3>' + rows([["星座", String(Math.max(1, Math.round(cur.earned / 90))), "個"], ["星雲", String(Math.max(1, Math.round(cur.earned / 260))), "個"]]) + '</div>';
+    }
+    $("detail").innerHTML = html;
+  }
+
+  // ---------- 操作 ----------
+  var chips = $("states");
+  STATES.forEach(function (s) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.id = "st-" + s.id; b.textContent = s.label;
+    b.setAttribute("aria-pressed", s === cur ? "true" : "false");
+    b.addEventListener("click", function () {
+      cur = s; chips.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      build(); render(); renderStats();
+    });
+    chips.appendChild(b);
+  });
+  $("future").addEventListener("click", function () {
+    future = !future; this.setAttribute("aria-pressed", future ? "true" : "false"); renderStats();
+  });
+  var sheet = $("sheet"), scrim = $("scrim");
+  function open(v) {
+    sheet.dataset.open = v ? "true" : "false"; scrim.dataset.open = v ? "true" : "false";
+    if (v) $("close").focus(); else $("open-detail").focus();
+  }
+  $("open-detail").addEventListener("click", function () { open(true); });
+  $("close").addEventListener("click", function () { open(false); });
+  scrim.addEventListener("click", function () { open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheet.dataset.open === "true") open(false); });
+
+  build(); renderStats(); fit();
+})();
+</script>

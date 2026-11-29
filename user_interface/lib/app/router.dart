@@ -31,6 +31,7 @@ import 'package:lefture/presentation/pages/onboarding/onboarding_page.dart';
 import 'package:lefture/presentation/pages/onboarding/device_setup_page.dart';
 import 'package:lefture/presentation/pages/home/home_page.dart';
 import 'package:lefture/presentation/pages/recording/recording_page.dart';
+import 'package:lefture/presentation/pages/learning_galaxy/galaxy_lab_page.dart';
 import 'package:lefture/presentation/pages/learning_galaxy/learning_galaxy_page.dart';
 import 'package:lefture/presentation/pages/profile/my_account_page.dart';
 import 'package:lefture/presentation/pages/profile/credit_detail_page.dart';
@@ -638,6 +639,19 @@ final routerProvider = Provider<GoRouter>((ref) {
           },
         ),
       ),
+      if (kGalaxyPageEnabled)
+        GoRoute(
+          path: AppRoutes.galaxyLab,
+          pageBuilder: (context, state) => CustomTransitionPage<void>(
+            key: state.pageKey,
+            child: const GalaxyLabPage(),
+            transitionDuration: const Duration(milliseconds: 250),
+            reverseTransitionDuration: const Duration(milliseconds: 250),
+            transitionsBuilder: (context, animation, secondaryAnimation, child) {
+              return FadeTransition(opacity: animation, child: child);
+            },
+          ),
+        ),
 
       // =================================================================
       // Modals (Fullscreen)

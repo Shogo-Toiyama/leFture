@@ -1,0 +1,134 @@
+{
+  "initialMedium": true,
+  "formulaParity": 8,
+  "earlyStarSprites": [
+    0,
+    1,
+    3,
+    10
+  ],
+  "earlyGeometry": {
+    "1": {
+      "distance": 63.3,
+      "diameter": 18.8
+    },
+    "3": {
+      "distance": 60.4,
+      "diameter": 18.7
+    },
+    "10": {
+      "distance": 104.4,
+      "diameter": 18.3
+    }
+  },
+  "atEleven": {
+    "bulge": {
+      "distance": 10.6,
+      "diameter": 6.4
+    },
+    "warm": [
+      {
+        "distance": 62.4,
+        "diameter": 18.2
+      },
+      {
+        "distance": 66.1,
+        "diameter": 18.1
+      },
+      {
+        "distance": 51.2,
+        "diameter": 18.4
+      },
+      {
+        "distance": 72.1,
+        "diameter": 18
+      },
+      {
+        "distance": 119.3,
+        "diameter": 18.3
+      },
+      {
+        "distance": 132.8,
+        "diameter": 18.3
+      },
+      {
+        "distance": 99.2,
+        "diameter": 17.9
+      },
+      {
+        "distance": 102,
+        "diameter": 18.6
+      },
+      {
+        "distance": 149.8,
+        "diameter": 17.9
+      },
+      {
+        "distance": 188.1,
+        "diameter": 18.1
+      }
+    ]
+  },
+  "distinctThumbnails": true,
+  "transition": [
+    [
+      10,
+      10
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      20,
+      140
+    ],
+    [
+      40,
+      604
+    ],
+    [
+      80,
+      1430
+    ],
+    [
+      139,
+      2174
+    ],
+    [
+      140,
+      2182
+    ],
+    [
+      540,
+      4500
+    ]
+  ],
+  "noCountReversals": true,
+  "curveRejoined": true,
+  "zero": true,
+  "firstStar": true,
+  "sliderHuge": true,
+  "beyond": true,
+  "playPause": true,
+  "stopsAtTwoYears": true,
+  "endStateCheckedAfterMs": 263,
+  "restart": true,
+  "fasterPlayback": true,
+  "externalResources": 0,
+  "language": true,
+  "canvas": [
+    890,
+    438
+  ],
+  "drag": true,
+  "resetView": true,
+  "mobile": {
+    "viewport": 390,
+    "canvas": [
+      364,
+      283
+    ],
+    "noHorizontalOverflow": true
+  }
+}

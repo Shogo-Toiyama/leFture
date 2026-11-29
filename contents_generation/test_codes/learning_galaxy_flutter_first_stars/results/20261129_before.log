@@ -1,0 +1,26 @@
+00:00 +0: loading /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart
+00:00 +0: the first ten earned stars each appear as one galaxy star
+00:00 +0 -1: the first ten earned stars each appear as one galaxy star [E]
+  Expected: <1>
+    Actual: <154>
+  earned 1
+  
+  package:matcher                                                                             expect
+  package:flutter_test/src/widget_tester.dart 473:18                                          expect
+  ../contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart 7:7  main.<fn>
+  
+00:00 +0 -1: dust joins the existing growth curve at 140 earned stars
+00:00 +0 -2: dust joins the existing growth curve at 140 earned stars [E]
+  Expected: <12>
+    Actual: <558>
+  earned 11
+  
+  package:matcher                                                                              expect
+  package:flutter_test/src/widget_tester.dart 473:18                                           expect
+  ../contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart 14:7  main.<fn>
+  
+00:00 +0 -2: Some tests failed.
+
+Failing tests:
+  /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart: dust joins the existing growth curve at 140 earned stars
+  /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart: the first ten earned stars each appear as one galaxy star

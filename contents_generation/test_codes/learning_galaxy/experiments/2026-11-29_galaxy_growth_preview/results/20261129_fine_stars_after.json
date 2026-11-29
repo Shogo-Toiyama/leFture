@@ -1,0 +1,86 @@
+{
+  "initialMedium": true,
+  "formulaParity": 8,
+  "earlyStarSprites": [
+    0,
+    1,
+    3,
+    10
+  ],
+  "earlyGeometry": {
+    "1": {
+      "distance": 63.3,
+      "diameter": 18.8
+    },
+    "3": {
+      "distance": 60.4,
+      "diameter": 18.7
+    },
+    "10": {
+      "distance": 104.4,
+      "diameter": 18.3
+    }
+  },
+  "distinctThumbnails": true,
+  "transition": [
+    [
+      10,
+      10
+    ],
+    [
+      11,
+      12
+    ],
+    [
+      20,
+      140
+    ],
+    [
+      40,
+      604
+    ],
+    [
+      80,
+      1430
+    ],
+    [
+      139,
+      2174
+    ],
+    [
+      140,
+      2182
+    ],
+    [
+      540,
+      4500
+    ]
+  ],
+  "noCountReversals": true,
+  "curveRejoined": true,
+  "zero": true,
+  "firstStar": true,
+  "sliderHuge": true,
+  "beyond": true,
+  "playPause": true,
+  "stopsAtTwoYears": true,
+  "endStateCheckedAfterMs": 260,
+  "restart": true,
+  "fasterPlayback": true,
+  "externalResources": 0,
+  "language": true,
+  "canvas": [
+    890,
+    438
+  ],
+  "drag": true,
+  "resetView": true,
+  "mobile": {
+    "viewport": 390,
+    "canvas": [
+      364,
+      283
+    ],
+    "noHorizontalOverflow": true
+  }
+}

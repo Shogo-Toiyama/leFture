@@ -4733,4 +4733,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galaxyTunerStarScale => 'Star size';
+
+  @override
+  String get galaxyPageTitle => 'Your galaxy';
+
+  @override
+  String get galaxyPageStarsUnit => 'stars';
+
+  @override
+  String get galaxyActivityTitle => 'Activity so far';
+
+  @override
+  String get galaxyActivityMore => 'Details';
+
+  @override
+  String get galaxyStatLectures => 'Lectures';
+
+  @override
+  String get galaxyStatChat => 'Chat';
+
+  @override
+  String get galaxyStatChatNote => 'Messages you sent';
+
+  @override
+  String get galaxyUnitLectures => 'lectures';
+
+  @override
+  String get galaxyUnitHours => 'hours';
+
+  @override
+  String get galaxyUnitMessages => 'messages';
+
+  @override
+  String get galaxyUnitStars => 'stars';
+
+  @override
+  String get galaxyStatsTitle => 'Stats';
+
+  @override
+  String get galaxyStatsClose => 'Close';
+
+  @override
+  String get galaxyStatsSectionStars => 'Stars';
+
+  @override
+  String get galaxyStatsSectionLectures => 'Lectures';
+
+  @override
+  String get galaxyStatsSectionChat => 'Chat';
+
+  @override
+  String get galaxyStatsEarned => 'Stars collected';
+
+  @override
+  String get galaxyStatsFromLectures => 'From lectures';
+
+  @override
+  String get galaxyStatsFromChat => 'From chat';
+
+  @override
+  String get galaxyStatsLectureCount => 'Lectures taken';
+
+  @override
+  String get galaxyStatsLectureHours => 'Lecture time';
+
+  @override
+  String get galaxyStatsMessages => 'Messages sent';
+
+  @override
+  String get galaxyStatsHoursHint =>
+      'Time counts only lectures whose audio length is known.';
+
+  @override
+  String get galaxyMenuTooltip => 'Menu';
+
+  @override
+  String get galaxyMenuAutoRotate => 'Auto-rotate';
+
+  @override
+  String get galaxyMenuLab => 'Lab';
+
+  @override
+  String get galaxyReloadTooltip => 'Reload';
 }

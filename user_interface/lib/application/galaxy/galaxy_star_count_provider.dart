@@ -16,6 +16,25 @@ final galaxyStarCountProvider = NotifierProvider<GalaxyStarCountNotifier, int?>(
   GalaxyStarCountNotifier.new,
 );
 
+/// 出どころごとの集めた星の数({"lecture": 120, "chat": 30})。まだ分からないあいだは null。
+/// 合計(galaxyStarCountProvider)と同じ数え方・同じ更新で、いっしょに動く。Stats 詳細の内訳に使う(追加の通信はしない)。
+final galaxyStarBySourceProvider = NotifierProvider<GalaxyStarBySourceNotifier, Map<String, int>?>(
+  GalaxyStarBySourceNotifier.new,
+);
+
+class GalaxyStarBySourceNotifier extends Notifier<Map<String, int>?> {
+  @override
+  Map<String, int>? build() => null;
+
+  void set(Map<String, int>? value) => state = value;
+
+  void add(String source, int count) {
+    final current = state;
+    if (current == null) return;
+    state = {...current, source: (current[source] ?? 0) + count};
+  }
+}
+
 class GalaxyStarCountNotifier extends Notifier<int?> {
   /// 星が生まれてから、サーバーで数え直すまでの待ち。保存はイベントの前に終わっているので短くてよい。
   static const recountDelay = Duration(seconds: 2);
@@ -38,7 +57,10 @@ class GalaxyStarCountNotifier extends Notifier<int?> {
   Future<void> _loadLocalThenRefresh(String uid) async {
     try {
       final local = await _repo.readLocal(uid);
-      if (local != null && _userId == uid && state == null) state = local.totalStars;
+      if (local != null && _userId == uid && state == null) {
+        state = local.totalStars;
+        ref.read(galaxyStarBySourceProvider.notifier).set(local.bySource);
+      }
     } catch (e) {
       DevLog.add('⚠️ [Galaxy] failed to read local star count: $e');
     }
@@ -61,6 +83,7 @@ class GalaxyStarCountNotifier extends Notifier<int?> {
       final counts = await _repo.fetchFromServer();
       if (_userId != uid) return;
       state = counts.totalStars;
+      ref.read(galaxyStarBySourceProvider.notifier).set(counts.bySource);
       await _repo.writeLocal(uid, counts);
     } catch (e) {
       // オフラインなど。最後に数えた数のまま(次の refresh で直る)
@@ -72,6 +95,7 @@ class GalaxyStarCountNotifier extends Notifier<int?> {
   void addBorn(int count) {
     if (count <= 0 || _userId == null) return;
     state = (state ?? 0) + count;
+    ref.read(galaxyStarBySourceProvider.notifier).add('chat', count);
     _recount?.cancel();
     _recount = Timer(recountDelay, () => unawaited(refresh()));
   }

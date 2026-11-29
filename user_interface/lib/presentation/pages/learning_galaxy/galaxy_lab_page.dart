@@ -16,8 +16,8 @@ import 'package:lefture/application/galaxy/galaxy_growth.dart';
 import 'package:lefture/application/galaxy/galaxy_home_preview.dart';
 import 'package:lefture/application/galaxy/galaxy_state_provider.dart';
 
-/// 銀河ページはまだ未完成なので、開発ビルド(flutter run / IS_TEST_MODE)でだけ開けるようにする。
-/// 本番ビルドではHomeの銀河をタップしても遷移しない。
+/// 銀河の実験室(GalaxyLabPage: パラメーター調整・成長プレビュー・自動回転など)は、
+/// 開発ビルド(flutter run / IS_TEST_MODE)でだけ開けるようにする。本番の銀河ページは LearningGalaxyPage。
 const bool kGalaxyPageEnabled = kDebugMode || isTestMode;
 
 /// パラメーター調整パネルの初期値。総数とバルジの割合は defaultGalaxyConfig から計算する。
@@ -28,8 +28,8 @@ const double _defaultBulgeShare = 0.25;
 const Duration _simTickPerDay = Duration(milliseconds: 200);
 const int _simDays = 730;
 
-class LearningGalaxyPage extends HookConsumerWidget {
-  const LearningGalaxyPage({super.key});
+class GalaxyLabPage extends HookConsumerWidget {
+  const GalaxyLabPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -372,6 +372,8 @@ class _TunerValues {
     this.starScale = 1.0,
     this.seed = 42,
     this.stableGrowth = false,
+    this.firstStarCount = 0,
+    this.dustOpacity = 1.0,
     this.zoomRule = defaultGalaxyZoomRule,
   });
 
@@ -391,13 +393,15 @@ class _TunerValues {
   /// 成長プレビュー・シミュレーションでは true(星を足しても既存の星が動かない生成)。
   /// 既定の false はHomeと同じ銀河になる。
   final bool stableGrowth;
+  final int firstStarCount;
+  final double dustOpacity;
 
   /// 既定の画角の式。画角は半径から求める(Homeとページで同じ)。
   final GalaxyZoomRule zoomRule;
 
   double get zoom => zoomRule.zoomFor(radius);
 
-  int get bulgeStars => (totalStars * bulgeShare).round();
+  int get bulgeStars => ((totalStars - firstStarCount) * bulgeShare).round() + firstStarCount;
   int get diskStars => totalStars - bulgeStars;
 
   factory _TunerValues.fromLook(GalaxyLook l, {required int seed, required GalaxyZoomRule zoomRule}) => _TunerValues(
@@ -414,6 +418,8 @@ class _TunerValues {
         starScale: l.starScale,
         seed: seed,
         stableGrowth: true,
+        firstStarCount: l.firstStarCount,
+        dustOpacity: l.dustOpacity,
         zoomRule: zoomRule,
       );
 
@@ -432,21 +438,11 @@ class _TunerValues {
         thickness: thickness,
         innerDiskHoleNorm: innerDiskHoleNorm,
         bgStarCount: bgStarCount,
+        firstStarCount: firstStarCount,
+        dustOpacity: dustOpacity,
       );
 
-  GalaxyConfig toConfig() => GalaxyConfig(
-        seed: seed,
-        bulgeStarCount: bulgeStars,
-        diskStarCount: diskStars,
-        arms: arms,
-        radius: radius,
-        thickness: thickness,
-        bulgeRadiusNorm: bulgeRadiusNorm,
-        innerDiskHoleNorm: innerDiskHoleNorm,
-        nebulaCount: nebulaCount,
-        bgStarCount: bgStarCount,
-        stableGrowth: stableGrowth,
-      );
+  GalaxyConfig toConfig() => toLook().toConfig(seed: seed).copyWith(stableGrowth: stableGrowth);
 
   _TunerValues copyWith({
     int? totalStars,
@@ -478,6 +474,8 @@ class _TunerValues {
         starScale: starScale ?? this.starScale,
         seed: seed ?? this.seed,
         stableGrowth: stableGrowth ?? this.stableGrowth,
+        firstStarCount: math.min(firstStarCount, totalStars ?? this.totalStars),
+        dustOpacity: dustOpacity,
         zoomRule: zoomRule ?? this.zoomRule,
       );
 
