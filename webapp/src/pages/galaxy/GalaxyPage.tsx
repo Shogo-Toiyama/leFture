@@ -7,6 +7,7 @@ import { Modal } from '../../components/Modal';
 import { useGalaxyStats, type GalaxyActivity, type GalaxyStarsBreakdown } from '../../hooks/useGalaxyStats';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { galaxySeedForUser } from '../../lib/galaxyGrowth';
+import { galaxyShownIn, navigateWithViewTransition } from '../../lib/viewTransition';
 
 /**
  * 銀河ページ。全面の銀河(ドラッグで回転・ホイールやピンチでズーム)の上に、
@@ -41,8 +42,11 @@ export const GalaxyPage: React.FC = () => {
   }, [menuOpen]);
 
   const goBack = () => {
-    if (window.history.length > 1) navigate(-1);
-    else navigate('/');
+    // Home の銀河の枠へ縮んで戻る(View Transitions)
+    navigateWithViewTransition(() => {
+      if (window.history.length > 1) navigate(-1);
+      else navigate('/');
+    }, galaxyShownIn('.home-hero'));
   };
 
   return (

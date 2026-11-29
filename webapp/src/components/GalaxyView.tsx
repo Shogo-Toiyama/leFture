@@ -737,7 +737,17 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     document.addEventListener('visibilitychange', onVisibilityChange);
 
     let lastRadius: number | null = null;
+    let firstUpdate = true;
     updateGrowthRef.current = (earned, userSeed) => {
+      // 最初から星の数が分かっている(画面を行き来したとき)は、ふわっと出さずにすぐ出す。
+      // Home ⇄ 銀河ページの View Transitions は、切り替え直後の絵を撮ってつなぐため。
+      if (firstUpdate && earned !== null) {
+        canvas.style.transition = 'none';
+        canvas.style.opacity = '1';
+        void canvas.offsetWidth;
+        canvas.style.transition = reduced ? 'none' : 'opacity 600ms ease';
+      }
+      firstUpdate = false;
       if (earned === null) {
         look = null;
         canvas.style.opacity = '0';

@@ -1,0 +1,100 @@
+{
+ "size": "1280x800",
+ "hasStartViewTransition": "function",
+ "homeGalaxyShown": "1",
+ "openAnimations": [
+  {
+   "t": 36,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  },
+  {
+   "t": 52,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  },
+  {
+   "t": 69,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  },
+  {
+   "t": 502,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  }
+ ],
+ "pageGalaxyShown": "1",
+ "pageHeaderOpacity": "1",
+ "backAnimations": [
+  {
+   "t": 36,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  },
+  {
+   "t": 52,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  },
+  {
+   "t": 69,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  },
+  {
+   "t": 502,
+   "names": [
+    "::view-transition-group(galaxy)",
+    "::view-transition-group(root)",
+    "::view-transition-new(root)",
+    "::view-transition-old(root)",
+    "::view-transition-new(galaxy)",
+    "::view-transition-old(galaxy)"
+   ]
+  }
+ ],
+ "backOnHome": true
+}
