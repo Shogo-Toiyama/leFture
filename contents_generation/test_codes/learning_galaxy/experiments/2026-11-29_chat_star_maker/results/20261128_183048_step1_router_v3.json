@@ -1,0 +1,102 @@
+{
+ "model": "gemini/gemini-3.1-flash-lite",
+ "section": "v3",
+ "summary": {
+  "pass": 3,
+  "judged": 5,
+  "Y_true": 3,
+  "Y": 3,
+  "N_false": 0,
+  "N": 2,
+  "B_true": [],
+  "latency_median_s": 1.36,
+  "total_cost_usd": 0.007862213014955167
+ },
+ "rows": [
+  {
+   "idx": 63,
+   "note": "Y 受験期〜今・自責",
+   "expected": true,
+   "got": true,
+   "star_reason": "The student shares their personal struggle with academic burnout and self-criticism following a transition to a new university environment.",
+   "ok": true,
+   "intent": "personal",
+   "latency_s": 1.58,
+   "tokens": {
+    "in": 3481,
+    "cache": 0,
+    "out": 177
+   },
+   "cost_usd": 0.001183,
+   "message_head": "高校卒業前とかはさ、大学受験の勉強でめちゃくちゃ集中してがんばれてたの。 アメリカに来てからの2年間は、コミュニティカレッジで成績をキープするためにめっちゃくち"
+  },
+  {
+   "idx": 78,
+   "note": "B 論文5本(生活の状況。v3 から True)",
+   "expected": true,
+   "got": true,
+   "star_reason": "The student feels overwhelmed by the volume of academic reading required for their exam.",
+   "ok": true,
+   "intent": "learning",
+   "latency_s": 1.16,
+   "tokens": {
+    "in": 3181,
+    "cache": 0,
+    "out": 150
+   },
+   "cost_usd": 0.001055,
+   "message_head": "ねね、HCIの授業で火曜日にテストがあるんだけど、どういう内容が出るって言ってた？ 論文5個も読まないといけなくて、無理だよお。"
+  },
+  {
+   "idx": 216,
+   "note": "B テストが終わった(大事だった節目。v3 から True)",
+   "expected": true,
+   "got": true,
+   "star_reason": "The student expressed relief and pride about completing an exam they prepared hard for.",
+   "ok": true,
+   "intent": "chitchat",
+   "latency_s": 1.35,
+   "tokens": {
+    "in": 7358,
+    "cache": 0,
+    "out": 139
+   },
+   "cost_usd": 0.002088,
+   "message_head": "テスト終わった！！！思ってたより簡単だったけど、Haskellはちょっとしか出なかった！でも勉強した甲斐があったよ！一緒に付き合ってくれてありがとう！"
+  },
+  {
+   "idx": 77,
+   "note": "B 自力でできた(課題中の反応。v3 から False)",
+   "expected": false,
+   "got": true,
+   "star_reason": "The student reached the solution independently through persistence and logical deduction.",
+   "ok": false,
+   "intent": "learning",
+   "latency_s": 1.36,
+   "tokens": {
+    "in": 4107,
+    "cache": 0,
+    "out": 152
+   },
+   "cost_usd": 0.001296,
+   "message_head": "できた！！自力でできたよー！！  class Solution:     def maxProfit(self, prices: List[int]) -> i"
+  },
+  {
+   "idx": 133,
+   "note": "N セットアップ完了の報告",
+   "expected": false,
+   "got": true,
+   "star_reason": "The student successfully completed the challenging environment setup process through their own effort.",
+   "ok": false,
+   "intent": "learning",
+   "latency_s": 1.45,
+   "tokens": {
+    "in": 7827,
+    "cache": 0,
+    "out": 160
+   },
+   "cost_usd": 0.00224,
+   "message_head": "一旦セットアップは全て終わりました！ローカル自動採点環境の初回実行まで成功してます！ ってことで、次は実際の実装に入っていきたいです。 もう一回資料添付しておく"
+  }
+ ]
+}

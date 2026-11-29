@@ -1,0 +1,62 @@
+{
+ "at": "2026-11-28T17:15:10",
+ "labels": {
+  "N": 439,
+  "Y": 21,
+  "B": 21
+ },
+ "share": {
+  "Y": 0.0437,
+  "Y+B": 0.0873
+ },
+ "intent_x_label": {
+  "chitchat": {
+   "N": 6,
+   "B": 3
+  },
+  "personal": {
+   "N": 4,
+   "Y": 19,
+   "B": 5
+  },
+  "learning": {
+   "N": 429,
+   "B": 13,
+   "Y": 2
+  }
+ },
+ "star_maker_input_chars": {
+  "prev_rounds_0": {
+   "mean_chars": 173,
+   "median": 63,
+   "p90": 395,
+   "max": 3233,
+   "total_chars": 83306
+  },
+  "prev_rounds_2": {
+   "mean_chars": 980,
+   "median": 813,
+   "p90": 1600,
+   "max": 5842,
+   "total_chars": 471142
+  },
+  "prev_rounds_4": {
+   "mean_chars": 1671,
+   "median": 1537,
+   "p90": 2707,
+   "max": 6780,
+   "total_chars": 803807
+  }
+ },
+ "note": "chars を 1 トークン前後として概算(日本語は 1文字 ≈ 1トークン弱〜1以上)。実測は実験のステップ 2 で行う",
+ "all_users_assistant_intent_counts": {
+  "chitchat": 8,
+  "personal": 29,
+  "learning": 498
+ },
+ "all_users_intent_share": {
+  "chitchat": 0.015,
+  "personal": 0.054,
+  "learning": 0.931
+ }
+}

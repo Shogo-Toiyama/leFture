@@ -1,0 +1,167 @@
+{
+ "timestamp": "20261124_163427",
+ "target_per_day": 20,
+ "chat": {
+  "span_days": 54,
+  "date_range": [
+   "2026-09-28",
+   "2026-11-20"
+  ],
+  "threads": 40,
+  "rounds": 489,
+  "named": 95,
+  "unnamed_breakdown": {
+   "own_words": 147,
+   "emotion_strong": 40,
+   "experience": 24,
+   "future": 11,
+   "revisit": 42
+  },
+  "unnamed_total": 264,
+  "totals": {
+   "as_is": 359,
+   "without_own_words": 212
+  },
+  "active_days": 26,
+  "per_active_day_median": 14.5
+ },
+ "lectures": {
+  "developer": {
+   "lectures": 46,
+   "analysed": 46,
+   "not_analysed": 0,
+   "first_day": "2026-09-10",
+   "last_day": "2026-11-19",
+   "span_days": 71,
+   "active_days": 29,
+   "topics_total": 219,
+   "topics_per_lecture_mean": 4.76,
+   "topics_per_lecture_median": 5.0,
+   "topics_per_lecture_min_max": [
+    2,
+    7
+   ],
+   "lectures_per_week_median": 4,
+   "weeks_with_lectures": 11,
+   "topics_per_span_day": 3.08,
+   "window": {
+    "range": [
+     "2026-09-28",
+     "2026-11-20"
+    ],
+    "days": 54,
+    "lectures": 37,
+    "topics": 196,
+    "topics_per_day": 3.63
+   }
+  },
+  "friend-a": {
+   "lectures": 87,
+   "analysed": 83,
+   "not_analysed": 4,
+   "first_day": "2026-08-24",
+   "last_day": "2026-11-24",
+   "span_days": 93,
+   "active_days": 49,
+   "topics_total": 310,
+   "topics_per_lecture_mean": 3.73,
+   "topics_per_lecture_median": 4,
+   "topics_per_lecture_min_max": [
+    1,
+    5
+   ],
+   "lectures_per_week_median": 5.0,
+   "weeks_with_lectures": 14,
+   "topics_per_span_day": 3.33,
+   "window": {
+    "range": [
+     "2026-09-28",
+     "2026-11-20"
+    ],
+    "days": 54,
+    "lectures": 40,
+    "topics": 175,
+    "topics_per_day": 3.24
+   }
+  },
+  "friend-b": {
+   "lectures": 40,
+   "analysed": 40,
+   "not_analysed": 0,
+   "first_day": "2026-09-07",
+   "last_day": "2026-11-10",
+   "span_days": 65,
+   "active_days": 20,
+   "topics_total": 151,
+   "topics_per_lecture_mean": 3.77,
+   "topics_per_lecture_median": 4.0,
+   "topics_per_lecture_min_max": [
+    2,
+    6
+   ],
+   "lectures_per_week_median": 4,
+   "weeks_with_lectures": 9,
+   "topics_per_span_day": 2.32,
+   "window": {
+    "range": [
+     "2026-09-28",
+     "2026-11-20"
+    ],
+    "days": 54,
+    "lectures": 28,
+    "topics": 117,
+    "topics_per_day": 2.17
+   }
+  }
+ },
+ "developer_scenarios": [
+  {
+   "chat_variant": "as_is",
+   "chat_multiplier": 1.0,
+   "chat_per_day": 6.65,
+   "lecture_per_day": 3.63,
+   "total_per_day": 10.28,
+   "pct_of_target": 51
+  },
+  {
+   "chat_variant": "as_is",
+   "chat_multiplier": 1.5,
+   "chat_per_day": 9.97,
+   "lecture_per_day": 3.63,
+   "total_per_day": 13.6,
+   "pct_of_target": 68
+  },
+  {
+   "chat_variant": "as_is",
+   "chat_multiplier": 2.0,
+   "chat_per_day": 13.3,
+   "lecture_per_day": 3.63,
+   "total_per_day": 16.93,
+   "pct_of_target": 85
+  },
+  {
+   "chat_variant": "without_own_words",
+   "chat_multiplier": 1.0,
+   "chat_per_day": 3.93,
+   "lecture_per_day": 3.63,
+   "total_per_day": 7.56,
+   "pct_of_target": 38
+  },
+  {
+   "chat_variant": "without_own_words",
+   "chat_multiplier": 1.5,
+   "chat_per_day": 5.89,
+   "lecture_per_day": 3.63,
+   "total_per_day": 9.52,
+   "pct_of_target": 48
+  },
+  {
+   "chat_variant": "without_own_words",
+   "chat_multiplier": 2.0,
+   "chat_per_day": 7.85,
+   "lecture_per_day": 3.63,
+   "total_per_day": 11.48,
+   "pct_of_target": 57
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "lecture_id": "3c5ca517-a8e1-4d1b-b506-a1452829567c",
+ "stars": 7,
+ "embedding_tokens": 1522,
+ "checks": [
+  {
+   "check": "galaxy_stars is readable",
+   "ok": true,
+   "detail": "rows(all users)=0"
+  },
+  {
+   "check": "galaxy_star_counts_for callable",
+   "ok": true,
+   "detail": {
+    "total_stars": 0,
+    "star_rows": 0,
+    "by_source": {}
+   }
+  },
+  {
+   "check": "replace_lecture_stars saved the stars",
+   "ok": true,
+   "detail": "returned 7, rows 7"
+  },
+  {
+   "check": "embedding stored (768 dims) for every star",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fields are right",
+   "ok": true,
+   "detail": "model=gemini/gemini-embedding-2"
+  },
+  {
+   "check": "rebuild keeps the count (no duplicates)",
+   "ok": true,
+   "detail": "7 rows; ids replaced=True"
+  },
+  {
+   "check": "rebuild with fewer topics leaves exactly those",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "rebuild with more topics again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "failed rebuild is rolled back (old stars remain)",
+   "ok": true,
+   "detail": "failed=True, rows=7"
+  },
+  {
+   "check": "galaxy_star_counts_for matches",
+   "ok": true,
+   "detail": {
+    "total_stars": 7,
+    "star_rows": 7,
+    "by_source": {
+     "lecture": 7
+    }
+   }
+  },
+  {
+   "check": "trashed lecture's star is not counted",
+   "ok": true,
+   "detail": {
+    "total_stars": 7,
+    "star_rows": 7,
+    "by_source": {
+     "lecture": 7
+    }
+   }
+  },
+  {
+   "check": "cleanup: test star on the trashed lecture removed",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

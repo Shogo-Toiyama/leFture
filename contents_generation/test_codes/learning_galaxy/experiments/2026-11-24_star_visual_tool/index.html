@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星の工房</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: an observatory bench. The sky (one large star + the specimen tray) on the left, the instrument panel on the right; stacks on phones. Single dark look on purpose: stars are drawn on a night sky. */
+:root {
+  --bg: #05060c;
+  --sky: #080a16;
+  --panel: #0e1122;
+  --panel-2: #141832;
+  --line: #242a4a;
+  --fg: #e8ebf7;
+  --muted: #8f97bc;
+  --accent: #f2c879;
+  --accent-ink: #1b1405;
+  --warn: #ff9f7a;
+  --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body {
+  font-family: var(--f-body);
+  font-size: 14px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 20px 48px;
+}
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; max-width: 1320px; margin: 0 auto; align-items: start; }
+@media (max-width: 960px) { .app { grid-template-columns: minmax(0, 1fr); } }
+
+header.top { display: grid; gap: 6px; margin-bottom: 14px; }
+header.top h1 { font-size: 26px; font-weight: 700; letter-spacing: 0.04em; }
+header.top p { margin: 0; color: var(--muted); max-width: 68ch; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.chip-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 13px; }
+.chip-btn:hover { border-color: var(--muted); }
+.chip-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 700; }
+
+.stage { display: grid; gap: 10px; }
+.preview-wrap { position: relative; width: 100%; max-width: 600px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--sky); }
+.preview-wrap canvas { width: 100%; height: 100%; display: block; }
+.preview-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: 600px; }
+.preview-info .name { font-weight: 700; font-size: 16px; min-width: 0; overflow-wrap: anywhere; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; cursor: pointer; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; }
+.tag.src-lecture { color: #9cc8ff; }
+.tag.src-chat { color: #ffc89a; }
+
+.tray-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 22px; flex-wrap: wrap; }
+.tray-head h2 { font-size: 16px; }
+.tray-head p { margin: 0; color: var(--muted); font-size: 12px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 10px; }
+.card { display: grid; gap: 6px; text-align: left; padding: 8px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; min-width: 0; }
+.card:hover { border-color: var(--muted); }
+.card[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.card canvas { width: 100%; aspect-ratio: 1; border-radius: 8px; display: block; background: var(--sky); }
+.card .t { font-size: 12px; font-weight: 500; line-height: 1.4; overflow-wrap: anywhere; }
+
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; position: sticky; top: max(12px, env(safe-area-inset-top, 0px)); max-height: calc(100vh - 24px); display: flex; flex-direction: column; }
+@media (max-width: 960px) { .panel { position: static; max-height: none; } }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; padding: 11px 6px; background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; color: var(--muted); font-weight: 500; }
+.tabs button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.tabpanel { padding: 14px 16px 20px; overflow: auto; display: grid; gap: 12px; align-content: start; }
+[hidden] { display: none !important; }
+.hint { color: var(--muted); font-size: 12px; margin: 0; }
+
+details.group { border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+details.group > summary { cursor: pointer; padding: 8px 12px; font-weight: 700; list-style: none; display: flex; justify-content: space-between; }
+details.group > summary::after { content: "＋"; color: var(--muted); }
+details.group[open] > summary::after { content: "－"; }
+.group-body { display: grid; gap: 10px; padding: 4px 12px 12px; }
+.ctl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; }
+.ctl label { font-size: 13px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ctl .ctl-label { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-width: 0; }
+.ctl .lock-toggle { font-size: 11px; color: var(--muted); gap: 4px; cursor: pointer; display: inline-flex; align-items: center; }
+.ctl output { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ctl input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); }
+.ctl input[type="range"]:disabled { opacity: 0.45; cursor: not-allowed; }
+.mapped { font-size: 10px; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 0 6px; }
+
+.mapcard { border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); padding: 10px 12px; display: grid; gap: 8px; }
+.mapcard .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+.mapcard h3 { font-size: 14px; }
+.mapcard select { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; max-width: 100%; }
+.mapcard .sub { display: grid; gap: 6px; padding-top: 4px; border-top: 1px dashed var(--line); }
+.mapcard .pos { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 4.5em; gap: 8px; align-items: center; font-size: 12px; }
+.mapcard .pos output { font-family: var(--f-mono); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.mapcard input[type="range"] { width: 100%; accent-color: var(--accent); }
+.warn { color: var(--warn); font-size: 12px; }
+
+textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-family: var(--f-mono); font-size: 11px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
+.btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.status { font-size: 12px; color: var(--accent); min-height: 1.4em; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <main>
+    <header class="top">
+      <h1>星の工房</h1>
+      <p>Learning Galaxy の恒星の見た目を、つまみで作る道具です。左は見た目の土台、右の「データとの対応」で、星の条件（出どころ・種類・反応の強さ・根拠の数など）をどの見た目に結びつけるかを決めます。下のサンプルの星に、対応がその場で反映されます。</p>
+    </header>
+
+    <div class="presets" id="presets" aria-label="星のプリセット"></div>
+
+    <section class="stage" aria-label="大きな星">
+      <div class="preview-wrap"><canvas id="preview" role="img" aria-label="選んだ星の見た目"></canvas></div>
+      <div class="preview-info">
+        <span class="name" id="pv-name">土台の星</span>
+        <span class="tags" id="pv-tags"></span>
+        <label class="toggle"><input type="checkbox" id="apply-map" checked> データとの対応を反映</label>
+        <button class="chip-btn" id="pv-base" hidden>土台の星に戻る</button>
+      </div>
+    </section>
+
+    <div class="tray-head">
+      <h2>サンプルの星</h2>
+      <p>タイトルと数は開発者のデータを元にした例です。押すと上に大きく表示します。</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </main>
+
+  <aside class="panel" aria-label="調整">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-look" aria-selected="true" aria-controls="panel-look">見た目の土台</button>
+      <button role="tab" id="tab-map" aria-selected="false" aria-controls="panel-map">データとの対応</button>
+      <button role="tab" id="tab-io" aria-selected="false" aria-controls="panel-io">書き出し</button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-look" aria-labelledby="tab-look">
+      <p class="hint">すべての星に共通する土台です。「データ」の印がついたつまみは、右のタブで条件に結びついていて、サンプルの星ではそこから値が動きます。</p>
+      <div id="look-groups" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" hidden>
+      <p class="hint">条件ごとに、動かす見た目を1つ選びます。「強さ」は土台からどれだけ動かすか。種類のような条件は、値ごとに位置（0〜1）を決められます。「根拠の数 → 伴星の数」は1対1でそのまま数になります。</p>
+      <div id="map-list" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-io" aria-labelledby="tab-io" hidden>
+      <p class="hint">今の土台と対応を JSON にしたものです。これを Claude に貼れば、そのまま設計に書き写せます。貼り付けて「読み込む」で戻すこともできます。</p>
+      <textarea id="io-text" spellcheck="false" aria-label="設定の JSON"></textarea>
+      <div class="btnrow">
+        <button class="chip-btn primary" id="io-copy">コピー</button>
+        <button class="chip-btn" id="io-load">読み込む</button>
+        <button class="chip-btn" id="io-reset">最初に戻す</button>
+        <button class="chip-btn" id="io-download" hidden>ファイルに保存</button>
+      </div>
+      <div class="status" id="io-status" role="status"></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const TAU = Math.PI * 2, DEG = Math.PI / 180;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  // ------------------------------------------------------------ parameters
+  const PARAMS = [
+    ["中心", "temp", "色温度 (K)", 2000, 45000, 100, 18500],
+    ["中心", "size", "大きさ", 0.3, 1.8, 0.01, 1],
+    ["中心", "bright", "明るさ", 0.2, 2, 0.01, 1],
+    ["中心", "whiteCore", "中心の白さ", 0, 1, 0.01, 0.6],
+    ["光", "glow", "光の広がり", 0, 3, 0.01, 1],
+    ["光", "glowStr", "光の強さ", 0, 1.5, 0.01, 0.6],
+    ["光", "corona", "コロナ", 0, 1, 0.01, 0.35],
+    ["光", "coronaLen", "コロナの長さ", 0, 1.5, 0.01, 0.5],
+    ["光", "coronaSpeed", "コロナの揺れ", 0, 1.5, 0.01, 0.4],
+    ["表面", "gran", "表面の模様", 0, 1, 0.01, 0.35],
+    ["表面", "granScale", "模様の細かさ", 1, 12, 0.1, 5],
+    ["表面", "spots", "黒点", 0, 1, 0.01, 0],
+    ["表面", "spin", "自転", -0.5, 0.5, 0.01, 0.15],
+    ["光条", "spikes", "光条の本数", 0, 8, 1, 0],
+    ["光条", "spikeLen", "光条の長さ", 0, 3, 0.01, 1],
+    ["光条", "spikeWidth", "光条の太さ", 0.2, 1.5, 0.01, 0.8],
+    ["光条", "spikeRot", "光条の向き (°)", 0, 180, 1, 0],
+    ["動き", "twinkle", "瞬き", 0, 0.95, 0.01, 0.2],
+    ["動き", "twinkleSpeed", "瞬きの速さ", 0, 0.95, 0.01, 0.5],
+    ["動き", "pulse", "脈動", 0, 0.05, 0.001, 0],
+    ["動き", "pulseSpeed", "脈動の速さ", 0, 1.5, 0.01, 0.8],
+    ["リング", "ring", "リング", 0, 1, 0.01, 0],
+    ["リング", "ringTilt", "傾き (°)", 0, 85, 1, 70],
+    ["リング", "ringSize", "リングの半径", 1.3, 4, 0.01, 2.2],
+    ["リング", "ringWidth", "リングの幅", 0.05, 1.2, 0.01, 0.3],
+    ["リング", "ringTone", "リングの色味", 0, 1, 0.01, 0.5],
+    ["伴星", "comp", "伴星の数", 0, 40, 1, 0],
+    ["伴星", "compOrbit", "軌道の広さ", 2, 6, 0.01, 3],
+    ["伴星", "compSpread", "軌道のばらつき", 0, 1, 0.01, 0.5],
+    ["伴星", "compSize", "伴星の大きさ", 0.03, 0.3, 0.005, 0.12],
+    ["伴星", "compSpeed", "公転の速さ", 0, 0.4, 0.01, 0.25],
+    ["伴星", "compHueVar", "伴星の色のばらつき", 0, 0.5, 0.01, 0.2],
+  ].map(([group, key, label, min, max, step, def]) => ({ group, key, label, min, max, step, def }));
+  const P = Object.fromEntries(PARAMS.map(p => [p.key, p]));
+  const DEF = Object.fromEntries(PARAMS.map(p => [p.key, p.def]));
+  const GROUPS = [...new Set(PARAMS.map(p => p.group))];
+
+  const PRESETS = [
+    { id: "sun", name: "主系列星", o: {} },
+    { id: "blue", name: "青色巨星", o: { temp: 36000, size: 1.25, bright: 1.3, glow: 1.6, glowStr: 0.8, corona: 0.5, coronaLen: 0.7, spikes: 6, spikeLen: 1.2, gran: 0.15, twinkle: 0.3, twinkleSpeed: 0.5 } },
+    { id: "red", name: "赤色巨星", o: { temp: 3500, size: 1.7, bright: 0.9, whiteCore: 0.2, glow: 1.3, corona: 0.55, coronaLen: 0.35, coronaSpeed: 0.2, gran: 0.7, granScale: 2.5, spots: 0.35, spin: 0.08, twinkle: 0.05, twinkleSpeed: 0.4 } },
+    { id: "dwarf", name: "白色矮星", o: { temp: 26000, size: 0.45, bright: 1.6, whiteCore: 0.9, glow: 1.8, glowStr: 0.9, corona: 0.1, spikes: 4, spikeLen: 0.8, spikeWidth: 0.6, gran: 0, twinkle: 0.35, twinkleSpeed: 0.55 } },
+    { id: "pulsar", name: "パルサー", o: { temp: 40000, size: 0.5, bright: 1.5, whiteCore: 0.85, glow: 1.5, glowStr: 0.95, corona: 0.25, spikes: 2, spikeLen: 3, spikeWidth: 1.1, pulse: 0.02, pulseSpeed: 1.1, gran: 0, ring: 0.4, ringTilt: 75, ringSize: 1.8, ringWidth: 0.2, ringTone: 0.85 } },
+    { id: "proto", name: "原始星", o: { temp: 8000, size: 0.7, bright: 0.85, glow: 1.3, corona: 0.3, gran: 0.4, ring: 0.8, ringTilt: 76, ringSize: 2.6, ringWidth: 0.9, ringTone: 0.15, twinkle: 0.1, twinkleSpeed: 0.4 } },
+    { id: "binary", name: "連星", o: { temp: 23500, size: 0.9, comp: 1, compOrbit: 2.6, compSpread: 0, compSize: 0.3, compSpeed: 0.35, compHueVar: 0.5, glow: 1.1 } },
+    { id: "cluster", name: "星団（伴星つき）", o: { temp: 31000, size: 0.8, bright: 1.2, glow: 1.2, comp: 18, compOrbit: 3.2, compSpread: 0.85, compSize: 0.1, compSpeed: 0.2, compHueVar: 0.35, spikes: 4, spikeLen: 0.6 } },
+    { id: "neon", name: "高エネルギー紫星", o: { temp: 44500, size: 0.9, bright: 1.45, whiteCore: 0.85, glow: 2.2, glowStr: 0.95, corona: 0.35, spikes: 4, spikeLen: 1.5, spikeWidth: 0.7, spikeRot: 45, twinkle: 0.25, twinkleSpeed: 0.5, gran: 0 } },
+  ];
+
+  // ------------------------------------------------------------ data conditions
+  const CONDS = [
+    { key: "source", label: "出どころ", type: "cat", values: ["lecture", "chat", "diary"], names: { lecture: "講義", chat: "チャット", diary: "日記" } },
+    { key: "kind", label: "星の種類", type: "cat", values: ["learning", "thought", "desire", "idea", "curiosity", "insight", "experience", "feeling", "value"],
+      names: { learning: "学び（講義）", thought: "考え", desire: "やりたいこと", idea: "アイデア", curiosity: "好奇心", insight: "気づき", experience: "経験", feeling: "気持ち", value: "価値観" } },
+    { key: "reaction", label: "反応の強さ", type: "ord", values: ["neutral", "mild", "moderate", "strong"], names: { neutral: "なし", mild: "弱い", moderate: "中くらい", strong: "強い" } },
+    { key: "evidence", label: "根拠の数（名前のない星）", type: "num", min: 0, max: 12, unit: "個" },
+    { key: "future", label: "未来とのつながり（類似度）", type: "num", min: 0.5, max: 0.85, unit: "", digits: 2 },
+    { key: "revisit", label: "過去とのつながり（戻ってきた日数）", type: "num", min: 0, max: 4, unit: "日" },
+    { key: "age", label: "生まれてからの日数", type: "num", min: 0, max: 365, unit: "日" },
+    { key: "course", label: "授業（コース）", type: "cat", values: ["—", "CS 118", "プログラミング言語", "HCI"], names: { "—": "なし（チャット）", "CS 118": "CS 118", "プログラミング言語": "プログラミング言語", "HCI": "HCI" } },
+  ];
+  const C = Object.fromEntries(CONDS.map(c => [c.key, c]));
+  const CHANNELS = ["none", "temp", "size", "bright", "whiteCore", "glow", "corona", "gran", "spots", "spin", "spikes", "spikeLen", "twinkle", "pulse", "ring", "ringTone", "comp", "compSize", "compHueVar"];
+
+  function defaultMap() {
+    return {
+      source: { ch: "temp", amt: 1, inv: false, pos: { lecture: 0.82, chat: 0.08, diary: 0.4 } },
+      kind: { ch: "spikes", amt: 1, inv: false, pos: { learning: 0.5, thought: 0, desire: 0.75, idea: 1, curiosity: 0.25, insight: 0.5, experience: 0, feeling: 0.25, value: 0.75 } },
+      reaction: { ch: "bright", amt: 0.7, inv: false, pos: { neutral: 0.2, mild: 0.4, moderate: 0.6, strong: 1 } },
+      evidence: { ch: "comp", amt: 1, inv: false },
+      future: { ch: "ring", amt: 1, inv: false },
+      revisit: { ch: "pulse", amt: 0.6, inv: false },
+      age: { ch: "none", amt: 0.5, inv: false },
+      course: { ch: "none", amt: 1, inv: false, pos: { "—": 0, "CS 118": 0.33, "プログラミング言語": 0.66, "HCI": 1 } },
+    };
+  }
+
+  // Sample stars. Titles and counts come from the developer's own experiment data (2026-11-22 / 11-24); lecture "future" values are illustrative.
+  const SAMPLES = [
+    { title: "ルーティングの導入", source: "lecture", kind: "learning", reaction: "neutral", evidence: 0, future: 0.58, revisit: 0, age: 12, course: "CS 118" },
+    { title: "ダイクストラ法による転送表と等コスト経路", source: "lecture", kind: "learning", reaction: "neutral", evidence: 0, future: 0.62, revisit: 1, age: 12, course: "CS 118" },
+    { title: "ソフトウェア定義ネットワークによる経路最適化", source: "lecture", kind: "learning", reaction: "neutral", evidence: 0, future: 0.74, revisit: 0, age: 12, course: "CS 118" },
+    { title: "関数型言語と純粋関数", source: "lecture", kind: "learning", reaction: "neutral", evidence: 0, future: 0.6, revisit: 2, age: 40, course: "プログラミング言語" },
+    { title: "HCI の論文の読み方", source: "lecture", kind: "learning", reaction: "neutral", evidence: 0, future: 0.79, revisit: 0, age: 55, course: "HCI" },
+    { title: "自分の手で創るエンジニア", source: "chat", kind: "desire", reaction: "moderate", evidence: 6, future: 0.83, revisit: 1, age: 30, course: "—" },
+    { title: "コードを道具に、現実のものづくりへ", source: "chat", kind: "insight", reaction: "strong", evidence: 10, future: 0.81, revisit: 1, age: 57, course: "—" },
+    { title: "余裕を持って進みたい", source: "chat", kind: "desire", reaction: "strong", evidence: 5, future: 0.55, revisit: 1, age: 20, course: "—" },
+    { title: "頑張り抜いた一日", source: "chat", kind: "experience", reaction: "strong", evidence: 3, future: 0.52, revisit: 0, age: 20, course: "—" },
+    { title: "純粋性と「同じ入力」", source: "chat", kind: "curiosity", reaction: "moderate", evidence: 5, future: 0.6, revisit: 1, age: 35, course: "—" },
+    { title: "走り続けたあとの停滞", source: "chat", kind: "feeling", reaction: "strong", evidence: 4, future: 0.5, revisit: 0, age: 45, course: "—" },
+    { title: "所有権の不便さへの疑問", source: "chat", kind: "curiosity", reaction: "strong", evidence: 1, future: 0.55, revisit: 0, age: 8, course: "—" },
+  ];
+
+  // ------------------------------------------------------------ state
+  const STORE_KEY = "star-forge-v2";
+  const SPIKE_WEIGHTS = [[0, 0.30], [2, 0.08], [3, 0.08], [4, 0.22], [5, 0.08], [6, 0.08], [7, 0.08], [8, 0.08]];
+  function pickSpikes(u) {
+    let acc = 0; const x = clamp(u);
+    for (const [val, w] of SPIKE_WEIGHTS) { acc += w; if (x <= acc) return val; }
+    return 8;
+  }
+  function enforceMotionLimits(o, changedKey) {
+    if (o.twinkle + o.twinkleSpeed >= 1) {
+      if (changedKey === "twinkle") o.twinkleSpeed = +Math.max(0, 0.99 - o.twinkle).toFixed(2);
+      else o.twinkle = +Math.max(0, 0.99 - o.twinkleSpeed).toFixed(2);
+    }
+    if (o.pulse * o.pulseSpeed >= 0.025) {
+      if (changedKey === "pulse") o.pulseSpeed = +clamp(0.024 / Math.max(0.001, o.pulse), 0, 1.5).toFixed(2);
+      else o.pulse = +clamp(0.024 / Math.max(0.01, o.pulseSpeed), 0, 0.05).toFixed(3);
+    }
+  }
+  let state = { base: { ...DEF }, map: defaultMap(), applyMap: true, lockSize: false, selected: null };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && saved.base && saved.map) {
+      state.base = { ...DEF, ...saved.base };
+      state.map = { ...defaultMap(), ...saved.map };
+      state.applyMap = saved.applyMap !== false;
+      state.lockSize = !!saved.lockSize;
+    }
+  } catch (e) { /* storage unavailable: start from defaults */ }
+  let saveTimer = 0;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify({ base: state.base, map: state.map, applyMap: state.applyMap, lockSize: state.lockSize })); } catch (e) { /* ignore */ }
+    }, 250);
+  }
+
+  // ------------------------------------------------------------ helpers
+  function hashStr(s) { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry32(a) { return function () { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  const rngFor = (seed, stream) => mulberry32((seed ^ Math.imul(stream + 1, 2654435761)) >>> 0);
+  function kelvin(k) {
+    const palette = [
+      [255, 58, 42],   // 赤
+      [255, 132, 45],  // 橙
+      [255, 222, 72],  // 黄
+      [255, 250, 248], // 白
+      [95, 205, 255],  // 水
+      [55, 135, 255],  // 青
+      [190, 90, 255],  // 紫
+    ];
+    const t = clamp((k - 2000) / (45000 - 2000)) * (palette.length - 1);
+    const i = Math.min(palette.length - 2, Math.floor(t));
+    const u = t - i;
+    const s = u * u * (3 - 2 * u);
+    return mix(palette[i], palette[i + 1], s);
+  }
+  function hsl2rgb(h, s, l) {
+    h = ((h % 360) + 360) % 360 / 360;
+    const f = n => { const k = (n + h * 12) % 12; const a = s * Math.min(l, 1 - l); return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))); };
+    return [f(0), f(8), f(4)];
+  }
+  const mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
+  const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${clamp(a).toFixed(3)})`;
+  const WHITE = [255, 255, 255], BLACK = [0, 0, 0], SKY = [8, 10, 22];
+
+  function h2(x, y, s) { let h = s ^ Math.imul(x, 374761393) ^ Math.imul(y, 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+  function vnoise(x, y, s) {
+    const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = h2(xi, yi, s), b = h2(xi + 1, yi, s), c = h2(xi, yi + 1, s), d = h2(xi + 1, yi + 1, s);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+  }
+
+  // surface texture (granulation + small spots), colored to match base star color
+  const texCache = new Map();
+  function surfaceTex(seed, p, base) {
+    const tempBin = Math.round(p.temp / 200);
+    const key = `${seed}|${tempBin}|${p.granScale.toFixed(1)}|${p.gran.toFixed(2)}|${p.spots.toFixed(2)}`;
+    let c = texCache.get(key);
+    if (c) return c;
+    if (texCache.size > 80) texCache.clear();
+    const N = 128; c = document.createElement("canvas"); c.width = c.height = N;
+    const x = c.getContext("2d"); const img = x.createImageData(N, N);
+    const r = rngFor(seed, 5);
+    const spots = []; const ns = Math.round(p.spots * 9);
+    for (let i = 0; i < ns; i++) spots.push({ x: 0.22 + r() * 0.56, y: 0.22 + r() * 0.56, r: 0.012 + r() * 0.025 });
+    const hotCol = mix(base, WHITE, 0.42);
+    const darkCol = [base[0] * 0.34, base[1] * 0.24, base[2] * 0.3];
+    const spotCol = [base[0] * 0.1, base[1] * 0.06, base[2] * 0.12];
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const u = i / N, v = j / N; let n = 0, amp = 0.55, f = p.granScale;
+      for (let o = 0; o < 3; o++) { n += amp * vnoise(u * f, v * f, seed + o * 97); amp *= 0.5; f *= 2.1; }
+      n = clamp(n / 0.9625);
+      const cellShift = (n - 0.5) * 2 * p.gran;
+      let col = cellShift >= 0 ? mix(base, hotCol, clamp(cellShift * 0.85)) : mix(base, darkCol, clamp(-cellShift * 0.9));
+      for (const s of spots) {
+        const d = Math.hypot(u - s.x, v - s.y) / s.r;
+        if (d < 1.8) {
+          const umbra = d < 0.8 ? 1 : clamp((1.8 - d) / 1.0) * 0.45;
+          col = mix(col, spotCol, p.spots * umbra * 0.92);
+        }
+      }
+      const k = (j * N + i) * 4;
+      img.data[k] = col[0] | 0; img.data[k + 1] = col[1] | 0; img.data[k + 2] = col[2] | 0; img.data[k + 3] = 255;
+    }
+    x.putImageData(img, 0, 0); texCache.set(key, c); return c;
+  }
+
+  function coronaNoise(a, t, seed) {
+    const r = rngFor(seed, 7); let s = 0, tot = 0;
+    const F = [3, 5, 8, 13, 21];
+    for (let k = 0; k < F.length; k++) { const amp = 1 / (k + 1); s += amp * Math.sin(F[k] * a + r() * TAU + t * (0.6 + r() * 1.4)); tot += amp; }
+    return 0.5 + 0.5 * s / tot;
+  }
+
+  const coronaBuf = document.createElement("canvas");
+  coronaBuf.width = coronaBuf.height = 128;
+  const coronaCtx = coronaBuf.getContext("2d");
+
+  const spikeCache = new Map();
+  function spikeTex(temp, base) {
+    const key = Math.round(temp / 200);
+    let c = spikeCache.get(key);
+    if (c) return c;
+    if (spikeCache.size > 60) spikeCache.clear();
+    const W = 192, H = 48;
+    c = document.createElement("canvas"); c.width = W; c.height = H;
+    const x = c.getContext("2d"); const img = x.createImageData(W, H);
+    const coreCol = mix(base, WHITE, 0.72);
+    for (let j = 0; j < H; j++) {
+      const v = (j + 0.5 - H / 2) / (H / 2);
+      const v2 = v * v;
+      for (let i = 0; i < W; i++) {
+        const u = i / (W - 1);
+        const fadeIn = u < 0.12 ? 0.55 + 0.45 * (u / 0.12) : 1;
+        const along = fadeIn * Math.pow(1 - u, 2.3);
+        const sOuter = 0.28 * (1 - 0.65 * u) + 0.05;
+        const sCore = 0.085 * (1 - 0.7 * u) + 0.015;
+        const gOuter = Math.exp(-v2 / (2 * sOuter * sOuter));
+        const gCore = Math.exp(-v2 / (2 * sCore * sCore));
+        const a = clamp(along * (gOuter * 0.52 + gCore * 0.78));
+        const col = mix(base, coreCol, clamp(gCore * 0.85));
+        const k = (j * W + i) * 4;
+        img.data[k] = col[0] | 0; img.data[k + 1] = col[1] | 0; img.data[k + 2] = col[2] | 0; img.data[k + 3] = (a * 255) | 0;
+      }
+    }
+    x.putImageData(img, 0, 0);
+    spikeCache.set(key, c);
+    return c;
+  }
+
+  function drawCorona(ctx, R, p, base, seed, t, B) {
+    if (p.corona <= 0.001) return;
+    const C = 128, mid = 64, r0 = 22;
+    coronaCtx.clearRect(0, 0, C, C);
+    coronaCtx.save();
+    coronaCtx.translate(mid, mid);
+    coronaCtx.globalCompositeOperation = "lighter";
+    const maxR = r0 * (1 + p.coronaLen * 1.15);
+    for (let L = 0; L < 3; L++) {
+      const pts = 72;
+      coronaCtx.beginPath();
+      for (let i = 0; i <= pts; i++) {
+        const a = i / pts * TAU;
+        const f = coronaNoise(a, t * p.coronaSpeed, seed + L * 17);
+        const rr = r0 * (1 + p.coronaLen * (0.15 + 0.85 * f) * (0.55 + L * 0.22));
+        const x = Math.cos(a) * rr, y = Math.sin(a) * rr;
+        if (i === 0) coronaCtx.moveTo(x, y); else coronaCtx.lineTo(x, y);
+      }
+      coronaCtx.closePath();
+      const g = coronaCtx.createRadialGradient(0, 0, r0 * 0.85, 0, 0, maxR);
+      const col = mix(base, WHITE, L === 0 ? 0.3 : 0.1);
+      g.addColorStop(0, rgba(col, p.corona * (0.34 - L * 0.08) * B));
+      g.addColorStop(0.45, rgba(base, p.corona * (0.14 - L * 0.03) * B));
+      g.addColorStop(1, rgba(base, 0));
+      coronaCtx.fillStyle = g;
+      coronaCtx.fill();
+    }
+    // soft radial streamers
+    const sr = rngFor(seed, 11);
+    for (let i = 0; i < 10; i++) {
+      const ang = sr() * TAU + Math.sin(t * p.coronaSpeed * 0.4 + i) * 0.08;
+      const len = r0 * (1.1 + p.coronaLen * (0.45 + sr() * 0.7));
+      coronaCtx.save();
+      coronaCtx.rotate(ang);
+      const sg = coronaCtx.createRadialGradient(r0 * 0.9, 0, 0, len * 0.65, 0, len * 0.55);
+      sg.addColorStop(0, rgba(mix(base, WHITE, 0.25), p.corona * 0.22 * B));
+      sg.addColorStop(1, rgba(base, 0));
+      coronaCtx.fillStyle = sg;
+      coronaCtx.beginPath();
+      coronaCtx.ellipse(len * 0.6, 0, len * 0.45, r0 * (0.18 + sr() * 0.18), 0, 0, TAU);
+      coronaCtx.fill();
+      coronaCtx.restore();
+    }
+    coronaCtx.restore();
+    const scale = R / r0;
+    const drawS = C * scale;
+    ctx.drawImage(coronaBuf, -drawS / 2, -drawS / 2, drawS, drawS);
+  }
+
+  // ------------------------------------------------------------ rendering
+  function drawStar(ctx, S, p, seed, t) {
+    ctx.save();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = rgba(SKY, 1); ctx.fillRect(0, 0, S, S);
+    const dust = rngFor(seed, 9);
+    for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(210,220,255,${(0.08 + dust() * 0.35).toFixed(2)})`; const d = 0.4 + dust() * 1.1; ctx.fillRect(dust() * S, dust() * S, d * S / 300, d * S / 300); }
+
+    const tw = 1 - p.twinkle * 0.45 * (0.5 + 0.5 * Math.sin(t * p.twinkleSpeed * 2.1 + (seed % 17))) * (0.5 + 0.5 * Math.sin(t * p.twinkleSpeed * 3.3 + (seed % 11)));
+    const pr = 1 + p.pulse * Math.sin(t * p.pulseSpeed * 3.0 + (seed % 5));
+    const R = S * 0.075 * p.size * pr;
+    const base = kelvin(p.temp);
+    const B = p.bright * tw;
+    ctx.translate(S / 2, S / 2);
+    ctx.globalCompositeOperation = "lighter";
+
+    // halo
+    {
+      const hr = R * (1.2 + p.glow * 3);
+      const g = ctx.createRadialGradient(0, 0, R * 0.5, 0, 0, hr);
+      g.addColorStop(0, rgba(mix(base, WHITE, p.temp > 20000 ? 0.25 : 0.1), 0.6 * p.glowStr * B));
+      g.addColorStop(0.25, rgba(base, 0.22 * p.glowStr * B));
+      g.addColorStop(1, rgba(base, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, hr, 0, TAU); ctx.fill();
+    }
+    const comps = companions(R, p, seed, t);
+    // back layer (ring + companions behind)
+    ctx.save(); ctx.rotate(-0.3);
+    drawRing(ctx, R, p, base, seed, false, B);
+    for (const c of comps) if (c.z < 0) drawComp(ctx, c, base, p, t);
+    ctx.restore();
+    // corona (soft blurred offscreen + streamers)
+    drawCorona(ctx, R, p, base, seed, t, B);
+    // body
+    ctx.globalCompositeOperation = "source-over";
+    ctx.save();
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.clip();
+    const inner = mix(base, WHITE, p.whiteCore);
+    const g = ctx.createRadialGradient(-R * 0.15, -R * 0.15, 0, 0, 0, R);
+    g.addColorStop(0, rgba(inner, 1)); g.addColorStop(0.55, rgba(mix(base, inner, 0.3), 1)); g.addColorStop(1, rgba(mix(base, BLACK, 0.35), 1));
+    ctx.fillStyle = g; ctx.fillRect(-R, -R, R * 2, R * 2);
+    if (p.gran > 0.01 || p.spots > 0.01) {
+      ctx.save();
+      ctx.rotate(t * p.spin * 0.3);
+      ctx.globalAlpha = 0.82;
+      ctx.drawImage(surfaceTex(seed, p, base), -R * 1.45, -R * 1.45, R * 2.9, R * 2.9);
+      ctx.restore();
+      // limb darkening + core glow over textured surface
+      const limb = ctx.createRadialGradient(-R * 0.12, -R * 0.12, R * 0.2, 0, 0, R);
+      limb.addColorStop(0, rgba(inner, p.whiteCore * 0.55));
+      limb.addColorStop(0.6, "rgba(0,0,0,0)");
+      limb.addColorStop(1, rgba([base[0] * 0.15, base[1] * 0.12, base[2] * 0.18], 0.55));
+      ctx.fillStyle = limb; ctx.fillRect(-R, -R, R * 2, R * 2);
+    }
+    if (B > 1) { ctx.globalCompositeOperation = "lighter"; ctx.fillStyle = `rgba(255,255,255,${clamp((B - 1) * 0.25).toFixed(3)})`; ctx.fillRect(-R * 2, -R * 2, R * 4, R * 4); }
+    else { ctx.fillStyle = rgba(SKY, (1 - B) * 0.6); ctx.fillRect(-R * 2, -R * 2, R * 4, R * 4); }
+    ctx.restore();
+    // front layer
+    ctx.globalCompositeOperation = "lighter";
+    ctx.save(); ctx.rotate(-0.3);
+    drawRing(ctx, R, p, base, seed, true, B);
+    for (const c of comps) if (c.z >= 0) drawComp(ctx, c, base, p, t);
+    ctx.restore();
+    // spikes (soft optical rays in front + luminous star-wide center bloom)
+    let n = Math.round(p.spikes);
+    if (n === 1) n = 0;
+    if (n > 0) {
+      const L = R * (1.4 + p.spikeLen * 4.2) * (0.85 + 0.15 * tw);
+      const halfH = R * 0.22 * p.spikeWidth;
+      const st = spikeTex(p.temp, base);
+      ctx.save();
+      ctx.globalAlpha = clamp(0.72 * B);
+      for (let k = 0; k < n; k++) {
+        const ang = p.spikeRot * DEG + k * TAU / n;
+        ctx.save(); ctx.rotate(ang);
+        ctx.drawImage(st, 0, -halfH, L, halfH * 2);
+        ctx.restore();
+      }
+      ctx.restore();
+      // soft star-wide bloom so the whole center radiates smoothly into the spikes
+      const bloomR = R * 1.35;
+      const bg = ctx.createRadialGradient(0, 0, 0, 0, 0, bloomR);
+      bg.addColorStop(0, rgba(mix(base, WHITE, 0.78), 0.55 * B));
+      bg.addColorStop(0.35, rgba(mix(base, WHITE, 0.45), 0.3 * B));
+      bg.addColorStop(0.7, rgba(base, 0.12 * B));
+      bg.addColorStop(1, rgba(base, 0));
+      ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, bloomR, 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function ringColor(tone, base) {
+    const stops = [
+      [0.0, [195, 130, 85]],
+      [0.35, [225, 195, 145]],
+      [0.65, [215, 230, 248]],
+      [1.0, [155, 195, 255]],
+    ];
+    let pal = stops[0][1];
+    for (let i = 0; i < stops.length - 1; i++) {
+      const [t0, c0] = stops[i], [t1, c1] = stops[i + 1];
+      if (tone <= t1) { pal = mix(c0, c1, clamp((tone - t0) / (t1 - t0))); break; }
+    }
+    return mix(pal, base, 0.35);
+  }
+
+  function drawRing(ctx, R, p, base, seed, front, B) {
+    if (p.ring <= 0.001) return;
+    const tilt = p.ringTilt * DEG;
+    const colBase = ringColor(p.ringTone, base);
+    const rrSeed = rngFor(seed, 13);
+    const gap1 = 0.25 + rrSeed() * 0.18, gap2 = 0.65 + rrSeed() * 0.15;
+    const steps = 28;
+    const startA = front ? 0 : Math.PI, endA = front ? Math.PI : TAU;
+    for (let j = 0; j <= steps; j++) {
+      const u = j / steps;
+      const f = u - 0.5;
+      const rr = R * p.ringSize * (1 + f * p.ringWidth);
+      const gap = Math.min(Math.abs(u - gap1), Math.abs(u - gap2));
+      if (gap < 0.032) continue;
+      const edgeFade = 1 - Math.abs(f) * 1.85;
+      const density = 0.55 + 0.45 * Math.sin(u * 23 + seed);
+      const a = p.ring * 0.34 * edgeFade * density * B * (front ? 1 : 0.72);
+      if (a <= 0.003) continue;
+      const col = mix(mix(colBase, base, 0.3), mix(colBase, BLACK, 0.35), u);
+      ctx.strokeStyle = rgba(col, a);
+      ctx.lineWidth = Math.max(0.45, R * p.ringWidth * 0.065);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, rr, Math.max(0.5, rr * Math.cos(tilt)), 0, startA, endA);
+      ctx.stroke();
+    }
+  }
+
+  function companions(R, p, seed, t) {
+    const n = Math.round(p.comp);
+    if (n <= 0) return [];
+    const r = rngFor(seed, 2); const tilt = p.ringTilt * DEG; const out = [];
+    const sizeScale = 1 / Math.pow(n, 0.35);
+    const effSpread = n > 2 ? Math.max(p.compSpread, clamp((n - 2) / 30, 0, 0.55)) : p.compSpread;
+    const effOrbit = n > 2 ? Math.max(p.compOrbit, 2.0 + Math.min(1.4, (n - 1) * 0.035)) : Math.max(2.0, p.compOrbit);
+    const alphaScale = 1 / (1 + (n - 1) * 0.018);
+    for (let i = 0; i < n; i++) {
+      const rad = Math.max(R * 1.65, R * effOrbit * (1 + (r() - 0.5) * 1.6 * effSpread));
+      const ph = r() * TAU; const sp = (0.4 + r() * 0.8) * p.compSpeed / Math.sqrt(Math.max(0.2, rad / R));
+      const incl = tilt + (r() - 0.5) * effSpread * 1.2; const th = ph + t * sp;
+      out.push({ x: rad * Math.cos(th), y: rad * Math.sin(th) * Math.cos(incl), z: Math.sin(th), size: R * p.compSize * sizeScale * (0.6 + r() * 0.8), hue: r() * 360, tw: r() * 10, a: alphaScale, R });
+    }
+    return out;
+  }
+  function drawComp(ctx, c, base, p, t) {
+    const col = mix(base, hsl2rgb(c.hue, 0.8, 0.65), p.compHueVar);
+    const tw = (0.75 + 0.25 * Math.sin(t * (1 + p.twinkleSpeed) + c.tw)) * c.a;
+    const rr = c.size * 2.2;
+    const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, rr);
+    g.addColorStop(0, rgba(mix(col, WHITE, 0.6), 0.95 * tw)); g.addColorStop(0.26, rgba(col, 0.58 * tw)); g.addColorStop(1, rgba(col, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c.x, c.y, rr, 0, TAU); ctx.fill();
+  }
+
+  // ------------------------------------------------------------ mapping
+  function condN(cond, m, v) {
+    let n;
+    if (cond.type === "num") n = clamp((v - cond.min) / (cond.max - cond.min));
+    else n = (m.pos && m.pos[v] != null) ? m.pos[v] : cond.values.indexOf(v) / Math.max(1, cond.values.length - 1);
+    return m.inv ? 1 - n : n;
+  }
+  function effective(sample) {
+    const e = { ...state.base };
+    if (state.applyMap && sample) {
+      for (const c of CONDS) {
+        const m = state.map[c.key]; if (!m || m.ch === "none") continue;
+        const p = P[m.ch];
+        if (c.key === "evidence" && m.ch === "comp") { e.comp = Math.min(p.max, sample.evidence); continue; }
+        const n = condN(c, m, sample[c.key]);
+        const target = m.ch === "spikes" ? pickSpikes(n) : p.min + n * (p.max - p.min);
+        let v = e[m.ch] + m.amt * (target - e[m.ch]);
+        if (p.step >= 1) v = Math.round(v);
+        if (m.ch === "spikes" && v === 1) v = target === 0 ? 0 : 2;
+        e[m.ch] = v;
+      }
+    }
+    enforceMotionLimits(e);
+    if (state.lockSize) e.size = 1;
+    return e;
+  }
+  const mappedChannels = () => { const out = {}; for (const c of CONDS) { const m = state.map[c.key]; if (m && m.ch !== "none") (out[m.ch] = out[m.ch] || []).push(c.label); } return out; };
+
+  // ------------------------------------------------------------ canvases
+  const views = [];
+  function addView(canvas, getSample) {
+    const v = { canvas, ctx: canvas.getContext("2d"), getSample, S: 0, visible: true };
+    const ro = new ResizeObserver(() => sizeView(v)); ro.observe(canvas);
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { for (const e of es) v.visible = e.isIntersecting; }).observe(canvas);
+    sizeView(v); views.push(v); return v;
+  }
+  function sizeView(v) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const css = v.canvas.getBoundingClientRect().width || 300;
+    v.S = Math.max(64, Math.round(css * dpr)); v.canvas.width = v.canvas.height = v.S;
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const t0 = performance.now();
+  function frame(now) {
+    const t = ((now - t0) / 1000) * (reduce.matches ? 0.12 : 1);
+    for (const v of views) {
+      if (!v.visible || !v.S) continue;
+      const s = v.getSample();
+      drawStar(v.ctx, v.S, effective(s), s ? hashStr(s.title) : hashStr("土台の星"), t);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ------------------------------------------------------------ UI: presets, preview, gallery
+  const $ = id => document.getElementById(id);
+  const presetsEl = $("presets");
+  for (const pr of PRESETS) {
+    const b = document.createElement("button"); b.className = "chip-btn"; b.textContent = pr.name;
+    b.addEventListener("click", () => { state.base = { ...DEF, ...pr.o }; syncLook(); save(); refreshIO(); });
+    presetsEl.appendChild(b);
+  }
+  const rnd = document.createElement("button"); rnd.className = "chip-btn primary"; rnd.textContent = "ランダム";
+  rnd.addEventListener("click", () => {
+    const r = mulberry32((Math.random() * 1e9) | 0); const b = {};
+    for (const p of PARAMS) { let v = p.min + r() * (p.max - p.min); if (p.step >= 1) v = Math.round(v); b[p.key] = v; }
+    b.comp = r() < 0.6 ? 0 : b.comp; b.ring = r() < 0.6 ? 0 : b.ring; b.spots = r() < 0.7 ? 0 : b.spots;
+    b.spikes = pickSpikes(r());
+    enforceMotionLimits(b);
+    state.base = b; syncLook(); save(); refreshIO();
+  });
+  presetsEl.appendChild(rnd);
+
+  function tagsFor(s) {
+    return `<span class="tag src-${s.source}">${C.source.names[s.source]}</span><span class="tag">${C.kind.names[s.kind]}</span>` +
+      (s.source === "chat" ? `<span class="tag">根拠 ${s.evidence}</span><span class="tag">反応 ${C.reaction.names[s.reaction]}</span>` : `<span class="tag">${s.course}</span>`) +
+      `<span class="tag">未来 ${s.future.toFixed(2)}</span>` + (s.revisit ? `<span class="tag">過去 ${s.revisit}日</span>` : "");
+  }
+  function updatePreviewInfo() {
+    const s = state.selected;
+    $("pv-name").textContent = s ? s.title : "土台の星";
+    $("pv-tags").innerHTML = s ? tagsFor(s) : "";
+    $("pv-base").hidden = !s;
+    for (const card of document.querySelectorAll(".card")) card.setAttribute("aria-pressed", String(!!s && card.dataset.title === s.title));
+  }
+  addView($("preview"), () => state.selected);
+  $("pv-base").addEventListener("click", () => { state.selected = null; updatePreviewInfo(); });
+  const applyEl = $("apply-map"); applyEl.checked = state.applyMap;
+  applyEl.addEventListener("change", () => { state.applyMap = applyEl.checked; save(); });
+
+  const gallery = $("gallery");
+  for (const s of SAMPLES) {
+    const card = document.createElement("button"); card.className = "card"; card.dataset.title = s.title; card.setAttribute("aria-pressed", "false");
+    const cv = document.createElement("canvas"); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", s.title);
+    const t = document.createElement("div"); t.className = "t"; t.textContent = s.title;
+    const tg = document.createElement("div"); tg.className = "tags"; tg.innerHTML = tagsFor(s);
+    card.append(cv, t, tg); gallery.appendChild(card);
+    card.addEventListener("click", () => { state.selected = s; updatePreviewInfo(); window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); });
+    addView(cv, () => s);
+  }
+
+  // ------------------------------------------------------------ UI: look tab
+  const lookEl = $("look-groups"); const inputs = {};
+  const fmtVal = (p, v) => p.step >= 1 ? String(Math.round(v)) : (p.step < 0.01 ? v.toFixed(3) : v.toFixed(2));
+  GROUPS.forEach((g, gi) => {
+    const d = document.createElement("details"); d.className = "group"; if (gi < 2) d.open = true;
+    const sm = document.createElement("summary"); sm.textContent = g; d.appendChild(sm);
+    const body = document.createElement("div"); body.className = "group-body"; d.appendChild(body);
+    for (const p of PARAMS.filter(x => x.group === g)) {
+      const row = document.createElement("div"); row.className = "ctl";
+      const id = `p-${p.key}`;
+      const lockHtml = p.key === "size" ? `<label class="lock-toggle"><input type="checkbox" id="lock-size"> 1で固定</label>` : "";
+      row.innerHTML = `<span class="ctl-label"><label for="${id}">${p.label} <span class="mapped" hidden>データ</span></label>${lockHtml}</span><output for="${id}"></output><input type="range" id="${id}" min="${p.min}" max="${p.max}" step="${p.step}">`;
+      const inp = row.querySelector("input[type='range']"), out = row.querySelector("output"), badge = row.querySelector(".mapped");
+      if (p.key === "size") {
+        const lockEl = row.querySelector("#lock-size");
+        lockEl.checked = state.lockSize;
+        lockEl.addEventListener("change", () => { state.lockSize = lockEl.checked; syncLook(); save(); refreshIO(); });
+      }
+      inp.addEventListener("input", () => {
+        let val = Number(inp.value);
+        if (p.key === "spikes" && val === 1) {
+          val = state.base.spikes === 0 ? 2 : 0;
+          inp.value = val;
+        }
+        state.base[p.key] = val;
+        if (p.key === "twinkle" || p.key === "twinkleSpeed" || p.key === "pulse" || p.key === "pulseSpeed") {
+          enforceMotionLimits(state.base, p.key);
+          syncLook();
+        } else {
+          out.textContent = fmtVal(p, state.base[p.key]);
+        }
+        save(); refreshIO();
+      });
+      inputs[p.key] = { inp, out, badge, p };
+      body.appendChild(row);
+    }
+    lookEl.appendChild(d);
+  });
+  function syncLook() {
+    const mc = mappedChannels();
+    for (const k in inputs) {
+      const { inp, out, badge, p } = inputs[k];
+      if (k === "size") {
+        inp.disabled = state.lockSize;
+        const lockEl = document.getElementById("lock-size");
+        if (lockEl) lockEl.checked = state.lockSize;
+      }
+      const v = (k === "size" && state.lockSize) ? 1 : state.base[k];
+      inp.value = v; out.textContent = fmtVal(p, v);
+      badge.hidden = !mc[k]; badge.title = mc[k] ? `「${mc[k].join("」「")}」で変わります` : "";
+    }
+  }
+
+  // ------------------------------------------------------------ UI: map tab
+  const mapEl = $("map-list");
+  const chName = ch => ch === "none" ? "使わない" : `${P[ch].label}（${P[ch].group}）`;
+  function renderMap() {
+    mapEl.innerHTML = "";
+    const mc = mappedChannels();
+    for (const c of CONDS) {
+      const m = state.map[c.key];
+      const card = document.createElement("div"); card.className = "mapcard";
+      const selId = `m-${c.key}-ch`, amtId = `m-${c.key}-amt`, invId = `m-${c.key}-inv`;
+      const opts = CHANNELS.map(ch => `<option value="${ch}"${ch === m.ch ? " selected" : ""}>${chName(ch)}</option>`).join("");
+      const literal = c.key === "evidence" && m.ch === "comp";
+      card.innerHTML = `
+        <div class="row"><h3>${c.label}</h3><select id="${selId}" aria-label="${c.label} で動かす見た目">${opts}</select></div>
+        ${m.ch !== "none" && !literal ? `<div class="ctl"><label for="${amtId}">強さ</label><output>${m.amt.toFixed(2)}</output><input type="range" id="${amtId}" min="0" max="1" step="0.01" value="${m.amt}"></div>
+        <label class="toggle"><input type="checkbox" id="${invId}"${m.inv ? " checked" : ""}> 向きを逆にする</label>` : ""}
+        ${literal ? `<p class="hint">根拠の数がそのまま伴星の数になります（1つの根拠＝1つの伴星）。</p>` : ""}
+        ${m.ch !== "none" && mc[m.ch] && mc[m.ch].length > 1 ? `<p class="warn">「${mc[m.ch].join("」「")}」が同じ見た目を動かしています。下にある条件が優先されます。</p>` : ""}
+        <div class="sub"></div>`;
+      const sub = card.querySelector(".sub");
+      if (c.type !== "num" && m.ch !== "none") {
+        m.pos = m.pos || {};
+        c.values.forEach((val, i) => {
+          if (m.pos[val] == null) m.pos[val] = i / Math.max(1, c.values.length - 1);
+          const pid = `m-${c.key}-pos-${i}`;
+          const row = document.createElement("div"); row.className = "pos";
+          row.innerHTML = `<label for="${pid}">${c.names[val]}</label><input type="range" id="${pid}" min="0" max="1" step="0.01" value="${m.pos[val]}"><output></output>`;
+          const inp = row.querySelector("input"), out = row.querySelector("output");
+          const show = () => { const p = P[m.ch]; const n = m.inv ? 1 - m.pos[val] : m.pos[val]; const tv = m.ch === "spikes" ? pickSpikes(n) : p.min + n * (p.max - p.min); out.textContent = fmtVal(p, p.step >= 1 ? Math.round(tv) : tv); };
+          inp.addEventListener("input", () => { m.pos[val] = Number(inp.value); show(); save(); refreshIO(); });
+          show(); sub.appendChild(row);
+        });
+      } else if (c.type === "num") {
+        const vals = SAMPLES.map(s => s[c.key]); const lo = Math.min(...vals), hi = Math.max(...vals);
+        const f = v => c.digits ? v.toFixed(c.digits) : String(v);
+        sub.innerHTML = `<p class="hint">範囲 ${f(c.min)}〜${f(c.max)}${c.unit} を 0〜1 にします（サンプルは ${f(lo)}〜${f(hi)}${c.unit}）。</p>`;
+      }
+      if (!sub.childNodes.length) sub.remove();
+      card.querySelector(`#${CSS.escape(selId)}`).addEventListener("change", e => { m.ch = e.target.value; save(); renderMap(); syncLook(); refreshIO(); });
+      const amt = card.querySelector(`#${CSS.escape(amtId)}`);
+      if (amt) amt.addEventListener("input", () => { m.amt = Number(amt.value); amt.previousElementSibling.textContent = m.amt.toFixed(2); save(); refreshIO(); });
+      const inv = card.querySelector(`#${CSS.escape(invId)}`);
+      if (inv) inv.addEventListener("change", () => { m.inv = inv.checked; save(); renderMap(); refreshIO(); });
+      mapEl.appendChild(card);
+    }
+  }
+
+  // ------------------------------------------------------------ UI: export tab
+  const io = $("io-text"), ioStatus = $("io-status");
+  function exportObj() {
+    const map = {};
+    for (const c of CONDS) {
+      const m = state.map[c.key]; if (m.ch === "none") { map[c.key] = { channel: "none" }; continue; }
+      map[c.key] = { channel: m.ch, amount: +m.amt.toFixed(2), invert: m.inv };
+      if (c.type !== "num" && m.pos) map[c.key].positions = Object.fromEntries(c.values.map(v => [v, +(m.pos[v] ?? 0).toFixed(2)]));
+      if (c.type === "num") map[c.key].range = [c.min, c.max];
+    }
+    const base = Object.fromEntries(PARAMS.map(p => [p.key, +Number((p.key === "size" && state.lockSize) ? 1 : state.base[p.key]).toFixed(p.step >= 1 ? 0 : 3)]));
+    return { tool: "star-forge", version: 2, rule: "value = base + amount * ((min + n*(max-min)) - base); n = normalized condition (positions for categories); evidence->comp is 1:1", base, mapping: map };
+  }
+  function refreshIO() { if (document.activeElement !== io) io.value = JSON.stringify(exportObj(), null, 2); }
+  $("io-copy").addEventListener("click", () => {
+    const text = io.value;
+    const done = () => { ioStatus.textContent = "コピーしました"; };
+    const fallback = () => { io.focus(); io.select(); ioStatus.textContent = "選択しました。⌘C / Ctrl+C でコピーしてください"; };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+  $("io-load").addEventListener("click", () => {
+    try {
+      const o = JSON.parse(io.value);
+      if (!o.base || !o.mapping) throw new Error("base と mapping が見つかりません");
+      const nextBase = { ...DEF };
+      for (const p of PARAMS) if (o.base[p.key] != null) nextBase[p.key] = clamp(Number(o.base[p.key]), p.min, p.max);
+      enforceMotionLimits(nextBase);
+      state.base = nextBase;
+      const nm = defaultMap();
+      for (const k in o.mapping) {
+        const m = o.mapping[k]; if (!nm[k]) continue;
+        const ch = m.channel === "ringHue" ? "ringTone" : m.channel;
+        nm[k] = { ch: CHANNELS.includes(ch) ? ch : "none", amt: m.amount ?? 1, inv: !!m.invert, pos: m.positions || nm[k].pos };
+      }
+      state.map = nm; syncLook(); renderMap(); save(); ioStatus.textContent = "読み込みました";
+    } catch (e) { ioStatus.textContent = `読み込めませんでした: ${e.message}。JSON の形を確かめてください`; }
+  });
+  // Saving to a file is offered only when the page is opened locally (file:// or localhost), where downloads work.
+  // Save the file into configs/ next to this page so other agents can read the chosen settings.
+  const isLocal = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+  if (isLocal) {
+    const dl = $("io-download"); dl.hidden = false;
+    dl.addEventListener("click", () => {
+      const stamp = new Date().toISOString().slice(0, 16).replace(/[-:]/g, "").replace("T", "_");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(exportObj(), null, 2)], { type: "application/json" }));
+      a.download = `star_visual_${stamp}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      ioStatus.textContent = "保存しました。configs/ に移すと、他のエージェントも読めます";
+    });
+  }
+  $("io-reset").addEventListener("click", () => { state.base = { ...DEF }; state.map = defaultMap(); syncLook(); renderMap(); save(); refreshIO(); ioStatus.textContent = "最初の状態に戻しました"; });
+
+  // ------------------------------------------------------------ tabs
+  const tabs = ["look", "map", "io"];
+  function showTab(name) {
+    for (const t of tabs) { $(`tab-${t}`).setAttribute("aria-selected", String(t === name)); $(`panel-${t}`).hidden = t !== name; }
+    if (name === "io") refreshIO();
+  }
+  for (const t of tabs) $(`tab-${t}`).addEventListener("click", () => showTab(t));
+
+  syncLook(); renderMap(); refreshIO(); updatePreviewInfo();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2888 @@
+[
+ {
+  "idx": 0,
+  "message_id": "3c74abf5-850b-4cbf-9c7d-444ca180ca2a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 1,
+  "message_id": "99376aee-8898-414a-bf78-5efc3e24bb70",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 2,
+  "message_id": "bb3250cf-04b4-4ca5-b7d1-011d31b81bfd",
+  "label": "Y",
+  "note": "interest, aspiration (創作好き・CSが合うか迷う)"
+ },
+ {
+  "idx": 3,
+  "message_id": "2a485dd7-6431-4d7d-93f7-c93f634f9850",
+  "label": "Y",
+  "note": "insight, aspiration (ものを作りたい・気づき)"
+ },
+ {
+  "idx": 4,
+  "message_id": "b816db6b-fd8a-4c81-be9d-24019ec8b823",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 5,
+  "message_id": "6352bb20-1354-4b0f-b34a-617985885a19",
+  "label": "B",
+  "note": "interest? (アイアンマンがカッコいい)"
+ },
+ {
+  "idx": 6,
+  "message_id": "c976c64d-aff6-4f2e-a98b-1796af909521",
+  "label": "B",
+  "note": "同上(重複送信)"
+ },
+ {
+  "idx": 7,
+  "message_id": "7bfea6e0-318a-4cf6-94c6-4b2f7dd56e52",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 8,
+  "message_id": "702c47cb-5fbf-48b3-8ff2-a13f3675ad9a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 9,
+  "message_id": "c9232737-e3dc-4fae-9430-fda76be0b3ef",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 10,
+  "message_id": "387efdb4-31bb-4b4c-b3ca-db3a8695ae2c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 11,
+  "message_id": "f8b8d56d-f049-4663-903a-94aa99e0acde",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 12,
+  "message_id": "e8fde93a-44d5-4231-a8e4-57464b4c491b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 13,
+  "message_id": "839c8496-519c-465b-83df-208cfb1f0c1a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 14,
+  "message_id": "695e4fbc-e9a9-4eac-8ad8-0998e44f48ad",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 15,
+  "message_id": "97dfa6e0-df87-49a1-97c1-6bc73c96efbd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 16,
+  "message_id": "dd08b9d7-4b56-4526-9ad9-ea472917c4de",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 17,
+  "message_id": "a0c46403-c749-4cfd-bd7a-3a89e15bd661",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 18,
+  "message_id": "760ae25c-6734-4a01-8594-4739864e544c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 19,
+  "message_id": "31e53fed-f4b2-4eed-8bff-289da216cb22",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 20,
+  "message_id": "e5ef2bee-7b71-4430-9f12-659086f955ef",
+  "label": "B",
+  "note": "curiosity (デジタルのまま送れないか)"
+ },
+ {
+  "idx": 21,
+  "message_id": "b6fea403-c15d-42c9-88db-c533caab02a6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 22,
+  "message_id": "b3c604d8-05b0-4b3f-a3a6-68a41c0505c5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 23,
+  "message_id": "3dd71019-d5e3-44d2-a9c9-a6d6483f16cf",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 24,
+  "message_id": "13fbc2cd-f3a4-455e-9b55-dab035e889b1",
+  "label": "B",
+  "note": "experience (宗教の人に会った。軽い)"
+ },
+ {
+  "idx": 25,
+  "message_id": "880a9a7a-cff8-45fb-ba82-07125622e2de",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 26,
+  "message_id": "57a2ee93-42eb-4265-bfbf-16d90251e737",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 27,
+  "message_id": "98098f8e-0327-45e5-b856-30d49c53ed88",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 28,
+  "message_id": "ad9a9be5-9eeb-42db-8f14-cabd6c5cb98c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 29,
+  "message_id": "b4af7689-1612-48f2-984a-0c03df436acd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 30,
+  "message_id": "9650506f-b361-402f-ad4f-b1d1d85acab6",
+  "label": "Y",
+  "note": "value (宗教に誘われてどうするかの相談)"
+ },
+ {
+  "idx": 31,
+  "message_id": "4db1566d-46eb-4a3b-8fa6-ba677decf570",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 32,
+  "message_id": "4e0fa59a-7abd-4875-a441-679448418e92",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 33,
+  "message_id": "faf13e22-37d4-4c7e-b37c-6e0bcc8880cd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 34,
+  "message_id": "c6bf673b-7b99-4df3-928f-d07c69071603",
+  "label": "B",
+  "note": "insight (弱い)"
+ },
+ {
+  "idx": 35,
+  "message_id": "0fc55330-6e05-4dac-84ac-88cb94a05360",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 36,
+  "message_id": "62c4bf71-8ce7-47ec-aac1-9893f2a3fd4f",
+  "label": "B",
+  "note": "insight (池のイメージ)"
+ },
+ {
+  "idx": 37,
+  "message_id": "e606627e-fc3e-47eb-ac8a-c608c771b934",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 38,
+  "message_id": "b169b4ff-9aca-49f8-87f3-30ab7573f508",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 39,
+  "message_id": "4d2db1f5-24d3-4486-9080-57b6dadcbb53",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 40,
+  "message_id": "115fa759-e210-4ad6-9834-b4496b2eef14",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 41,
+  "message_id": "6450ea9e-ea66-4517-bc7f-8c268f1c8264",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 42,
+  "message_id": "58a52568-7560-4971-abaa-efc3344e3c22",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 43,
+  "message_id": "2edd3348-73f8-40fa-8460-d9d38c29a76a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 44,
+  "message_id": "7f763ff1-69b7-4d57-be2c-67fe644b5634",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 45,
+  "message_id": "b5c2d525-676f-4877-96d3-7b4ef5dd9954",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 46,
+  "message_id": "ec8cb165-f5b7-4ca6-8f18-3d094df1fa5a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 47,
+  "message_id": "d312542f-f1b1-44d6-b2e8-b68571be8f40",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 48,
+  "message_id": "7c6054f0-d17c-4e66-a16b-6ccadb18fc21",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 49,
+  "message_id": "c7c77d49-3939-4d5a-b166-55df69fedf31",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 50,
+  "message_id": "69d85c77-e34f-45f2-9c0a-4dbc33e6e218",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 51,
+  "message_id": "690856e2-9574-48f7-ba52-3ada27f02bef",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 52,
+  "message_id": "b5a71ab3-4a72-4cde-8d88-25161f4944aa",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 53,
+  "message_id": "6d8929e4-6386-44a1-b5a3-ecacdd7dd690",
+  "label": "B",
+  "note": "curiosity (P波の連想)"
+ },
+ {
+  "idx": 54,
+  "message_id": "ae649241-1050-4939-9e5a-0d0aa914d86a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 55,
+  "message_id": "fc388cec-5cb8-402a-b97a-55c634d354a4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 56,
+  "message_id": "a9968253-a8a5-483e-b2c6-a345b135eb89",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 57,
+  "message_id": "06a307d1-c71e-42b2-b7b8-7b067da74564",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 58,
+  "message_id": "36953d25-1c07-4c5a-be03-3cffd6726aee",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 59,
+  "message_id": "0dd95a54-636d-47f8-8c3b-ccc984b9a0e3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 60,
+  "message_id": "2e351572-559d-41e1-8903-c325b3065cee",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 61,
+  "message_id": "b5d8317b-4798-4b15-80db-73a81df014b1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 62,
+  "message_id": "25cfa68b-e953-4531-a637-ce1f871fbc51",
+  "label": "Y",
+  "note": "trait (最近怠惰)"
+ },
+ {
+  "idx": 63,
+  "message_id": "a328f7c2-b41c-463a-9ba9-f1d95bd342e7",
+  "label": "Y",
+  "note": "experience, trait (受験期〜今、自責)"
+ },
+ {
+  "idx": 64,
+  "message_id": "5e6e4d08-a087-4922-a75d-9258c8ecefa7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 65,
+  "message_id": "02b41939-5751-425e-bdf8-aa76e13b1b94",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 66,
+  "message_id": "f9edd29a-5d10-4ade-928a-85842d63248f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 67,
+  "message_id": "d833de28-befa-4e74-84a5-75136e015e51",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 68,
+  "message_id": "789fa5a8-5a75-40a8-b733-4bb388f2aa06",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 69,
+  "message_id": "03731903-3b8a-4bb4-9b0e-8cc6c136ecb2",
+  "label": "B",
+  "note": "feeling (長すぎて励まして)"
+ },
+ {
+  "idx": 70,
+  "message_id": "ecb5a9b5-ffe9-44d3-92f9-ef3b425841fc",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 71,
+  "message_id": "2627566f-bbba-4a01-b48b-244099ada72e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 72,
+  "message_id": "4678100c-6041-438a-a0f5-2470d5a43e90",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 73,
+  "message_id": "a8159504-8258-4405-b65a-f6bc7664509c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 74,
+  "message_id": "12ba97c8-cbc3-4448-81e0-cc2c8a4502bc",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 75,
+  "message_id": "d991654e-1296-47ed-bd90-1f5befd66152",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 76,
+  "message_id": "f24d94bd-649b-452a-b060-f650d9bc8e1c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 77,
+  "message_id": "5f081a1d-5058-45a5-8ae0-dad2825b6e94",
+  "label": "B",
+  "note": "experience (自力でできた)"
+ },
+ {
+  "idx": 78,
+  "message_id": "222d197e-8854-44b3-b575-3d5421d5eaa1",
+  "label": "B",
+  "note": "feeling (論文5本)"
+ },
+ {
+  "idx": 79,
+  "message_id": "e57b0093-d3af-4eab-b81c-d2b1e0af23db",
+  "label": "B",
+  "note": "feeling (読み方が分からない)"
+ },
+ {
+  "idx": 80,
+  "message_id": "917d31cd-fd37-4fdd-9aa6-4ce34fd82807",
+  "label": "Y",
+  "note": "trait (先延ばし癖)"
+ },
+ {
+  "idx": 81,
+  "message_id": "b99d750b-ba19-49e3-b1ee-dddd70b34cf5",
+  "label": "Y",
+  "note": "trait (対処法が効かない)"
+ },
+ {
+  "idx": 82,
+  "message_id": "7b2984cf-bdb5-4ceb-8bcf-81c66233c50f",
+  "label": "Y",
+  "note": "experience (論文5本の小テストを頑張った一日)"
+ },
+ {
+  "idx": 83,
+  "message_id": "48d285cd-ed2b-4223-9a4f-fb63cc3a798e",
+  "label": "B",
+  "note": "trait? (今夜寝て明日にするか)"
+ },
+ {
+  "idx": 84,
+  "message_id": "f36c775d-23d8-43c1-8b16-6bf92426128b",
+  "label": "Y",
+  "note": "insight (余裕があると心も安定)"
+ },
+ {
+  "idx": 85,
+  "message_id": "df5d4539-d5ba-4b28-96aa-a6072afb85c5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 86,
+  "message_id": "2c850897-06c7-458d-873a-3be1808b85e8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 87,
+  "message_id": "aeaa83c6-5a4d-4040-ab50-c80056d0e1cd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 88,
+  "message_id": "9810c9bd-106c-46c1-b882-96c16837878b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 89,
+  "message_id": "cddc82ee-05fb-40de-84c3-033aa464a94a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 90,
+  "message_id": "026deb31-8189-4a6e-bdda-6f73aa9aee1b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 91,
+  "message_id": "7cec2464-91c1-4a87-9965-1f4edea21577",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 92,
+  "message_id": "c7e3414e-c2ee-48ce-8de0-37e4a5533fa9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 93,
+  "message_id": "bc031035-be4d-446f-b637-cc729e78ed0e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 94,
+  "message_id": "a1a2c1cf-ad0f-49c4-91ec-f9babf241851",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 95,
+  "message_id": "56aedeb1-dd42-4428-aacb-54783880fb06",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 96,
+  "message_id": "d8386a13-08ae-4023-9912-9d6abb60a526",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 97,
+  "message_id": "ebbeccdf-2f31-4535-9620-ec902c34fe17",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 98,
+  "message_id": "b8694433-0fe4-458a-8a9f-c9d18a755ca0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 99,
+  "message_id": "205772d0-d540-4996-8a96-80f0938d84be",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 100,
+  "message_id": "449e2c06-58e6-40e2-91d8-1f5cd6ba47ca",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 101,
+  "message_id": "51d44539-000a-45fa-8161-ae85e8cd040c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 102,
+  "message_id": "e2b8e34b-7157-4c77-a7f4-d1b8300bc461",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 103,
+  "message_id": "629c5ae9-ead3-4380-bba5-24bcc1a86faa",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 104,
+  "message_id": "770ae6c1-61f7-4fd7-b89a-0ad395aac558",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 105,
+  "message_id": "8747f829-6b44-4e6e-8770-eb84776e87ed",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 106,
+  "message_id": "e7759e92-18a7-4059-a58f-b65ef36271bc",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 107,
+  "message_id": "f909740d-886a-4251-ad28-b3b447752b64",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 108,
+  "message_id": "7d5829a1-b5b1-4102-8879-19e0aaf48971",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 109,
+  "message_id": "f335027c-4aa8-476c-bffa-0a5a6ddd6fac",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 110,
+  "message_id": "181f6ed6-16a0-48d8-b1b1-2691d2f27f18",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 111,
+  "message_id": "cfd4ba54-a959-453c-8174-3239c9c7de5d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 112,
+  "message_id": "64b765c6-18a4-4ba4-a3a8-4af3419742a6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 113,
+  "message_id": "4cf0b202-8c70-4f49-addd-e33fe22499a1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 114,
+  "message_id": "891c8a92-8852-4a0d-8a1d-5eaa29cf7ef0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 115,
+  "message_id": "53f79e78-5ebd-4646-9fb3-16f96c065be4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 116,
+  "message_id": "e31679f8-0403-4ac1-90f9-bdc9020bbd6f",
+  "label": "B",
+  "note": "idea? (HTMLをReactに)"
+ },
+ {
+  "idx": 117,
+  "message_id": "80651db9-3f27-4136-b5e6-110a88a6ab71",
+  "label": "Y",
+  "note": "idea, experience (ワークショップ用の変換アプリ)"
+ },
+ {
+  "idx": 118,
+  "message_id": "393c6df0-82c9-4b06-99a6-ebf03700b48f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 119,
+  "message_id": "81b7b99a-53cd-4abb-ab07-b3fc454db906",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 120,
+  "message_id": "80e3ce75-466d-4710-91c9-c5adf29f2043",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 121,
+  "message_id": "7bf5a690-10fb-46aa-918b-805ca8ae8031",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 122,
+  "message_id": "75fe758c-b166-455e-9b14-cd0525c90cd4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 123,
+  "message_id": "9b0f5faf-2a2b-4404-931d-7ece600939e8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 124,
+  "message_id": "abae0919-137e-4fe4-a078-9d58ed177da8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 125,
+  "message_id": "b0e8616e-39d2-4f3c-8b9f-41eccb1d2d9c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 126,
+  "message_id": "a25494ce-3503-431e-bf6b-ccd0172f4a1a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 127,
+  "message_id": "c3e457bd-ac3d-43fc-8646-e4768a9ccd96",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 128,
+  "message_id": "93d1a182-a59e-46bd-9c15-d35f84e962cf",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 129,
+  "message_id": "74f0f875-b478-4ea3-980f-c1b2724bbf94",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 130,
+  "message_id": "bde9a55b-2458-4490-8f19-a62cc60436b0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 131,
+  "message_id": "6493066a-c738-49ce-952e-922e8b74db9e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 132,
+  "message_id": "27ff81f8-0b37-4513-a0b0-ac816577fbad",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 133,
+  "message_id": "7d983781-df9f-4b36-acf4-b99e592b1799",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 134,
+  "message_id": "2a6cb02b-52e9-4595-a776-2060a2640589",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 135,
+  "message_id": "1ec42450-44ea-41ea-8a08-6c73e17e2a11",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 136,
+  "message_id": "d6a84b57-4e3c-443f-812b-4f3be1e439c0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 137,
+  "message_id": "c2f59007-034e-4f95-abdd-dc44648de574",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 138,
+  "message_id": "a30c45af-fb24-4829-b9b8-f539acd42f2a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 139,
+  "message_id": "0c7c4fa1-4b7c-45ec-9eb0-bef36a05cb83",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 140,
+  "message_id": "d4e46279-75ba-439f-be5f-ec010815dce4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 141,
+  "message_id": "504d4cd4-55df-4075-b08a-6436f86cab6a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 142,
+  "message_id": "dc93acd2-95e4-4ac4-b7db-17195f183056",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 143,
+  "message_id": "0c9dc8a7-1805-489b-bb9c-3c9111b0dde5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 144,
+  "message_id": "c9207c2c-4fef-48c5-91d1-e93b407d925d",
+  "label": "Y",
+  "note": "trait, insight (ダラダラするほど自己否定)"
+ },
+ {
+  "idx": 145,
+  "message_id": "414060c1-fa33-4671-9704-589b7ae89784",
+  "label": "Y",
+  "note": "experience, trait (テスト勉強を始められない日)"
+ },
+ {
+  "idx": 146,
+  "message_id": "451e0e8e-cd61-4c1a-9a64-5446c01222ed",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 147,
+  "message_id": "29c322fb-782e-4d17-bbd3-0e0295552ff8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 148,
+  "message_id": "419cc7c7-64f5-440f-85e0-35bf8653769f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 149,
+  "message_id": "275dcb1f-c95e-42fb-bc1f-450869aec794",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 150,
+  "message_id": "48c8f4e1-6faf-4f99-be0d-9f9ee8522a21",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 151,
+  "message_id": "8452cf8a-aab1-492a-bc60-151cf636279b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 152,
+  "message_id": "b5cf49d0-0afe-4652-a7c0-47a874d24583",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 153,
+  "message_id": "a3661da2-b7dc-439c-bf59-4734a293142c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 154,
+  "message_id": "3328e162-6224-46d3-9e6a-65538e06c659",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 155,
+  "message_id": "1b4a6d7f-792b-4400-80c5-7bebe3c407c0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 156,
+  "message_id": "058191fb-4c47-4188-b4b0-30e69e44b7f8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 157,
+  "message_id": "413d08ec-cc0c-4d73-9216-7defc396c0fa",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 158,
+  "message_id": "a31f444f-2ee7-4c61-b75c-c59f1cae53fd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 159,
+  "message_id": "bba0b2fa-aadf-47d4-a21e-696f5ad6e184",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 160,
+  "message_id": "c5bc10e5-da5c-4c84-a838-5c957b6575e4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 161,
+  "message_id": "f40f3e30-f4cd-41df-b89f-3de6a0bd23ce",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 162,
+  "message_id": "c605f469-5b5d-47e8-b4b0-2cf7166610d6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 163,
+  "message_id": "da71a0de-2914-4e67-9071-e04080ee8d10",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 164,
+  "message_id": "83d57e55-4e40-4bab-90a1-8cf59a3552f7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 165,
+  "message_id": "987ab54f-70e9-4a99-a8fe-81880946b22a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 166,
+  "message_id": "e3a83dc4-1268-4f5e-b217-33d6cfb57c6b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 167,
+  "message_id": "b4e52246-ba37-4ef3-8f66-691163b5b078",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 168,
+  "message_id": "b58e71f9-329d-4501-b083-26fe57cd397d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 169,
+  "message_id": "d37c1810-f48c-4b6b-9adb-e8f0f044ba7c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 170,
+  "message_id": "177d4d2e-d667-462a-94d3-0f8c97ac9fd7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 171,
+  "message_id": "303775c0-6f56-461c-96d0-9ca89093b210",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 172,
+  "message_id": "81758bf4-80d8-4e6e-9fda-db992405c016",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 173,
+  "message_id": "ac6a3c97-f501-4b25-964c-b2e7f529944d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 174,
+  "message_id": "df300cb0-6618-4735-a753-8b33b443d221",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 175,
+  "message_id": "18df91b4-0dca-4381-a8ef-f2cd755e0812",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 176,
+  "message_id": "caeca12b-91d7-4d4f-94e2-17e79d49d1d0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 177,
+  "message_id": "47ac7c4d-a753-46d7-bbf4-f2e6419b61e9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 178,
+  "message_id": "8621a687-f130-4211-b108-c7703f2d9d23",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 179,
+  "message_id": "4852eb02-da7f-4757-aee0-c80867159ef8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 180,
+  "message_id": "1436cb26-a75f-40dc-a0b6-7e932d867c7d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 181,
+  "message_id": "4ea6a277-82ce-415d-b7f7-d7c241d23579",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 182,
+  "message_id": "ab002a80-4083-421f-aee9-c080f9a4f608",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 183,
+  "message_id": "f5e059c4-9b25-48d2-8554-d47c24813993",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 184,
+  "message_id": "6fec9f71-8cca-453c-8c62-d8ee33adb359",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 185,
+  "message_id": "c5df63e6-abb5-4f5c-93e4-acf7b99a0859",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 186,
+  "message_id": "b07f4965-626c-475f-a4e6-d126bb17a95d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 187,
+  "message_id": "e2dd8d3f-5ab5-47ff-ac5f-d547545af90f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 188,
+  "message_id": "51d976fb-72a4-414d-82d4-1014e3df4cf9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 189,
+  "message_id": "625fa480-0673-43b2-99b6-7b4ee2cc645e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 190,
+  "message_id": "ed2a7d08-6ac0-4e2a-bf6c-a95a5b8d27a6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 191,
+  "message_id": "62a6824e-1912-42c9-a173-99692feb36b7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 192,
+  "message_id": "21c708ef-5581-49d1-885e-b0cff1388a31",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 193,
+  "message_id": "a824cb10-98b5-4182-9376-73f56533815c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 194,
+  "message_id": "09b18f41-666e-4a04-b7c0-99b9f27ac214",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 195,
+  "message_id": "a149d098-eddb-48b2-83aa-61f6697b4fb2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 196,
+  "message_id": "2eb6a1a3-d724-4040-b5d6-7f6a8726a5d2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 197,
+  "message_id": "79622f31-285e-45d9-b4a8-a8e831065118",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 198,
+  "message_id": "ff1ebce9-de0f-4942-b59b-ce4773be2aeb",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 199,
+  "message_id": "94c67e09-1526-46ab-8e07-56eb83e2eda4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 200,
+  "message_id": "1d5d9992-41bb-4de7-bfbf-31ea189c4061",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 201,
+  "message_id": "6c63685a-3542-45d6-a9fd-699d6cb29ffa",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 202,
+  "message_id": "ce433ea4-1038-4634-b32c-3ced583a98e9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 203,
+  "message_id": "6297b764-fef8-465f-8767-094154c9622c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 204,
+  "message_id": "5977fd1e-a6b4-4269-8771-bb648359a29e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 205,
+  "message_id": "3d5f398e-907d-45c7-be17-f170dd1a8cd0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 206,
+  "message_id": "bc90ea45-5ff1-4c05-9474-6232ea385581",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 207,
+  "message_id": "23b2d1de-70a4-4241-b874-f8c75c39aed3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 208,
+  "message_id": "9f9cc516-5fd8-4e7e-9b99-6be5d9c0df77",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 209,
+  "message_id": "95fbddbf-60f4-460e-9714-aaf55511641c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 210,
+  "message_id": "b64e0593-5e7b-4a99-81f8-ba65092ffa0f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 211,
+  "message_id": "a16d73b3-fb06-4c10-8f12-8c3ae00d669f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 212,
+  "message_id": "b9d0d836-6070-4abf-a162-5e4c6f2f74a6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 213,
+  "message_id": "fc801401-225f-49cb-a1bc-9612d61a4e7c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 214,
+  "message_id": "ecce1543-27de-4e38-ba13-4ea96cb772f4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 215,
+  "message_id": "af7b130b-4da3-4639-aaaa-0cfc979b044d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 216,
+  "message_id": "891ab647-2db0-4d9b-9377-78d5fff46b1c",
+  "label": "B",
+  "note": "experience (テストが終わった)"
+ },
+ {
+  "idx": 217,
+  "message_id": "7734dcbc-c4f3-45c2-9451-e50b6225fbda",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 218,
+  "message_id": "7ffd7c37-8ccf-4739-ac13-760a1faf27e5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 219,
+  "message_id": "bbfba51f-297d-48e1-beba-08b4833e1819",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 220,
+  "message_id": "d9043a4a-7827-413d-9218-3964eeee527a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 221,
+  "message_id": "472f551b-61fe-4787-b78b-b49afe62754a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 222,
+  "message_id": "05600ec3-670a-4e3c-8a4e-a4acc5ffae34",
+  "label": "Y",
+  "note": "aspiration, value (大企業の歯車より自分が作りたい)"
+ },
+ {
+  "idx": 223,
+  "message_id": "1883c583-efee-4f3f-82ec-7956ce7bc25a",
+  "label": "Y",
+  "note": "aspiration (スタートアップ)"
+ },
+ {
+  "idx": 224,
+  "message_id": "668ce482-99ec-47d3-b152-ab2600660690",
+  "label": "B",
+  "note": "curiosity (進路の決まり方)"
+ },
+ {
+  "idx": 225,
+  "message_id": "34346df3-3018-44db-b134-8179f79eaefb",
+  "label": "Y",
+  "note": "interest, trait (ものづくり、起業への不安)"
+ },
+ {
+  "idx": 226,
+  "message_id": "0dda9c6f-eaaf-42e5-9227-d799ec574602",
+  "label": "Y",
+  "note": "aspiration, idea (lefture に込めた本当にしたいこと)"
+ },
+ {
+  "idx": 227,
+  "message_id": "3e9c20fd-5603-49d3-a7e3-818e41a8911c",
+  "label": "Y",
+  "note": "aspiration (PM職など進路)"
+ },
+ {
+  "idx": 228,
+  "message_id": "dc129311-d269-4b2d-8f6b-e6f731bbf30d",
+  "label": "Y",
+  "note": "aspiration (プロダクトエンジニア)"
+ },
+ {
+  "idx": 229,
+  "message_id": "1a4817ea-11f3-4d1a-a613-b0fb5e78bf32",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 230,
+  "message_id": "27cfb66c-4423-472a-b3f3-c7db3f66c1b1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 231,
+  "message_id": "4b40b469-13d8-4707-989d-415dc28cb51c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 232,
+  "message_id": "6ce1001a-5361-4d1d-8379-5cc3a2818a80",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 233,
+  "message_id": "68ea263c-bc5b-4deb-9700-0f55672f0337",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 234,
+  "message_id": "30caf7a4-2b1f-48e1-9669-34a048559bb2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 235,
+  "message_id": "3e29c3c4-6077-48b4-9e03-9d2a88768224",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 236,
+  "message_id": "dcf53971-f949-4f9e-a498-e45cd9e20368",
+  "label": "B",
+  "note": "curiosity (なぜ4-5にしたのか)"
+ },
+ {
+  "idx": 237,
+  "message_id": "31db7fe6-450e-4960-906d-ae765308f731",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 238,
+  "message_id": "abd41f59-9b8b-46ba-bd1a-a6f89be595c1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 239,
+  "message_id": "fe4093e5-d3d0-4c80-96ff-85317a5689a7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 240,
+  "message_id": "13fb67af-2710-4b92-b659-b620377b0e75",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 241,
+  "message_id": "6e4568d8-8b36-4586-ada8-fe430ccaf9b5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 242,
+  "message_id": "abf641a6-a77e-4707-b18e-87817aabb76a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 243,
+  "message_id": "d0d86eef-218d-4b87-990b-ab60f082fab7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 244,
+  "message_id": "97943066-9e22-41d1-b285-10225a2837e2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 245,
+  "message_id": "470a853a-9a3d-4853-bfbc-9fa6e5224ac8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 246,
+  "message_id": "6ce14be1-b919-4027-92e6-786d806a6b9e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 247,
+  "message_id": "23ca69d6-bca8-4667-92a2-bd8cf88aa9e9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 248,
+  "message_id": "36da0158-06c2-4ca4-adeb-3b31ce42e9c9",
+  "label": "B",
+  "note": "curiosity (毎回思うこと)"
+ },
+ {
+  "idx": 249,
+  "message_id": "d636c772-0eae-4131-9ad1-1708ee223a8c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 250,
+  "message_id": "46da7a81-e9e1-4b09-857f-39c627ee15dc",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 251,
+  "message_id": "e02df6e0-1e24-4958-b6ca-dd3ba37547dd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 252,
+  "message_id": "d7225d3b-3803-4f7c-8d03-faeef05ddce0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 253,
+  "message_id": "64fc96b9-7aae-433f-a7d4-29cadc9f3bf1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 254,
+  "message_id": "65cb91da-7fba-4112-9999-56951125ff23",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 255,
+  "message_id": "eba449a7-afcf-436f-9576-6dbc17a2647f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 256,
+  "message_id": "2efcb3c1-5ca9-4a84-a4a1-920713973c2f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 257,
+  "message_id": "f42dba6c-c9da-45ed-accb-89f53099707a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 258,
+  "message_id": "4ba3a31a-5e61-4e25-b2a8-e4f8406de2bc",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 259,
+  "message_id": "4eb831b9-4c8e-4e6e-ae51-78e27b38c059",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 260,
+  "message_id": "2e4729ca-ebdd-4c7c-a8dc-a9876bb8ef44",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 261,
+  "message_id": "cb11d66b-2f33-4954-a778-cd15b7de211d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 262,
+  "message_id": "1d501e1b-9a84-4714-8795-53253ce1c4f5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 263,
+  "message_id": "07132850-d695-4e4f-8160-6f3d137d77ee",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 264,
+  "message_id": "b892a212-ce0a-41c4-8dc2-2f52c78086e2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 265,
+  "message_id": "77a2e093-40ec-464f-a0de-1f1a350899d2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 266,
+  "message_id": "48170a96-0b14-40ea-995b-8f329b067f51",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 267,
+  "message_id": "407f05ed-18c4-49f7-831d-c82532b3c0ac",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 268,
+  "message_id": "8f309c80-fedb-4b7d-b14f-5f9140635d3b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 269,
+  "message_id": "852d6c12-afb5-476b-8763-f892b35bee22",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 270,
+  "message_id": "015f9efc-5b09-4d34-9b66-9ac0e4c1ea7e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 271,
+  "message_id": "b6902872-e9e3-49f6-9bb7-a122b89057e6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 272,
+  "message_id": "747ee35f-fda1-4a20-991c-82c17fe3026e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 273,
+  "message_id": "708634f6-b119-484d-966f-6b493872b39f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 274,
+  "message_id": "d50a0b65-7b62-4957-a22e-fad7ce3c96b6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 275,
+  "message_id": "61eb1043-789f-44fc-826e-b6697b639f5a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 276,
+  "message_id": "94601bc1-3a64-42f0-bd06-dbe1fb97f3e6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 277,
+  "message_id": "4fd5b603-2970-40a0-8db9-878b8fb0f38a",
+  "label": "B",
+  "note": "feeling (頑張っている)"
+ },
+ {
+  "idx": 278,
+  "message_id": "ea540ba9-2ed4-48b4-9360-01a3021db47e",
+  "label": "Y",
+  "note": "experience (テスト・宿題・ワークショップが重なる)"
+ },
+ {
+  "idx": 279,
+  "message_id": "51073089-ae2f-4d9d-ae16-fe04f93a6ee7",
+  "label": "B",
+  "note": "experience (締切が重なる)"
+ },
+ {
+  "idx": 280,
+  "message_id": "426186d0-03f7-4047-aef8-8a5554a359c3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 281,
+  "message_id": "965cba1c-606b-4dee-95e0-36c3c6334a0d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 282,
+  "message_id": "c5ca8262-c420-4469-b71d-f71c18e46223",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 283,
+  "message_id": "ee2b5fa9-cad8-4e5c-950f-ac54009ec493",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 284,
+  "message_id": "22528d23-a609-4c2f-92c2-5bb3702661e4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 285,
+  "message_id": "22b76486-50fe-41b1-96da-b15e6b4cda09",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 286,
+  "message_id": "873b2bb2-2dab-4ee0-bd37-be8af763edc4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 287,
+  "message_id": "945d174b-524a-4d29-9b12-0d946dddbfe6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 288,
+  "message_id": "3f64e5de-97fb-477c-8238-766612e8e94a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 289,
+  "message_id": "89182d95-239d-408d-8fde-8ac097cbf5a8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 290,
+  "message_id": "c4ebe8e5-de33-4fb1-a224-3f4788406bb8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 291,
+  "message_id": "aad44a98-fc6e-4293-b75f-7081956dc367",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 292,
+  "message_id": "793a9542-e499-4b46-9d76-0d2ed8228146",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 293,
+  "message_id": "dc223e60-f313-4190-876d-04e73cda35af",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 294,
+  "message_id": "a5456713-5253-4c26-9255-fea96edd74d4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 295,
+  "message_id": "83141aa1-502f-4cb4-ac9e-f15172ebc943",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 296,
+  "message_id": "8bc4314b-afa5-4f62-9ea2-356dec29faab",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 297,
+  "message_id": "1ac62f09-b57b-4bef-854a-2c8a4c690391",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 298,
+  "message_id": "e8708eb9-0d8f-447a-9515-e3828a25cc31",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 299,
+  "message_id": "7b9b857e-e924-4a93-9cd0-586141f243a3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 300,
+  "message_id": "e04c08a4-2912-4041-a512-8270d30a0291",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 301,
+  "message_id": "b8d0c57e-1968-4d1f-baf8-c3021ab08893",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 302,
+  "message_id": "b7b17c80-c57d-4594-8dcb-643c65003e90",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 303,
+  "message_id": "b7ef8fe5-948a-49e6-b3fc-8c17f1c9876c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 304,
+  "message_id": "53cdfbf4-faa4-4493-8fae-f370ee7b6ac0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 305,
+  "message_id": "ddf39a2c-f8c5-4f0c-9f73-115e1e8f7829",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 306,
+  "message_id": "a3f43070-32c2-455a-af9f-bfcf3b81e21d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 307,
+  "message_id": "89a312a4-fdcc-432a-a9e3-93acadd44123",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 308,
+  "message_id": "b9610f02-1b7b-4fe2-ae45-a8c852ddcfff",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 309,
+  "message_id": "7206e359-0023-4788-89c7-7bf4be20f490",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 310,
+  "message_id": "0c3b2d2f-174e-4b66-b59e-49df6ab79840",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 311,
+  "message_id": "72bf6a7e-f6ab-4f41-8f88-d76c25990f42",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 312,
+  "message_id": "675b0b43-c9f7-43b5-a0ba-1696174777fd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 313,
+  "message_id": "fc8cd5af-1265-48a8-841f-2cb789555516",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 314,
+  "message_id": "e5642ecf-69b8-4524-8b05-c65ad5352ecb",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 315,
+  "message_id": "aa73f18f-c282-4346-8a74-ad5b5b2cebd2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 316,
+  "message_id": "91b527df-4a02-44b8-ae19-3ecfd9763f88",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 317,
+  "message_id": "98df2a65-4ad0-4b7f-907c-3cfd1d156628",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 318,
+  "message_id": "046119c8-0f7d-43a9-b13d-25cc78d8d7c9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 319,
+  "message_id": "e5877e7e-db25-4a66-a514-140fcd27d8d1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 320,
+  "message_id": "2503004a-5bea-4ec2-917b-6d874f91b8a8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 321,
+  "message_id": "3281b97d-96fb-418a-9f36-4b6b36f527a1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 322,
+  "message_id": "981861cb-9fee-4b19-9d46-38f7a82a4dbe",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 323,
+  "message_id": "babea3ac-61a2-4e63-b750-61c9d7f26310",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 324,
+  "message_id": "f52087d2-9d85-4972-b613-80a134fa3a1d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 325,
+  "message_id": "1a4549d6-427e-463f-acc0-a58215fd5496",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 326,
+  "message_id": "8a96578a-1de4-4afc-8ddd-3f8e1218243e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 327,
+  "message_id": "a0cbd3b9-c687-4d1f-ba89-2392ecad638e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 328,
+  "message_id": "ff4ab7b0-df09-47bf-b4d9-cacbb88d11d9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 329,
+  "message_id": "f94e9d1d-0693-440a-b6be-4f3062388bf9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 330,
+  "message_id": "420a7aec-2a11-4b72-b4c3-af7620c1cd58",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 331,
+  "message_id": "a76c5706-207a-45a4-ac0a-0f08c0728030",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 332,
+  "message_id": "6d175909-05ff-48e8-ab08-c3d659206239",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 333,
+  "message_id": "e0ce6b7a-b542-4c5e-9bec-2f3e21f46dd7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 334,
+  "message_id": "d22b09db-771a-446e-97b4-f3e471821724",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 335,
+  "message_id": "1e199117-0452-4a7a-bb2e-bc5b1e91d704",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 336,
+  "message_id": "fcc2a9d7-d9c3-4e44-92c9-5f73c692ceb8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 337,
+  "message_id": "c76f1c95-671c-49b2-84ec-4962e02c6065",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 338,
+  "message_id": "4f042dab-cc4d-45d0-8116-a58c4ef38b24",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 339,
+  "message_id": "7c174199-9732-4470-8988-58d7f46d1a46",
+  "label": "B",
+  "note": "insight? (Go の設計思想への自分の見方)"
+ },
+ {
+  "idx": 340,
+  "message_id": "06f8838e-bed5-49e8-9c9f-dc4d399f60fd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 341,
+  "message_id": "4bd7d5eb-22da-46a8-a250-d486faca70c6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 342,
+  "message_id": "d9cb2af8-0b5c-4a19-af09-4f580e3d9ad3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 343,
+  "message_id": "4bc40b27-a995-4aff-a993-5c986679c8a4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 344,
+  "message_id": "424e1c26-efdb-4fa9-9e2d-b7ce81d449df",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 345,
+  "message_id": "d244cd3d-409a-42ff-a99b-653fbc6f7fd5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 346,
+  "message_id": "1567062d-f34f-46a2-be05-8620d9b085ce",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 347,
+  "message_id": "4ae41439-87c1-4bc7-8192-7e414fdf73e0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 348,
+  "message_id": "bdec33db-e10f-469e-947d-7cb36b2af023",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 349,
+  "message_id": "5b1672ff-fad9-425d-a714-606be03d7b14",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 350,
+  "message_id": "a9d7364b-c9df-494b-9d43-0df146337673",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 351,
+  "message_id": "f7de8048-3da4-4b12-a4a4-3ee6f905dd7e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 352,
+  "message_id": "26472a8f-1dbb-4344-8248-cbcc5efd59f8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 353,
+  "message_id": "52f5bdb2-a7a6-40c4-9b1f-b3f293c8b3f8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 354,
+  "message_id": "09a5d8b4-e6c8-478d-8339-1028f33e25d7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 355,
+  "message_id": "bbaf0d94-480f-46e2-a5f1-d3a6fec2e8ae",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 356,
+  "message_id": "fea195ad-347a-40a2-a4ef-866f27517cbb",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 357,
+  "message_id": "dc3df6d3-d4c1-436e-b0eb-a9e2321c8eb3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 358,
+  "message_id": "7568f9f1-fff4-4c14-bcb5-977dab1efe94",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 359,
+  "message_id": "6de4daab-7a65-4564-9af4-dc8d4ced7435",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 360,
+  "message_id": "05a105b6-6444-4b6d-bfc3-4c763e9133bd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 361,
+  "message_id": "3ea4c53a-4f3d-4da6-b680-d1e137d5da13",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 362,
+  "message_id": "508206f8-503e-4e17-afdb-4413f528ddeb",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 363,
+  "message_id": "708113a6-cfcd-42da-8f6f-ef11c96c02a5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 364,
+  "message_id": "1aa9b100-ba96-40e3-841e-d1d1e7493e6e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 365,
+  "message_id": "b24572ba-88e2-453c-84b7-e06402eb0f8f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 366,
+  "message_id": "2491b365-6781-47d0-83ee-9db8ef403142",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 367,
+  "message_id": "38226d40-b02f-4bac-aa32-b8bd78131244",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 368,
+  "message_id": "edd309d1-a007-45c8-9943-5d7bf86083c7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 369,
+  "message_id": "6ddb9f56-1346-458a-b32d-ee2b9b3a0c6f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 370,
+  "message_id": "4d63a2ed-ea74-40f0-b5d8-50a2270e5f0a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 371,
+  "message_id": "3f20c854-d718-456e-9738-d4c03fca4f66",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 372,
+  "message_id": "1f51db7b-cdf0-4c1a-a46f-d11645f16382",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 373,
+  "message_id": "6b841a83-ffd0-462d-901c-c5f6e028bc95",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 374,
+  "message_id": "53d49ae2-38fd-48c7-8912-729aa9dcd804",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 375,
+  "message_id": "62a51241-56ed-4025-9ca1-d2589aaa2724",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 376,
+  "message_id": "57cc46eb-10b2-46bf-8f8a-5458f7ceb2c1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 377,
+  "message_id": "4fede6e4-6c30-4f13-87e4-175c51b9e507",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 378,
+  "message_id": "ee537eba-4108-475e-b039-c49e5151877d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 379,
+  "message_id": "e9004347-857d-4476-a01d-f708b15ebd4f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 380,
+  "message_id": "447337b0-8c2f-48aa-a7e9-46fbb1450843",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 381,
+  "message_id": "6f095aed-3bf0-4768-a7a2-adc080256fc8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 382,
+  "message_id": "8ec0d43e-113d-4085-8d4a-7d1774334e2d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 383,
+  "message_id": "79871c81-9ef8-4e09-889c-25cedd7c72bb",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 384,
+  "message_id": "c7b337d2-a7de-44bf-9491-f5cedcd3a38f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 385,
+  "message_id": "79b2090d-463f-4437-97c9-0800bff18db4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 386,
+  "message_id": "ce132de0-c642-4e4a-b109-57d715cfc4a4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 387,
+  "message_id": "5614c9f3-d768-47a8-aa90-496c2125ba7f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 388,
+  "message_id": "18522c28-7be8-4fa1-a325-81f941ae282c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 389,
+  "message_id": "fb62133d-ff1e-46e0-bf05-ce49557df227",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 390,
+  "message_id": "4df830e0-04bc-400d-9586-981dd961d166",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 391,
+  "message_id": "c10ec392-fe3a-450a-bb6d-f1a321bcbcb9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 392,
+  "message_id": "86a86319-a54f-4c64-9820-e27a7fa30e7e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 393,
+  "message_id": "41ed2d86-de01-4cec-bf21-7fc826804893",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 394,
+  "message_id": "faaf4a18-6362-4c12-85f0-1dc65a2d3e0a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 395,
+  "message_id": "7c58ef8a-7c37-4208-982e-8ad0abb14596",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 396,
+  "message_id": "6c525005-8536-4547-af67-557efb0eaf85",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 397,
+  "message_id": "404a9a0e-37b2-427b-8dc7-a2c8e1524edb",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 398,
+  "message_id": "c9c02605-94b2-41b3-859f-f88c506f1d54",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 399,
+  "message_id": "2a1d7184-2bf7-4817-b47f-489dd188035a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 400,
+  "message_id": "8b62c2d0-df23-4ab8-a8bc-02ca0f309de1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 401,
+  "message_id": "c61713fc-4afa-4165-a754-dc1fc576fc50",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 402,
+  "message_id": "f4ffa520-2348-4062-a708-7aa546e7d366",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 403,
+  "message_id": "c7a89472-fd84-441e-8385-4b8f8497f1c1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 404,
+  "message_id": "5c673717-ac39-4fc0-aef6-c77597651e56",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 405,
+  "message_id": "2175f0d5-bd9e-4eee-92e3-0a6f81e9b50c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 406,
+  "message_id": "bd374d15-22c8-4faf-97dc-30dc3e33ab43",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 407,
+  "message_id": "65140f2d-c976-4b0a-9a12-d98b0d06bc92",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 408,
+  "message_id": "2ab6bc12-a51b-4571-9123-90869efcc76a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 409,
+  "message_id": "7a86628d-797c-4eaa-bdeb-5b8dcdd37056",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 410,
+  "message_id": "fbfae27d-7752-4f8e-9886-709f12e1873b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 411,
+  "message_id": "f0e3d07d-d3f2-41ed-b0f7-f8336d8553d3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 412,
+  "message_id": "c91b4d94-3284-4913-9ab9-de958c1327a9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 413,
+  "message_id": "86577fe5-9602-42ea-888c-456a6ada4669",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 414,
+  "message_id": "64abddb2-7414-4784-a7a7-8b601ba597c4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 415,
+  "message_id": "f6deb88e-5955-4ebe-9a3d-0d8b78dbeb58",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 416,
+  "message_id": "2661122f-28d1-451e-961a-ef08158da066",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 417,
+  "message_id": "e6aca702-8c70-4a2b-9308-aef6da10d880",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 418,
+  "message_id": "f7e89e98-31f5-404a-bbeb-2863a2f0e546",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 419,
+  "message_id": "c54a4feb-7e60-44ad-90c0-6ee72be37098",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 420,
+  "message_id": "f7b8d848-0d2d-48b7-a38c-7fac7d9e516c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 421,
+  "message_id": "a979cd9e-5e82-4004-af28-50d973d2cfc7",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 422,
+  "message_id": "d7284115-101a-45c3-b913-ff85bcee38b4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 423,
+  "message_id": "a65252fe-6392-4464-a1c2-122ab3c3b92c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 424,
+  "message_id": "d648a363-de12-44b3-8ca8-1dfb77d1ceb8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 425,
+  "message_id": "c2bb7645-0d2a-49b9-8f3c-ddf4108e2535",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 426,
+  "message_id": "83095d73-6814-4bef-b8e1-c3b59aff2aee",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 427,
+  "message_id": "5d8ef95c-6b80-4924-8708-c11f6cc6e1cc",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 428,
+  "message_id": "e8d89f10-9cad-44be-9b39-6cd7d0921d82",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 429,
+  "message_id": "562c9d78-2011-4657-9682-9eeb0b98841f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 430,
+  "message_id": "29d14ecd-ee04-4b39-ad51-37542b01639d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 431,
+  "message_id": "555f888d-9ee4-41d8-9157-25a82fc2b8bd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 432,
+  "message_id": "0e42fd94-6022-4aba-892f-08d12b8b809d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 433,
+  "message_id": "b5ef814c-2180-4c7f-a3db-3e4071c323a3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 434,
+  "message_id": "ac1af9bc-8fcb-4a92-82b0-b022a1bc4e38",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 435,
+  "message_id": "c827a334-5883-42eb-b9ef-bc055e45ff42",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 436,
+  "message_id": "4f78a669-f668-44d4-b502-9b0637c47b47",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 437,
+  "message_id": "2a365bea-c20c-4144-9542-dc326e21b406",
+  "label": "B",
+  "note": "experience (触った言語が少ない)"
+ },
+ {
+  "idx": 438,
+  "message_id": "1ea261e2-0afc-48d3-82b7-c611a4a2e4f5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 439,
+  "message_id": "ac28589d-34c5-435a-abca-3be84e7504bd",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 440,
+  "message_id": "2440a4f8-ab2a-4411-bf0f-e65d5b6c2b3f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 441,
+  "message_id": "1969ef26-f200-4ead-bd4d-39a8d19930b3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 442,
+  "message_id": "9ab0b2b5-d73b-4a12-a021-166a6a68524b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 443,
+  "message_id": "b0418a22-2176-4e2b-902d-bd7822fac6a1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 444,
+  "message_id": "fa4e0695-45f3-482a-be2c-f2bb42d1a304",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 445,
+  "message_id": "be5ca856-7177-451c-92ff-3c9517fffc05",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 446,
+  "message_id": "1015d33c-509c-4e0d-bfd6-5d8168e9ed31",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 447,
+  "message_id": "f0142e39-fbcd-42a6-8eb4-fd70a94cb824",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 448,
+  "message_id": "3ae61715-1f40-4289-8846-a29c815e7eb2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 449,
+  "message_id": "9749bf24-00d6-4af4-b0aa-3d191f1995be",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 450,
+  "message_id": "7f940a75-9c56-45e6-ab99-42cfa64d2a6a",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 451,
+  "message_id": "f741152d-0d50-4df4-8993-3904e7ddceb8",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 452,
+  "message_id": "dac40a6f-5d60-4243-810b-ba34514cb7a1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 453,
+  "message_id": "95091220-47c4-42ac-a14b-3e2c602656c0",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 454,
+  "message_id": "cfb5d91e-4ec0-4ee6-b165-5279a4bc540d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 455,
+  "message_id": "6d36cc1e-0706-4ec5-aae9-ccedd97639a4",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 456,
+  "message_id": "b6823a5f-a3c8-4a2a-8eab-da5985c4707b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 457,
+  "message_id": "f4cae499-1330-478c-9e76-d086d9e40e9e",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 458,
+  "message_id": "751d158c-5936-429c-9387-67b317a6c9e3",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 459,
+  "message_id": "6aedd18a-2f73-4a0b-b15e-cb266c8f5347",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 460,
+  "message_id": "cb79e827-39f3-4edc-8501-7a560e2f6bca",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 461,
+  "message_id": "e6a85d6e-c6d7-4713-89ae-ae30539724d6",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 462,
+  "message_id": "634ff313-fd5b-4f20-a11c-8ed2f181836c",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 463,
+  "message_id": "8fc5d47d-736a-476a-932e-ff5e70d0c8db",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 464,
+  "message_id": "70a42b93-5f2a-46b8-b6b1-ffc1b0a3837d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 465,
+  "message_id": "2dcaafbb-e2be-411c-a6e1-ddc99a0f12e5",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 466,
+  "message_id": "96c7be86-332e-4735-9d76-2267f2c41fbc",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 467,
+  "message_id": "86c8ffd5-1294-4ee0-8798-f5cdfddef6d9",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 468,
+  "message_id": "53a2025b-f291-4baa-9923-66ea9ac41286",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 469,
+  "message_id": "17e6010b-fba6-4408-b20e-fab4f972a10b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 470,
+  "message_id": "f1402e79-99c6-4274-8df6-bd0571cca920",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 471,
+  "message_id": "ef90dd54-5d8b-4e8b-b3dc-45c07f7030e2",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 472,
+  "message_id": "598d1ed0-0a42-43ba-bdfd-6606395c918d",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 473,
+  "message_id": "f09d7da2-eff8-453c-85de-ced61456d28f",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 474,
+  "message_id": "8b125540-dd8c-4a5a-88fc-6446f6cac2eb",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 475,
+  "message_id": "17a7a652-b15c-4472-b0e4-ddea7e7d3d70",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 476,
+  "message_id": "213b103f-7390-4a17-8efc-3677110371b1",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 477,
+  "message_id": "5fad30ca-3997-42a2-b201-b10e9b1e688b",
+  "label": "N",
+  "note": ""
+ },
+ {
+  "idx": 478,
+  "message_id": "c7c84c08-1cba-4cdd-9c45-d1f76d09ac15",
+  "label": "Y",
+  "note": "experience, trait (インターンの返事が来ない不安)"
+ },
+ {
+  "idx": 479,
+  "message_id": "a5e7f2ab-1b21-4836-ad17-1246fe3d3817",
+  "label": "Y",
+  "note": "trait (応募への不安)"
+ },
+ {
+  "idx": 480,
+  "message_id": "dde6acf8-d739-4a12-a450-c9132616d475",
+  "label": "N",
+  "note": ""
+ }
+]

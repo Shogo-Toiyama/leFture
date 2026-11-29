@@ -1,0 +1,13 @@
+<blocked_areas>
+${BLOCKED_AREAS}
+</blocked_areas>
+
+<message_time>${MESSAGE_TIME}</message_time>
+
+<earlier_rounds>
+${EARLIER_ROUNDS}
+</earlier_rounds>
+
+<new_message>
+${NEW_MESSAGE}
+</new_message>

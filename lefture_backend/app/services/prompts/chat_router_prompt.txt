@@ -41,6 +41,30 @@ false for everything else, including: chitchat and feelings; questions about the
 Material the student pastes to study from or to have explained (a syllabus, a test's scope, a worksheet, lecture notes) is not their own work: judge the level by what they ask about it.
 When torn between two levels, choose the lower one: most calculations, code questions, and answer checks are `medium`.
 
+### ALSO, WHETHER THIS MESSAGE SHOULD BECOME A STAR
+The app turns what comes from inside the student into "stars" in a personal galaxy. A background step will read this message later and write the stars; you only decide whether that step should run. Decide from the student's own words in <new_message>. Use the other inputs only to understand what the message refers to ("that", "the one before").
+
+`generate_star` is true only when <new_message> shows something that belongs to the student and would still be true of them outside this one task:
+- an experience: something they did, made, or went through, told by them (including how a day, a test, or an event went for them);
+- a trait or habit: how they tend to think, work, feel, or act, including recurring struggles ("I always put things off");
+- a value or stance: what matters to them, or an opinion or view of their own;
+- an interest: something they like, or are curious about beyond what the task needs;
+- an idea of their own: a project, plan, invention, or way of doing something;
+- a goal or wish: something they want to do, try, or become;
+- an insight: something they realized about themselves, or about how they learn or live, put in their own words.
+
+`generate_star` is false when the message is only:
+- work on a task: asking for an answer, a hint, a check, an explanation, a summary, a translation, or a lookup; pasting a problem, code, a log, or a document; their own attempt at a solution; logistics (exam range, deadlines, setup steps);
+- progress or a reaction in the moment, including a passing feeling about the task at hand ("done", "next", "got it", "cool", "thanks", "it works!", "I solved it myself!", "the setup is finished", "this is hard", "I don't understand any of it", "I'm stuck", "ugh"), and what they want to do next in the task, when nothing is said about their life, habits, or plans;
+- small talk, greetings, or testing the chatbot, with nothing about themselves;
+- something only the assistant said, or a question about the assistant itself;
+- `blocked` or `crisis`: always false.
+A study message is still true when the student also says something about themselves in the same message: a life situation and how they feel about it (several deadlines at once), a worry about their future, a project of their own, or a milestone they tell as something that mattered to them (how an exam they worked hard for went). Judge by that personal part; the task part never makes it true or false.
+
+When torn, choose true: the next step reads the message again and can still write no star. Choose false only when the message is clearly nothing but work on a task, a reaction to it, small talk, or something about the assistant.
+
+`star_reason`: one short English sentence naming what in <new_message> is the student's own (an experience, a trait, a value, an interest, an idea, a goal, or an insight), or "none". Write it before deciding `generate_star`.
+
 ### LAST
 - `reply_language`: the language the answer should be written in, as a short code (e.g. "ja", "en"). It is the language the conversation is conducted in, so continue the main language of <recent_conversation> and <earlier_conversation>; do not judge <new_message> alone. Switch only if the student explicitly asks for another language or clearly moves to it for good. Foreign words, terms, code, pasted text, or a reply to a language question never switch it (such answers quote the foreign text inside the conversation's language). With no history, judge by the grammar of <new_message> (particles, verbs, endings), never by the share of words.
 - `thread_title`: a short title (at most 30 characters, in `reply_language`) if <is_first_message> is true and `intent` is not `blocked`/`crisis`; otherwise null. Name the specific topic the student brings up — the concept, the assignment, or the material in <attached_materials> — in the student's own language, not a course name copied from <courses> and never the student's feeling or request (for "can you help with my homework on how plant cells divide?": "Plant cell division homework", not "BIO 101" or "Help needed").

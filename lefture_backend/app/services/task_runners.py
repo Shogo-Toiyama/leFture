@@ -2916,6 +2916,18 @@ async def run_finalize_job_task(job_id: str, task_id: str):
             # 進める。取りこぼしはpatrolが30分以内に拾う。
             logger.log(f"⚠️ Failed to drain knowledge index queue: {index_error}")
 
+        # 4.6 Learning Galaxy の講義の星(講義1つ = 親1 + ACADEMICトピックの子)を作り直す。
+        # 再分析のカスケードでFINALIZE_JOBが走り直すとここも走り、行を丸ごと入れ替える
+        # (earned_atは最初の値を保つ)。星の保存に失敗しても講義処理は完了扱いのまま進める。
+        # embeddingの原価(親1回分、ごく少額)はログに残すだけで、課金レポートには入れない。
+        try:
+            from app.services.galaxy_stars import rebuild_lecture_star
+            star_billing = BillingEngine(task_type="GALAXY_STARS")
+            star_result = await rebuild_lecture_star(supabase, uid, lecture_id, billing=star_billing)
+            logger.log(f"🌌 Lecture star: {star_result} (embedding ${star_billing.total_usd():.6f})")
+        except Exception as star_error:
+            logger.log(f"⚠️ Failed to build lecture galaxy star: {star_error}")
+
         # 5. Push通知 (失敗してもJob自体は完了扱いのまま進める)
         try:
             lecture_res = await asyncio.to_thread(

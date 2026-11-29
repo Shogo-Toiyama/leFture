@@ -158,6 +158,7 @@ from app.services.helpers.llm_unified import (
 )
 from app.services.logic.web_search import brave_search
 from app.services.knowledge_index import embed_queries, index_now
+from app.services.chat_stars import chat_stars_enabled, make_chat_stars, save_chat_stars
 
 
 # =========================================================
@@ -269,6 +270,15 @@ ROUTER_SCHEMA: dict[str, Any] = {
         },
         "needs_retrieval": {"type": "boolean"},
         "reasoning_level": {"type": "string", "enum": list(REASONING_LEVELS)},
+        # Learning Galaxy: このメッセージから星を作るか(chat_stars.py)。理由を先に書かせる(2026-11-29の実験)
+        "star_reason": {
+            "type": "string",
+            "description": "One short English sentence naming what in the new message is the student's own, or 'none'.",
+        },
+        "generate_star": {
+            "type": "boolean",
+            "description": "True only when the new message shows something that belongs to the student (experience, trait, value, interest, idea, goal, insight).",
+        },
         "reply_language": {"type": "string"},
         "thread_title": {"type": ["string", "null"]},
     },
@@ -278,6 +288,8 @@ ROUTER_SCHEMA: dict[str, Any] = {
         "retrieval_reason",
         "needs_retrieval",
         "reasoning_level",
+        "star_reason",
+        "generate_star",
         "reply_language",
         "thread_title",
     ],
@@ -361,8 +373,13 @@ class RouterDecision:
     # 振り分け役への入力が安全フィルタで遮断された場合にTrue
     provider_blocked: bool = False
     reasoning_level: Optional[ReasoningLevel] = None
+    # Learning Galaxy: このメッセージから星を作るか(断る・危機対応・既定値に倒したときは作らない)
+    generate_star: bool = False
+    star_reason: Optional[str] = None
 
     def __post_init__(self) -> None:
+        if self.intent in ("blocked", "crisis") or self.fallback or self.provider_blocked:
+            self.generate_star = False
         if self.intent in ("blocked", "crisis"):
             self.reasoning_level = "none"
         elif self.reasoning_level is None:
@@ -379,6 +396,8 @@ class RouterDecision:
             "reasoning_level": self.reasoning_level,
             "reply_language": self.reply_language,
             "thread_title": self.thread_title,
+            "generate_star": self.generate_star,
+            "star_reason": self.star_reason,
             "fallback": self.fallback,
             "provider_blocked": self.provider_blocked,
         }
@@ -422,6 +441,8 @@ def normalize_router_output(raw: Any, message: str, is_first_message: bool) -> R
     reply_language = raw.get("reply_language") if isinstance(raw.get("reply_language"), str) and raw.get("reply_language") else guess_language(message)
     user_goal = raw.get("user_goal") if isinstance(raw.get("user_goal"), str) and raw.get("user_goal").strip() else None
     retrieval_reason = raw.get("retrieval_reason") if isinstance(raw.get("retrieval_reason"), str) else None
+    star_reason = raw.get("star_reason") if isinstance(raw.get("star_reason"), str) else None
+    generate_star = raw.get("generate_star") is True
 
     title = raw.get("thread_title")
     if not is_first_message or not isinstance(title, str) or not title.strip():
@@ -439,6 +460,8 @@ def normalize_router_output(raw: Any, message: str, is_first_message: bool) -> R
         thread_title=title,
         user_goal=user_goal,
         retrieval_reason=retrieval_reason,
+        generate_star=generate_star,
+        star_reason=star_reason,
     )
 
 
@@ -2360,6 +2383,8 @@ async def _run_turn_steps(
     """
     decision: Optional[RouterDecision] = None
     previous_citations_task: Optional[asyncio.Task] = None
+    # Learning Galaxy: 回答と並行して作る星(回答が完了したときだけ保存する)
+    star_task: Optional[asyncio.Task] = None
     timer = turn.timer
 
     try:
@@ -2459,6 +2484,13 @@ async def _run_turn_steps(
         progress.decision = decision
         timer.mark("router_done")
         stop.raise_if_stopped()
+        if decision.generate_star and chat_stars_enabled():
+            # 本人の発言と直前の往復だけを読むので、回答を待たずに始める(chat_stars.py)
+            star_task = asyncio.create_task(make_chat_stars(
+                admin_client, turn.user_id, turn.message_for_prompt, turn.history_rows, decision.reply_language,
+                datetime.now(resolve_timezone(turn.timezone_name)).strftime("%Y-%m-%d"),
+            ))
+            star_task.add_done_callback(_ignore_task_exception)
 
         # --- 3. 分岐: 断る / 危機対応(LLMの回答は作らない、課金しない) ---
         if decision.intent in ("blocked", "crisis"):
@@ -2706,6 +2738,9 @@ async def _run_turn_steps(
             "credits_charged": charged_micro / MICRO_CREDITS_PER_CREDIT,
         })
         await _maybe_enqueue_summary(turn, enqueue_summary)
+        if star_task is not None:
+            handed_off, star_task = star_task, None
+            await _finish_chat_stars(admin_client, turn, handed_off, emit)
 
     except TurnStopped:
         raise
@@ -2731,6 +2766,45 @@ async def _run_turn_steps(
     finally:
         if previous_citations_task is not None and not previous_citations_task.done():
             previous_citations_task.cancel()
+        # 完了まで行かなかった(断った・失敗・停止)ターンの星は作らない
+        if star_task is not None and not star_task.done():
+            star_task.cancel()
+
+
+# 回答の完了後、星を作る役を待つ上限。間に合えば保存して stars イベントで知らせ(星が生まれるエフェクト)、
+# 間に合わなければ裏で保存だけする(ストリームを長く開けたままにしないため)。2026-11-29 の実験では1〜8秒。
+STAR_EVENT_WAIT_SECONDS = 10.0
+
+
+async def _finish_chat_stars(admin_client, turn: PreparedTurn, star_task: asyncio.Task,
+                             emit: Callable[[str, dict], Awaitable[None]]) -> None:
+    """回答が完了したときだけ呼ぶ。星を保存し、返答の行に「星生成: X個」のまとめを残す。失敗しても回答には影響させない。"""
+    notify = {"on": True}
+
+    async def save_and_report() -> None:
+        draft = await star_task
+        summary = await save_chat_stars(
+            admin_client, user_id=turn.user_id, thread_id=turn.thread_id,
+            user_message_id=turn.user_message_id, assistant_message_id=turn.assistant_message_id, draft=draft,
+        )
+        count = (summary or {}).get("count", 0)
+        print(f"🌟 [chat-stars] message={turn.user_message_id} stars={count} attempts={draft.attempts} "
+              f"seconds={draft.seconds} cost=${draft.billing.total_usd():.6f}" + (f" error={draft.error}" if draft.error else ""))
+        if summary and notify["on"]:
+            await emit("stars", summary)
+
+    save_task = asyncio.create_task(save_and_report())
+    save_task.add_done_callback(_ignore_task_exception)
+    try:
+        await asyncio.wait_for(asyncio.shield(save_task), timeout=STAR_EVENT_WAIT_SECONDS)
+        turn.timer.mark("stars_saved")
+    except asyncio.TimeoutError:
+        notify["on"] = False
+        _BACKGROUND_TASKS.add(save_task)
+        save_task.add_done_callback(_BACKGROUND_TASKS.discard)
+        print(f"⏳ [chat-stars] message={turn.user_message_id} still making stars after {STAR_EVENT_WAIT_SECONDS}s; saving in the background")
+    except Exception as e:
+        print(f"⚠️ [chat-stars] failed to save stars for message {turn.user_message_id}: {e}")
 
 
 # 停止のとき、ストリームを閉じる・段階の境目に着くなど、すぐ終わる本体だけを待つ時間。これを過ぎたら

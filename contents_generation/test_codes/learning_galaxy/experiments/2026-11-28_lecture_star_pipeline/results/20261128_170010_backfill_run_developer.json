@@ -1,0 +1,32 @@
+{
+ "mode": "run",
+ "at": "2026-11-28T17:00:13",
+ "user_filter": true,
+ "selection": {
+  "lectures_total": 50,
+  "already_starred": 1,
+  "skip_not_completed": 3,
+  "skip_tutorial": 1
+ },
+ "to_process": 45,
+ "users_with_stars": 1,
+ "estimate": {
+  "rows": 45,
+  "stars": 257,
+  "embedding_chars": 9920,
+  "embedding_tokens_upper": 11904,
+  "usd_upper": 0.002381
+ },
+ "read_seconds": 1.6,
+ "result": {
+  "counts": {
+   "rows": 45,
+   "stars": 257,
+   "embedding_tokens": 7019,
+   "processed": 45
+  },
+  "failures": [],
+  "usd": 0.0014037999999999995,
+  "seconds": 10.9
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "mode": "dry_run",
+ "at": "2026-11-28T16:49:49",
+ "user_filter": false,
+ "selection": {
+  "lectures_total": 324,
+  "skip_not_completed": 54,
+  "skip_tutorial": 15,
+  "already_starred": 1
+ },
+ "to_process": 254,
+ "users_with_stars": 17,
+ "estimate": {
+  "rows": 253,
+  "stars": 1241,
+  "embedding_chars": 48167,
+  "no_title": 1,
+  "embedding_tokens_upper": 57800,
+  "usd_upper": 0.01156
+ },
+ "read_seconds": 2.9
+}
