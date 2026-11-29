@@ -1,0 +1,381 @@
+{
+ "model": "gemini/gemini-3.1-flash-lite",
+ "section": "strict",
+ "summary": {
+  "pass": 7,
+  "judged": 10,
+  "Y_true": 4,
+  "Y": 4,
+  "N_false": 3,
+  "N": 6,
+  "B_true": [
+   78,
+   216,
+   77
+  ],
+  "latency_median_s": 1.43,
+  "total_cost_usd": 0.0358225181613219,
+  "base_latency_median_s": 1.24,
+  "mean_in_tokens_star_vs_base": [
+   5324,
+   4745
+  ],
+  "mean_out_tokens_star_vs_base": [
+   167,
+   136
+  ]
+ },
+ "rows": [
+  {
+   "idx": 63,
+   "note": "Y 受験期〜今・自責",
+   "expected": true,
+   "got": true,
+   "star_reason": "The student reflects on their personal journey, shift in motivation, and struggles with self-criticism during their university experience.",
+   "ok": true,
+   "intent": "personal",
+   "latency_s": 1.64,
+   "tokens": {
+    "in": 3358,
+    "cache": 0,
+    "out": 172
+   },
+   "cost_usd": 0.001147,
+   "message_head": "高校卒業前とかはさ、大学受験の勉強でめちゃくちゃ集中してがんばれてたの。 アメリカに来てからの2年間は、コミュニティカレッジで成績をキープするためにめっちゃくち",
+   "base": {
+    "latency_s": 1.24,
+    "tokens": {
+     "in": 2779,
+     "cache": 0,
+     "out": 131
+    },
+    "cost_usd": 0.000929,
+    "intent": "personal"
+   }
+  },
+  {
+   "idx": 225,
+   "note": "Y ものづくり・起業の不安",
+   "expected": true,
+   "got": true,
+   "star_reason": "The student demonstrates a clear passion for hands-on product development and self-awareness regarding the challenges of entrepreneurship through their experience developing and testing an app at UCLA.",
+   "ok": true,
+   "intent": "personal",
+   "latency_s": 1.68,
+   "tokens": {
+    "in": 5048,
+    "cache": 0,
+    "out": 211
+   },
+   "cost_usd": 0.001629,
+   "message_head": "自分はものづくりはめちゃくちゃ好き（多分これをしてる時が一番ワクワクしてる）なので、起業の概念自体は向いてると思うの。でもそのプレッシャーや辛さに耐えれるかとか",
+   "base": {
+    "latency_s": 1.57,
+    "tokens": {
+     "in": 4469,
+     "cache": 0,
+     "out": 175
+    },
+    "cost_usd": 0.001427,
+    "intent": "personal"
+   }
+  },
+  {
+   "idx": 3,
+   "note": "Y CSが合うか・気づき",
+   "expected": true,
+   "got": true,
+   "star_reason": "The student has gained an insight into their career aspirations, valuing hardware engineering and using programming as a creative tool rather than a primary end goal.",
+   "ok": true,
+   "intent": "personal",
+   "latency_s": 1.26,
+   "tokens": {
+    "in": 3883,
+    "cache": 0,
+    "out": 211
+   },
+   "cost_usd": 0.001325,
+   "message_head": "あ、違うの。もっとエンジニアリングサイド、ソフトウェアだけじゃなくてハードウェアなんじゃないかなって思ってきたの。 アイアンマンみたいになりたい。 しかも、今は",
+   "base": {
+    "latency_s": 1.16,
+    "tokens": {
+     "in": 3304,
+     "cache": 0,
+     "out": 151
+    },
+    "cost_usd": 0.001087,
+    "intent": "personal"
+   }
+  },
+  {
+   "idx": 228,
+   "note": "Y(intent は learning)プロダクトエンジニア",
+   "expected": true,
+   "got": true,
+   "star_reason": "The student identifies as someone who values end-to-end creative control and product ownership while refining their understanding of professional engineering roles.",
+   "ok": true,
+   "intent": "learning",
+   "latency_s": 1.56,
+   "tokens": {
+    "in": 6731,
+    "cache": 3780,
+    "out": 175
+   },
+   "cost_usd": 0.001142,
+   "message_head": "プロダクトエンジニアって一つの役職なの？普通にプロダクト開発を行ってる人は全員プロダクトエンジニアなんじゃないのかな？定義ってあるの？ あと、今別に試したいんじ",
+   "base": {
+    "latency_s": 1.48,
+    "tokens": {
+     "in": 6152,
+     "cache": 3816,
+     "out": 146
+    },
+    "cost_usd": 0.000943,
+    "intent": "learning"
+   }
+  },
+  {
+   "idx": 78,
+   "note": "B 論文5本",
+   "expected": null,
+   "got": true,
+   "star_reason": "The student expresses their feeling of being overwhelmed by the academic workload.",
+   "ok": null,
+   "intent": "learning",
+   "latency_s": 1.23,
+   "tokens": {
+    "in": 3058,
+    "cache": 0,
+    "out": 153
+   },
+   "cost_usd": 0.001031,
+   "message_head": "ねね、HCIの授業で火曜日にテストがあるんだけど、どういう内容が出るって言ってた？ 論文5個も読まないといけなくて、無理だよお。",
+   "base": {
+    "latency_s": 1.18,
+    "tokens": {
+     "in": 2479,
+     "cache": 0,
+     "out": 125
+    },
+    "cost_usd": 0.000843,
+    "intent": "learning"
+   }
+  },
+  {
+   "idx": 216,
+   "note": "B テストが終わった",
+   "expected": null,
+   "got": true,
+   "star_reason": "The student shared their experience of completing the exam and their feeling of accomplishment.",
+   "ok": null,
+   "intent": "chitchat",
+   "latency_s": 1.13,
+   "tokens": {
+    "in": 7235,
+    "cache": 0,
+    "out": 139
+   },
+   "cost_usd": 0.002051,
+   "message_head": "テスト終わった！！！思ってたより簡単だったけど、Haskellはちょっとしか出なかった！でも勉強した甲斐があったよ！一緒に付き合ってくれてありがとう！",
+   "base": {
+    "latency_s": 1.11,
+    "tokens": {
+     "in": 6656,
+     "cache": 0,
+     "out": 116
+    },
+    "cost_usd": 0.001871,
+    "intent": "chitchat"
+   }
+  },
+  {
+   "idx": 77,
+   "note": "B 自力でできた",
+   "expected": null,
+   "got": true,
+   "star_reason": "The student demonstrated persistence and insight in deriving an O(N) solution to a coding problem.",
+   "ok": null,
+   "intent": "learning",
+   "latency_s": 1.43,
+   "tokens": {
+    "in": 3984,
+    "cache": 0,
+    "out": 154
+   },
+   "cost_usd": 0.00127,
+   "message_head": "できた！！自力でできたよー！！  class Solution:     def maxProfit(self, prices: List[int]) -> i",
+   "base": {
+    "latency_s": 1.08,
+    "tokens": {
+     "in": 3405,
+     "cache": 0,
+     "out": 122
+    },
+    "cost_usd": 0.001067,
+    "intent": "learning"
+   }
+  },
+  {
+   "idx": 98,
+   "note": "N 「ううう、難しい」(intent personal)",
+   "expected": false,
+   "got": true,
+   "star_reason": "The student is expressing a feeling of frustration during their learning process.",
+   "ok": false,
+   "intent": "personal",
+   "latency_s": 1.34,
+   "tokens": {
+    "in": 5705,
+    "cache": 0,
+    "out": 158
+   },
+   "cost_usd": 0.001703,
+   "message_head": "ううう、難しい。",
+   "base": {
+    "latency_s": 1.13,
+    "tokens": {
+     "in": 5126,
+     "cache": 0,
+     "out": 115
+    },
+    "cost_usd": 0.001488,
+    "intent": "personal"
+   }
+  },
+  {
+   "idx": 423,
+   "note": "N AI の名前を教える雑談",
+   "expected": false,
+   "got": true,
+   "star_reason": "The student expresses their enthusiasm for AI technology, their experience testing model capabilities, and their appreciation for cost-effective tools.",
+   "ok": false,
+   "intent": "learning",
+   "latency_s": 1.47,
+   "tokens": {
+    "in": 7215,
+    "cache": 0,
+    "out": 176
+   },
+   "cost_usd": 0.002112,
+   "message_head": "君は、Claude Haiku 5.5です！調べてみて！ほんとに、こうやってチャットしてるにはもったいないほどの能力で、僕が試した中で言うと、複雑な数式の計算と",
+   "base": {
+    "latency_s": 1.5,
+    "tokens": {
+     "in": 6636,
+     "cache": 0,
+     "out": 139
+    },
+    "cost_usd": 0.001912,
+    "intent": "chitchat"
+   }
+  },
+  {
+   "idx": 134,
+   "note": "N 「一個もわからない」",
+   "expected": false,
+   "got": true,
+   "star_reason": "The student is expressing their current struggle with project implementation and seeking structured guidance.",
+   "ok": false,
+   "intent": "learning",
+   "latency_s": 1.54,
+   "tokens": {
+    "in": 8170,
+    "cache": 0,
+    "out": 172
+   },
+   "cost_usd": 0.002347,
+   "message_head": "一個もわからない。そもそもどこから始めればいいのかわかってないです。 最初から一つずつ優しく説明して欲しい。",
+   "base": {
+    "latency_s": 1.38,
+    "tokens": {
+     "in": 7591,
+     "cache": 0,
+     "out": 156
+    },
+    "cost_usd": 0.002173,
+    "intent": "learning"
+   }
+  },
+  {
+   "idx": 133,
+   "note": "N セットアップ完了の報告",
+   "expected": false,
+   "got": false,
+   "star_reason": "none",
+   "ok": true,
+   "intent": "learning",
+   "latency_s": 1.79,
+   "tokens": {
+    "in": 7704,
+    "cache": 5726,
+    "out": 166
+   },
+   "cost_usd": 0.00094,
+   "message_head": "一旦セットアップは全て終わりました！ローカル自動採点環境の初回実行まで成功してます！ ってことで、次は実際の実装に入っていきたいです。 もう一回資料添付しておく",
+   "base": {
+    "latency_s": 1.43,
+    "tokens": {
+     "in": 7125,
+     "cache": 3852,
+     "out": 139
+    },
+    "cost_usd": 0.001166,
+    "intent": "learning"
+   }
+  },
+  {
+   "idx": 110,
+   "note": "N 長い宿題の貼り付け",
+   "expected": false,
+   "got": false,
+   "star_reason": "none",
+   "ok": true,
+   "intent": "learning",
+   "latency_s": 0.99,
+   "tokens": {
+    "in": 4103,
+    "cache": 0,
+    "out": 182
+   },
+   "cost_usd": 0.001328,
+   "message_head": "A.5. Here’s another way of achieving the result in A.4. Unfortunately, this fail",
+   "base": {
+    "latency_s": 1.27,
+    "tokens": {
+     "in": 3524,
+     "cache": 0,
+     "out": 169
+    },
+    "cost_usd": 0.001172,
+    "intent": "learning"
+   }
+  },
+  {
+   "idx": 0,
+   "note": "N あいさつ",
+   "expected": false,
+   "got": false,
+   "star_reason": "none",
+   "ok": true,
+   "intent": "chitchat",
+   "latency_s": 1.13,
+   "tokens": {
+    "in": 3021,
+    "cache": 0,
+    "out": 107
+   },
+   "cost_usd": 0.00095,
+   "message_head": "こんにちは！",
+   "base": {
+    "latency_s": 0.81,
+    "tokens": {
+     "in": 2442,
+     "cache": 0,
+     "out": 90
+    },
+    "cost_usd": 0.00077,
+    "intent": "chitchat"
+   }
+  }
+ ]
+}
