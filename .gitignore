@@ -80,3 +80,5 @@ graphify-out/cost.json
 contents_generation/test_codes/learning_galaxy/experiments/2026-11-22_named_star_count/inputs/
 # learning_galaxy lecture_stars: embedding vectors of real users' stars (raw data)
 contents_generation/test_codes/learning_galaxy/experiments/2026-11-24_lecture_stars/vectors/
+# learning_galaxy chat_star_maker: raw chat messages (inputs/)
+contents_generation/test_codes/learning_galaxy/experiments/2026-11-29_chat_star_maker/inputs/

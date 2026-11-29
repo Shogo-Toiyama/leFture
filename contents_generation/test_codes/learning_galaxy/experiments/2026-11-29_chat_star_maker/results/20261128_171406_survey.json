@@ -1,0 +1,42 @@
+{
+ "at": "2026-11-28T17:14:06",
+ "threads": {
+  "total": 43,
+  "live": 41,
+  "trashed": 2,
+  "with_lecture_context": 17,
+  "modes": {
+   "learning": 41
+  },
+  "first": "2026-09-28",
+  "last": "2026-11-26"
+ },
+ "messages": {
+  "live": 962,
+  "user": 481,
+  "assistant": 481,
+  "assistant_status": {
+   "complete": 479,
+   "error": 2
+  },
+  "user_with_attachment": 14
+ },
+ "user_message_chars": {
+  "median": 63,
+  "p90": 395,
+  "p99": 2550,
+  "max": 3233,
+  "over_1000": 13,
+  "over_3000": 1,
+  "under_15": 32
+ },
+ "intent_of_user_messages": {
+  "chitchat": 9,
+  "personal": 28,
+  "learning": 444
+ },
+ "turns_per_thread": {
+  "median": 6,
+  "max": 53
+ }
+}
