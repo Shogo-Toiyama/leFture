@@ -1,0 +1,213 @@
+{
+ "at": "2026-11-28T17:30:43",
+ "grouping": {
+  "consult_thread_numbers": [
+   0,
+   2,
+   6,
+   12,
+   16,
+   23,
+   27,
+   36,
+   39
+  ],
+  "border": {
+   "2": "聖書の説明を聞いたあと宗教の誘いを相談(前半は知識の質問)",
+   "9": "励ましを求めて始まるが、中身は課題の相談(勉強に入れた)",
+   "27": "テスト勉強の不安を話す3往復(相談に入れた)",
+   "0": "あいさつ中心(自己紹介の一言のみ)",
+   "36": "開発者がスクロールのテスト用に長文を出させた雑談で、本当の雑談とは言いにくい"
+  },
+  "consult_titles": [
+   "あいさつ",
+   "キリスト教と聖書の話",
+   "最近の悩み",
+   "先延ばし癖の改善方法",
+   "自己肯定感と集中力について",
+   "将来のエンジニアキャリアについて",
+   "テスト勉強頑張ってる！",
+   "挨拶と雑談",
+   "インターンの進捗に関する悩み"
+  ]
+ },
+ "study": {
+  "threads": 32,
+  "user_messages": 436,
+  "messages_per_thread_median": 6.0,
+  "Y": {
+   "star_messages": 1,
+   "share_of_messages": 0.0023,
+   "threads_with_a_star": 1,
+   "stars": 3,
+   "stars_per_100_messages": 0.7,
+   "stars_per_thread_mean": 0.09,
+   "stars_per_thread_median": 0.0,
+   "stars_per_day": 0.05
+  },
+  "Y+B": {
+   "star_messages": 15,
+   "share_of_messages": 0.0344,
+   "threads_with_a_star": 12,
+   "stars": 31,
+   "stars_per_100_messages": 7.1,
+   "stars_per_thread_mean": 0.97,
+   "stars_per_thread_median": 0.0,
+   "stars_per_day": 0.52
+  }
+ },
+ "consult": {
+  "threads": 9,
+  "user_messages": 45,
+  "messages_per_thread_median": 5,
+  "Y": {
+   "star_messages": 20,
+   "share_of_messages": 0.4444,
+   "threads_with_a_star": 8,
+   "stars": 54,
+   "stars_per_100_messages": 120.0,
+   "stars_per_thread_mean": 6.0,
+   "stars_per_thread_median": 6,
+   "stars_per_day": 0.9
+  },
+  "Y+B": {
+   "star_messages": 27,
+   "share_of_messages": 0.6,
+   "threads_with_a_star": 8,
+   "stars": 68,
+   "stars_per_100_messages": 151.1,
+   "stars_per_thread_mean": 7.56,
+   "stars_per_thread_median": 6,
+   "stars_per_day": 1.13
+  }
+ },
+ "all": {
+  "threads": 41,
+  "user_messages": 481,
+  "messages_per_thread_median": 6,
+  "Y": {
+   "star_messages": 21,
+   "share_of_messages": 0.0437,
+   "threads_with_a_star": 9,
+   "stars": 57,
+   "stars_per_100_messages": 11.9,
+   "stars_per_thread_mean": 1.39,
+   "stars_per_thread_median": 0,
+   "stars_per_day": 0.95
+  },
+  "Y+B": {
+   "star_messages": 42,
+   "share_of_messages": 0.0873,
+   "threads_with_a_star": 20,
+   "stars": 99,
+   "stars_per_100_messages": 20.6,
+   "stars_per_thread_mean": 2.41,
+   "stars_per_thread_median": 0,
+   "stars_per_day": 1.65
+  }
+ },
+ "sensitivity_Y+B": {
+  "36 を除く(スクロール用のテスト雑談)": {
+   "consult": {
+    "star_messages": 27,
+    "share_of_messages": 0.7714,
+    "threads_with_a_star": 8,
+    "stars": 68,
+    "stars_per_100_messages": 194.3,
+    "stars_per_thread_mean": 8.5,
+    "stars_per_thread_median": 6.0,
+    "user_messages": 35
+   },
+   "study": {
+    "star_messages": 15,
+    "share_of_messages": 0.0344,
+    "threads_with_a_star": 12,
+    "stars": 31,
+    "stars_per_100_messages": 7.1,
+    "stars_per_thread_mean": 0.97,
+    "stars_per_thread_median": 0.0
+   }
+  },
+  "0 と 36 を除く(あいさつ・テスト雑談)": {
+   "consult": {
+    "star_messages": 23,
+    "share_of_messages": 0.8214,
+    "threads_with_a_star": 7,
+    "stars": 57,
+    "stars_per_100_messages": 203.6,
+    "stars_per_thread_mean": 8.14,
+    "stars_per_thread_median": 6,
+    "user_messages": 28
+   },
+   "study": {
+    "star_messages": 15,
+    "share_of_messages": 0.0344,
+    "threads_with_a_star": 12,
+    "stars": 31,
+    "stars_per_100_messages": 7.1,
+    "stars_per_thread_mean": 0.97,
+    "stars_per_thread_median": 0.0
+   }
+  },
+  "2・27 を勉強に移す": {
+   "consult": {
+    "star_messages": 22,
+    "share_of_messages": 0.6286,
+    "threads_with_a_star": 6,
+    "stars": 57,
+    "stars_per_100_messages": 162.9,
+    "stars_per_thread_mean": 8.14,
+    "stars_per_thread_median": 6,
+    "user_messages": 35
+   },
+   "study": {
+    "star_messages": 20,
+    "share_of_messages": 0.0448,
+    "threads_with_a_star": 14,
+    "stars": 42,
+    "stars_per_100_messages": 9.4,
+    "stars_per_thread_mean": 1.24,
+    "stars_per_thread_median": 0.0
+   }
+  },
+  "9 を相談に移す": {
+   "consult": {
+    "star_messages": 28,
+    "share_of_messages": 0.549,
+    "threads_with_a_star": 9,
+    "stars": 70,
+    "stars_per_100_messages": 137.3,
+    "stars_per_thread_mean": 7.0,
+    "stars_per_thread_median": 6.0,
+    "user_messages": 51
+   },
+   "study": {
+    "star_messages": 14,
+    "share_of_messages": 0.0326,
+    "threads_with_a_star": 11,
+    "stars": 29,
+    "stars_per_100_messages": 6.7,
+    "stars_per_thread_mean": 0.94,
+    "stars_per_thread_median": 0
+   }
+  }
+ },
+ "stars_per_100_messages_by_consult_share": {
+  "Y": {
+   "consult_5%": 6.7,
+   "consult_10%": 12.6,
+   "consult_25%": 30.5,
+   "consult_50%": 60.4,
+   "consult_75%": 90.2
+  },
+  "Y+B": {
+   "consult_5%": 14.3,
+   "consult_10%": 21.5,
+   "consult_25%": 43.1,
+   "consult_50%": 79.1,
+   "consult_75%": 115.1
+  }
+ },
+ "current_consult_share_of_messages": 0.094,
+ "days_span": 60
+}
