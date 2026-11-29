@@ -15,6 +15,7 @@
 # ・このモジュールは chat_service を import しない(chat_service がこれを import するため)。
 
 import asyncio
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -64,6 +65,14 @@ STAR_SCHEMA: dict[str, Any] = {
 }
 
 _PLACEHOLDER_RE = re.compile(r"\$\{([A-Z_]+)\}")
+
+
+def chat_stars_enabled() -> bool:
+    """
+    星づくりを止めるスイッチ。Cloud Run の環境変数 CHAT_STARS_ENABLED=false で、コードを戻さずに止められる
+    (振り分け役は generate_star を判断し続けるが、星を作る役を呼ばず、回答の後に待つこともしない)。既定は有効。
+    """
+    return os.getenv("CHAT_STARS_ENABLED", "true").strip().lower() not in ("false", "0", "no", "off")
 
 
 def _fill(template: str, values: dict[str, str]) -> str:

@@ -158,7 +158,7 @@ from app.services.helpers.llm_unified import (
 )
 from app.services.logic.web_search import brave_search
 from app.services.knowledge_index import embed_queries, index_now
-from app.services.chat_stars import make_chat_stars, save_chat_stars
+from app.services.chat_stars import chat_stars_enabled, make_chat_stars, save_chat_stars
 
 
 # =========================================================
@@ -2483,7 +2483,7 @@ async def _run_turn_steps(
         progress.decision = decision
         timer.mark("router_done")
         stop.raise_if_stopped()
-        if decision.generate_star:
+        if decision.generate_star and chat_stars_enabled():
             # 本人の発言と直前の往復だけを読むので、回答を待たずに始める(chat_stars.py)
             star_task = asyncio.create_task(make_chat_stars(
                 admin_client, turn.user_id, turn.message_for_prompt, turn.history_rows, decision.reply_language,
