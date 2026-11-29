@@ -1,0 +1,42 @@
+{
+ "10_390x844": {
+  "flutter": {
+   "mean": 22.46,
+   "pixels_over_100": 1540
+  },
+  "web": {
+   "mean": 22.46,
+   "pixels_over_100": 1529
+  }
+ },
+ "274_1497x838": {
+  "flutter": {
+   "mean": 33.16,
+   "pixels_over_100": 50932
+  },
+  "web": {
+   "mean": 31.28,
+   "pixels_over_100": 47886
+  }
+ },
+ "274_390x844": {
+  "flutter": {
+   "mean": 30.73,
+   "pixels_over_100": 10922
+  },
+  "web": {
+   "mean": 29.2,
+   "pixels_over_100": 10239
+  }
+ },
+ "7300_390x844": {
+  "flutter": {
+   "mean": 49.06,
+   "pixels_over_100": 49578
+  },
+  "web": {
+   "mean": 47.89,
+   "pixels_over_100": 47877
+  }
+ }
+}
