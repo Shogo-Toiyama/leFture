@@ -1,0 +1,46 @@
+{
+ "mode": "dry_run",
+ "lecture_id": "3c5ca517-a8e1-4d1b-b506-a1452829567c",
+ "timings": null,
+ "checks": [
+  {
+   "check": "no title -> None",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "title_generated used when title empty",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "manual title wins",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "non-ACADEMIC dropped, sorted by index",
+   "ok": true,
+   "detail": [
+    1,
+    3,
+    4
+   ]
+  },
+  {
+   "check": "no topics -> parent only",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "occurred_at falls back to created_at",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "developer lecture builds a star",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
