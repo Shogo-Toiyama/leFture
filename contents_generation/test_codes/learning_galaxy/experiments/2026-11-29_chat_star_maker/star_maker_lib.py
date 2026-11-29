@@ -28,6 +28,7 @@ MODELS = {
     "flash-lite": ("gemini/gemini-3.1-flash-lite", "none"),
     "haiku-5.5": ("anthropic/claude-haiku-5-5", "low"),
     "luna": ("gpt-6-luna", "low"),
+    "haiku-5.5-none": ("anthropic/claude-haiku-5-5", "none"),
 }
 
 SCHEMA = {

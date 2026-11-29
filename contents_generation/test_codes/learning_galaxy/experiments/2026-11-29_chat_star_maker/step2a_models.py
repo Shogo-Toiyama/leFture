@@ -13,7 +13,7 @@ import star_maker_lib as L
 from app.services.helpers.llm_unified import BillingEngine, UnifiedLLM
 
 HERE, REPO_ROOT = L.HERE, L.REPO_ROOT
-RATE = {"flash-lite": (0.25e-6, 1.5e-6), "haiku-5.5": (0.10e-6, 0.50e-6), "luna": (0.10e-6, 0.50e-6)}  # 見積もり用(第三者サイト経由。luna は haiku と同額と仮定=未確認)
+RATE = {"flash-lite": (0.25e-6, 1.5e-6), "haiku-5.5": (0.10e-6, 0.50e-6), "luna": (0.10e-6, 0.50e-6), "haiku-5.5-none": (0.10e-6, 0.50e-6)}  # 見積もり用(第三者サイト経由。luna は haiku と同額と仮定=未確認)
 
 
 def cases():
@@ -32,17 +32,19 @@ def cases():
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--only", default="", help="comma separated MODELS keys (default: all)")
     a = ap.parse_args()
+    models = [m for m in (a.only.split(",") if a.only else list(L.MODELS)) if m]
     system = L.system_prompt("ja")
     cs = cases()
     est = 0
     for name, msg, earlier, day in cs:
         u = L.user_input(msg, earlier, day)
         tin = L.estimate_tokens(system) + L.estimate_tokens(u)
-        for mn in L.MODELS:
+        for mn in models:
             est += tin * RATE[mn][0] + 500 * RATE[mn][1]
         print(f"  {name}: 入力≈{tin:,}トークン(system {L.estimate_tokens(system):,})  新しい発言 {len(msg)}字  直前の往復 {len(earlier)}字")
-    print(f"モデル: { {k: v for k, v in L.MODELS.items()} }\n見積もり合計(出力500トークンとして)≈${est:.4f}")
+    print(f"モデル: { {k: L.MODELS[k] for k in models} }\n見積もり合計(出力500トークンとして)≈${est:.4f}")
     if a.dry_run:
         print("DRY RUN OK (no API calls)")
         return
@@ -51,7 +53,7 @@ async def main():
     rows = []
     for name, msg, earlier, day in cs:
         u = L.user_input(msg, earlier, day)
-        for mn in L.MODELS:
+        for mn in models:
             row = {"case": name, **await L.run_one(llm, billing, mn, system, u, msg)}
             rows.append(row)
             c = row["checks"]
@@ -63,8 +65,9 @@ async def main():
             if not (row["output"] or {}).get("stars"):
                 print("  (星なし)", row["json_error"] or "")
     print(f"\nTOTAL ${billing.total_usd():.5f}")
-    p = HERE / "results" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_step2a_models.json"
-    p.write_text(json.dumps({"cases": [c[0] for c in cs], "models": L.MODELS, "total_cost_usd": billing.total_usd(), "rows": rows}, ensure_ascii=False, indent=1))
+    tag = "-".join(models) if a.only else "all"
+    p = HERE / "results" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_step2a_models_{tag}.json"
+    p.write_text(json.dumps({"cases": [c[0] for c in cs], "models": {k: L.MODELS[k] for k in models}, "total_cost_usd": billing.total_usd(), "rows": rows}, ensure_ascii=False, indent=1))
     print("saved", p.relative_to(REPO_ROOT))
 
 asyncio.run(main())
