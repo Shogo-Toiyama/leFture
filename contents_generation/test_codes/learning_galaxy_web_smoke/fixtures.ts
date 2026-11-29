@@ -1,18 +1,19 @@
 export const streams: { signal: AbortSignal; emit: (event: object) => void; close: () => void }[] = [];
 export const messages = new Map<string, object[]>();
-export const requests: {
-  signal: AbortSignal;
-  respond: (count: number | string | null) => void;
-}[] = [];
+export const requests: { name: string; respond: (value: number | string | null) => void }[] = [];
 export const supabase = {
   rpc: (name: string) => {
-    if (name !== 'get_my_galaxy_star_counts') throw new Error(name);
-    return {
-      abortSignal: (signal: AbortSignal) =>
-        new Promise((resolve) => requests.push({
-          signal, respond: (count) => resolve({ data: count === null ? null : [{ total_stars: count }], error: null }),
-        })),
-    };
+    if (name !== 'get_my_galaxy_star_counts' && name !== 'get_my_galaxy_activity_stats') throw new Error(name);
+    return new Promise((resolve) => requests.push({
+      name,
+      respond: (value) => resolve(
+        value === null
+          ? { data: null, error: { message: 'failed' } }
+          : name === 'get_my_galaxy_star_counts'
+            ? { data: [{ total_stars: value, star_rows: 1, by_source: {} }], error: null }
+            : { data: [{ lecture_count: 1, lecture_seconds: 3600, chat_message_count: 2 }], error: null },
+      ),
+    }));
   },
 };
 

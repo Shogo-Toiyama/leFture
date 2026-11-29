@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { galaxyLookForEarnedStars } from '../lib/galaxyGrowth';
+import { GalaxyStarCoverage } from '../lib/galaxyCoverage';
 
 /**
  * Home画面の「ミニ銀河」。website/src/components/home/GalaxyCanvas.tsx をそのまま移植したもの
@@ -26,6 +27,10 @@ const CORE_PINK_SCALE = 0.8;
 const CORE_BLUE_OPACITY = 0.8;
 const CORE_BLUE_SCALE = 1.0;
 const STAR_SCALE = 1.7;
+// 芯のくっきりした星の画像(makeStarSprite)は、ぼやけた画像より暗く見えるので、明るさを少し足す。
+const STAR_BRIGHTNESS = 1.25;
+// 1個の星を描く半径の上限(CSS px)。
+const MAX_STAR_RADIUS = 11;
 // Separate budgets keep each population from shrinking as the bulge share changes.
 const MAX_BULGE_STARS = 2000;
 const MAX_DISK_STARS = 10000;
@@ -284,6 +289,28 @@ function makeSprite(color: string, size = 40): HTMLCanvasElement {
   return c;
 }
 
+/**
+ * 銀河の星の画像。中心は小さくくっきり明るく、外側にうっすら光がにじむ。
+ * 大きく描いても(広い画面・ズーム)ぼやけた丸にならず、点として見える。
+ * 背景の星・流れ星(makeSprite)とは別にしてある。
+ */
+function makeStarSprite(color: string, size = 64): HTMLCanvasElement {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const g = c.getContext('2d')!;
+  const half = size / 2;
+  const grad = g.createRadialGradient(half, half, 0, half, half, half);
+  grad.addColorStop(0, color);
+  grad.addColorStop(0.16, color);
+  grad.addColorStop(0.3, hexToRgba(color, 0.55));
+  grad.addColorStop(0.55, hexToRgba(color, 0.14));
+  grad.addColorStop(1, hexToRgba(color, 0));
+  g.fillStyle = grad;
+  g.fillRect(0, 0, size, size);
+  return c;
+}
+
 function makeNebulaSprite(color: string, size = 192): HTMLCanvasElement {
   const c = document.createElement('canvas');
   c.width = size;
@@ -318,6 +345,10 @@ interface GalaxyViewProps {
   enableShootingStars?: boolean;
   earnedStars?: number | null;
   seed?: number;
+  /** 銀河ページ用: ドラッグで回転・ホイールとピンチでズームできる(ポインタの位置で傾く動きはしない)。 */
+  interactive?: boolean;
+  /** 自動回転(既定は ON)。 */
+  autoRotate?: boolean;
 }
 
 export const GalaxyView: React.FC<GalaxyViewProps> = ({
@@ -325,10 +356,14 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
   enableShootingStars = false,
   earnedStars = null,
   seed = 42,
+  interactive = false,
+  autoRotate = true,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const updateGrowthRef = useRef<((earned: number | null, seed: number) => void) | null>(null);
+  const autoRotateRef = useRef(autoRotate);
+  autoRotateRef.current = autoRotate;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -345,8 +380,11 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     let height = container.clientHeight;
 
     const counts = pickCounts(width);
-    const originalStars = buildStars(counts);
-    let stars = originalStars;
+    // 集めた星の数が分かるまでは、銀河を描かない(規定の大きな銀河を一瞬出して、本当の銀河に変わる動きを避ける)
+    const emptyStars = buildStars({ ...counts, bulge: 0, disk: 0 });
+    let stars = emptyStars;
+    let known = false;
+    let revealT = 0;
     let radiusScale = 1;
     let glow = 1;
     let starScale = 1;
@@ -355,10 +393,16 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     const nebula = buildNebula(counts.nebula);
     const bgStars = buildBgStars(counts.bg);
 
-    const starSprites = STAR_PALETTE.map((c) => makeSprite(c, 40));
-    const firstStarSprite = makeSprite('#FFE0A4', 40);
+    const starSprites = STAR_PALETTE.map((c) => makeStarSprite(c));
+    const firstStarSprite = makeStarSprite('#FFE0A4');
     const nebulaSprites = NEBULA_PALETTE.map((c) => makeNebulaSprite(c, 192));
-    const whiteSprite = starSprites[0];
+    const whiteSprite = makeSprite('#FFFFFF', 40);
+
+    let projX = new Float32Array(0);
+    let projY = new Float32Array(0);
+    let projR = new Float32Array(0);
+    let projA = new Float32Array(0);
+    let projS = new Int16Array(0);
 
     let yaw = 0.6;
     let introT = 0;
@@ -380,9 +424,59 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
       targetPointerX = 0;
       targetPointerY = 0;
     }
-    if (!reduced && window.matchMedia('(hover: hover)').matches) {
+    if (!interactive && !reduced && window.matchMedia('(hover: hover)').matches) {
       container.addEventListener('pointermove', handlePointerMove, { passive: true });
       container.addEventListener('pointerleave', handlePointerLeave);
+    }
+
+    // 銀河ページ: ドラッグで回転、ホイール・ピンチでズーム
+    let userZoom = 1;
+    let pitchOffset = 0;
+    const touches = new Map<number, { x: number; y: number }>();
+    let pinchDistance = 0;
+    function clampZoom(v: number) {
+      return Math.min(3, Math.max(0.55, v));
+    }
+    function pinchSpan() {
+      const [a, b] = [...touches.values()];
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+    function onDragStart(e: PointerEvent) {
+      container!.setPointerCapture?.(e.pointerId);
+      touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (touches.size === 2) pinchDistance = pinchSpan();
+    }
+    function onDragMove(e: PointerEvent) {
+      const prev = touches.get(e.pointerId);
+      if (!prev) return;
+      const next = { x: e.clientX, y: e.clientY };
+      if (touches.size === 1) {
+        yaw += (next.x - prev.x) * 0.006;
+        pitchOffset = Math.min(0.55, Math.max(-0.4, pitchOffset + (next.y - prev.y) * 0.004));
+      }
+      touches.set(e.pointerId, next);
+      if (touches.size === 2) {
+        const span = pinchSpan();
+        if (pinchDistance > 0) userZoom = clampZoom(userZoom * (span / pinchDistance));
+        pinchDistance = span;
+      }
+      if (reduced) render(0);
+    }
+    function onDragEnd(e: PointerEvent) {
+      touches.delete(e.pointerId);
+      pinchDistance = 0;
+    }
+    function onWheel(e: WheelEvent) {
+      e.preventDefault();
+      userZoom = clampZoom(userZoom * Math.exp(-e.deltaY * 0.0012));
+      if (reduced) render(0);
+    }
+    if (interactive) {
+      container.addEventListener('pointerdown', onDragStart);
+      container.addEventListener('pointermove', onDragMove);
+      container.addEventListener('pointerup', onDragEnd);
+      container.addEventListener('pointercancel', onDragEnd);
+      container.addEventListener('wheel', onWheel, { passive: false });
     }
 
     let resizeRaf = 0;
@@ -431,13 +525,15 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
       pointerY += (targetPointerY - pointerY) * 0.08;
 
       introT = Math.min(1, introT + dt / 2.6);
+      if (known) revealT = Math.min(1, revealT + dt / 0.7);
+      const reveal = 1 - Math.pow(1 - revealT, 3);
       const introEase = 1 - Math.pow(1 - introT, 4);
-      const zoom = 1.15 + introEase * 0.72;
+      const zoom = (1.15 + introEase * 0.72) * userZoom;
 
-      if (!reduced) yaw += AUTO_SPIN * dt;
+      if (!reduced && autoRotateRef.current) yaw += AUTO_SPIN * dt;
 
       const viewYaw = yaw - pointerX * 0.36;
-      const pitch = BASE_PITCH + pointerY * 0.2;
+      const pitch = BASE_PITCH + pitchOffset + pointerY * 0.2;
 
       const cy = Math.cos(viewYaw);
       const sy = Math.sin(viewYaw);
@@ -453,107 +549,31 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
       ctx!.fillRect(0, 0, width, height);
 
       const centerX = width * 0.5 - pointerX * 24;
-      const centerY = height * 0.4 - pointerY * 18;
-      const scale = Math.max(width, height) * 0.7 * zoom * radiusScale;
+      const centerY = height * (interactive ? 0.46 : 0.4) - pointerY * 18;
+      // 銀河ページ(縦長の画面)では、銀河が画面の横幅からはみ出さないよう、基準の大きさを横幅に合わせて抑える
+      const base = interactive ? Math.min(Math.max(width, height), width * 1.4) : Math.max(width, height);
+      const scale = base * 0.7 * zoom * radiusScale;
       const densityScale = Math.min(2.4, Math.max(1, scale / 800));
       const z01 = clamp01((zoom - 1) / 7);
-
-      ctx!.globalCompositeOperation = 'lighter';
-
-      const avoidR = Math.min(width, height) * 0.14;
-      const bgScale = Math.min(1.4, Math.max(1.0, Math.min(width, height) / 400));
-      const bgShiftX = -pointerX * 32;
-      const bgShiftY = -pointerY * 26;
-      const backgroundCount = Math.round(bgStars.count * (0.4 + 0.6 * dustBlend));
-      for (let i = 0; i < backgroundCount; i++) {
-        const x = bgStars.x01[i] * width + bgShiftX;
-        const y = bgStars.y01[i] * height + bgShiftY;
-        const dx = x - centerX;
-        const dy = y - centerY;
-        const avoid = Math.min(1, Math.max(0.55, (dx * dx + dy * dy) / (avoidR * avoidR)));
-        const twinkle = reduced ? 1 : 0.55 + 0.45 * Math.sin(elapsed * 1.8 + bgStars.phase[i]);
-        const a = Math.min(0.68, bgStars.alpha[i] * avoid * twinkle);
-        if (a < 0.02) continue;
-        const r = bgStars.r[i] * 1.45 * bgScale;
-        ctx!.globalAlpha = a;
-        ctx!.drawImage(whiteSprite, x - r, y - r, r * 2, r * 2);
-      }
 
       const tilt = Math.abs(sp);
       const haze = 1.35 - 0.55 * z01;
       const coreRadius = scale * 0.33 * haze * (0.3 + 0.7 * dustBlend);
 
-      ctx!.globalAlpha = 1;
-      ctx!.globalCompositeOperation = 'screen';
-
-      ctx!.save();
-      ctx!.translate(centerX, centerY);
-      ctx!.rotate(Math.atan2(sr, cr));
-      ctx!.scale(1, 0.35 + 0.65 * tilt);
-      const blueRadius = coreRadius * CORE_BLUE_SCALE;
-      const outerGlow = ctx!.createRadialGradient(0, 0, 0, 0, 0, blueRadius);
-      outerGlow.addColorStop(0, `rgba(224, 246, 255, ${0.72 * CORE_BLUE_OPACITY * glow})`);
-      outerGlow.addColorStop(0.32, `rgba(115, 210, 255, ${0.36 * CORE_BLUE_OPACITY * glow})`);
-      outerGlow.addColorStop(0.82, 'rgba(30, 27, 46, 0)');
-      ctx!.fillStyle = outerGlow;
-      ctx!.beginPath();
-      ctx!.arc(0, 0, blueRadius, 0, Math.PI * 2);
-      ctx!.fill();
-      ctx!.restore();
-
-      ctx!.save();
-      ctx!.translate(centerX, centerY);
-      ctx!.rotate(Math.atan2(sr, cr));
-      ctx!.scale(1, 0.75 + 0.25 * tilt);
-      const pinkRadius = coreRadius * 0.52 * CORE_PINK_SCALE;
-      const innerCore = ctx!.createRadialGradient(0, 0, 0, 0, 0, pinkRadius);
-      innerCore.addColorStop(0, `rgba(255, 190, 120, ${0.45 * CORE_PINK_OPACITY * glow})`);
-      innerCore.addColorStop(0.48, `rgba(255, 88, 170, ${0.25 * CORE_PINK_OPACITY * glow})`);
-      innerCore.addColorStop(1, 'rgba(255, 88, 170, 0)');
-      ctx!.fillStyle = innerCore;
-      ctx!.beginPath();
-      ctx!.arc(0, 0, pinkRadius, 0, Math.PI * 2);
-      ctx!.fill();
-      ctx!.restore();
-
-      const zoomFade = Math.max(0.65, Math.min(1.2, 0.65 + 0.35 * Math.sqrt(z01)));
-      const sizeFade = 0.6 + 0.4 * z01;
-
-      ctx!.globalCompositeOperation = 'screen';
-      const nebulaCount = Math.round(nebula.count * dustBlend);
-      for (let i = 0; i < nebulaCount; i++) {
-        const px = nebula.x[i];
-        const py = nebula.y[i];
-        const pz = nebula.z[i];
-
-        const rx = px * cy + pz * sy;
-        const rz0 = -px * sy + pz * cy;
-        const ry = py * cp - rz0 * sp;
-        const rz = py * sp + rz0 * cp;
-
-        const depth = rz + 2.5;
-        if (depth <= 0.2) continue;
-
-        const sx = (rx / (depth * FOV)) * scale;
-        const sy2 = (ry / (depth * FOV)) * scale;
-        const x = centerX + sx * cr - sy2 * sr;
-        const y = centerY + sx * sr + sy2 * cr;
-
-        if (x < -220 || x > width + 220 || y < -220 || y > height + 220) continue;
-
-        const rPx = ((nebula.radius[i] * scale) / (depth * FOV)) * sizeFade * NEBULA_SCALE;
-        const a = clamp01(nebula.alpha[i] * zoomFade);
-        if (a < 0.01) continue;
-
-        ctx!.globalAlpha = a;
-        ctx!.drawImage(nebulaSprites[nebula.color[i]], x - rPx, y - rPx, rPx * 2, rPx * 2);
+      // 銀河の星を、背景の星より先に画面へ投影する(銀河の星が詰まっている所では、背景の星を隠すため)
+      if (projX.length < stars.count) {
+        projX = new Float32Array(stars.count);
+        projY = new Float32Array(stars.count);
+        projR = new Float32Array(stars.count);
+        projA = new Float32Array(stars.count);
+        projS = new Int16Array(stars.count);
       }
-
-      ctx!.globalCompositeOperation = 'lighter';
+      const coverage = new GalaxyStarCoverage(width, height);
       const zoomT = clamp01((zoom - 0.6) / 2.4);
       const zoomBoost = 0.55 + 0.9 * Math.pow(zoomT, 2.2);
       const baseAlphaFactor = 0.6 + 0.5 * z01;
       const dustOpacity = 0.35 + 0.65 * dustBlend;
+      let projCount = 0;
 
       for (let i = 0; i < stars.count; i++) {
         const px = stars.x[i];
@@ -585,10 +605,115 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
           Math.min(0.85, Math.max(0.2, (stars.bright[i] / Math.pow(depth, 0.85)) * baseAlphaFactor)) *
           (0.35 + 0.65 * coreFade);
 
-        const r = sizePx * 1.4 * (0.7 + 0.3 * coreFade);
+        // 広い画面・ズームで星が大きなぼやけた丸にならないよう、1個の大きさに上限を置く
+        const r = Math.min(MAX_STAR_RADIUS, sizePx * 1.4 * (0.7 + 0.3 * coreFade));
         const isFirstStar = i >= stars.count - firstStars;
-        ctx!.globalAlpha = isFirstStar ? a + (1 - dustBlend) * 0.22 : a * dustOpacity;
-        ctx!.drawImage(isFirstStar ? firstStarSprite : starSprites[stars.type[i]], x - r, y - r, r * 2, r * 2);
+        const finalA = Math.min(1, (isFirstStar ? a + (1 - dustBlend) * 0.22 : a * dustOpacity) * STAR_BRIGHTNESS) * reveal;
+
+        projX[projCount] = x;
+        projY[projCount] = y;
+        projR[projCount] = r;
+        projA[projCount] = finalA;
+        projS[projCount] = isFirstStar ? -1 : stars.type[i];
+        projCount++;
+        coverage.add(x, y, finalA * Math.min(1.5, Math.max(0.3, (r * 2) / 3)));
+      }
+      coverage.finish();
+
+      ctx!.globalCompositeOperation = 'lighter';
+
+      const avoidR = Math.min(width, height) * 0.14;
+      const bgScale = Math.min(1.4, Math.max(1.0, Math.min(width, height) / 400));
+      const bgShiftX = -pointerX * 32;
+      const bgShiftY = -pointerY * 26;
+      const backgroundCount = Math.round(bgStars.count * (0.4 + 0.6 * dustBlend));
+      for (let i = 0; i < backgroundCount; i++) {
+        const x = bgStars.x01[i] * width + bgShiftX;
+        const y = bgStars.y01[i] * height + bgShiftY;
+        const dx = x - centerX;
+        const dy = y - centerY;
+        const avoid = Math.min(1, Math.max(0.55, (dx * dx + dy * dy) / (avoidR * avoidR)));
+        const twinkle = reduced ? 1 : 0.55 + 0.45 * Math.sin(elapsed * 1.8 + bgStars.phase[i]);
+        const a = Math.min(0.68, bgStars.alpha[i] * avoid * twinkle * coverage.visibilityAt(x, y));
+        if (a < 0.02) continue;
+        const r = bgStars.r[i] * 1.45 * bgScale;
+        ctx!.globalAlpha = a;
+        ctx!.drawImage(whiteSprite, x - r, y - r, r * 2, r * 2);
+      }
+
+      ctx!.globalAlpha = 1;
+      ctx!.globalCompositeOperation = 'screen';
+
+      if (reveal >= 0.01) {
+        ctx!.save();
+        ctx!.translate(centerX, centerY);
+        ctx!.rotate(Math.atan2(sr, cr));
+        ctx!.scale(1, 0.35 + 0.65 * tilt);
+        const blueRadius = coreRadius * CORE_BLUE_SCALE;
+        const outerGlow = ctx!.createRadialGradient(0, 0, 0, 0, 0, blueRadius);
+        outerGlow.addColorStop(0, `rgba(224, 246, 255, ${0.72 * CORE_BLUE_OPACITY * glow * reveal})`);
+        outerGlow.addColorStop(0.32, `rgba(115, 210, 255, ${0.36 * CORE_BLUE_OPACITY * glow * reveal})`);
+        outerGlow.addColorStop(0.82, 'rgba(30, 27, 46, 0)');
+        ctx!.fillStyle = outerGlow;
+        ctx!.beginPath();
+        ctx!.arc(0, 0, blueRadius, 0, Math.PI * 2);
+        ctx!.fill();
+        ctx!.restore();
+
+        ctx!.save();
+        ctx!.translate(centerX, centerY);
+        ctx!.rotate(Math.atan2(sr, cr));
+        ctx!.scale(1, 0.75 + 0.25 * tilt);
+        const pinkRadius = coreRadius * 0.52 * CORE_PINK_SCALE;
+        const innerCore = ctx!.createRadialGradient(0, 0, 0, 0, 0, pinkRadius);
+        innerCore.addColorStop(0, `rgba(255, 190, 120, ${0.45 * CORE_PINK_OPACITY * glow * reveal})`);
+        innerCore.addColorStop(0.48, `rgba(255, 88, 170, ${0.25 * CORE_PINK_OPACITY * glow * reveal})`);
+        innerCore.addColorStop(1, 'rgba(255, 88, 170, 0)');
+        ctx!.fillStyle = innerCore;
+        ctx!.beginPath();
+        ctx!.arc(0, 0, pinkRadius, 0, Math.PI * 2);
+        ctx!.fill();
+        ctx!.restore();
+      }
+
+      const zoomFade = Math.max(0.65, Math.min(1.2, 0.65 + 0.35 * Math.sqrt(z01)));
+      const sizeFade = 0.6 + 0.4 * z01;
+
+      ctx!.globalCompositeOperation = 'screen';
+      const nebulaCount = reveal < 0.01 ? 0 : Math.round(nebula.count * dustBlend);
+      for (let i = 0; i < nebulaCount; i++) {
+        const px = nebula.x[i];
+        const py = nebula.y[i];
+        const pz = nebula.z[i];
+
+        const rx = px * cy + pz * sy;
+        const rz0 = -px * sy + pz * cy;
+        const ry = py * cp - rz0 * sp;
+        const rz = py * sp + rz0 * cp;
+
+        const depth = rz + 2.5;
+        if (depth <= 0.2) continue;
+
+        const sx = (rx / (depth * FOV)) * scale;
+        const sy2 = (ry / (depth * FOV)) * scale;
+        const x = centerX + sx * cr - sy2 * sr;
+        const y = centerY + sx * sr + sy2 * cr;
+
+        if (x < -220 || x > width + 220 || y < -220 || y > height + 220) continue;
+
+        const rPx = ((nebula.radius[i] * scale) / (depth * FOV)) * sizeFade * NEBULA_SCALE;
+        const a = clamp01(nebula.alpha[i] * zoomFade) * reveal;
+        if (a < 0.01) continue;
+
+        ctx!.globalAlpha = a;
+        ctx!.drawImage(nebulaSprites[nebula.color[i]], x - rPx, y - rPx, rPx * 2, rPx * 2);
+      }
+
+      ctx!.globalCompositeOperation = 'lighter';
+      for (let k = 0; k < projCount; k++) {
+        const r = projR[k];
+        ctx!.globalAlpha = projA[k];
+        ctx!.drawImage(projS[k] < 0 ? firstStarSprite : starSprites[projS[k]], projX[k] - r, projY[k] - r, r * 2, r * 2);
       }
 
       if (enableShootingStars && !reduced) {
@@ -695,13 +820,17 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
         radiusScale = Math.pow(Math.min(look.radius, MAX_HOME_RADIUS), 0.35);
         glow = 0.75 + (look.glow - 0.75) * dustBlend;
         starScale = look.starScale;
+        known = true;
+        if (reduced) revealT = 1; // 動きを減らす設定: ふわっと出さず、すぐ出す
       } else {
-        stars = originalStars;
+        stars = emptyStars;
         radiusScale = 1;
         glow = 1;
         starScale = 1;
         dustBlend = 1;
         firstStars = 0;
+        known = false;
+        revealT = 0;
       }
       if (reduced) render(0);
     };
@@ -714,12 +843,17 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
       document.removeEventListener('visibilitychange', onVisibilityChange);
       container!.removeEventListener('pointermove', handlePointerMove);
       container!.removeEventListener('pointerleave', handlePointerLeave);
+      container!.removeEventListener('pointerdown', onDragStart);
+      container!.removeEventListener('pointermove', onDragMove);
+      container!.removeEventListener('pointerup', onDragEnd);
+      container!.removeEventListener('pointercancel', onDragEnd);
+      container!.removeEventListener('wheel', onWheel);
     };
-  }, [enableShootingStars]);
+  }, [enableShootingStars, interactive]);
 
   useEffect(() => {
     updateGrowthRef.current?.(earnedStars, seed);
-  }, [earnedStars, seed, enableShootingStars]);
+  }, [earnedStars, seed, enableShootingStars, interactive]);
 
   return (
     <div ref={containerRef} className={`galaxy-view ${className ?? ''}`} aria-hidden="true">

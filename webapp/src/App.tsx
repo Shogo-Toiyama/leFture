@@ -26,6 +26,7 @@ const AccountDeletedPage = lazy(() =>
   import('./pages/account/AccountDeletedPage').then((m) => ({ default: m.AccountDeletedPage }))
 );
 const HomePage = lazy(() => import('./pages/home/HomePage').then((m) => ({ default: m.HomePage })));
+const GalaxyPage = lazy(() => import('./pages/galaxy/GalaxyPage').then((m) => ({ default: m.GalaxyPage })));
 const CourseListPage = lazy(() =>
   import('./pages/courses/CourseListPage').then((m) => ({ default: m.CourseListPage }))
 );
@@ -110,6 +111,7 @@ export const App: React.FC = () => {
                     <Route element={<ChatHost />}>
                       <Route element={<Layout />}>
                         <Route index element={<HomePage />} />
+                        <Route path="galaxy" element={<GalaxyPage />} />
                         <Route path="upload" element={<UploadPage />} />
                         <Route path="courses" element={<CourseListPage />} />
                         <Route path="courses/:courseId" element={<CourseDetailPage />} />

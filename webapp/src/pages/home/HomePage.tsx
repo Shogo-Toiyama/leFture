@@ -258,6 +258,7 @@ export const HomePage: React.FC = () => {
       {/* 銀河ヒーロー(ワイドでは横長バナー + 録音CTA、モバイルでは画面端まで + 下部FAB) */}
       <section className="home-hero">
         <GalaxyView earnedStars={earnedStars} seed={galaxySeedForUser(user?.id)} />
+        <Link to="/galaxy" className="home-hero-link" aria-label={t('galaxyOpenPage')} />
         <div className="home-hero-caption">
           <span className="home-hero-eyebrow">{t('yourGalaxy')}</span>
           <strong className="home-hero-stat">{heroStat}</strong>

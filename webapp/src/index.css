@@ -21263,3 +21263,307 @@ button.ai-forget-btn { align-self: flex-start; background: rgba(229, 57, 53, 0.1
 .rec-chip.is-ready {
   background: linear-gradient(135deg, #2e7d32, var(--rec-growth-green));
 }
+
+
+/* --------------------------------------------------------------------------
+   銀河ページ(/galaxy): 全面の銀河の上に、上部のタイトルと星の数、下部の「これまでの活動」を重ねる
+   -------------------------------------------------------------------------- */
+
+.home-hero-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.galaxy-page {
+  position: relative;
+  height: calc(100dvh - 56px);
+  min-height: 420px;
+  overflow: hidden;
+  background: var(--void);
+}
+
+.galaxy-page .galaxy-page-view {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.galaxy-page .galaxy-page-view:active {
+  cursor: grabbing;
+}
+
+.galaxy-page .galaxy-view-vignette {
+  display: none;
+}
+
+.galaxy-page-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem 1rem 3.2rem;
+  background: linear-gradient(180deg, rgba(5, 7, 16, 0.78), rgba(5, 7, 16, 0));
+  pointer-events: none;
+}
+
+.galaxy-page-top > * {
+  pointer-events: auto;
+}
+
+.galaxy-page-heading {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.1rem;
+  pointer-events: none;
+}
+
+.galaxy-page-title {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #93a0b5;
+}
+
+.galaxy-page-count {
+  margin: 0.1rem 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.galaxy-page-count-num {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.galaxy-page-count-unit {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.galaxy-circle-btn {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(79, 168, 255, 0.2);
+  background: rgba(10, 14, 26, 0.6);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+}
+
+.galaxy-circle-btn:hover {
+  background: rgba(20, 26, 46, 0.8);
+}
+
+.galaxy-menu {
+  position: relative;
+}
+
+.galaxy-menu-list {
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  min-width: 11rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  border: 1px solid rgba(79, 168, 255, 0.2);
+  background: #151a2c;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.galaxy-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.6rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+.galaxy-menu-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.galaxy-menu-check {
+  width: 18px;
+  display: inline-flex;
+  color: var(--gold);
+}
+
+.galaxy-activity {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 2;
+  width: min(34rem, calc(100% - 2rem));
+  transform: translateX(-50%);
+  padding: 0.8rem 1rem 0.75rem;
+  border-radius: 24px;
+  border: 1px solid rgba(79, 168, 255, 0.2);
+  background: rgba(10, 14, 26, 0.66);
+  backdrop-filter: blur(14px);
+  color: #fff;
+}
+
+.galaxy-activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  color: #93a0b5;
+}
+
+.galaxy-activity-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.galaxy-more,
+.galaxy-reload {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  background: none;
+  color: #7aa2ff;
+  font: inherit;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 8px;
+}
+
+.galaxy-reload:disabled {
+  cursor: default;
+}
+
+.galaxy-more:hover,
+.galaxy-reload:hover:not(:disabled) {
+  background: rgba(122, 162, 255, 0.12);
+}
+
+.galaxy-reload .is-spinning {
+  animation: galaxy-spin 0.9s linear infinite;
+}
+
+@keyframes galaxy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.galaxy-activity-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.galaxy-stat {
+  min-width: 0;
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.galaxy-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.galaxy-stat-name,
+.galaxy-stat-sub {
+  font-size: 0.76rem;
+  color: #93a0b5;
+  font-variant-numeric: tabular-nums;
+}
+
+.galaxy-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.galaxy-stat-value small {
+  margin-left: 0.25rem;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: #93a0b5;
+}
+
+.galaxy-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  min-width: min(22rem, 70vw);
+}
+
+.galaxy-detail-reload {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -0.6rem;
+}
+
+.galaxy-detail h3 {
+  margin: 0 0 0.2rem;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-muted, #93a0b5);
+}
+
+.galaxy-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid rgba(128, 138, 160, 0.2);
+}
+
+.galaxy-detail-row:last-of-type {
+  border-bottom: 0;
+}
+
+.galaxy-detail-row strong {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.galaxy-detail-hint {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted, #93a0b5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-reload .is-spinning {
+    animation: none;
+  }
+}

@@ -91,12 +91,22 @@ async function run() {
   performance.now = () => base;
   await act(async () => { root.render(<LegacyGalaxyView />); });
   for (let i = 1; i <= 110; i++) frame(base + i * 34);
-  const legacyPixels = checksum(document.querySelector('canvas')!);
+  const legacyCanvas = document.querySelector('canvas')!;
+  const legacyPixels = checksum(legacyCanvas);
+  const legacyData = legacyCanvas.getContext('2d')!.getImageData(0, 0, legacyCanvas.width, legacyCanvas.height).data;
   await act(async () => { root.render(<GalaxyView />); });
   const galaxy = document.querySelector('canvas')!;
   for (let i = 1; i <= 110; i++) frame(base + i * 34);
   performance.now = timing;
-  results.unknownCountMatchesLegacy = checksum(galaxy) === legacyPixels;
+  // 集めた星の数が分からないあいだは、規定の銀河を出さない(背景の星だけ)。明るい画素の数が、旧版よりずっと少ない。
+  const bright = (data: Uint8ClampedArray) => {
+    let n = 0;
+    for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 300) n++;
+    return n;
+  };
+  results.legacyBrightPixels = bright(legacyData);
+  results.unknownBrightPixels = bright(galaxy.getContext('2d')!.getImageData(0, 0, galaxy.width, galaxy.height).data);
+  results.unknownCountDrawsNoGalaxy = (results.unknownBrightPixels as number) < (results.legacyBrightPixels as number) * 0.2;
   results.legacyChecksum = legacyPixels;
   window.galaxySnapshots = { legacy: galaxy.toDataURL() };
   const seed = galaxySeedForUser('synthetic-user');
@@ -128,32 +138,43 @@ async function run() {
   }
   results.canvasFrameP95Ms = perf;
 
+  const respondAll = (batch: typeof requests, value: number) => {
+    for (const request of batch) request.respond(request.name === 'get_my_galaxy_star_counts' ? value : 1);
+  };
   await act(async () => { root.render(<Home user="user-one" />); });
   results.unknownBeforeCount = count === null;
-  await act(async () => { requests[0].respond('10'); });
+  results.firstUseFetchesOnce = requests.length === 2;
+  await act(async () => { respondAll(requests.splice(0), 10); });
   results.initialCount = count;
+  // 画面を作り直しても(ページを行き来しても)取り直さない
+  await act(async () => { root.render(<main />); });
+  await act(async () => { root.render(<Home user="user-one" />); });
+  results.noRefetchOnRemount = requests.length === 0 && count === 10;
+  // チャットで星が生まれたら取り直す。先に返った新しい結果が、あとから返る古い結果で上書きされない
   notifyGalaxyStarsChanged();
   notifyGalaxyStarsChanged();
-  await act(async () => { requests[2].respond(14); requests[1].respond(12); });
-  results.staleRequestIgnored = requests[1].signal.aborted && count === 14;
-  Object.defineProperty(document, 'hidden', { configurable: true, value: false });
-  document.dispatchEvent(new Event('visibilitychange'));
-  await act(async () => { requests[3].respond(null); });
+  const older = requests.splice(0, 2);
+  const newer = requests.splice(0, 2);
+  await act(async () => { respondAll(newer, 14); respondAll(older, 12); });
+  results.staleRequestIgnored = count === 14;
+  // 取れなかったときは、前の値のまま
+  notifyGalaxyStarsChanged();
+  await act(async () => { for (const request of requests.splice(0)) request.respond(null); });
   results.failedRefreshKeptCount = count === 14;
+  // 別のアカウントでは、前の人の値を出さず、取り直す
   await act(async () => { root.render(<Home user="user-two" />); });
-  results.requestCancelledAtAccountSwitch = requests[3].signal.aborted;
   results.unknownAtAccountSwitch = count === null;
-  await act(async () => { requests[4].respond(6); });
+  await act(async () => { respondAll(requests.splice(0), 6); });
   results.secondAccountCount = count;
 
   const expected = {
     readyAtDone: true, duplicateNotificationIgnored: true, sendingAfterFirstClosed: true,
     firstMessageCount: 3, burstCanvas: [328, 290, false], burstHasPixels: true,
     switchedStreamAborted: true, noOldBurstAfterSwitch: true, savedCountAfterReturn: 3,
-    paperBurstHasPixels: true, burstHiddenAfterEnd: true, unknownCountMatchesLegacy: true,
+    paperBurstHasPixels: true, burstHiddenAfterEnd: true, unknownCountDrawsNoGalaxy: true,
     distinctGrowthFrames: true, drawCounts: [0, 154, 4500, 29500], seed: 236837340,
-    unknownBeforeCount: true, initialCount: 10, staleRequestIgnored: true, failedRefreshKeptCount: true,
-    requestCancelledAtAccountSwitch: true, unknownAtAccountSwitch: true, secondAccountCount: 6,
+    unknownBeforeCount: true, firstUseFetchesOnce: true, initialCount: 10, noRefetchOnRemount: true,
+    staleRequestIgnored: true, failedRefreshKeptCount: true, unknownAtAccountSwitch: true, secondAccountCount: 6,
   };
   for (const [check, value] of Object.entries(expected)) {
     if (JSON.stringify(results[check]) !== JSON.stringify(value)) throw new Error('Failed: ' + check);

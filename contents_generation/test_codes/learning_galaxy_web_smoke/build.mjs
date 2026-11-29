@@ -20,7 +20,7 @@ await build({
   plugins: [{
     name: 'test-fixtures',
     setup(builder) {
-      builder.onResolve({ filter: /^\.\.\/lib\/(chat|supabase)$/ }, ({ path }) => ({
+      builder.onResolve({ filter: /^(\.\.\/lib\/(chat|supabase)|\.\/supabase)$/ }, ({ path }) => ({
         path: resolve(dir, 'fixtures.ts'),
       }));
     },
