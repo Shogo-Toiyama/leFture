@@ -236,7 +236,8 @@ migration: `supabase/migrations/20261128000000_galaxy_stars_parent_children.sql`
 | 一意 | 講義1つにつき1行 | メッセージ＋話題の番号で1行 |
 | 消える・戻る | 行は消さず、数えるときにゴミ箱の講義・コースを除く。講義の完全削除で消える | 元のメッセージの `deleted_at` に合わせて消える・戻る（編集で消えたメッセージの星は消えたまま、スレッドの復元で戻る）。スレッドの完全削除で消える |
 
-子の1つ分: `{"idx", "kind", "title", "description", "quote"（チャット）, "source_ref", "attributes"（見た目を決める条件）, "visual_attributes"}`。`idx` は親の中での番号で変わらない（親の id ＋ idx で子を指せる）。`attributes` は最初は種類と、チャットの子なら強さ（弱い・中くらい・強い）。
+子の1つ分: `{"idx", "kind", "title", "description", "quote"（チャットだけ）, "source_ref"（講義だけ: `{"topic_idx"}`）, "attributes"（見た目を決める条件）, "visual_attributes"}`。`idx` は親の中での番号で変わらない（親の id ＋ idx で子を指せる）。`attributes` は今はチャットの子の強さだけ（`{"strength": "weak" | "medium" | "strong"}`。2026-11-29）。
+- 2026-11-29: `kind`・`tags`・`source_quote` の列は削除。`metadata` は今は空。
 - embedding は親だけに付ける（講義は「タイトル＋講義の要約」、チャットは「名前＋説明」）。講義の子（トピック）にも付けるかは、星雲を作るときに決める。
 
 ### 1. 星1つ＝1行（2026-11-24 決定。2026-11-28 に上の 0 で置き換え）
