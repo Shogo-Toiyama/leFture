@@ -1,0 +1,265 @@
+{
+ "model": [
+  "anthropic/claude-haiku-5-5",
+  "low"
+ ],
+ "prompt": "star_maker_prompt_v4.txt",
+ "summary": {
+  "pass": 3,
+  "total": 4,
+  "stars_total": 13,
+  "latency_median_s": 5.98,
+  "latency_max_s": 6.68,
+  "total_cost_usd": 0.003337146743743634,
+  "fails": [
+   "#133"
+  ]
+ },
+ "rows": [
+  {
+   "id": "#63",
+   "note": "Y 受験期〜今・自責",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 7,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 6.68,
+   "tokens": {
+    "in": 3428,
+    "out": 1183,
+    "cache": 0
+   },
+   "cost_usd": 0.003337,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "集中して頑張れた時期",
+      "description": "高校卒業前の大学受験勉強と、アメリカに来てからのコミュニティカレッジでの2年間を、集中して頑張った時期として振り返っている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "受験勉強に集中",
+        "description": "高校卒業前の大学受験の勉強で、めちゃくちゃ集中してがんばれていた。",
+        "strength": "medium",
+        "quote": "大学受験の勉強でめちゃくちゃ集中してがんばれてたの"
+       },
+       {
+        "kind": "experience",
+        "title": "コミカレで成績を維持",
+        "description": "コミュニティカレッジで成績をキープするために、めっちゃくちゃ頑張っていた。",
+        "strength": "medium",
+        "quote": "コミュニティカレッジで成績をキープするためにめっちゃくちゃ頑張ってた"
+       }
+      ]
+     },
+     {
+      "title": "UCLAで止まる気持ち",
+      "description": "UCLAに入ってから、ダラダラしてしまい、挑戦も成績も思うようにいかず、自分を責めることが多くなったと話している。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "UCLAでダラダラする",
+        "description": "UCLAに入ってから、すごくダラダラしてしまうようになった。",
+        "strength": "medium",
+        "quote": "UCLAに入ってから、すごくダラダラしちゃうようになって"
+       },
+       {
+        "kind": "trait",
+        "title": "自分を責めがち",
+        "description": "挑戦もできず成績も取れない中で、自分を責めることが多い。",
+        "strength": "medium",
+        "quote": "結構自分を責めることも多くて"
+       },
+       {
+        "kind": "experience",
+        "title": "しんどい気持ち",
+        "description": "今の状況を振り返って、しんどいと感じている。",
+        "strength": "weak",
+        "quote": "しんどい、、、"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 5,
+    "quotes_verbatim": "5/5",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#117",
+   "note": "Y ワークショップ用の変換アプリ",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 4,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 5.98,
+   "tokens": {
+    "in": 3751,
+    "out": 1078,
+    "cache": 0
+   },
+   "cost_usd": 0.002202,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "ワークショップの計画",
+      "description": "ワークショップを開く予定で、作ってきたサイトをReactに移す手順を自動で行う小さなウェブアプリを作ろうと考えた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "ワークショップを開く",
+        "description": "ワークショップを開く予定がある。",
+        "strength": "medium",
+        "quote": "ワークショップを開くんだけど"
+       },
+       {
+        "kind": "idea",
+        "title": "自動変換の小さなアプリ",
+        "description": "今までのものをReactに変える部分を自動でやってくれる小さなウェブアプリを作ろうと考えている。",
+        "strength": "strong",
+        "quote": "自動でやってくれる小さいウェブアプリみたいなのを作ろうかと思ったの"
+       },
+       {
+        "kind": "value",
+        "title": "作ったものを活かす",
+        "description": "途中でReactに移っても、今まで作ってきたものが無駄にならないようにしたいと思っている。",
+        "strength": "medium",
+        "quote": "今まで作ってきたのが無駄になっちゃうと思って"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 3,
+    "quotes_verbatim": "3/3",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#77",
+   "note": "B 自力でできた(課題中の反応。v4 から星にしない)",
+   "expect": false,
+   "judge": {
+    "has_star": false,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 0,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.83,
+   "tokens": {
+    "in": 4207,
+    "out": 168,
+    "cache": 0
+   },
+   "cost_usd": 0.001109,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": []
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 0,
+    "children": 0,
+    "quotes_verbatim": "0/0",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": []
+   }
+  },
+  {
+   "id": "#133",
+   "note": "N セットアップ完了の報告(課題中の進み具合。v4 から星にしない)",
+   "expect": false,
+   "judge": {
+    "has_star": true,
+    "star_ok": false,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": false
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.8,
+   "tokens": {
+    "in": 3697,
+    "out": 191,
+    "cache": 0
+   },
+   "cost_usd": 0.000519,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "セットアップ完了の達成",
+      "description": "ローカル自動採点環境の初回実行まで成功し、セットアップを一通り終えたと嬉しそうに伝えた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "初回実行まで成功",
+        "description": "自動採点環境のセットアップを一通り終え、初回実行にも成功した。",
+        "strength": "medium",
+        "quote": "一旦セットアップは全て終わりました！ローカル自動採点環境の初回実行まで成功してます！"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  }
+ ]
+}

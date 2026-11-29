@@ -1,0 +1,73 @@
+{
+ "model": [
+  "anthropic/claude-haiku-5-5",
+  "low"
+ ],
+ "prompt": "star_maker_prompt_v5.txt",
+ "summary": {
+  "pass": 0,
+  "total": 1,
+  "stars_total": 2,
+  "latency_median_s": 1.58,
+  "latency_max_s": 1.58,
+  "total_cost_usd": 0.000505344648750918,
+  "fails": [
+   "#133"
+  ]
+ },
+ "rows": [
+  {
+   "id": "#133",
+   "note": "N セットアップ完了の報告(課題中の進み具合。v4 から星にしない)",
+   "expect": false,
+   "judge": {
+    "has_star": true,
+    "star_ok": false,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": false
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.58,
+   "tokens": {
+    "in": 3733,
+    "out": 169,
+    "cache": 0
+   },
+   "cost_usd": 0.000505,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "セットアップ完了",
+      "description": "ローカル自動採点環境の初回実行まで成功させ、セットアップを一通り終えた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "初回実行に成功",
+        "description": "ローカル自動採点環境の初回実行まで成功し、セットアップが一旦すべて終わった。",
+        "strength": "medium",
+        "quote": "ローカル自動採点環境の初回実行まで成功してます！"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  }
+ ]
+}
