@@ -1,0 +1,165 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "rows": [
+  {
+   "case": "#225",
+   "attempts": 1,
+   "seconds": 11.97,
+   "cost_usd": 0.0014881333112305962,
+   "error": null,
+   "stars": [
+    {
+     "title": "ものづくりと起業",
+     "description": "ものづくりがとても好きで、起業という考え方自体は自分に向いていると感じている。一方で、長く成果が出ない時期に耐えられるかは、まだあまり自信がないと話した。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "interest",
+       "title": "ものづくりが大好き",
+       "description": "ものづくりが大好きで、それをしている時が一番ワクワクしていると話した。",
+       "quote": "ものづくりはめちゃくちゃ好き",
+       "attributes": {
+        "strength": "strong"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 2,
+       "kind": "insight",
+       "title": "起業は向いていそう",
+       "description": "起業という概念自体は自分に向いていると思うと話した。",
+       "quote": "起業の概念自体は向いてると思うの",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 3,
+       "kind": "trait",
+       "title": "プレッシャーへの不安",
+       "description": "起業のプレッシャーや辛さ、成功しない時期が続くことに耐えられるかは、まだ自信がないと話した。",
+       "quote": "まだそこまで自信がない",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2",
+     "embedding_dims": 768
+    },
+    {
+     "title": "アプリを友達に試してもらう",
+     "description": "UCLAに通いながらアプリ開発をしていて、とても楽しんでいると話した。友達に試してもらい、数人が結構使ってくれた一方、今はほぼ使われていないとも話した。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "idea",
+       "title": "自分のアプリ開発",
+       "description": "UCLAに通いながら自分のアプリ開発をしていて、それがとても楽しいと話した。",
+       "quote": "アプリ開発をしてて、それはめちゃくちゃ楽しいです",
+       "attributes": {
+        "strength": "strong"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 2,
+       "kind": "experience",
+       "title": "数人が使ってくれた",
+       "description": "友達にアプリを試してほしいと頼み、その中の数人が結構使ってくれたと話した。",
+       "quote": "数人は結構使ってくれてた",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 3,
+       "kind": "experience",
+       "title": "マーケティングが進まない",
+       "description": "マーケティングがうまく行っておらず、まだ忙しくて始められていないと話した。",
+       "quote": "マーケティングがうまく行ってなくて",
+       "attributes": {
+        "strength": "weak"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 4,
+       "kind": "interest",
+       "title": "人に試してもらうのが好き",
+       "description": "友達にアプリを試してもらうような活動がとても好きだと話した。",
+       "quote": "そういうのするのはめっちゃ好きなの",
+       "attributes": {
+        "strength": "strong"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2",
+     "embedding_dims": 768
+    }
+   ]
+  },
+  {
+   "case": "t10",
+   "attempts": 1,
+   "seconds": 7.06,
+   "cost_usd": 0.0009731821075110697,
+   "error": null,
+   "stars": [
+    {
+     "title": "最近の眠りと授業",
+     "description": "最近よく眠れず、授業中にぼーっとしてしまうと話した。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "experience",
+       "title": "よく眠れない日々",
+       "description": "最近はよく眠れていないと話した。",
+       "quote": "最近よく眠れなくて",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 2,
+       "kind": "experience",
+       "title": "授業中のぼーっと",
+       "description": "授業中にぼーっとしてしまうことがあると話した。",
+       "quote": "授業中もぼーっとしちゃう",
+       "attributes": {
+        "strength": "weak"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2",
+     "embedding_dims": 768
+    },
+    {
+     "title": "週末の登山",
+     "description": "週末に友達と登山に行くのを楽しみにしていると話した。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "interest",
+       "title": "友達との登山",
+       "description": "週末に友達と登山へ行くことを楽しみにしていると話した。",
+       "quote": "週末に友達と登山に行くのが楽しみ",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2",
+     "embedding_dims": 768
+    }
+   ]
+  }
+ ]
+}
