@@ -82,3 +82,5 @@ contents_generation/test_codes/learning_galaxy/experiments/2026-11-22_named_star
 contents_generation/test_codes/learning_galaxy/experiments/2026-11-24_lecture_stars/vectors/
 # learning_galaxy chat_star_maker: raw chat messages (inputs/)
 contents_generation/test_codes/learning_galaxy/experiments/2026-11-29_chat_star_maker/inputs/
+# gemini4_hydrogen_swap: raw inputs (production data)
+contents_generation/test_codes/gemini4_hydrogen_swap/inputs/
