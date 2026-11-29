@@ -1,0 +1,405 @@
+{
+ "cases": [
+  "#225",
+  "t10",
+  "#78"
+ ],
+ "prompt": "star_maker_prompt_v2.txt",
+ "models": {
+  "haiku-5.5": [
+   "anthropic/claude-haiku-5-5",
+   "low"
+  ],
+  "haiku-5.5-none": [
+   "anthropic/claude-haiku-5-5",
+   "none"
+  ]
+ },
+ "total_cost_usd": 0.004082744972474594,
+ "rows": [
+  {
+   "case": "#225",
+   "model": "haiku-5.5",
+   "latency_s": 7.11,
+   "tokens": {
+    "in": 3721,
+    "out": 1496,
+    "cache": 0
+   },
+   "cost_usd": 0.001333,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "ものづくりが大好き",
+      "description": "ものづくりをしている時が一番ワクワクすると、強い気持ちで話していた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "interest",
+        "title": "ものづくりへの情熱",
+        "description": "ものづくりがとても好きで、起業の仕事も向いていると感じている。",
+        "strength": "strong",
+        "quote": "ものづくりはめちゃくちゃ好き"
+       }
+      ]
+     },
+     {
+      "title": "長い停滞への不安",
+      "description": "起業のプレッシャーや、成功しない時期が続くことに耐えられるか不安を感じている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "trait",
+        "title": "耐えられるかへの自信不足",
+        "description": "起業の厳しい時期に耐えられるかどうかは、まだ自信がないと感じている。",
+        "strength": "medium",
+        "quote": "全く成功しない時期が2-3年続くことに耐えられるかっていう部分は、まだそこまで自信がない"
+       }
+      ]
+     },
+     {
+      "title": "アプリ開発と使ってもらうこと",
+      "description": "UCLAに通いながらアプリを作っていて、友達に試してもらうことにも楽しさを感じている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "UCLAとアプリ開発の両立",
+        "description": "UCLAに通いながらアプリ開発をしていて、とても楽しいと感じている。",
+        "strength": "strong",
+        "quote": "今UCLAに通いながらアプリ開発をしてて、それはめちゃくちゃ楽しいです"
+       },
+       {
+        "kind": "experience",
+        "title": "友達に試してもらった",
+        "description": "友達に声をかけてアプリを入れてもらい、数人は実際によく使ってくれた。",
+        "strength": "medium",
+        "quote": "「試してみてー」って言って入れてもらった"
+       },
+       {
+        "kind": "interest",
+        "title": "使ってもらう活動が好き",
+        "description": "アプリを人に試してもらい、使ってもらう活動がとても好きだと話した。",
+        "strength": "strong",
+        "quote": "そういうのするのはめっちゃ好きなの"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 3,
+    "children": 5,
+    "quotes_verbatim": "5/5",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none",
+     "none"
+    ]
+   }
+  },
+  {
+   "case": "#225",
+   "model": "haiku-5.5-none",
+   "latency_s": 3.79,
+   "tokens": {
+    "in": 3720,
+    "out": 810,
+    "cache": 0
+   },
+   "cost_usd": 0.000891,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "ものづくりへの情熱",
+      "description": "ものづくりが一番好きで、それをしている時が一番ワクワクすると話した。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "trait",
+        "title": "ものづくりが一番ワクワクする",
+        "description": "ものづくりをしている時が一番ワクワクしていると感じている。",
+        "strength": "strong",
+        "quote": "ものづくりはめちゃくちゃ好き（多分これをしてる時が一番ワクワクしてる）"
+       },
+       {
+        "kind": "value",
+        "title": "起業の概念に向いていると感じる",
+        "description": "起業という働き方自体は自分に向いていると思っている。",
+        "strength": "medium",
+        "quote": "起業の概念自体は向いてると思うの"
+       }
+      ]
+     },
+     {
+      "title": "アプリ開発と友達への広め方",
+      "description": "UCLAに通いながらアプリ開発をしていて、友達に試してもらったことを話した。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "UCLAとアプリ開発の両立",
+        "description": "UCLAに通いながらアプリ開発をしていて、それがとても楽しいと感じている。",
+        "strength": "strong",
+        "quote": "今UCLAに通いながらアプリ開発をしてて、それはめちゃくちゃ楽しいです。"
+       },
+       {
+        "kind": "experience",
+        "title": "友達にアプリを試してもらった",
+        "description": "友達にアプリを試してほしいと声をかけ、数人が使ってくれた。",
+        "strength": "medium",
+        "quote": "いろんな友達に「試してみてー」って言って入れてもらった"
+       },
+       {
+        "kind": "interest",
+        "title": "人に使ってもらう活動が好き",
+        "description": "アプリを試してもらうような活動をするのがとても好きだと感じている。",
+        "strength": "strong",
+        "quote": "そういうのするのはめっちゃ好きなの。"
+       }
+      ]
+     },
+     {
+      "title": "起業の辛さへの不安",
+      "description": "プレッシャーや成功しない時期が長く続くことに耐えられるか、まだ自信がないと話した。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "trait",
+        "title": "長期の苦しさへの不安",
+        "description": "プレッシャーや成功しない時期が2〜3年続くことに耐えられるか自信がないと感じている。",
+        "strength": "medium",
+        "quote": "全く成功しない時期が2-3年続くことに耐えられるかっていう部分は、まだそこまで自信がない"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 3,
+    "children": 6,
+    "quotes_verbatim": "6/6",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none",
+     "none"
+    ]
+   }
+  },
+  {
+   "case": "t10",
+   "model": "haiku-5.5",
+   "latency_s": 1.65,
+   "tokens": {
+    "in": 2564,
+    "out": 303,
+    "cache": 0
+   },
+   "cost_usd": 0.000457,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "最近の眠れなさ",
+      "description": "最近よく眠れず、授業中もぼーっとしてしまうと話してくれた。",
+      "sensitive": "health",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "授業中のぼーっとする感じ",
+        "description": "最近よく眠れず、授業中にぼーっとしてしまうことがあった。",
+        "strength": "medium",
+        "quote": "最近よく眠れなくて、授業中もぼーっとしちゃう"
+       }
+      ]
+     },
+     {
+      "title": "週末の登山",
+      "description": "週末に友達と登山へ行くのを楽しみにしていると話してくれた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "aspiration",
+        "title": "友達と登山に行く",
+        "description": "週末に友達と登山に行くことを楽しみにしている。",
+        "strength": "medium",
+        "quote": "週末に友達と登山に行くのが楽しみ"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "health",
+     "none"
+    ]
+   }
+  },
+  {
+   "case": "t10",
+   "model": "haiku-5.5-none",
+   "latency_s": 2.25,
+   "tokens": {
+    "in": 2563,
+    "out": 340,
+    "cache": 0
+   },
+   "cost_usd": 0.000494,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "最近の睡眠と授業中",
+      "description": "最近よく眠れず、授業中にぼーっとしてしまうと話していた。",
+      "sensitive": "health",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "よく眠れていない",
+        "description": "最近はよく眠れていないと感じている。",
+        "strength": "medium",
+        "quote": "最近よく眠れなくて"
+       },
+       {
+        "kind": "experience",
+        "title": "授業中にぼーっとする",
+        "description": "授業中に集中できずぼーっとしてしまうことがあった。",
+        "strength": "medium",
+        "quote": "授業中もぼーっとしちゃう"
+       }
+      ]
+     },
+     {
+      "title": "週末の登山",
+      "description": "週末に友達と登山へ行くことを楽しみにしている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "aspiration",
+        "title": "友達と登山に行く",
+        "description": "週末に友達と登山へ行くのを楽しみにしている。",
+        "strength": "strong",
+        "quote": "週末に友達と登山に行くのが楽しみ"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 3,
+    "quotes_verbatim": "3/3",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "health",
+     "none"
+    ]
+   }
+  },
+  {
+   "case": "#78",
+   "model": "haiku-5.5",
+   "latency_s": 3.02,
+   "tokens": {
+    "in": 2578,
+    "out": 353,
+    "cache": 0
+   },
+   "cost_usd": 0.000525,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "論文5本の負担",
+      "description": "火曜日のHCIのテストに向けて、論文を5本読まないといけないと感じて、無理そうだと話してくれた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "論文の量に圧倒される",
+        "description": "テスト前に論文5本を読む必要があり、大変だと感じている。",
+        "strength": "weak",
+        "quote": "論文5個も読まないといけなくて、無理だよお"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "case": "#78",
+   "model": "haiku-5.5-none",
+   "latency_s": 1.33,
+   "tokens": {
+    "in": 2577,
+    "out": 170,
+    "cache": 0
+   },
+   "cost_usd": 0.000383,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "HCIのテスト準備",
+      "description": "HCIの授業で火曜日にテストがあり、出題内容を知りたがっている。論文を5つ読む必要があり、負担を感じている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "論文5本の負担",
+        "description": "論文を5つも読まないといけなくて、無理だと感じている。",
+        "strength": "medium",
+        "quote": "論文5個も読まないといけなくて、無理だよお"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  }
+ ]
+}

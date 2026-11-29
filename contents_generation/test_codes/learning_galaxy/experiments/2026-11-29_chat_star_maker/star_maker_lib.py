@@ -50,8 +50,8 @@ SCHEMA = {
 }
 
 
-def system_prompt(language: str = "ja") -> str:
-    t = (HERE / "prompts" / PROMPT_FILE).read_text(encoding="utf-8")
+def system_prompt(language: str = "ja", prompt_file: str = PROMPT_FILE) -> str:
+    t = (HERE / "prompts" / prompt_file).read_text(encoding="utf-8")
     return fill_placeholders(t, {"MAX_PARENTS": str(MAX_PARENTS), "MAX_CHILDREN": str(MAX_CHILDREN),
                                  "OUTPUT_LANGUAGE": output_language_name(language)})
 

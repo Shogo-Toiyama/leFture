@@ -32,10 +32,11 @@ def cases():
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--prompt", default="star_maker_prompt.txt")
     ap.add_argument("--only", default="", help="comma separated MODELS keys (default: all)")
     a = ap.parse_args()
     models = [m for m in (a.only.split(",") if a.only else list(L.MODELS)) if m]
-    system = L.system_prompt("ja")
+    system = L.system_prompt("ja", a.prompt)
     cs = cases()
     est = 0
     for name, msg, earlier, day in cs:
@@ -65,9 +66,9 @@ async def main():
             if not (row["output"] or {}).get("stars"):
                 print("  (星なし)", row["json_error"] or "")
     print(f"\nTOTAL ${billing.total_usd():.5f}")
-    tag = "-".join(models) if a.only else "all"
+    tag = ("-".join(models) if a.only else "all") + ("" if a.prompt == "star_maker_prompt.txt" else "_" + a.prompt.removesuffix(".txt"))
     p = HERE / "results" / f"{datetime.now().strftime('%Y%m%d_%H%M%S')}_step2a_models_{tag}.json"
-    p.write_text(json.dumps({"cases": [c[0] for c in cs], "models": {k: L.MODELS[k] for k in models}, "total_cost_usd": billing.total_usd(), "rows": rows}, ensure_ascii=False, indent=1))
+    p.write_text(json.dumps({"cases": [c[0] for c in cs], "prompt": a.prompt, "models": {k: L.MODELS[k] for k in models}, "total_cost_usd": billing.total_usd(), "rows": rows}, ensure_ascii=False, indent=1))
     print("saved", p.relative_to(REPO_ROOT))
 
 asyncio.run(main())
