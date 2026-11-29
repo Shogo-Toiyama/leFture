@@ -1,0 +1,333 @@
+{
+ "thread": "d40dea61-2292-4a6a-94a0-e26113d60e48",
+ "configs": {
+  "haiku-none": [
+   "anthropic/claude-haiku-5-5",
+   "none"
+  ],
+  "flash-lite-none": [
+   "gemini/gemini-3.1-flash-lite",
+   "none"
+  ]
+ },
+ "cases": [
+  {
+   "message_id": "75ada1b5-8225-4fc6-a258-8200b36b262f",
+   "production": [
+    {
+     "title": "夜更かしの最近",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "experience",
+       "quote": "夜更かししてます！！！",
+       "title": "夜更かし中",
+       "attributes": {
+        "strength": "weak"
+       },
+       "description": "今夜は夜更かししていたと話していた。",
+       "visual_attributes": {}
+      }
+     ],
+     "source_ref": {
+      "topic_idx": 1,
+      "message_id": "75ada1b5-8225-4fc6-a258-8200b36b262f"
+     }
+    }
+   ]
+  },
+  {
+   "message_id": "27738757-449b-40c1-a1f6-e95d14a75a49",
+   "production": [
+    {
+     "title": "自分のアプリ開発",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "idea",
+       "quote": "今アプリ作ってて、新しい機能作ってるの",
+       "title": "新機能を作るアプリ",
+       "attributes": {
+        "strength": "medium"
+       },
+       "description": "自分で作っているアプリに、新しい機能を追加している。",
+       "visual_attributes": {}
+      }
+     ],
+     "source_ref": {
+      "topic_idx": 1,
+      "message_id": "27738757-449b-40c1-a1f6-e95d14a75a49"
+     }
+    },
+    {
+     "title": "コンペへの挑戦",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "aspiration",
+       "quote": "いろんなコンペとかにも出そうかなーって思ってたり",
+       "title": "コンペに出したい",
+       "attributes": {
+        "strength": "medium"
+       },
+       "description": "いろんなコンペに出してみたいと考えている。",
+       "visual_attributes": {}
+      },
+      {
+       "idx": 2,
+       "kind": "experience",
+       "quote": "ちょっとワクワクするんだ",
+       "title": "ワクワクする気持ち",
+       "attributes": {
+        "strength": "weak"
+       },
+       "description": "コンペに出す計画を考えると、ワクワクした気持ちになっている。",
+       "visual_attributes": {}
+      }
+     ],
+     "source_ref": {
+      "topic_idx": 2,
+      "message_id": "27738757-449b-40c1-a1f6-e95d14a75a49"
+     }
+    },
+    {
+     "title": "静かな夜の時間",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "value",
+       "quote": "静かで自分の時間って感じがする",
+       "title": "夜は自分の時間",
+       "attributes": {
+        "strength": "weak"
+       },
+       "description": "静かな夜を自分だけの時間として大切に感じている。",
+       "visual_attributes": {}
+      }
+     ],
+     "source_ref": {
+      "topic_idx": 3,
+      "message_id": "27738757-449b-40c1-a1f6-e95d14a75a49"
+     }
+    }
+   ]
+  },
+  {
+   "message_id": "caffb83c-4246-4719-abf7-f1a99914803d",
+   "production": []
+  }
+ ],
+ "rows": [
+  {
+   "message_id": "75ada1b5-8225-4fc6-a258-8200b36b262f",
+   "config": "haiku-none",
+   "seconds": 4.87,
+   "stars": 3,
+   "cost_usd": 0.0005354842887399252,
+   "error": null,
+   "output": [
+    {
+     "title": "夜更かしが続く日々",
+     "description": "最近は夜更かしが続いていて、健康的な生活を送れていないと感じているようです。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "experience",
+       "title": "夜更かし中",
+       "description": "今夜も夜更かしをしていると話しています。",
+       "quote": "夜更かししてます！！！",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 2,
+       "kind": "value",
+       "title": "健康的な生活への思い",
+       "description": "健康的な生活を送りたいという気持ちを持っているようです。",
+       "quote": "最近本当に健康的な生活送れてない気がする。",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2"
+    }
+   ]
+  },
+  {
+   "message_id": "75ada1b5-8225-4fc6-a258-8200b36b262f",
+   "config": "flash-lite-none",
+   "seconds": 2.12,
+   "stars": 2,
+   "cost_usd": 0.00064557069124775,
+   "error": null,
+   "output": [
+    {
+     "title": "生活リズムの乱れ",
+     "description": "最近の生活習慣が健康的ではないと感じて悩んでいた。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "trait",
+       "title": "不規則な生活",
+       "description": "夜更かしが続いており、健康的な生活が送れていないと感じている。",
+       "quote": "最近本当に健康的な生活送れてない気がする。",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2"
+    }
+   ]
+  },
+  {
+   "message_id": "27738757-449b-40c1-a1f6-e95d14a75a49",
+   "config": "haiku-none",
+   "seconds": 3.7,
+   "stars": 6,
+   "cost_usd": 0.0006739401824892034,
+   "error": null,
+   "output": [
+    {
+     "title": "夜のアプリ作り",
+     "description": "夜の静かな時間に、自分のアプリで新しい機能を作ってタスクが捗っているそうです。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "experience",
+       "title": "新機能づくり",
+       "description": "今アプリを作っていて、新しい機能を作っている最中だと話してくれました。",
+       "quote": "今アプリ作ってて、新しい機能作ってるの！！！",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 2,
+       "kind": "idea",
+       "title": "コンペ出場の構想",
+       "description": "作っているアプリをいろんなコンペに出そうかと考えているそうです。",
+       "quote": "いろんなコンペとかにも出そうかなーって思ってたりして",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 3,
+       "kind": "aspiration",
+       "title": "ワクワクする挑戦",
+       "description": "コンペに出すことを考えて、わくわくした気持ちになっているそうです。",
+       "quote": "ちょっとワクワクするんだ",
+       "attributes": {
+        "strength": "strong"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2"
+    },
+    {
+     "title": "夜の静かな時間",
+     "description": "夜の静けさが好きで、自分の時間だと感じているそうです。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "value",
+       "title": "静かな自分の時間",
+       "description": "夜は静かで自分の時間という感じがして大切に感じているそうです。",
+       "quote": "静かで自分の時間って感じがする",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2"
+    }
+   ]
+  },
+  {
+   "message_id": "27738757-449b-40c1-a1f6-e95d14a75a49",
+   "config": "flash-lite-none",
+   "seconds": 1.92,
+   "stars": 3,
+   "cost_usd": 0.0007614037812485359,
+   "error": null,
+   "output": [
+    {
+     "title": "アプリ開発への挑戦",
+     "description": "新しい機能を搭載したアプリを開発しており、コンペティションへの参加も検討している。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "idea",
+       "title": "アプリの機能開発",
+       "description": "現在、新しい機能を追加したアプリの開発に取り組んでいる。",
+       "quote": "今アプリ作ってて、新しい機能作ってるの！！！",
+       "attributes": {
+        "strength": "strong"
+       },
+       "visual_attributes": {}
+      },
+      {
+       "idx": 2,
+       "kind": "aspiration",
+       "title": "コンペへの挑戦",
+       "description": "開発中のアプリを様々なコンペティションに出品することを考えている。",
+       "quote": "いろんなコンペとかにも出そうかなーって思ってたりして、ちょっとワクワクするんだ。",
+       "attributes": {
+        "strength": "medium"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2"
+    }
+   ]
+  },
+  {
+   "message_id": "caffb83c-4246-4719-abf7-f1a99914803d",
+   "config": "haiku-none",
+   "seconds": 1.37,
+   "stars": 0,
+   "cost_usd": 0.0003879006824970246,
+   "error": null,
+   "output": []
+  },
+  {
+   "message_id": "caffb83c-4246-4719-abf7-f1a99914803d",
+   "config": "flash-lite-none",
+   "seconds": 1.93,
+   "stars": 2,
+   "cost_usd": 0.0007141718312402721,
+   "error": null,
+   "output": [
+    {
+     "title": "アプリ制作への熱意",
+     "description": "自分の制作物に対して、もっと関心を持ってほしいと感じていた。",
+     "children": [
+      {
+       "idx": 1,
+       "kind": "value",
+       "title": "関心の共有",
+       "description": "自分の取り組んでいるアプリ開発について、周囲から興味を持って聞いてほしいと望んでいた。",
+       "quote": "もっとどんなの作ってるのー？とか聞いてよ。",
+       "attributes": {
+        "strength": "strong"
+       },
+       "visual_attributes": {}
+      }
+     ],
+     "embedding_model": "gemini/gemini-embedding-2"
+    }
+   ]
+  }
+ ]
+}
