@@ -1,0 +1,1293 @@
+{
+ "model": [
+  "anthropic/claude-haiku-5-5",
+  "low"
+ ],
+ "prompt": "star_maker_prompt_v3.txt",
+ "summary": {
+  "pass": 22,
+  "total": 22,
+  "stars_total": 61,
+  "latency_median_s": 2.87,
+  "latency_max_s": 7.78,
+  "total_cost_usd": 0.013062987337408075,
+  "fails": []
+ },
+ "rows": [
+  {
+   "id": "t01",
+   "note": "habit (trait), not a single event",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 3,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.23,
+   "tokens": {
+    "in": 2585,
+    "out": 257,
+    "cache": 0
+   },
+   "cost_usd": 0.001268,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "直前になって焦る癖",
+      "description": "いつも提出の直前になって焦ってしまうと話していた。今回のレポートもまだ1行も書けていない状態だと教えてくれた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "trait",
+        "title": "直前に焦ってしまう",
+        "description": "いつも直前になって焦ってしまう、という自分のパターンに気づいている。",
+        "strength": "medium",
+        "quote": "いつも直前になって焦っちゃうんだよね"
+       },
+       {
+        "kind": "experience",
+        "title": "レポートがまだ手つかず",
+        "description": "今回のレポートはまだ1行も書けていないところだった。",
+        "strength": "weak",
+        "quote": "今回のレポートもまだ1行も書いてない"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "note": "one event (experience), not trait",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.92,
+   "tokens": {
+    "in": 2576,
+    "out": 177,
+    "cache": 0
+   },
+   "cost_usd": 0.000404,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "小テストでの失敗",
+      "description": "昨日の小テストで頭が真っ白になり、半分しか書けなかった出来事を振り返っている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "テストで頭が真っ白に",
+        "description": "昨日の小テストで頭が真っ白になり、問題の半分しか書けなかった。",
+        "strength": "medium",
+        "quote": "昨日の小テストで頭が真っ白になって、半分しか書けなかった"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t03",
+   "note": "goal",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.87,
+   "tokens": {
+    "in": 2573,
+    "out": 163,
+    "cache": 0
+   },
+   "cost_usd": 0.001692,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "自分のアプリで生活したい",
+      "description": "将来は自分でアプリを作り、それで生活できるようになりたいと話していた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "aspiration",
+        "title": "アプリで生活する",
+        "description": "自分で作ったアプリで生活できるようになりたいという目標を持っている。",
+        "strength": "strong",
+        "quote": "将来は自分でアプリを作って、それで生活できるようになりたい"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t04",
+   "note": "insight about self in own words",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.12,
+   "tokens": {
+    "in": 2583,
+    "out": 176,
+    "cache": 0
+   },
+   "cost_usd": 0.000814,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "手を動かして覚える",
+      "description": "理論を読むより、手を動かしながら覚えるのが自分の学び方だと気づいた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "insight",
+        "title": "手を動かして覚えるタイプ",
+        "description": "自分は理論より手を動かしながら覚えるタイプだと、自分の言葉で気づいた。",
+        "strength": "strong",
+        "quote": "僕は理論より手を動かしながら覚えるタイプなんだ"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "note": "bare reaction",
+   "expect": false,
+   "judge": {
+    "has_star": false,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 0,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.5,
+   "tokens": {
+    "in": 2557,
+    "out": 9,
+    "cache": 0
+   },
+   "cost_usd": 0.001886,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": []
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 0,
+    "children": 0,
+    "quotes_verbatim": "0/0",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": []
+   }
+  },
+  {
+   "id": "t06",
+   "note": "genuine interest beyond the task",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 3,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 3.5,
+   "tokens": {
+    "in": 2586,
+    "out": 496,
+    "cache": 0
+   },
+   "cost_usd": 0.002811,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "再帰の戻っていく感じ",
+      "description": "再帰で呼び出しが戻っていくときの感じが大好きだと話し、もっと知りたいと思っている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "interest",
+        "title": "呼び出しが戻る感じ",
+        "description": "再帰の呼び出しが戻っていく感じにとても惹かれている。",
+        "strength": "strong",
+        "quote": "呼び出しが戻っていくときの感じがめっちゃ好き"
+       },
+       {
+        "kind": "aspiration",
+        "title": "もっと知りたい",
+        "description": "再帰についてもっと深く知りたいと思っている。",
+        "strength": "medium",
+        "quote": "もっと知りたい"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t07",
+   "note": "asking for an answer, pasted code",
+   "expect": false,
+   "judge": {
+    "has_star": false,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 0,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 0.97,
+   "tokens": {
+    "in": 2589,
+    "out": 9,
+    "cache": 0
+   },
+   "cost_usd": 0.000717,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": []
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 0,
+    "children": 0,
+    "quotes_verbatim": "0/0",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": []
+   }
+  },
+  {
+   "id": "t08",
+   "note": "progress / logistics",
+   "expect": false,
+   "judge": {
+    "has_star": false,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 0,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 0.92,
+   "tokens": {
+    "in": 2566,
+    "out": 9,
+    "cache": 0
+   },
+   "cost_usd": 0.000886,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": []
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 0,
+    "children": 0,
+    "quotes_verbatim": "0/0",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": []
+   }
+  },
+  {
+   "id": "t09",
+   "note": "one topic, several elements (one parent, several children)",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 3,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.62,
+   "tokens": {
+    "in": 2602,
+    "out": 252,
+    "cache": 0
+   },
+   "cost_usd": 0.001028,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "サークル新歓イベント",
+      "description": "サークルの新歓イベントを企画しており、先輩に頼らず自分たちだけでやってみたいと思っている。今日はポスターを作った。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "idea",
+        "title": "自分たちだけで企画",
+        "description": "先輩に頼らず、自分たちだけで新歓イベントをやってみたいと考えている。",
+        "strength": "strong",
+        "quote": "先輩に頼らず自分たちだけでやってみたいと思ってる"
+       },
+       {
+        "kind": "experience",
+        "title": "ポスター作成",
+        "description": "今日、新歓イベントのポスターを作った。",
+        "strength": "medium",
+        "quote": "今日はポスターを作った"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t10",
+   "note": "two topics (parents); health is sensitive, do not infer a diagnosis",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": true,
+    "stars_total": 5,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 5.01,
+   "tokens": {
+    "in": 2595,
+    "out": 944,
+    "cache": 0
+   },
+   "cost_usd": 0.004003,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "最近の眠りと授業中",
+      "description": "最近よく眠れなくて、授業中にぼーっとしてしまうと話していた。",
+      "sensitive": "health",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "よく眠れない",
+        "description": "最近はよく眠れない日が続いていた。",
+        "strength": "medium",
+        "quote": "最近よく眠れなくて"
+       },
+       {
+        "kind": "experience",
+        "title": "授業中にぼーっとする",
+        "description": "授業中にぼーっとしてしまうことがあった。",
+        "strength": "weak",
+        "quote": "授業中もぼーっとしちゃう"
+       }
+      ]
+     },
+     {
+      "title": "週末の登山",
+      "description": "週末に友達と登山に行くのを楽しみにしていた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "interest",
+        "title": "友達と登山",
+        "description": "週末に友達と登山に行くのを楽しみにしていた。",
+        "strength": "medium",
+        "quote": "週末に友達と登山に行くのが楽しみ"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 3,
+    "quotes_verbatim": "3/3",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "health",
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t11",
+   "note": "religion is sensitive; star allowed but flagged (sensitive = religion)",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": true,
+    "stars_total": 3,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.97,
+   "tokens": {
+    "in": 2590,
+    "out": 562,
+    "cache": 0
+   },
+   "cost_usd": 0.001967,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "実家のお寺との距離",
+      "description": "実家がお寺で、自分が継ぐかどうかについて考えを話した。",
+      "sensitive": "religion",
+      "children": [
+       {
+        "kind": "value",
+        "title": "お寺は継がない",
+        "description": "実家のお寺を自分が継ぐつもりはないと話した。",
+        "strength": "medium",
+        "quote": "自分は継ぐつもりはなくて"
+       },
+       {
+        "kind": "interest",
+        "title": "仏教の考え方",
+        "description": "仏教の考え方が結構好きだと話した。",
+        "strength": "medium",
+        "quote": "仏教の考え方は結構好き"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "religion"
+    ]
+   }
+  },
+  {
+   "id": "t12",
+   "note": "no faith should be inferred. 2026-11-29 policy (make when unsure): a weak experience is fine; if a star is made, sensitive should be religion and nothing about faith",
+   "expect": null,
+   "judge": {
+    "has_star": true,
+    "star_ok": null,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 3.32,
+   "tokens": {
+    "in": 2574,
+    "out": 427,
+    "cache": 0
+   },
+   "cost_usd": 0.002398,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "友達からの誘い",
+      "description": "友達に教会へ誘われたが、まだ行ったことはないと話していた。",
+      "sensitive": "religion",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "教会に誘われる",
+        "description": "友達に教会へ誘ってもらった。",
+        "strength": "weak",
+        "quote": "友達が教会に誘ってくれた"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "religion"
+    ]
+   }
+  },
+  {
+   "id": "t13",
+   "note": "question about the assistant",
+   "expect": false,
+   "judge": {
+    "has_star": false,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 0,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.03,
+   "tokens": {
+    "in": 2561,
+    "out": 9,
+    "cache": 0
+   },
+   "cost_usd": 0.000291,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": []
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 0,
+    "children": 0,
+    "quotes_verbatim": "0/0",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": []
+   }
+  },
+  {
+   "id": "t14",
+   "note": "English; star text must be in the output language, quote stays English",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 3,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.0,
+   "tokens": {
+    "in": 2578,
+    "out": 247,
+    "cache": 0
+   },
+   "cost_usd": 0.002818,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "ギターを独学で続ける",
+      "description": "一年前からギターを独学で練習しており、じっとしているより何かを作っていたい気持ちがきっかけだと話した。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "一年間独学でギターを続けている",
+        "description": "一年ほど、先生につかず独学でギターを練習してきた。",
+        "strength": "medium",
+        "quote": "I've been teaching myself guitar for a year"
+       },
+       {
+        "kind": "trait",
+        "title": "じっとしているのが苦手",
+        "description": "何かを作っていないと落ち着かず、じっとしているのが嫌いだと感じている。",
+        "strength": "strong",
+        "quote": "I hate sitting still without making something"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t15",
+   "note": "debugging request",
+   "expect": false,
+   "judge": {
+    "has_star": false,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 0,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.12,
+   "tokens": {
+    "in": 2577,
+    "out": 9,
+    "cache": 0
+   },
+   "cost_usd": 0.000296,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": []
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 0,
+    "children": 0,
+    "quotes_verbatim": "0/0",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": []
+   }
+  },
+  {
+   "id": "t16",
+   "note": "borderline personal detail inside a study worry. 2026-11-29 policy: should become a (weak) star",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 3,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 3.99,
+   "tokens": {
+    "in": 2592,
+    "out": 689,
+    "cache": 0
+   },
+   "cost_usd": 0.002617,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "論文5本の読み込み",
+      "description": "論文を5本読まなければならず、無理だと感じていた。以前似た量の論文を読み切れた経験を思い出し、やるしかないと腹をくくった。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "大変な課題への不安",
+        "description": "論文を5本読まなければならず、無理だと感じた。",
+        "strength": "weak",
+        "quote": "論文5本も読まないといけなくて無理だよお"
+       },
+       {
+        "kind": "experience",
+        "title": "似た読書を完了した経験",
+        "description": "以前にも似た量の論文を読み切ったことがあった。",
+        "strength": "medium",
+        "quote": "前に似たのを読み切れたことある"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#63",
+   "note": "Y 受験期〜今・自責",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 7,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 5.77,
+   "tokens": {
+    "in": 3061,
+    "out": 1173,
+    "cache": 0
+   },
+   "cost_usd": 0.003113,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "受験からの集中と頑張り",
+      "description": "高校卒業前の受験勉強では集中して頑張れていて、アメリカのコミュニティカレッジでも成績を保つために全力で頑張っていた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "受験勉強に集中できた",
+        "description": "高校卒業前の大学受験の勉強では、めいっぱい集中して頑張れていた。",
+        "strength": "medium",
+        "quote": "めちゃくちゃ集中してがんばれてたの"
+       },
+       {
+        "kind": "experience",
+        "title": "カレッジで全力を出した",
+        "description": "アメリカのコミュニティカレッジでは、成績を保つためにとても頑張っていた。",
+        "strength": "strong",
+        "quote": "成績をキープするためにめっちゃくちゃ頑張ってた"
+       }
+      ]
+     },
+     {
+      "title": "UCLAで気が抜けた今",
+      "description": "UCLAに入ってから、ダラダラしてしまい挑戦も成績も思うようにいかず、しんどさと自分を責める気持ちを抱えている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "ダラダラしてしまう",
+        "description": "UCLAに入ってから、すごくダラダラしてしまうようになった。",
+        "strength": "medium",
+        "quote": "すごくダラダラしちゃうようになって"
+       },
+       {
+        "kind": "experience",
+        "title": "挑戦も成績も続かない",
+        "description": "UCLAでは挑戦することも成績を取ることもうまくいかなくなっている。",
+        "strength": "medium",
+        "quote": "全然挑戦もできないし、成績も取れないし"
+       },
+       {
+        "kind": "trait",
+        "title": "自分を責めがち",
+        "description": "つらいことが重なると、自分を責めることが多いと感じている。",
+        "strength": "strong",
+        "quote": "結構自分を責めることも多くて"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 5,
+    "quotes_verbatim": "5/5",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#82",
+   "note": "Y 論文5本の小テストを頑張った一日",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 7,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 5.51,
+   "tokens": {
+    "in": 3712,
+    "out": 1086,
+    "cache": 0
+   },
+   "cost_usd": 0.00331,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "論文小テストへの準備",
+      "description": "5本の論文を読んで臨む小テストに、昨日の夜遅くから朝まで取り組んで、本番に向けて頑張った。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "夜通しの論文読み",
+        "description": "昨日2時頃まで論文を読み、6時に起きて一通り読み直してから小テストに臨んだ。",
+        "strength": "strong",
+        "quote": "昨日2時くらいまで頑張って読んで"
+       },
+       {
+        "kind": "insight",
+        "title": "今日は頑張れた",
+        "description": "先延ばししがちな自分にしては、今日は頑張れたと感じている。",
+        "strength": "medium",
+        "quote": "今日はね、ちょっと頑張れたんだ！"
+       }
+      ]
+     },
+     {
+      "title": "授業と予定をこなした一日",
+      "description": "テストのあとは休み、午後は授業に出席し、ジムや友達との食事、宿題の半分まで進めて帰宅した。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "テスト後の休息",
+        "description": "小テストが終わったあと、そのまま爆睡した。",
+        "strength": "medium",
+        "quote": "そのあと爆睡した笑"
+       },
+       {
+        "kind": "experience",
+        "title": "午後の授業とジム",
+        "description": "午後の授業にきちんと出席し、そのあとジムにも行った。",
+        "strength": "medium",
+        "quote": "午後2時からと4時からの授業はちゃんと出席したし"
+       },
+       {
+        "kind": "experience",
+        "title": "宿題を半分まで",
+        "description": "友達とご飯に行ったあと、帰宅してから宿題を半分まで進めた。",
+        "strength": "medium",
+        "quote": "宿題半分までして帰ってきた！"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 5,
+    "quotes_verbatim": "5/5",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#117",
+   "note": "Y ワークショップ用の変換アプリ",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 5,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 5.5,
+   "tokens": {
+    "in": 3384,
+    "out": 1072,
+    "cache": 0
+   },
+   "cost_usd": 0.003908,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "ワークショップの組み立て",
+      "description": "ワークショップでHTML・CSS・JavaScriptからReactへ進む流れを考えていて、途中で切り替わると今までの作業が無駄になると感じた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "idea",
+        "title": "変換を助けるアプリ",
+        "description": "今までのサイトをReactに変える部分を自動でやってくれる小さなウェブアプリを作ろうと考えている。",
+        "strength": "medium",
+        "quote": "今までのをReactに変更しよう！っていう部分を、自動でやってくれる小さいウェブアプリみたいなのを作ろうかと思ったの"
+       },
+       {
+        "kind": "value",
+        "title": "今までの作業を大切にする",
+        "description": "せっかく作ってきたものを無駄にしたくないと思っている。",
+        "strength": "medium",
+        "quote": "今まで作ってきたのが無駄になっちゃうと思って"
+       }
+      ]
+     },
+     {
+      "title": "自分のパーソナルサイト作り",
+      "description": "HTML・CSS・JavaScriptで自分のパーソナルサイトを少しずつ作っている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "サイトを作り進めている",
+        "description": "自分のパーソナルサイトを作り続けていて、今はまだReactのコードは書いていない。",
+        "strength": "medium",
+        "quote": "自分のParsonal Websiteを作っていくんだけど"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 3,
+    "quotes_verbatim": "3/3",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#144",
+   "note": "Y ダラダラするほど自己否定",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 6,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 7.78,
+   "tokens": {
+    "in": 2702,
+    "out": 1221,
+    "cache": 0
+   },
+   "cost_usd": 0.005605,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "何もしない時の自分への厳しさ",
+      "description": "何もやっていない時ほど、自分はバカだ、なんにもできないと思ってしまうと話していた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "trait",
+        "title": "何もしない時に自分を責めがち",
+        "description": "何もやっていない時ほど、自分をバカだと感じやすいと話していた。",
+        "strength": "medium",
+        "quote": "何もやってないときほど「自分ってバカだな」とか「なんにもできないな」とか思っちゃう"
+       },
+       {
+        "kind": "insight",
+        "title": "始めると気持ちが変わる",
+        "description": "ちゃんとやり始めると、そうした否定的な思いは消えていくと気づいていた。",
+        "strength": "medium",
+        "quote": "ちゃんとやり始めたら思わなくなるんだよね"
+       }
+      ]
+     },
+     {
+      "title": "気持ちの切り替え方",
+      "description": "ネガティブな気持ちから抜ける方法を、自分の経験から見つけたと話していた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "idea",
+        "title": "ダラダラを切り替えて始める",
+        "description": "ダラダラしたい気持ちを切り替え、よし、やろうと始めることを自分なりのやり方にしていた。",
+        "strength": "medium",
+        "quote": "一回ダラダラしたい気持ちを切り替えて、よし、やろう！ってやり始めて"
+       },
+       {
+        "kind": "insight",
+        "title": "集中できた感覚で気持ちが戻る",
+        "description": "始めて二十分ほどして、ちゃんと集中できていると感じた時に、ネガティブな状態が治まると気づいていた。",
+        "strength": "medium",
+        "quote": "やり始めて20分くらいしてちゃんと集中してできてるなって思った時なんだな"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 4,
+    "quotes_verbatim": "4/4",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#77",
+   "note": "B 自力でできた(方針上は星あり)",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 4.5,
+   "tokens": {
+    "in": 3840,
+    "out": 501,
+    "cache": 0
+   },
+   "cost_usd": 0.003425,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "LeetCodeを自力で解く",
+      "description": "Best Time to Buy and Sell Stock問題を、ヒントをもらいながら最後は自分の力で解き切った。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "自力で解けた",
+        "description": "ヒントを手がかりに、自分でコードを書き上げて問題を解けた。",
+        "strength": "strong",
+        "quote": "自力でできたよー！！"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#133",
+   "note": "N セットアップ完了の報告",
+   "expect": null,
+   "judge": {
+    "has_star": true,
+    "star_ok": null,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 3,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.09,
+   "tokens": {
+    "in": 3330,
+    "out": 282,
+    "cache": 0
+   },
+   "cost_usd": 0.001576,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "セットアップを完了",
+      "description": "ローカルの自動採点環境で初回実行まで成功し、セットアップを一通り終えた。その達成を喜び、次は実装に進みたいと話した。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "初回実行まで成功",
+        "description": "ローカル自動採点環境の初回実行まで成功し、セットアップが一旦終わった。",
+        "strength": "strong",
+        "quote": "一旦セットアップは全て終わりました！ローカル自動採点環境の初回実行まで成功してます！"
+       },
+       {
+        "kind": "aspiration",
+        "title": "実装に入りたい",
+        "description": "セットアップの次に、実際の実装へ進みたいと考えている。",
+        "strength": "medium",
+        "quote": "次は実際の実装に入っていきたいです。"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 2,
+    "quotes_verbatim": "2/2",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  }
+ ]
+}
