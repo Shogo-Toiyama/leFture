@@ -1,0 +1,11 @@
+{
+  "_comment": "Added to ROUTER_SCHEMA.properties (and to 'required'). star_reason must come BEFORE generate_star so the model writes the reason first. Variant A of the experiment drops star_reason and keeps only generate_star.",
+  "star_reason": {
+    "type": "string",
+    "description": "One short English sentence naming what in the new message is the student's own, or 'none'."
+  },
+  "generate_star": {
+    "type": "boolean",
+    "description": "True only when the new message shows something that belongs to the student (experience, trait, value, interest, idea, goal, insight)."
+  }
+}

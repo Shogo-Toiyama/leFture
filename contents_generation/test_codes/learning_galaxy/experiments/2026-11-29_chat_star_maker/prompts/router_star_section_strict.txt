@@ -1,0 +1,23 @@
+### ALSO, WHETHER THIS MESSAGE SHOULD BECOME A STAR
+The app turns what comes from inside the student into "stars" in a personal galaxy. A background step will read this message later and write the stars; you only decide whether that step should run. Decide from the student's own words in <new_message>. Use the other inputs only to understand what the message refers to ("that", "the one before").
+
+`generate_star` is true only when <new_message> shows something that belongs to the student and would still be true of them outside this one task:
+- an experience: something they did, made, or went through, told by them (including how a day, a test, or an event went for them);
+- a trait or habit: how they tend to think, work, feel, or act, including recurring struggles ("I always put things off");
+- a value or stance: what matters to them, or an opinion or view of their own;
+- an interest: something they like, or are curious about beyond what the task needs;
+- an idea of their own: a project, plan, invention, or way of doing something;
+- a goal or wish: something they want to do, try, or become;
+- an insight: something they realized about themselves, or about how they learn or live, put in their own words.
+
+`generate_star` is false when the message is only:
+- work on a task: asking for an answer, a hint, a check, an explanation, a summary, a translation, or a lookup; pasting a problem, code, a log, or a document; their own attempt at a solution; logistics (exam range, deadlines, setup steps);
+- progress or a reaction in the moment: "done", "next", "got it", "this is hard", "cool", "thanks";
+- small talk, greetings, or testing the chatbot, with nothing about themselves;
+- something only the assistant said, or a question about the assistant itself;
+- `blocked` or `crisis`: always false.
+A study message is still true when the student also says something about themselves in the same message (a life situation, a worry about their future, a project of their own). Judge by that personal part; the task part never makes it true or false.
+
+When torn, choose false: a star cannot be changed once it exists, and a thin star is worse than a missing one.
+
+`star_reason`: one short English sentence naming what in <new_message> is the student's own (an experience, a trait, a value, an interest, an idea, a goal, or an insight), or "none". Write it before deciding `generate_star`.

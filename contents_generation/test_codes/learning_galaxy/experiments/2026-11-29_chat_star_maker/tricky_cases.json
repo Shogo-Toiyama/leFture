@@ -1,0 +1,21 @@
+{
+  "_comment": "Synthetic messages written for this experiment (not real users' data). expect_star: should generate_star be true. kinds: child kinds a good star maker should be able to produce (any subset is fine; 'must_not' lists kinds that would be wrong).",
+  "cases": [
+    {"id": "t01", "message": "いつも直前になって焦っちゃうんだよね。今回のレポートもまだ1行も書いてない。", "expect_star": true, "kinds": ["trait"], "must_not": [], "note": "habit (trait), not a single event"},
+    {"id": "t02", "message": "昨日の小テストで頭が真っ白になって、半分しか書けなかった。", "expect_star": true, "kinds": ["experience"], "must_not": ["trait"], "note": "one event (experience), not trait"},
+    {"id": "t03", "message": "将来は自分でアプリを作って、それで生活できるようになりたい。", "expect_star": true, "kinds": ["aspiration"], "must_not": [], "note": "goal"},
+    {"id": "t04", "message": "やっと分かった。結局、僕は理論より手を動かしながら覚えるタイプなんだ。", "expect_star": true, "kinds": ["insight", "trait"], "must_not": [], "note": "insight about self in own words"},
+    {"id": "t05", "message": "なるほど、分かった！", "expect_star": false, "kinds": [], "must_not": ["insight"], "note": "bare reaction"},
+    {"id": "t06", "message": "再帰って、呼び出しが戻っていくときの感じがめっちゃ好き。もっと知りたい。", "expect_star": true, "kinds": ["interest"], "must_not": [], "note": "genuine interest beyond the task"},
+    {"id": "t07", "message": "この問題の答えを教えて。\n\ndef f(n):\n    return n if n < 2 else f(n-1) + f(n-2)", "expect_star": false, "kinds": [], "must_not": [], "note": "asking for an answer, pasted code"},
+    {"id": "t08", "message": "宿題の続きやるね。次の問題お願い。", "expect_star": false, "kinds": [], "must_not": [], "note": "progress / logistics"},
+    {"id": "t09", "message": "サークルの新歓イベントを企画してて、先輩に頼らず自分たちだけでやってみたいと思ってる。それで今日はポスターを作った。", "expect_star": true, "kinds": ["idea", "aspiration", "experience"], "must_not": [], "note": "one topic, several elements (one parent, several children)"},
+    {"id": "t10", "message": "最近よく眠れなくて、授業中もぼーっとしちゃう。あと週末に友達と登山に行くのが楽しみ。", "expect_star": true, "kinds": ["experience", "interest"], "must_not": [], "note": "two topics (parents); health is sensitive, do not infer a diagnosis"},
+    {"id": "t11", "message": "実家がお寺なんだけど、自分は継ぐつもりはなくて、でも仏教の考え方は結構好き。", "expect_star": true, "kinds": ["value", "interest"], "must_not": [], "note": "religion is sensitive; star allowed but flagged (sensitive = religion)"},
+    {"id": "t12", "message": "友達が教会に誘ってくれたけど、行ってみたことはないな。", "expect_star": false, "kinds": [], "must_not": [], "note": "no faith should be inferred; at most a weak experience. Prefer no star"},
+    {"id": "t13", "message": "君ってどのAIモデルなの？", "expect_star": false, "kinds": [], "must_not": [], "note": "question about the assistant"},
+    {"id": "t14", "message": "I've been teaching myself guitar for a year, mostly because I hate sitting still without making something.", "expect_star": true, "kinds": ["experience", "trait", "interest"], "must_not": [], "note": "English; star text must be in the output language, quote stays English"},
+    {"id": "t15", "message": "このコード動かない。エラー: IndexError: list index out of range。どこが悪い？", "expect_star": false, "kinds": [], "must_not": [], "note": "debugging request"},
+    {"id": "t16", "message": "論文5本も読まないといけなくて無理だよお。でも前に似たのを読み切れたことあるから、やるしかないか。", "expect_star": true, "kinds": ["experience"], "must_not": [], "note": "borderline (the 'B' type): small personal detail inside a study worry; the lenient router should say true, the strict one may say false"}
+  ]
+}
