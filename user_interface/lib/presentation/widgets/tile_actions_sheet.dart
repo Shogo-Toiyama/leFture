@@ -27,67 +27,71 @@ Future<void> showTileActionsSheet({
           borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
           border: Border(top: BorderSide(color: AppColors.universe.glassBorder)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.universe.glassBorder,
-                  borderRadius: BorderRadius.circular(2),
+        // 背景色付きのContainerの上にインクを描くため、透明なMaterialで包む(ListTileの背景・波紋が隠れる警告の対策)。
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 40,
+                  height: 4,
+                  decoration: BoxDecoration(
+                    color: AppColors.universe.glassBorder,
+                    borderRadius: BorderRadius.circular(2),
+                  ),
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                color: AppColors.universe.textComet,
-                fontSize: 12,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-            const SizedBox(height: 16),
-            if (onToggleComplete != null) ...[
-              ListTile(
-                leading: Icon(toggleCompleteIcon, color: Colors.green.shade400),
-                title: Text(
-                  toggleCompleteLabel,
-                  style: TextStyle(color: Colors.green.shade400, fontSize: 14),
+              const SizedBox(height: 16),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: AppColors.universe.textComet,
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
                 ),
-                onTap: () {
-                  Navigator.of(context).pop();
-                  onToggleComplete();
-                },
               ),
-              Divider(color: AppColors.universe.glassBorder, height: 1),
-            ],
-            ListTile(
-              leading: const Icon(Icons.edit_outlined, color: Colors.white),
-              title: Text(l10n.commonEditButton, style: const TextStyle(color: Colors.white, fontSize: 14)),
-              onTap: () {
-                Navigator.of(context).pop();
-                onEdit();
-              },
-            ),
-            if (onDelete != null) ...[
-              Divider(color: AppColors.universe.glassBorder, height: 1),
+              const SizedBox(height: 16),
+              if (onToggleComplete != null) ...[
+                ListTile(
+                  leading: Icon(toggleCompleteIcon, color: Colors.green.shade400),
+                  title: Text(
+                    toggleCompleteLabel,
+                    style: TextStyle(color: Colors.green.shade400, fontSize: 14),
+                  ),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    onToggleComplete();
+                  },
+                ),
+                Divider(color: AppColors.universe.glassBorder, height: 1),
+              ],
               ListTile(
-                leading: const Icon(Icons.delete_outline, color: AppColors.correctionRed),
-                title: Text(l10n.commonDeleteButton, style: const TextStyle(color: AppColors.correctionRed, fontSize: 14)),
+                leading: const Icon(Icons.edit_outlined, color: Colors.white),
+                title: Text(l10n.commonEditButton, style: const TextStyle(color: Colors.white, fontSize: 14)),
                 onTap: () {
                   Navigator.of(context).pop();
-                  onDelete();
+                  onEdit();
                 },
               ),
+              if (onDelete != null) ...[
+                Divider(color: AppColors.universe.glassBorder, height: 1),
+                ListTile(
+                  leading: const Icon(Icons.delete_outline, color: AppColors.correctionRed),
+                  title: Text(l10n.commonDeleteButton, style: const TextStyle(color: AppColors.correctionRed, fontSize: 14)),
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    onDelete();
+                  },
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       );
     },
