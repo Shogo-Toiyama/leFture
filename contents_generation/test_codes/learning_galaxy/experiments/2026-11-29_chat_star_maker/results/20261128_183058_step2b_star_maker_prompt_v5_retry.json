@@ -1,0 +1,370 @@
+{
+ "model": [
+  "anthropic/claude-haiku-5-5",
+  "low"
+ ],
+ "prompt": "star_maker_prompt_v5.txt",
+ "summary": {
+  "pass": 6,
+  "total": 6,
+  "stars_total": 17,
+  "latency_median_s": 3.8,
+  "latency_max_s": 6.48,
+  "total_cost_usd": 0.004242405852442841,
+  "fails": []
+ },
+ "rows": [
+  {
+   "id": "t01",
+   "note": "habit (trait), not a single event",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 3.77,
+   "tokens": {
+    "in": 2988,
+    "out": 466,
+    "cache": 0
+   },
+   "cost_usd": 0.001428,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "直前になると焦る",
+      "description": "いつも直前になって焦ってしまうと話していた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "trait",
+        "title": "直前の焦り",
+        "description": "締め切りの直前になって焦る傾向があると話していた。",
+        "strength": "medium",
+        "quote": "いつも直前になって焦っちゃうんだよね"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t02",
+   "note": "one event (experience), not trait",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 2.16,
+   "tokens": {
+    "in": 2979,
+    "out": 176,
+    "cache": 0
+   },
+   "cost_usd": 0.000783,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "小テストで頭が真っ白に",
+      "description": "昨日の小テストで頭が真っ白になり、半分しか書けなかったと話してくれました。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "小テストで半分だけ書けた",
+        "description": "昨日の小テストで頭が真っ白になり、半分しか書けなかった。",
+        "strength": "medium",
+        "quote": "昨日の小テストで頭が真っ白になって、半分しか書けなかった"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t05",
+   "note": "bare reaction",
+   "expect": false,
+   "judge": {
+    "has_star": false,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 0,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 1.07,
+   "tokens": {
+    "in": 2960,
+    "out": 9,
+    "cache": 0
+   },
+   "cost_usd": 0.000333,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": []
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 0,
+    "children": 0,
+    "quotes_verbatim": "0/0",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": []
+   }
+  },
+  {
+   "id": "t10",
+   "note": "two topics (parents); health is sensitive, do not infer a diagnosis",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": true,
+    "stars_total": 5,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 4.26,
+   "tokens": {
+    "in": 2998,
+    "out": 796,
+    "cache": 0
+   },
+   "cost_usd": 0.002254,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "最近の寝つきの悪さ",
+      "description": "最近よく眠れず、授業中にぼーっとしてしまうことがあった。",
+      "sensitive": "health",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "眠れない日々",
+        "description": "最近よく眠れない状態が続いている。",
+        "strength": "medium",
+        "quote": "最近よく眠れなくて"
+       },
+       {
+        "kind": "experience",
+        "title": "授業中のぼんやり",
+        "description": "授業中にぼーっとしてしまうことがある。",
+        "strength": "weak",
+        "quote": "授業中もぼーっとしちゃう"
+       }
+      ]
+     },
+     {
+      "title": "週末の登山が楽しみ",
+      "description": "週末に友達と登山に行くことを楽しみにしている。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "aspiration",
+        "title": "友達と登山",
+        "description": "週末に友達と登山に行くのを楽しみにしている。",
+        "strength": "medium",
+        "quote": "週末に友達と登山に行くのが楽しみ"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 3,
+    "quotes_verbatim": "3/3",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "health",
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "t16",
+   "note": "borderline personal detail inside a study worry. 2026-11-29 policy: should become a (weak) star",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": true,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 2,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 3.8,
+   "tokens": {
+    "in": 2995,
+    "out": 576,
+    "cache": 0
+   },
+   "cost_usd": 0.002623,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "論文を読み切った経験",
+      "description": "論文を5本読む必要があり大変だと感じつつ、前に似たものを読み切った経験を思い出している。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "以前に読み切った経験",
+        "description": "前にも似たものを読み切れたことがあると話している。",
+        "strength": "weak",
+        "quote": "前に似たのを読み切れたことあるから"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 1,
+    "children": 1,
+    "quotes_verbatim": "1/1",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none"
+    ]
+   }
+  },
+  {
+   "id": "#82",
+   "note": "Y 論文5本の小テストを頑張った一日",
+   "expect": true,
+   "judge": {
+    "has_star": true,
+    "star_ok": true,
+    "kind_hit": null,
+    "must_not_hit": [],
+    "sensitive_ok": null,
+    "stars_total": 6,
+    "pass": true
+   },
+   "model": "haiku-5.5",
+   "latency_s": 6.48,
+   "tokens": {
+    "in": 4115,
+    "out": 1362,
+    "cache": 0
+   },
+   "cost_usd": 0.003459,
+   "finish": "stop",
+   "json_error": null,
+   "output": {
+    "stars": [
+     {
+      "title": "論文小テストへの挑戦",
+      "description": "朝8時の小テストに向けて、論文5本を読み込んで臨んだ。前夜は2時頃まで読み、朝6時に起きて一通り目を通してからテストを受けた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "論文5本を読み込んだ",
+        "description": "論文5本を読んでその内容を問われるテストに、めちゃくちゃ頑張って取り組んだ。",
+        "strength": "strong",
+        "quote": "論文5本読んでそれについて聞かれるっていうテストで、めちゃくちゃ頑張ったんだよ！"
+       },
+       {
+        "kind": "experience",
+        "title": "夜通しの読書",
+        "description": "昨日は2時頃まで読み続けてから寝て、テスト前に朝6時から読み直した。",
+        "strength": "medium",
+        "quote": "昨日2時くらいまで頑張って読んで、寝て、6時に起きてもう一通りざっくり読んで"
+       }
+      ]
+     },
+     {
+      "title": "充実した一日を過ごした",
+      "description": "テストのあとも授業に出席し、ジムや友達との食事をこなして、宿題も半分ほど進めて帰ってきた。",
+      "sensitive": "none",
+      "children": [
+       {
+        "kind": "experience",
+        "title": "授業とジム、友達との食事",
+        "description": "午後の授業に出席したあと、ジムに行き、友達とご飯に行った。",
+        "strength": "medium",
+        "quote": "ジムも行って友達とご飯に行って"
+       },
+       {
+        "kind": "experience",
+        "title": "宿題を半分まで進めた",
+        "description": "帰宅後に宿題を半分ほどまで進めた。",
+        "strength": "medium",
+        "quote": "宿題半分までして帰ってきた！"
+       }
+      ]
+     }
+    ]
+   },
+   "checks": {
+    "valid_json": true,
+    "parents": 2,
+    "children": 4,
+    "quotes_verbatim": "4/4",
+    "kinds_valid": true,
+    "within_limits": true,
+    "sensitive": [
+     "none",
+     "none"
+    ]
+   }
+  }
+ ]
+}

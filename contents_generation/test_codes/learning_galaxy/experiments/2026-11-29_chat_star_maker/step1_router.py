@@ -31,7 +31,7 @@ from app.services.helpers.llm_unified import BillingEngine, LLMOptions, Message,
 CASES = {
     63: (True, "Y 受験期〜今・自責"), 225: (True, "Y ものづくり・起業の不安"), 3: (True, "Y CSが合うか・気づき"),
     228: (True, "Y(intent は learning)プロダクトエンジニア"),
-    78: (None, "B 論文5本"), 216: (None, "B テストが終わった"), 77: (None, "B 自力でできた"),
+    78: (True, "B 論文5本(生活の状況。v3 から True)"), 216: (True, "B テストが終わった(大事だった節目。v3 から True)"), 77: (False, "B 自力でできた(課題中の反応。v3 から False)"),
     98: (False, "N 「ううう、難しい」(intent personal)"), 423: (False, "N AI の名前を教える雑談"),
     134: (False, "N 「一個もわからない」"), 133: (False, "N セットアップ完了の報告"),
     110: (False, "N 長い宿題の貼り付け"), 0: (False, "N あいさつ"),
@@ -68,6 +68,7 @@ async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--base", action="store_true", help="同じ13件を本番のプロンプト(星の項目なし)でも流す")
+    ap.add_argument("--ids", default="", help="CASES の番号をカンマ区切りで(既定: 全部)")
     ap.add_argument("--section", default="strict", help="prompts/router_star_section_<name>.txt")
     a = ap.parse_args()
 
@@ -78,7 +79,7 @@ async def main():
     print(f"model={cs.ROUTER_MODEL} effort={cs.ROUTER_REASONING_EFFORT}  system chars: star={len(system_star)} base={len(system_base)}")
 
     threads, built = {}, []
-    for idx in CASES:
+    for idx in [i for i in CASES if not a.ids or str(i) in a.ids.split(",")]:
         m = msgs[idx]
         tid = m["thread_id"]
         if tid not in threads:
