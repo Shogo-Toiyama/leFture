@@ -471,6 +471,26 @@ class LocalChatMessages extends Table {
   Set<Column> get primaryKey => {id, userId};
 }
 
+// ===== Learning Galaxy =====
+
+/// 集めた星の数を、サーバーで最後に数えた値として持つ(1ユーザー1行)。
+///
+/// 星を数えるのはいつもサーバー(get_my_galaxy_star_counts)。ここは、開いた瞬間に前回の数で
+/// Homeの銀河を描くためと、星が生まれた直後に数をその場で足して見せるためだけに持つ。
+/// 星そのものはローカルに持たない(2026-11-28 の決定)。
+class LocalGalaxyStates extends Table {
+  TextColumn get userId => text()();
+  // 集めた星の数(親＋子の合計)
+  IntColumn get totalStars => integer()();
+  // 出どころごとの数 {"lecture": 120, "chat": 30} をそのままJSON化したもの
+  TextColumn get bySourceJson => text().withDefault(const Constant('{}'))();
+  // サーバーで数えた時刻(その場で足しただけのときは更新しない)
+  DateTimeColumn get countedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {userId};
+}
+
 // ===== ローカルキャッシュファイルの容量管理 =====
 
 /// R2からダウンロードしてローカルにキャッシュしたファイル(トランスクリプト/
@@ -584,6 +604,7 @@ class LocalErrorReports extends Table {
     LocalErrorReports,
     LocalChatThreads,
     LocalChatMessages,
+    LocalGalaxyStates,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -593,7 +614,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 27;
+  int get schemaVersion => 28;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -816,6 +837,11 @@ class AppDatabase extends _$AppDatabase {
         // 新テーブルの追加なので既存データには一切触れない。
         await m.createTable(localChatThreads);
         await m.createTable(localChatMessages);
+      }
+      if (from < 28) {
+        // バージョン28: Learning Galaxy の集めた星の数(LocalGalaxyStates)を新設。
+        // 新テーブルの追加なので既存データには一切触れない。
+        await m.createTable(localGalaxyStates);
       }
     },
   );

@@ -1,0 +1,378 @@
+<title>星の誕生エフェクト</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: 左にチャット画面の再現(アプリの「宇宙」「紙」の色そのまま)、右に操作と回答の詳細。狭い画面では縦に積む */
+:root {
+  --page: #f3f2f7;
+  --panel: #ffffff;
+  --ink: #1d1f2b;
+  --muted: #646a7c;
+  --line: #dddfe8;
+  --gold: #c98700;
+  --focus: #3b6fe0;
+  --font-body: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --font-num: "Space Grotesk", "Noto Sans JP", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page: #0b0d17; --panel: #151a2c; --ink: #e8eaee; --muted: #8e99a6; --line: #262c47; --gold: #ffb300; --focus: #7aa2ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --page: #0b0d17; --panel: #151a2c; --ink: #e8eaee; --muted: #8e99a6; --line: #262c47; --gold: #ffb300; --focus: #7aa2ff;
+  color-scheme: dark;
+}
+
+/* チャットの世界(アプリの ChatColors.universe / paper と同じ値) */
+.phone[data-world="universe"] {
+  --sheet: #121628; --text: #e8eaee; --stage: #8e99a6; --bubble: #262c47; --bubble-border: rgba(255,255,255,.08);
+  --input-bg: rgba(255,255,255,.07); --input-border: rgba(255,255,255,.12); --hint: #5f6878; --accent: #ffb300;
+  --spark-core: #fff8e6; --spark-halo: 255,196,64; --spark-edge: 255,170,40; --blend: lighter; --send-glow: rgba(255,179,0,.75);
+  --sweep-a: #ffb300; --sweep-b: #ffffff; --send-lit: #ffd45c; --send-ink: #3a2a00;
+}
+.phone[data-world="paper"] {
+  --sheet: #faf5e9; --text: #2e231a; --stage: #8c7a6b; --bubble: #ece3d2; --bubble-border: #dfd4c0;
+  --input-bg: #ffffff; --input-border: rgba(62,50,40,.14); --hint: #a39a90; --accent: #b45309;
+  /* 明るい地では「足して光らせる」が効かないので、白い芯 + 濃い金の光の輪 + 外側の琥珀の縁で光って見せる */
+  --spark-core: #fffaf0; --spark-halo: 250,166,10; --spark-edge: 196,98,0; --blend: source-over; --send-glow: rgba(245,158,11,.9);
+  /* 明るい地では白い光は溶けるので、彩度の高い金で光らせる */
+  --sweep-a: #e89400; --sweep-b: #ffcf3f; --send-lit: #ffc233; --send-ink: #4d2e00;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--page); color: var(--ink); font-family: var(--font-body); line-height: 1.6;
+  padding-block: 28px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; }
+header h1 { font-size: 1.45rem; margin: 0 0 4px; text-wrap: balance; letter-spacing: .02em; }
+header p { margin: 0; color: var(--muted); max-width: 62ch; font-size: .92rem; }
+
+.stage { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (max-width: 760px) { .stage { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- チャット画面 ---------- */
+.phone {
+  background: var(--sheet); color: var(--text); border-radius: 28px; padding: 18px 14px 16px;
+  display: flex; flex-direction: column; gap: 14px; min-height: 520px; max-width: 100%;
+  border: 1px solid var(--line); position: relative; overflow: hidden;
+  transition: background .3s, color .3s;
+}
+.phone .top { font-size: .78rem; color: var(--stage); text-align: center; letter-spacing: .04em; }
+.thread { flex: 1; display: flex; flex-direction: column; gap: 14px; justify-content: flex-end; min-width: 0; }
+.bubble {
+  align-self: flex-end; max-width: 86%; background: var(--bubble); border: 1px solid var(--bubble-border);
+  border-radius: 18px 18px 6px 18px; padding: 10px 13px; font-size: .9rem; white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.reply { font-size: .9rem; max-width: 94%; overflow-wrap: anywhere; }
+.reply .meta { font-size: .72rem; color: var(--stage); margin-top: 6px; display: flex; gap: 12px; }
+.reply .meta span { cursor: default; }
+
+.composer-zone { position: relative; }
+.composer {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 8px;
+  background: var(--input-bg); border: 1px solid var(--input-border); border-radius: 22px; isolation: isolate;
+}
+.composer .plus, .composer .send {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; font-size: 1.05rem; color: var(--stage);
+}
+.composer .send { background: var(--accent); color: var(--sheet); font-weight: 700; position: relative; }
+/* 送信ボタン全体がふわっと光る */
+.composer .send.glow { animation: send-glow 1100ms ease-out forwards; }
+@keyframes send-glow {
+  0%   { box-shadow: 0 0 0 0 transparent; transform: scale(1); background: var(--accent); color: var(--sheet); }
+  16%  { box-shadow: 0 0 12px 4px var(--send-glow), 0 0 32px 12px var(--send-glow), 0 0 4px 1px #fff inset; transform: scale(1.14); background: var(--send-lit); color: var(--send-ink); }
+  45%  { box-shadow: 0 0 9px 3px var(--send-glow), 0 0 22px 8px color-mix(in srgb, var(--send-glow) 50%, transparent); transform: scale(1.05); background: var(--send-lit); color: var(--send-ink); }
+  100% { box-shadow: 0 0 0 0 transparent; transform: scale(1); background: var(--accent); color: var(--sheet); }
+}
+.composer .field { flex: 1; color: var(--hint); font-size: .9rem; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 枠を一周する光 */
+@property --sweep { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.composer::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--sweep), transparent 0deg, transparent 250deg,
+              color-mix(in srgb, var(--sweep-a) 40%, transparent) 300deg, var(--sweep-a) 338deg, var(--sweep-b) 352deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0;
+}
+/* 枠の内側がふわっと灯る */
+.composer::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1;
+  box-shadow: 0 0 0 0 transparent, inset 0 0 0 0 transparent; opacity: 0;
+  background: radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--sweep-a) 26%, transparent), transparent 62%);
+}
+.composer.glow::before { animation: sweep var(--glow-ms, 900ms) cubic-bezier(.45,.05,.3,1) forwards; }
+.composer.glow::after  { animation: bloom var(--glow-ms, 900ms) ease-out forwards; }
+/* 紙: 入力欄の枠の光は、濃い金で太くする(影は敷かない。粒のほうだけ影を敷く) */
+.phone[data-world="paper"] .composer::before {
+  padding: 3.5px;
+  background: conic-gradient(from var(--sweep), transparent 0deg, transparent 225deg,
+              rgba(232,148,0,.5) 285deg, #e08a00 322deg, #f5a800 342deg, #ffc21a 354deg, transparent 360deg);
+  filter: drop-shadow(0 0 2px rgba(232,148,0,.6));
+}
+@keyframes sweep { 0% { --sweep: -40deg; opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { --sweep: 320deg; opacity: 0; } }
+@keyframes bloom { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+canvas.sparks { z-index: 2; position: absolute; left: -14px; right: -14px; bottom: 0; height: 260px; width: calc(100% + 28px); pointer-events: none; }
+
+/* ---------- 操作 ---------- */
+.side { display: grid; gap: 20px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 14px; }
+.card h2 { margin: 0; font-size: .95rem; letter-spacing: .02em; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.label { font-size: .78rem; color: var(--muted); letter-spacing: .06em; width: 100%; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button, .btn {
+  font: inherit; font-size: .86rem; color: var(--ink); background: transparent; border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 13px; cursor: pointer; min-width: 40px;
+}
+.seg button { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); background: color-mix(in srgb, var(--gold) 10%, transparent); }
+.btn.primary { background: var(--gold); border-color: var(--gold); color: #1a140f; font-weight: 700; padding: 9px 20px; }
+button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.note { font-size: .82rem; color: var(--muted); margin: 0; max-width: 60ch; }
+
+/* 回答の詳細(アプリのシートの再現) */
+.details { display: grid; gap: 0; font-size: .88rem; }
+.details div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.details div:last-child { border-bottom: 0; }
+.details dt { color: var(--muted); margin: 0; }
+.details dd { margin: 0; font-family: var(--font-num); font-variant-numeric: tabular-nums; text-align: right; }
+.flow { margin: 0; padding-left: 1.2em; font-size: .85rem; color: var(--muted); display: grid; gap: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .composer.glow::before { animation: none; }
+  .composer.glow::after { animation: bloom 700ms ease-out forwards; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>星の誕生エフェクト</h1>
+    <p>回答が出きったあと、その発言から星が生まれたときだけ流れる演出の試作です。入力欄の枠を光が一周し、できた星の数だけ光の粒がふわっと跳ねて消えます。メッセージに印は残しません。</p>
+  </header>
+
+  <div class="stage">
+    <div class="phone" id="phone" data-world="universe">
+      <div class="top">挨拶</div>
+      <div class="thread">
+        <div class="bubble">えーそう！めっちゃわかる！静かで自分の時間って感じがする。
+実際結構タスクは捗ってて、良い感じではあるの。今アプリ作ってて、新しい機能作ってるの！！！</div>
+        <div class="reply">
+          おおお、最高じゃん！！深夜の静かな時間って、不思議と集中力が上がってアイデアがどんどん形になるよね！しかもアプリの新機能開発が順調で、コンペへの応募まで考えてるなんてめちゃくちゃ熱い！
+          <div class="meta"><span>コピー</span><span>…</span></div>
+        </div>
+      </div>
+      <div class="composer-zone">
+        <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+        <div class="composer" id="composer">
+          <span class="plus" aria-hidden="true">＋</span>
+          <span class="field">メッセージを入力</span>
+          <span class="send" aria-hidden="true">↑</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <section class="card" aria-labelledby="h-play">
+        <h2 id="h-play">再生</h2>
+        <div class="row">
+          <span class="label">できた星の数</span>
+          <div class="seg" id="counts" role="group" aria-label="できた星の数"></div>
+        </div>
+        <div class="row">
+          <span class="label">チャットの見た目</span>
+          <div class="seg" id="worlds" role="group" aria-label="チャットの見た目">
+            <button type="button" id="w-universe" data-world="universe" aria-pressed="true">宇宙</button>
+            <button type="button" id="w-paper" data-world="paper" aria-pressed="false">紙</button>
+          </div>
+        </div>
+        <div class="row">
+          <span class="label">紙の光り方（紙のときだけ）</span>
+          <div class="seg" id="pmodes" role="group" aria-label="紙の光り方">
+            <button type="button" id="pm-gold" data-pm="gold" aria-pressed="false">濃い金</button>
+            <button type="button" id="pm-dusk" data-pm="dusk" aria-pressed="true">影を敷く</button>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn primary" id="play">回答完了 → 星が生まれる</button>
+        </div>
+        <p class="note">送信ボタンのあたりから、できた星の数だけの粒が一斉にパッと湧き出て、真上から左へ60°の扇のように遠くまで弾けて消えます。粒は少しずつ時間をずらして飛びます。紙では、粒に影を敷き、入力欄の枠は濃い金の太い光が一周します。同時に送信ボタンがふわっと光り（紙では淡い金〜白に光ります）、入力欄の枠を光が一周します。</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-detail">
+        <h2 id="h-detail">回答の詳細（…メニュー）</h2>
+        <dl class="details">
+          <div><dt>送信日時</dt><dd>2026/11/29 01:42</dd></div>
+          <div><dt>クレジット</dt><dd>0.42</dd></div>
+          <div class="new"><dt>星生成</dt><dd id="detail-count">3個</dd></div>
+        </dl>
+        <p class="note">「星生成」の行は、ほかの行と同じ色で出します。星が0個の回答には、この行を出しません。</p>
+      </section>
+
+      <section class="card" aria-labelledby="h-flow">
+        <h2 id="h-flow">流れるタイミング</h2>
+        <ol class="flow">
+          <li>回答の本文が出きる（done）</li>
+          <li>サーバーが星を保存すると stars イベントが届く（実測では回答の完了から0〜5秒ほど）</li>
+          <li>届いた瞬間に、この演出が1回だけ流れ、Home の銀河の数が増える</li>
+          <li>途中停止・エラーの回答では流れない</li>
+        </ol>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const phone = document.getElementById("phone");
+  const composer = document.getElementById("composer");
+  const canvas = document.getElementById("sparks");
+  const ctx = canvas.getContext("2d");
+  const countsEl = document.getElementById("counts");
+  const detail = document.getElementById("detail-count");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let count = 3;
+  let particles = [];
+  let raf = 0;
+
+  for (let n = 1; n <= 7; n++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.id = "count-" + n; b.textContent = n; b.setAttribute("aria-pressed", n === count ? "true" : "false");
+    b.addEventListener("click", () => {
+      count = n;
+      countsEl.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+      detail.textContent = n + "個";
+      play();
+    });
+    countsEl.appendChild(b);
+  }
+  document.querySelectorAll("#worlds button").forEach(b => b.addEventListener("click", () => {
+    phone.dataset.world = b.dataset.world;
+    document.querySelectorAll("#worlds button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    play();
+  }));
+  let paperMode = "dusk";
+  document.querySelectorAll("#pmodes button").forEach(b => b.addEventListener("click", () => {
+    paperMode = b.dataset.pm;
+    document.querySelectorAll("#pmodes button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    phone.dataset.world = "paper";
+    document.querySelectorAll("#worlds button").forEach(x => x.setAttribute("aria-pressed", x.dataset.world === "paper" ? "true" : "false"));
+    play();
+  }));
+  document.getElementById("play").addEventListener("click", play);
+
+  function fit() {
+    const r = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  new ResizeObserver(fit).observe(canvas);
+
+  function css(name) { return getComputedStyle(phone).getPropertyValue(name).trim(); }
+
+  const send = composer.querySelector(".send");
+
+  function play() {
+    composer.classList.remove("glow"); send.classList.remove("glow"); void composer.offsetWidth;
+    composer.classList.add("glow"); send.classList.add("glow");
+    spawn(count);
+  }
+
+  // 送信ボタンのあたりから、星の数だけの光の粒を一斉に湧き出させる(扇形に上・左上へ広がる)
+  function spawn(n) {
+    const sr = send.getBoundingClientRect(), kr = canvas.getBoundingClientRect();
+    const ox = sr.left - kr.left + sr.width / 2;          // 送信ボタンの中心(キャンバス座標)
+    const oy = sr.top - kr.top + sr.height * 0.35;
+    const now = performance.now();
+    // 扇の向き: 真上(-90°)から左へ60°(-150°)の間に、数だけ均等に散らす
+    const from = -150, to = n === 1 ? -120 : -90;
+    for (let i = 0; i < n; i++) {
+      const t = n === 1 ? 0.5 : i / (n - 1);
+      const ang = (from + (to - from) * t + (Math.random() - 0.5) * 6) * Math.PI / 180;
+      const speed = reduce.matches ? 0 : 70 + Math.random() * 150;  // 広がる距離(px)。粒ごとにばらばら
+      particles.push({
+        ox, oy, vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+        born: now + 40 + i * 75 + Math.random() * 45,             // 少しずつずらして飛ばす(数が目で追える)
+        life: reduce.matches ? 900 : 1250 + Math.random() * 300,
+        size: 2.8 + Math.random() * 1.2,                          // 前より大きく
+        twinkle: Math.random() * Math.PI * 2,
+        dust: Array.from({ length: 4 }, () => ({ a: Math.random() * Math.PI * 2, r: 4 + Math.random() * 7, s: 0.7 + Math.random() * 0.8 })),
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    const w = canvas.getBoundingClientRect().width, h = canvas.getBoundingClientRect().height;
+    ctx.clearRect(0, 0, w, h);
+    const core = css("--spark-core"), halo = css("--spark-halo"), edge = css("--spark-edge"), blend = css("--blend") || "lighter";
+    const light = blend !== "lighter";
+    const dusk = light && paperMode === "dusk";
+    particles = particles.filter(p => now < p.born + p.life);
+    for (const p of particles) {
+      const k = (now - p.born) / p.life;
+      if (k < 0) continue;
+      // パッと飛び出して、すぐにゆっくりになり、少しだけ浮き上がって消える
+      const e = easeOut(Math.min(k / 0.55, 1));
+      const x = p.ox + p.vx * e;
+      const y = p.oy + p.vy * e - 10 * k;
+      const fadeIn = Math.min(k / 0.06, 1), fadeOut = 1 - Math.max(0, (k - 0.5) / 0.5);
+      const tw = 0.8 + 0.2 * Math.sin(p.twinkle + now / 65);
+      const a = Math.max(0, fadeIn * fadeOut * tw);
+      const pop = k < 0.12 ? 1 + (1 - k / 0.12) * 0.6 : 1;      // 出た瞬間だけ少し大きく
+      const r = p.size * pop * (0.8 + 0.45 * (1 - k));
+      ctx.globalCompositeOperation = "source-over";
+      if (dusk) {
+        // 暖かい影を敷いて、その上に光を足す(影があるので光が際立つ)
+        const sh = ctx.createRadialGradient(x, y, 0, x, y, r * 11);
+        sh.addColorStop(0, `rgba(90,52,8,${0.34 * a})`);
+        sh.addColorStop(0.5, `rgba(90,52,8,${0.14 * a})`);
+        sh.addColorStop(1, "rgba(90,52,8,0)");
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(x, y, r * 11, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalCompositeOperation = dusk ? "lighter" : blend;
+      if (light && !dusk) {
+        // 明るい地: 外側に琥珀の縁を薄く敷いてから、金の光の輪を重ねる
+        const ge = ctx.createRadialGradient(x, y, r * 2, x, y, r * 9);
+        ge.addColorStop(0, `rgba(${edge},${0.22 * a})`);
+        ge.addColorStop(1, `rgba(${edge},0)`);
+        ctx.fillStyle = ge; ctx.beginPath(); ctx.arc(x, y, r * 9, 0, Math.PI * 2); ctx.fill();
+      }
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 7);
+      g.addColorStop(0, `rgba(${halo},${(light ? 1 : 0.6) * a})`);
+      g.addColorStop(0.3, `rgba(${halo},${(light ? 0.6 : 0.2) * a})`);
+      g.addColorStop(1, `rgba(${halo},0)`);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 7, 0, Math.PI * 2); ctx.fill();
+      // 芯(明るい地では白い芯に細い琥珀の輪を付けて、光って見せる)
+      ctx.globalAlpha = a; ctx.fillStyle = core; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      if (light) { ctx.strokeStyle = `rgba(${edge},${0.9 * a})`; ctx.lineWidth = 1.4; ctx.stroke(); }
+      // 十字のきらめき
+      const flare = r * (3.4 + 1.6 * Math.sin(p.twinkle + now / 85)) * a;
+      ctx.globalAlpha = (light ? 0.95 : 0.55) * a; ctx.strokeStyle = light ? (dusk ? "#ffe9a0" : `rgb(${edge})`) : core; ctx.lineWidth = light ? 1.3 : 0.8;
+      ctx.beginPath(); ctx.moveTo(x - flare, y); ctx.lineTo(x + flare, y); ctx.moveTo(x, y - flare); ctx.lineTo(x, y + flare); ctx.stroke();
+      // まわりの星屑
+      for (const d of p.dust) {
+        const dx = x + Math.cos(d.a + k * 2) * d.r * (0.5 + k), dy = y + Math.sin(d.a + k * 2) * d.r * (0.5 + k) + k * 5;
+        ctx.globalAlpha = 0.7 * a * (1 - k); ctx.fillStyle = light ? `rgb(${edge})` : `rgb(${halo})`;
+        ctx.beginPath(); ctx.arc(dx, dy, d.s, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    ctx.globalCompositeOperation = "source-over";
+    raf = particles.length ? requestAnimationFrame(tick) : 0;
+    if (!raf) ctx.clearRect(0, 0, w, h);
+  }
+  function easeOut(t) { return 1 - Math.pow(1 - Math.min(t, 1), 3); }
+
+  fit();
+  setTimeout(play, 700);
+})();
+</script>

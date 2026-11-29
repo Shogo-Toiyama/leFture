@@ -4609,6 +4609,19 @@
       }
     }
   },
+  "aiChatDetailStars": "Stars created",
+  "@aiChatDetailStars": {
+    "description": "AI chat answer details: label of the row showing how many Learning Galaxy stars were born from this exchange. The row is hidden when no star was born."
+  },
+  "aiChatDetailStarsCount": "{count}",
+  "@aiChatDetailStarsCount": {
+    "description": "AI chat answer details: number of Learning Galaxy stars born from this exchange (Japanese adds the counter word 個).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "aiChatShowMore": "Show more",
   "@aiChatShowMore": {
     "description": "AI chat. Ported from the web app string \"chatShowMore\"."

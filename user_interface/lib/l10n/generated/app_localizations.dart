@@ -6170,6 +6170,18 @@ abstract class AppLocalizations {
   /// **'{count}'**
   String aiChatDetailSourcesCount(String count);
 
+  /// AI chat answer details: label of the row showing how many Learning Galaxy stars were born from this exchange. The row is hidden when no star was born.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars created'**
+  String get aiChatDetailStars;
+
+  /// AI chat answer details: number of Learning Galaxy stars born from this exchange (Japanese adds the counter word 個).
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String aiChatDetailStarsCount(String count);
+
   /// AI chat. Ported from the web app string "chatShowMore".
   ///
   /// In en, this message translates to:

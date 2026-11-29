@@ -22,7 +22,11 @@ import 'package:lefture/presentation/widgets/ai_chat/ai_chat_entry_button.dart';
 import 'package:lefture/presentation/widgets/custom_app_bar.dart';
 import 'package:lefture/presentation/widgets/galaxy/galaxy_view.dart';
 import 'package:lefture/presentation/widgets/galaxy/galaxy_home_zoom_badge.dart';
+import 'package:lefture/application/auth/auth_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_data_provider.dart' show defaultGalaxyConfig;
+import 'package:lefture/application/galaxy/galaxy_growth.dart';
+import 'package:lefture/application/galaxy/galaxy_star_count_provider.dart';
+import 'package:lefture/application/galaxy/galaxy_state_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_home_preview.dart';
 import 'package:lefture/presentation/pages/learning_galaxy/learning_galaxy_page.dart' show kGalaxyPageEnabled;
 import 'package:lefture/presentation/widgets/spaceship_announcement_modal.dart';
@@ -57,6 +61,22 @@ class HomePage extends HookConsumerWidget {
 
     // 開発ビルド: Learning Galaxyページで選んだ銀河(成長の段階など)をHomeにも出す。本番では常にnull
     final galaxyPreview = kGalaxyPageEnabled ? ref.watch(galaxyHomePreviewProvider) : null;
+
+    // Learning Galaxy: 集めた星の数で銀河を育てる。0個のあいだ(とまだ分からないあいだ)は今までの見た目のまま
+    // (オンボーディングで最初の星を渡せるまで、新しい人のHomeが空にならないように。2026-11-29 の決定)。
+    final earnedStars = ref.watch(galaxyStarCountProvider) ?? 0;
+    final userId = ref.watch(currentUserProvider)?.id;
+    final grownLook = galaxyPreview == null && earnedStars > 0 ? galaxyLookForEarnedStars(earnedStars) : null;
+    final grownConfig = grownLook?.toConfig(seed: galaxySeedForUser(userId)).copyWith(stableGrowth: true);
+    // 育った銀河の大きさに合わせた既定の画角にする(大きさが変わったときだけ)
+    final grownRadius = grownLook?.radius;
+    useEffect(() {
+      if (grownRadius == null) return null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(galaxyStateProvider.notifier).setZoom(defaultGalaxyZoomRule.zoomFor(grownRadius));
+      });
+      return null;
+    }, [grownRadius]);
 
     // 銀河のジェスチャーを外部から制御するためのキー
     final galaxyKey = useMemoized(() => GlobalKey<GalaxyViewState>());
@@ -128,6 +148,8 @@ class HomePage extends HookConsumerWidget {
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         ref.invalidate(creditSummaryProvider);
+        // 集めた星の数もサーバーで数え直す(講義の分析・チャット・削除のあとに戻ってきたとき)
+        ref.read(galaxyStarCountProvider.notifier).refresh();
       });
       return null;
     }, const []);
@@ -285,6 +307,7 @@ class HomePage extends HookConsumerWidget {
       ref.invalidate(recentFunFactsProvider);
       ref.invalidate(latestAnnouncementProvider);
       ref.invalidate(creditSummaryProvider);
+      await ref.read(galaxyStarCountProvider.notifier).refresh();
     }
 
     final double screenHeight = MediaQuery.of(context).size.height;
@@ -327,12 +350,14 @@ class HomePage extends HookConsumerWidget {
                 tag: 'galaxy',
                 child: GalaxyView(
                   key: galaxyKey,
-                  config: galaxyPreview?.config ?? defaultGalaxyConfig,
-                  glowScale: galaxyPreview?.look.glow ?? 1.0,
-                  starScale: galaxyPreview?.look.starScale ?? 1.0,
-                  // 成長プレビュー中は、既定の画角に合わせたピンチの範囲にする(出していない時はこれまでどおり)
-                  minZoom: galaxyPreview?.minZoom ?? 1.0,
-                  maxZoom: galaxyPreview?.maxZoom ?? 8.0,
+                  config: galaxyPreview?.config ?? grownConfig ?? defaultGalaxyConfig,
+                  glowScale: galaxyPreview?.look.glow ?? grownLook?.glow ?? 1.0,
+                  starScale: galaxyPreview?.look.starScale ?? grownLook?.starScale ?? 1.0,
+                  // 成長プレビュー中・育った銀河は、既定の画角に合わせたピンチの範囲にする(0個の時はこれまでどおり)
+                  minZoom: galaxyPreview?.minZoom ??
+                      (grownLook != null ? defaultGalaxyZoomRule.minZoomFor(grownLook.radius) : 1.0),
+                  maxZoom: galaxyPreview?.maxZoom ??
+                      (grownLook != null ? defaultGalaxyZoomRule.maxZoomFor(grownLook.radius) : 8.0),
                 ),
               ),
             ),

@@ -2,6 +2,8 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:lefture/application/chat/chat_star_burst.dart';
+import 'package:lefture/application/galaxy/galaxy_star_count_provider.dart';
 import 'package:lefture/domain/entities/chat.dart';
 import 'package:lefture/infrastructure/auth/authed_http.dart';
 import 'package:lefture/infrastructure/chat/chat_repository.dart';
@@ -535,6 +537,26 @@ class ChatConversation extends _$ChatConversation {
               clearProgress: true,
             ),
           );
+          // 回答が出きったら、すぐ次を送れるようにする。ストリームは、この後に届くかもしれない
+          // stars(星が生まれた)のために開けたままにする(サーバーは星の保存を最大10秒待ってから閉じる)。
+          if (identical(_stream, stream)) {
+            _stream = null;
+            stream.releasedAtDone = true;
+            state = state.copyWith(sending: false, stopping: false);
+          }
+        case ChatStarsEvent():
+          // Learning Galaxy: この往復の発言から星が生まれた。回答の詳細に数を出し、入力欄のエフェクトを流し、
+          // Homeの銀河をその場で育てる
+          patch(
+            assistantId,
+            (m) => m.copyWith(
+              message: m.message.copyWith(galaxyStarCount: event.count),
+            ),
+          );
+          if (event.count > 0) {
+            ref.read(chatStarBurstProvider.notifier).fire(event.count);
+            ref.read(galaxyStarCountProvider.notifier).addBorn(event.count);
+          }
         case ChatErrorEvent():
           patch(
             assistantId,
@@ -547,6 +569,8 @@ class ChatConversation extends _$ChatConversation {
     }
 
     void onFailure(Object error) {
+      // 回答はもう出きっている(星の知らせを待っている間に切れただけ)。星は保存済みなら回答の詳細に後で出る
+      if (stream.releasedAtDone) return;
       final code = error is ChatRequestException
           ? error.code
           : error is SessionExpiredException
@@ -600,14 +624,17 @@ class ChatConversation extends _$ChatConversation {
 
     await done.future;
 
-    if (identical(_stream, stream)) _stream = null;
-    state = state.copyWith(
-      sending: false,
-      // 返答のIDが届く前に終わった(送れなかった等)ので、待っていた停止は要らない
-      stopping: stream.stopRequested && stream.assistantId == null
-          ? false
-          : state.stopping,
-    );
+    // done で送信をもう解放していたら、ここでは触らない(その後に始まった次の送信の状態を戻さないため)
+    if (!stream.releasedAtDone) {
+      if (identical(_stream, stream)) _stream = null;
+      state = state.copyWith(
+        sending: false,
+        // 返答のIDが届く前に終わった(送れなかった等)ので、待っていた停止は要らない
+        stopping: stream.stopRequested && stream.assistantId == null
+            ? false
+            : state.stopping,
+      );
+    }
     // 添付した資料の状態(確認済み・断った)と、AIが付けた名前を読み直す
     if ((newAttachments.isNotEmpty || references.isNotEmpty) && receivedMeta) {
       unawaited(_refreshAttachments(state.threadId));
@@ -873,6 +900,9 @@ class _ActiveStream {
   /// metaイベントで届く返答のID。
   String? assistantId;
   bool stopRequested = false;
+
+  /// done を受け取った時点で送信を解放した(この後は stars を受け取るだけ)。
+  bool releasedAtDone = false;
   bool _finished = false;
 
   void finish() {

@@ -3374,6 +3374,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get aiChatDetailStars => '星生成';
+
+  @override
+  String aiChatDetailStarsCount(String count) {
+    return '$count個';
+  }
+
+  @override
   String get aiChatShowMore => 'もっと見る';
 
   @override

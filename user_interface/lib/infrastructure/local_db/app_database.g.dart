@@ -13974,6 +13974,330 @@ class LocalChatMessagesCompanion extends UpdateCompanion<LocalChatMessage> {
   }
 }
 
+class $LocalGalaxyStatesTable extends LocalGalaxyStates
+    with TableInfo<$LocalGalaxyStatesTable, LocalGalaxyState> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalGalaxyStatesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalStarsMeta = const VerificationMeta(
+    'totalStars',
+  );
+  @override
+  late final GeneratedColumn<int> totalStars = GeneratedColumn<int>(
+    'total_stars',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _bySourceJsonMeta = const VerificationMeta(
+    'bySourceJson',
+  );
+  @override
+  late final GeneratedColumn<String> bySourceJson = GeneratedColumn<String>(
+    'by_source_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('{}'),
+  );
+  static const VerificationMeta _countedAtMeta = const VerificationMeta(
+    'countedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> countedAt = GeneratedColumn<DateTime>(
+    'counted_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    totalStars,
+    bySourceJson,
+    countedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_galaxy_states';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalGalaxyState> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('total_stars')) {
+      context.handle(
+        _totalStarsMeta,
+        totalStars.isAcceptableOrUnknown(data['total_stars']!, _totalStarsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_totalStarsMeta);
+    }
+    if (data.containsKey('by_source_json')) {
+      context.handle(
+        _bySourceJsonMeta,
+        bySourceJson.isAcceptableOrUnknown(
+          data['by_source_json']!,
+          _bySourceJsonMeta,
+        ),
+      );
+    }
+    if (data.containsKey('counted_at')) {
+      context.handle(
+        _countedAtMeta,
+        countedAt.isAcceptableOrUnknown(data['counted_at']!, _countedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_countedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId};
+  @override
+  LocalGalaxyState map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalGalaxyState(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      totalStars: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_stars'],
+      )!,
+      bySourceJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}by_source_json'],
+      )!,
+      countedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}counted_at'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalGalaxyStatesTable createAlias(String alias) {
+    return $LocalGalaxyStatesTable(attachedDatabase, alias);
+  }
+}
+
+class LocalGalaxyState extends DataClass
+    implements Insertable<LocalGalaxyState> {
+  final String userId;
+  final int totalStars;
+  final String bySourceJson;
+  final DateTime countedAt;
+  const LocalGalaxyState({
+    required this.userId,
+    required this.totalStars,
+    required this.bySourceJson,
+    required this.countedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['total_stars'] = Variable<int>(totalStars);
+    map['by_source_json'] = Variable<String>(bySourceJson);
+    map['counted_at'] = Variable<DateTime>(countedAt);
+    return map;
+  }
+
+  LocalGalaxyStatesCompanion toCompanion(bool nullToAbsent) {
+    return LocalGalaxyStatesCompanion(
+      userId: Value(userId),
+      totalStars: Value(totalStars),
+      bySourceJson: Value(bySourceJson),
+      countedAt: Value(countedAt),
+    );
+  }
+
+  factory LocalGalaxyState.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalGalaxyState(
+      userId: serializer.fromJson<String>(json['userId']),
+      totalStars: serializer.fromJson<int>(json['totalStars']),
+      bySourceJson: serializer.fromJson<String>(json['bySourceJson']),
+      countedAt: serializer.fromJson<DateTime>(json['countedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'totalStars': serializer.toJson<int>(totalStars),
+      'bySourceJson': serializer.toJson<String>(bySourceJson),
+      'countedAt': serializer.toJson<DateTime>(countedAt),
+    };
+  }
+
+  LocalGalaxyState copyWith({
+    String? userId,
+    int? totalStars,
+    String? bySourceJson,
+    DateTime? countedAt,
+  }) => LocalGalaxyState(
+    userId: userId ?? this.userId,
+    totalStars: totalStars ?? this.totalStars,
+    bySourceJson: bySourceJson ?? this.bySourceJson,
+    countedAt: countedAt ?? this.countedAt,
+  );
+  LocalGalaxyState copyWithCompanion(LocalGalaxyStatesCompanion data) {
+    return LocalGalaxyState(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      totalStars: data.totalStars.present
+          ? data.totalStars.value
+          : this.totalStars,
+      bySourceJson: data.bySourceJson.present
+          ? data.bySourceJson.value
+          : this.bySourceJson,
+      countedAt: data.countedAt.present ? data.countedAt.value : this.countedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalGalaxyState(')
+          ..write('userId: $userId, ')
+          ..write('totalStars: $totalStars, ')
+          ..write('bySourceJson: $bySourceJson, ')
+          ..write('countedAt: $countedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(userId, totalStars, bySourceJson, countedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalGalaxyState &&
+          other.userId == this.userId &&
+          other.totalStars == this.totalStars &&
+          other.bySourceJson == this.bySourceJson &&
+          other.countedAt == this.countedAt);
+}
+
+class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
+  final Value<String> userId;
+  final Value<int> totalStars;
+  final Value<String> bySourceJson;
+  final Value<DateTime> countedAt;
+  final Value<int> rowid;
+  const LocalGalaxyStatesCompanion({
+    this.userId = const Value.absent(),
+    this.totalStars = const Value.absent(),
+    this.bySourceJson = const Value.absent(),
+    this.countedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalGalaxyStatesCompanion.insert({
+    required String userId,
+    required int totalStars,
+    this.bySourceJson = const Value.absent(),
+    required DateTime countedAt,
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       totalStars = Value(totalStars),
+       countedAt = Value(countedAt);
+  static Insertable<LocalGalaxyState> custom({
+    Expression<String>? userId,
+    Expression<int>? totalStars,
+    Expression<String>? bySourceJson,
+    Expression<DateTime>? countedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (totalStars != null) 'total_stars': totalStars,
+      if (bySourceJson != null) 'by_source_json': bySourceJson,
+      if (countedAt != null) 'counted_at': countedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalGalaxyStatesCompanion copyWith({
+    Value<String>? userId,
+    Value<int>? totalStars,
+    Value<String>? bySourceJson,
+    Value<DateTime>? countedAt,
+    Value<int>? rowid,
+  }) {
+    return LocalGalaxyStatesCompanion(
+      userId: userId ?? this.userId,
+      totalStars: totalStars ?? this.totalStars,
+      bySourceJson: bySourceJson ?? this.bySourceJson,
+      countedAt: countedAt ?? this.countedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (totalStars.present) {
+      map['total_stars'] = Variable<int>(totalStars.value);
+    }
+    if (bySourceJson.present) {
+      map['by_source_json'] = Variable<String>(bySourceJson.value);
+    }
+    if (countedAt.present) {
+      map['counted_at'] = Variable<DateTime>(countedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalGalaxyStatesCompanion(')
+          ..write('userId: $userId, ')
+          ..write('totalStars: $totalStars, ')
+          ..write('bySourceJson: $bySourceJson, ')
+          ..write('countedAt: $countedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -14015,6 +14339,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $LocalChatMessagesTable localChatMessages =
       $LocalChatMessagesTable(this);
+  late final $LocalGalaxyStatesTable localGalaxyStates =
+      $LocalGalaxyStatesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -14041,6 +14367,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localErrorReports,
     localChatThreads,
     localChatMessages,
+    localGalaxyStates,
   ];
 }
 
@@ -21087,6 +21414,213 @@ typedef $$LocalChatMessagesTableProcessedTableManager =
       LocalChatMessage,
       PrefetchHooks Function()
     >;
+typedef $$LocalGalaxyStatesTableCreateCompanionBuilder =
+    LocalGalaxyStatesCompanion Function({
+      required String userId,
+      required int totalStars,
+      Value<String> bySourceJson,
+      required DateTime countedAt,
+      Value<int> rowid,
+    });
+typedef $$LocalGalaxyStatesTableUpdateCompanionBuilder =
+    LocalGalaxyStatesCompanion Function({
+      Value<String> userId,
+      Value<int> totalStars,
+      Value<String> bySourceJson,
+      Value<DateTime> countedAt,
+      Value<int> rowid,
+    });
+
+class $$LocalGalaxyStatesTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyStatesTable> {
+  $$LocalGalaxyStatesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalStars => $composableBuilder(
+    column: $table.totalStars,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get bySourceJson => $composableBuilder(
+    column: $table.bySourceJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get countedAt => $composableBuilder(
+    column: $table.countedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalGalaxyStatesTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyStatesTable> {
+  $$LocalGalaxyStatesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalStars => $composableBuilder(
+    column: $table.totalStars,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get bySourceJson => $composableBuilder(
+    column: $table.bySourceJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get countedAt => $composableBuilder(
+    column: $table.countedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalGalaxyStatesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyStatesTable> {
+  $$LocalGalaxyStatesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<int> get totalStars => $composableBuilder(
+    column: $table.totalStars,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get bySourceJson => $composableBuilder(
+    column: $table.bySourceJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get countedAt =>
+      $composableBuilder(column: $table.countedAt, builder: (column) => column);
+}
+
+class $$LocalGalaxyStatesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalGalaxyStatesTable,
+          LocalGalaxyState,
+          $$LocalGalaxyStatesTableFilterComposer,
+          $$LocalGalaxyStatesTableOrderingComposer,
+          $$LocalGalaxyStatesTableAnnotationComposer,
+          $$LocalGalaxyStatesTableCreateCompanionBuilder,
+          $$LocalGalaxyStatesTableUpdateCompanionBuilder,
+          (
+            LocalGalaxyState,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalGalaxyStatesTable,
+              LocalGalaxyState
+            >,
+          ),
+          LocalGalaxyState,
+          PrefetchHooks Function()
+        > {
+  $$LocalGalaxyStatesTableTableManager(
+    _$AppDatabase db,
+    $LocalGalaxyStatesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalGalaxyStatesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalGalaxyStatesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalGalaxyStatesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<int> totalStars = const Value.absent(),
+                Value<String> bySourceJson = const Value.absent(),
+                Value<DateTime> countedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalGalaxyStatesCompanion(
+                userId: userId,
+                totalStars: totalStars,
+                bySourceJson: bySourceJson,
+                countedAt: countedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required int totalStars,
+                Value<String> bySourceJson = const Value.absent(),
+                required DateTime countedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalGalaxyStatesCompanion.insert(
+                userId: userId,
+                totalStars: totalStars,
+                bySourceJson: bySourceJson,
+                countedAt: countedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalGalaxyStatesTable, LocalGalaxyState>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalGalaxyStatesTable,
+                    LocalGalaxyState
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalGalaxyStatesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalGalaxyStatesTable,
+      LocalGalaxyState,
+      $$LocalGalaxyStatesTableFilterComposer,
+      $$LocalGalaxyStatesTableOrderingComposer,
+      $$LocalGalaxyStatesTableAnnotationComposer,
+      $$LocalGalaxyStatesTableCreateCompanionBuilder,
+      $$LocalGalaxyStatesTableUpdateCompanionBuilder,
+      (
+        LocalGalaxyState,
+        BaseReferences<
+          _$AppDatabase,
+          $LocalGalaxyStatesTable,
+          LocalGalaxyState
+        >,
+      ),
+      LocalGalaxyState,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -21133,4 +21667,6 @@ class $AppDatabaseManager {
       $$LocalChatThreadsTableTableManager(_db, _db.localChatThreads);
   $$LocalChatMessagesTableTableManager get localChatMessages =>
       $$LocalChatMessagesTableTableManager(_db, _db.localChatMessages);
+  $$LocalGalaxyStatesTableTableManager get localGalaxyStates =>
+      $$LocalGalaxyStatesTableTableManager(_db, _db.localGalaxyStates);
 }

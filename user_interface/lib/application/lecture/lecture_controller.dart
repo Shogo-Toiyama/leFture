@@ -1,5 +1,6 @@
 // lib/application/lecture/lecture_controller.dart
 
+import 'dart:async';
 import 'dart:io';
 import 'package:lefture/application/recording/upload_trace.dart';
 
@@ -41,6 +42,7 @@ import 'package:lefture/infrastructure/supabase/repositories/deep_note_repositor
 import 'package:lefture/infrastructure/supabase/repositories/keyword_repository_supabase.dart';
 import 'package:lefture/application/recording/recovery/recovery_providers.dart';
 import 'package:lefture/application/credit/credit_providers.dart';
+import 'package:lefture/application/galaxy/galaxy_star_count_provider.dart';
 import 'package:lefture/core/utils/dev_log.dart';
 
 part 'lecture_controller.g.dart';
@@ -374,6 +376,8 @@ class LectureController extends _$LectureController {
       }
     } finally {
       ref.invalidate(creditSummaryProvider);
+      // 同期で講義の状態が変わる(分析が終わった・ゴミ箱から戻った)と星の数も変わるので、数え直す
+      unawaited(ref.read(galaxyStarCountProvider.notifier).refresh());
       link.close();
     }
   }

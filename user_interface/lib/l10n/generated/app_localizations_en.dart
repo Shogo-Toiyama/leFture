@@ -3529,6 +3529,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get aiChatDetailStars => 'Stars created';
+
+  @override
+  String aiChatDetailStarsCount(String count) {
+    return '$count';
+  }
+
+  @override
   String get aiChatShowMore => 'Show more';
 
   @override

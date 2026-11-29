@@ -1023,6 +1023,8 @@
   "aiChatDetailNoCharge": "なし",
   "aiChatDetailSources": "参照した出典",
   "aiChatDetailSourcesCount": "{count}件",
+  "aiChatDetailStars": "星生成",
+  "aiChatDetailStarsCount": "{count}個",
   "aiChatShowMore": "もっと見る",
   "aiChatShowLess": "閉じる",
   "aiChatActionEdit": "編集",

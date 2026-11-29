@@ -49,7 +49,7 @@ final class LectureControllerProvider
   LectureController create() => LectureController();
 }
 
-String _$lectureControllerHash() => r'7a22b05d981ca58589dbe73e0b3c7467b8e4e5c6';
+String _$lectureControllerHash() => r'c19bb0fc8d2e595f2fcd67f0b39a1fc2292e532c';
 
 abstract class _$LectureController extends $AsyncNotifier<void> {
   FutureOr<void> build();
