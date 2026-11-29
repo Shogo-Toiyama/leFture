@@ -1,0 +1,128 @@
+{
+ "thread_a": "9adae9c0-e6f4-42e7-b9cc-c2f216eb8b4e",
+ "thread_a_user_message": "b8ab8745-6ef4-44ed-bf2c-c349815d4470",
+ "thread_b_deleted": "edd6424c-6c4f-4342-bf78-859493297c23",
+ "stars_a": {
+  "count": 3,
+  "stars": [
+   {
+    "id": "b63b9bdb-357c-4a30-8f5f-a4001bda8ec9",
+    "title": "新歓イベントの企画",
+    "star_count": 3
+   }
+  ]
+ },
+ "star_maker": {
+  "seconds": 2.8,
+  "cost_usd": 0.0004922140737318434,
+  "attempts": 1
+ },
+ "checks": [
+  {
+   "check": "A: star maker made stars",
+   "ok": true,
+   "detail": [
+    "新歓イベントの企画"
+   ]
+  },
+  {
+   "check": "A: not saved while the answer is streaming",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A: saved after complete",
+   "ok": true,
+   "detail": {
+    "summary_count": 3,
+    "expected": 3,
+    "rows": 1
+   }
+  },
+  {
+   "check": "A: chat_messages.galaxy_stars has the summary",
+   "ok": true,
+   "detail": {
+    "count": 3,
+    "stars": [
+     {
+      "id": "b63b9bdb-357c-4a30-8f5f-a4001bda8ec9",
+      "title": "新歓イベントの企画",
+      "star_count": 3
+     }
+    ]
+   }
+  },
+  {
+   "check": "A: saving twice does not add stars",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "A: counts grew by the stars",
+   "ok": true,
+   "detail": {
+    "before": {
+     "total": 265,
+     "chat": 0
+    },
+    "after": {
+     "total": 268,
+     "chat": 3
+    }
+   }
+  },
+  {
+   "check": "B: both rounds saved",
+   "ok": true,
+   "detail": {
+    "after": {
+     "total": 274,
+     "chat": 9
+    }
+   }
+  },
+  {
+   "check": "B1: edit removes the edited round's stars",
+   "ok": true,
+   "detail": {
+    "after": {
+     "total": 271,
+     "chat": 6
+    }
+   }
+  },
+  {
+   "check": "B2: trash hides the thread's stars",
+   "ok": true,
+   "detail": {
+    "after": {
+     "total": 268,
+     "chat": 3
+    }
+   }
+  },
+  {
+   "check": "B3: restore brings back only the stars trashed with the thread",
+   "ok": true,
+   "detail": {
+    "restored": true,
+    "after": {
+     "total": 271,
+     "chat": 6
+    }
+   }
+  },
+  {
+   "check": "B4: hard delete removes all the thread's stars",
+   "ok": true,
+   "detail": {
+    "left_rows": 0,
+    "after": {
+     "total": 268,
+     "chat": 3
+    }
+   }
+  }
+ ]
+}
