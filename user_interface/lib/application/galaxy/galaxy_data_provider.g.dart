@@ -63,7 +63,7 @@ final class GalaxyDataProvider
   }
 }
 
-String _$galaxyDataHash() => r'ce469cfe0b33859916894ea46f2f69097ed29867';
+String _$galaxyDataHash() => r'72cc06c04d2cfc6924b5f9d164dc1f32ece3a309';
 
 final class GalaxyDataFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<GalaxyData>, GalaxyConfig> {

@@ -4657,6 +4657,19 @@
       }
     }
   },
+  "aiChatDetailStars": "Stars created",
+  "@aiChatDetailStars": {
+    "description": "AI chat answer details: label of the row showing how many Learning Galaxy stars were born from this exchange. The row is hidden when no star was born."
+  },
+  "aiChatDetailStarsCount": "{count}",
+  "@aiChatDetailStarsCount": {
+    "description": "AI chat answer details: number of Learning Galaxy stars born from this exchange (Japanese adds the counter word 個).",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
   "aiChatShowMore": "Show more",
   "@aiChatShowMore": {
     "description": "AI chat. Ported from the web app string \"chatShowMore\"."
@@ -6241,5 +6254,59 @@
   "galaxyTunerZoomStages": "Default view now {zoom} · by stage {stages}",
   "@galaxyTunerZoomStages": {"description": "Shows the current default zoom and the default zoom of each of the five growth stages (newborn / small / medium / large / huge), as a list of numbers.", "placeholders": {"zoom": {"type": "String"}, "stages": {"type": "String"}}},
   "galaxyTunerStarScale": "Star size",
-  "@galaxyTunerStarScale": {"description": "Slider label: size and brightness multiplier of each star in the galaxy. Small galaxies use larger stars so they read as stars, not dots."}
+  "@galaxyTunerStarScale": {"description": "Slider label: size and brightness multiplier of each star in the galaxy. Small galaxies use larger stars so they read as stars, not dots."},
+  "galaxyPageTitle": "Your galaxy",
+  "@galaxyPageTitle": {"description": "Title at the top of the galaxy page."},
+  "galaxyPageStarsUnit": "stars",
+  "@galaxyPageStarsUnit": {"description": "Unit after the collected-star count at the top of the galaxy page, e.g. '540 stars'."},
+  "galaxyActivityTitle": "Activity so far",
+  "@galaxyActivityTitle": {"description": "Heading of the activity card at the bottom of the galaxy page."},
+  "galaxyActivityMore": "Details",
+  "@galaxyActivityMore": {"description": "Button on the activity card that opens the full stats sheet."},
+  "galaxyStatLectures": "Lectures",
+  "@galaxyStatLectures": {"description": "Label on the activity card: how many lectures the user has taken."},
+  "galaxyStatChat": "Chat",
+  "@galaxyStatChat": {"description": "Label on the activity card: chat activity."},
+  "galaxyStatChatNote": "Messages you sent",
+  "@galaxyStatChatNote": {"description": "Small note under the chat count on the activity card."},
+  "galaxyUnitLectures": "lectures",
+  "@galaxyUnitLectures": {"description": "Unit after the lecture count."},
+  "galaxyUnitHours": "hours",
+  "@galaxyUnitHours": {"description": "Unit after the lecture hours."},
+  "galaxyUnitMessages": "messages",
+  "@galaxyUnitMessages": {"description": "Unit after the chat message count."},
+  "galaxyUnitStars": "stars",
+  "@galaxyUnitStars": {"description": "Unit after a star count in the stats sheet."},
+  "galaxyStatsTitle": "Stats",
+  "@galaxyStatsTitle": {"description": "Title of the stats sheet opened from the galaxy page."},
+  "galaxyStatsClose": "Close",
+  "@galaxyStatsClose": {"description": "Button that closes the stats sheet."},
+  "galaxyStatsSectionStars": "Stars",
+  "@galaxyStatsSectionStars": {"description": "Section heading in the stats sheet."},
+  "galaxyStatsSectionLectures": "Lectures",
+  "@galaxyStatsSectionLectures": {"description": "Section heading in the stats sheet."},
+  "galaxyStatsSectionChat": "Chat",
+  "@galaxyStatsSectionChat": {"description": "Section heading in the stats sheet."},
+  "galaxyStatsEarned": "Stars collected",
+  "@galaxyStatsEarned": {"description": "Row in the stats sheet: total stars."},
+  "galaxyStatsFromLectures": "From lectures",
+  "@galaxyStatsFromLectures": {"description": "Row in the stats sheet: stars that came from lectures."},
+  "galaxyStatsFromChat": "From chat",
+  "@galaxyStatsFromChat": {"description": "Row in the stats sheet: stars that came from chat."},
+  "galaxyStatsLectureCount": "Lectures taken",
+  "@galaxyStatsLectureCount": {"description": "Row in the stats sheet: number of lectures."},
+  "galaxyStatsLectureHours": "Lecture time",
+  "@galaxyStatsLectureHours": {"description": "Row in the stats sheet: total lecture hours."},
+  "galaxyStatsMessages": "Messages sent",
+  "@galaxyStatsMessages": {"description": "Row in the stats sheet: number of chat messages the user sent."},
+  "galaxyStatsHoursHint": "Time counts only lectures whose audio length is known.",
+  "@galaxyStatsHoursHint": {"description": "Note under the lecture time row."},
+  "galaxyMenuTooltip": "Menu",
+  "@galaxyMenuTooltip": {"description": "Tooltip of the '...' button at the top right of the galaxy page."},
+  "galaxyMenuAutoRotate": "Auto-rotate",
+  "@galaxyMenuAutoRotate": {"description": "Menu item on the galaxy page: turn the galaxy's slow automatic rotation on or off."},
+  "galaxyMenuLab": "Lab",
+  "@galaxyMenuLab": {"description": "Development-only menu item on the galaxy page that opens the parameter tuner and growth preview."},
+  "galaxyReloadTooltip": "Reload",
+  "@galaxyReloadTooltip": {"description": "Tooltip of the reload button on the galaxy page's activity card and Stats sheet."}
 }

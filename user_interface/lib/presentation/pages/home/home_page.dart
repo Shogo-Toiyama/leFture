@@ -22,9 +22,14 @@ import 'package:lefture/presentation/widgets/ai_chat/ai_chat_entry_button.dart';
 import 'package:lefture/presentation/widgets/custom_app_bar.dart';
 import 'package:lefture/presentation/widgets/galaxy/galaxy_view.dart';
 import 'package:lefture/presentation/widgets/galaxy/galaxy_home_zoom_badge.dart';
+import 'package:lefture/application/auth/auth_provider.dart';
+import 'package:lefture/application/galaxy/galaxy_activity_stats_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_data_provider.dart' show defaultGalaxyConfig;
+import 'package:lefture/application/galaxy/galaxy_growth.dart';
+import 'package:lefture/application/galaxy/galaxy_star_count_provider.dart';
+import 'package:lefture/application/galaxy/galaxy_state_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_home_preview.dart';
-import 'package:lefture/presentation/pages/learning_galaxy/learning_galaxy_page.dart' show kGalaxyPageEnabled;
+import 'package:lefture/presentation/pages/learning_galaxy/galaxy_lab_page.dart' show kGalaxyPageEnabled;
 import 'package:lefture/presentation/widgets/spaceship_announcement_modal.dart';
 import 'package:lefture/application/transmission/transmission_provider.dart';
 import 'package:lefture/application/tutorial/tutorial_lecture_seed_provider.dart';
@@ -57,6 +62,22 @@ class HomePage extends HookConsumerWidget {
 
     // 開発ビルド: Learning Galaxyページで選んだ銀河(成長の段階など)をHomeにも出す。本番では常にnull
     final galaxyPreview = kGalaxyPageEnabled ? ref.watch(galaxyHomePreviewProvider) : null;
+
+    // 集計済みの0個は中心光だけを描く。集計値がまだない間は、銀河を出さない(規定の大きな銀河を一瞬出して、
+    // 本当の銀河に変わる動きを避ける)。数が分かったら、ふわっと出す。
+    final earnedStars = ref.watch(galaxyStarCountProvider);
+    final userId = ref.watch(currentUserProvider)?.id;
+    final grownLook = galaxyPreview == null ? galaxyLookForEarnedStars(earnedStars ?? 0) : null;
+    final grownConfig = grownLook?.toConfig(seed: galaxySeedForUser(userId)).copyWith(stableGrowth: true);
+    // 育った銀河の大きさに合わせた既定の画角にする(大きさが変わったときだけ)
+    final grownRadius = grownLook?.radius;
+    useEffect(() {
+      if (grownRadius == null) return null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ref.read(galaxyStateProvider.notifier).setZoom(defaultGalaxyZoomRule.zoomFor(grownRadius));
+      });
+      return null;
+    }, [grownRadius]);
 
     // 銀河のジェスチャーを外部から制御するためのキー
     final galaxyKey = useMemoized(() => GlobalKey<GalaxyViewState>());
@@ -128,6 +149,10 @@ class HomePage extends HookConsumerWidget {
     useEffect(() {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         ref.invalidate(creditSummaryProvider);
+        // 集めた星の数もサーバーで数え直す(講義の分析・チャット・削除のあとに戻ってきたとき)
+        ref.read(galaxyStarCountProvider.notifier).refresh();
+        // 授業・チャットの数(銀河ページ)は、アプリを開いたときに取る(ここで読んで動き出させる。以降は自動では取らない)
+        ref.read(galaxyActivityStatsProvider);
       });
       return null;
     }, const []);
@@ -285,6 +310,8 @@ class HomePage extends HookConsumerWidget {
       ref.invalidate(recentFunFactsProvider);
       ref.invalidate(latestAnnouncementProvider);
       ref.invalidate(creditSummaryProvider);
+      // 集めた星の数と、授業・チャットの数(銀河ページの Stats)もいっしょに取り直す
+      await ref.read(galaxyActivityStatsProvider.notifier).reloadAll();
     }
 
     final double screenHeight = MediaQuery.of(context).size.height;
@@ -325,14 +352,20 @@ class HomePage extends HookConsumerWidget {
               height: isTransitioning.value ? screenHeight : galaxyHeight,
               child: Hero(
                 tag: 'galaxy',
-                child: GalaxyView(
+                child: AnimatedOpacity(
+                  duration: const Duration(milliseconds: 600),
+                  opacity: galaxyPreview == null && earnedStars == null ? 0.0 : 1.0,
+                  child: GalaxyView(
                   key: galaxyKey,
-                  config: galaxyPreview?.config ?? defaultGalaxyConfig,
-                  glowScale: galaxyPreview?.look.glow ?? 1.0,
-                  starScale: galaxyPreview?.look.starScale ?? 1.0,
-                  // 成長プレビュー中は、既定の画角に合わせたピンチの範囲にする(出していない時はこれまでどおり)
-                  minZoom: galaxyPreview?.minZoom ?? 1.0,
-                  maxZoom: galaxyPreview?.maxZoom ?? 8.0,
+                  config: galaxyPreview?.config ?? grownConfig ?? defaultGalaxyConfig,
+                  glowScale: galaxyPreview?.look.glow ?? grownLook?.glow ?? 1.0,
+                  starScale: galaxyPreview?.look.starScale ?? grownLook?.starScale ?? 1.0,
+                  // 集計値があるときは、銀河の半径に合わせてピンチの範囲を決める。
+                  minZoom: galaxyPreview?.minZoom ??
+                      (grownLook != null ? defaultGalaxyZoomRule.minZoomFor(grownLook.radius) : 1.0),
+                  maxZoom: galaxyPreview?.maxZoom ??
+                      (grownLook != null ? defaultGalaxyZoomRule.maxZoomFor(grownLook.radius) : 8.0),
+                ),
                 ),
               ),
             ),
@@ -462,9 +495,8 @@ class HomePage extends HookConsumerWidget {
                               galaxyKey.currentState?.handleScaleUpdate(d),
                           onScaleEnd: (d) =>
                               galaxyKey.currentState?.handleScaleEnd(d),
-                          // 銀河ページは未完成のため、開発ビルド(flutter run / IS_TEST_MODE)でだけタップで開く。
-                          // 本番ビルドでは今までどおり回転・ズームだけ。
-                          onTap: !kGalaxyPageEnabled || isTransitioning.value
+                          // タップで銀河ページ(LearningGalaxyPage)を開く。パラメーター調整などの実験室は開発ビルドだけで、ページ内から入る。
+                          onTap: isTransitioning.value
                               ? null
                               : () async {
                                   showGradients.value = false; // 遷移開始時に一瞬で非表示

@@ -3,9 +3,13 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, Sparkles } from 'lucide-react';
 import { useDashboard } from '../../hooks/useDashboard';
 import { useCourses } from '../../hooks/useCourses';
+import { useAuth } from '../../auth/AuthProvider';
+import { useGalaxyStarCount } from '../../hooks/useGalaxyStarCount';
+import { galaxySeedForUser } from '../../lib/galaxyGrowth';
 import { updateFunFactReaction, stripFunFactCitations } from '../../lib/content';
 import { softDeleteLecture } from '../../lib/lectures';
 import { GalaxyView } from '../../components/GalaxyView';
+import { galaxyShownIn, navigateWithViewTransition } from '../../lib/viewTransition';
 import { LectureTile } from '../../components/LectureTile';
 import { LectureTileSkeleton } from '../../components/LectureTileSkeleton';
 import { ReactionBar } from '../../components/ReactionBar';
@@ -38,6 +42,8 @@ const HOME_PHONE_WIDTH = 719;
  */
 export const HomePage: React.FC = () => {
   const { t } = useLanguage();
+  const { user } = useAuth();
+  const earnedStars = useGalaxyStarCount(user?.id);
   const { openUploadModal } = useUploadModal();
   const navigate = useNavigate();
   const {
@@ -252,7 +258,18 @@ export const HomePage: React.FC = () => {
 
       {/* 銀河ヒーロー(ワイドでは横長バナー + 録音CTA、モバイルでは画面端まで + 下部FAB) */}
       <section className="home-hero">
-        <GalaxyView />
+        <GalaxyView earnedStars={earnedStars} seed={galaxySeedForUser(user?.id)} />
+        <Link
+          to="/galaxy"
+          className="home-hero-link"
+          aria-label={t('galaxyOpenPage')}
+          onClick={(e) => {
+            // 新しいタブなどで開くときは、ふつうのリンクのまま
+            if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            navigateWithViewTransition(() => navigate('/galaxy'), galaxyShownIn('.galaxy-page'));
+          }}
+        />
         <div className="home-hero-caption">
           <span className="home-hero-eyebrow">{t('yourGalaxy')}</span>
           <strong className="home-hero-stat">{heroStat}</strong>

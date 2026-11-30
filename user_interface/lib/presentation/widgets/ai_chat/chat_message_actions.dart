@@ -298,6 +298,12 @@ Future<void> showChatMessageDetailsSheet(
               l10n.aiChatDetailSources,
               l10n.aiChatDetailSourcesCount('${message.citations.length}'),
             ),
+            // Learning Galaxy: この往復で生まれた星の数(0個なら出さない。色はほかの行と同じ)
+            if (message.galaxyStarCount > 0)
+              row(
+                l10n.aiChatDetailStars,
+                l10n.aiChatDetailStarsCount('${message.galaxyStarCount}'),
+              ),
           ],
         ),
       ),

@@ -28,8 +28,10 @@ from app.services.profile_extraction import output_language_name
 
 # 2026-11-29 の実験で決定: 3ケースで flash-lite / Haiku low / Haiku none / gpt-6-luna を比べ、
 # Haiku 5.5(low)が子の種類と強さを最も正確に付けた。紛らわしい例16件＋実データ6件で機械チェック全合格。
+# 同日、本番のスレッド(3件)で none に変更(ユーザー判断): 星の数は low とほぼ同じ(9個 vs 9個)で、0.9〜7.0秒 → 1.4〜4.9秒。
+# 星にすべきでない発言(AIへの頼みごと)も弾けた。Gemini 3.1 Flash-Lite は速いが、AIへの頼みごとを星にした。
 STAR_MAKER_MODEL = "anthropic/claude-haiku-5-5"
-STAR_MAKER_REASONING = "low"
+STAR_MAKER_REASONING = "none"
 STAR_MAKER_MAX_OUTPUT_TOKENS = 4000
 MAX_PARENTS = 3
 MAX_CHILDREN = 4

@@ -1,0 +1,29 @@
+{
+  "initialMedium": true,
+  "formulaParity": 8,
+  "zero": true,
+  "firstStar": true,
+  "sliderHuge": true,
+  "beyond": true,
+  "playPause": true,
+  "stopsAtTwoYears": true,
+  "endStateCheckedAfterMs": 261,
+  "restart": true,
+  "fasterPlayback": true,
+  "externalResources": 0,
+  "language": true,
+  "canvas": [
+    890,
+    515
+  ],
+  "drag": true,
+  "resetView": true,
+  "mobile": {
+    "viewport": 390,
+    "canvas": [
+      364,
+      283
+    ],
+    "noHorizontalOverflow": true
+  }
+}

@@ -14,6 +14,7 @@ import 'package:lefture/infrastructure/chat/chat_file_prep.dart';
 import 'package:lefture/infrastructure/chat/chat_repository.dart';
 import 'package:lefture/l10n/generated/app_localizations.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_colors.dart';
+import 'package:lefture/presentation/widgets/ai_chat/chat_star_burst_effect.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_composer_parts.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_draft_sheets.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_labels.dart';
@@ -805,7 +806,10 @@ class _ChatComposerState extends ConsumerState<ChatComposer> {
             items: _pickerItems,
             onPick: _choosePicked,
           ),
-        Container(
+        // Learning Galaxy: 星が生まれたとき、この入力欄が光って光の粒が弾ける(chat_star_burst_effect.dart)
+        ChatStarBurstEffect(
+          colors: c,
+          child: Container(
           padding: const EdgeInsets.fromLTRB(4, 4, 6, 4),
           decoration: BoxDecoration(
             color: c.inputBackground,
@@ -876,6 +880,7 @@ class _ChatComposerState extends ConsumerState<ChatComposer> {
               ),
             ],
           ),
+        ),
         ),
         if (showCounter)
           Padding(

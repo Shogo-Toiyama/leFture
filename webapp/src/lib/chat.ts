@@ -25,7 +25,7 @@ import type {
 
 const THREAD_COLUMNS = 'id, title, mode, context_lecture_id, last_message_at, created_at';
 const MESSAGE_COLUMNS =
-  'id, thread_id, role, content, status, citations, context, credits_charged_micro, created_at';
+  'id, thread_id, role, content, status, citations, context, credits_charged_micro, galaxy_stars, created_at';
 
 export async function listChatThreads(limit = 50): Promise<ChatThread[]> {
   const { data, error } = await supabase

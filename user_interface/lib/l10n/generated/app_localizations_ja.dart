@@ -3414,6 +3414,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get aiChatDetailStars => '星生成';
+
+  @override
+  String aiChatDetailStarsCount(String count) {
+    return '$count個';
+  }
+
+  @override
   String get aiChatShowMore => 'もっと見る';
 
   @override
@@ -4560,4 +4568,85 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get galaxyTunerStarScale => '星の大きさ';
+
+  @override
+  String get galaxyPageTitle => 'あなたの銀河';
+
+  @override
+  String get galaxyPageStarsUnit => '個の星';
+
+  @override
+  String get galaxyActivityTitle => 'これまでの活動';
+
+  @override
+  String get galaxyActivityMore => 'くわしく';
+
+  @override
+  String get galaxyStatLectures => '受けた授業';
+
+  @override
+  String get galaxyStatChat => 'チャット';
+
+  @override
+  String get galaxyStatChatNote => '自分が送ったメッセージ';
+
+  @override
+  String get galaxyUnitLectures => '回';
+
+  @override
+  String get galaxyUnitHours => '時間';
+
+  @override
+  String get galaxyUnitMessages => '件';
+
+  @override
+  String get galaxyUnitStars => '個';
+
+  @override
+  String get galaxyStatsTitle => 'Stats';
+
+  @override
+  String get galaxyStatsClose => '閉じる';
+
+  @override
+  String get galaxyStatsSectionStars => '星';
+
+  @override
+  String get galaxyStatsSectionLectures => '講義';
+
+  @override
+  String get galaxyStatsSectionChat => 'チャット';
+
+  @override
+  String get galaxyStatsEarned => '集めた星';
+
+  @override
+  String get galaxyStatsFromLectures => '講義から';
+
+  @override
+  String get galaxyStatsFromChat => 'チャットから';
+
+  @override
+  String get galaxyStatsLectureCount => '受けた授業';
+
+  @override
+  String get galaxyStatsLectureHours => '授業の時間';
+
+  @override
+  String get galaxyStatsMessages => '送ったメッセージ';
+
+  @override
+  String get galaxyStatsHoursHint => '時間は、音声の長さが分かっている講義だけの合計です。';
+
+  @override
+  String get galaxyMenuTooltip => 'メニュー';
+
+  @override
+  String get galaxyMenuAutoRotate => '自動回転';
+
+  @override
+  String get galaxyMenuLab => '実験室';
+
+  @override
+  String get galaxyReloadTooltip => '更新';
 }

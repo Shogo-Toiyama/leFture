@@ -1,0 +1,74 @@
+[
+  {
+    "earned": 0,
+    "totalStars": 0,
+    "bulgeShare": 0.25,
+    "bulgeRadiusNorm": 0.1,
+    "radius": 0.4,
+    "glow": 0.1,
+    "starScale": 3
+  },
+  {
+    "earned": 1,
+    "totalStars": 154,
+    "bulgeShare": 0.25,
+    "bulgeRadiusNorm": 0.1070032411746994,
+    "radius": 0.4140064823493988,
+    "glow": 0.11400648234939881,
+    "starScale": 2.88794814120481
+  },
+  {
+    "earned": 140,
+    "totalStars": 2182,
+    "bulgeShare": 0.25,
+    "bulgeRadiusNorm": 0.15,
+    "radius": 0.5,
+    "glow": 0.2,
+    "starScale": 2.2
+  },
+  {
+    "earned": 540,
+    "totalStars": 4500,
+    "bulgeShare": 0.2,
+    "bulgeRadiusNorm": 0.2,
+    "radius": 0.7,
+    "glow": 0.4,
+    "starScale": 1.5
+  },
+  {
+    "earned": 7300,
+    "totalStars": 18182,
+    "bulgeShare": 0.15,
+    "bulgeRadiusNorm": 0.2,
+    "radius": 1,
+    "glow": 1,
+    "starScale": 1
+  },
+  {
+    "earned": 14600,
+    "totalStars": 26367,
+    "bulgeShare": 0.11159871364443727,
+    "bulgeRadiusNorm": 0.27680257271112546,
+    "radius": 1.460815436266753,
+    "glow": 1.3840128635556275,
+    "starScale": 1
+  },
+  {
+    "earned": 18000,
+    "totalStars": 29500,
+    "bulgeShare": 0.1,
+    "bulgeRadiusNorm": 0.3,
+    "radius": 1.6,
+    "glow": 1.5,
+    "starScale": 1
+  },
+  {
+    "earned": 67650,
+    "totalStars": 60000,
+    "bulgeShare": 0.1,
+    "bulgeRadiusNorm": 0.3,
+    "radius": 2.281836904999336,
+    "glow": 1.5,
+    "starScale": 1
+  }
+]

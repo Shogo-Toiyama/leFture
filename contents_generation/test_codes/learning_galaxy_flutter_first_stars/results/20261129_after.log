@@ -1,0 +1,12 @@
+00:00 +0: loading /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart
+00:00 +0: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart: the first ten earned stars each appear as one galaxy star
+00:00 +1: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart: dust joins the existing growth curve at 140 earned stars
+00:00 +2: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/learning_galaxy_flutter_first_stars/growth_test.dart: Flutter draws the newborn glow and adds the first stars near the bulge
+First star size / bulge size: 1.14
+00:02 +3: /Users/shogo/Documents/Programming/leFture/user_interface/test/infrastructure/galaxy/galaxy_star_count_repository_test.dart: 書いた数を読み戻せ、上書きでき、ユーザーごとに分かれる
+00:02 +4: /Users/shogo/Documents/Programming/leFture/user_interface/test/infrastructure/galaxy/galaxy_star_count_repository_test.dart: 書いた数を読み戻せ、上書きでき、ユーザーごとに分かれる
+00:02 +5: /Users/shogo/Documents/Programming/leFture/user_interface/test/infrastructure/galaxy/galaxy_star_count_repository_test.dart: 書いた数を読み戻せ、上書きでき、ユーザーごとに分かれる
+00:02 +6: /Users/shogo/Documents/Programming/leFture/user_interface/test/infrastructure/galaxy/galaxy_star_count_repository_test.dart: 書いた数を読み戻せ、上書きでき、ユーザーごとに分かれる
+00:02 +7: /Users/shogo/Documents/Programming/leFture/user_interface/test/infrastructure/galaxy/galaxy_star_count_repository_test.dart: 書いた数を読み戻せ、上書きでき、ユーザーごとに分かれる
+00:02 +8: /Users/shogo/Documents/Programming/leFture/user_interface/test/infrastructure/galaxy/galaxy_star_count_repository_test.dart: 銀河の形の種は、同じ人なら同じ、違う人なら違う
+00:02 +9: All tests passed!

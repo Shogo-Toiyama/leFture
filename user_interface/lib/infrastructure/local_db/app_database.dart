@@ -471,6 +471,31 @@ class LocalChatMessages extends Table {
   Set<Column> get primaryKey => {id, userId};
 }
 
+// ===== Learning Galaxy =====
+
+/// 集めた星の数を、サーバーで最後に数えた値として持つ(1ユーザー1行)。
+///
+/// 星を数えるのはいつもサーバー(get_my_galaxy_star_counts)。ここは、開いた瞬間に前回の数で
+/// Homeの銀河を描くためと、星が生まれた直後に数をその場で足して見せるためだけに持つ。
+/// 星そのものはローカルに持たない(2026-11-28 の決定)。
+class LocalGalaxyStates extends Table {
+  TextColumn get userId => text()();
+  // 集めた星の数(親＋子の合計)
+  IntColumn get totalStars => integer()();
+  // 出どころごとの数 {"lecture": 120, "chat": 30} をそのままJSON化したもの
+  TextColumn get bySourceJson => text().withDefault(const Constant('{}'))();
+  // サーバーで数えた時刻(その場で足しただけのときは更新しない)
+  DateTimeColumn get countedAt => dateTime()();
+  // 銀河ページの「これまでの活動」(授業の数・時間・チャットの数)を最後に取った値をJSON化したもの。
+  // 開いたとき、通信を待たずにこの値を出す。まだ取っていなければ null。
+  TextColumn get activityStatsJson => text().nullable()();
+  // その値をサーバーで数えた時刻
+  DateTimeColumn get activityCountedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {userId};
+}
+
 // ===== ローカルキャッシュファイルの容量管理 =====
 
 /// R2からダウンロードしてローカルにキャッシュしたファイル(トランスクリプト/
@@ -584,6 +609,7 @@ class LocalErrorReports extends Table {
     LocalErrorReports,
     LocalChatThreads,
     LocalChatMessages,
+    LocalGalaxyStates,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -593,7 +619,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 27;
+  int get schemaVersion => 29;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -816,6 +842,17 @@ class AppDatabase extends _$AppDatabase {
         // 新テーブルの追加なので既存データには一切触れない。
         await m.createTable(localChatThreads);
         await m.createTable(localChatMessages);
+      }
+      if (from < 28) {
+        // バージョン28: Learning Galaxy の集めた星の数(LocalGalaxyStates)を新設。
+        // 新テーブルの追加なので既存データには一切触れない。
+        await m.createTable(localGalaxyStates);
+      }
+      if (from < 29) {
+        // バージョン29: 銀河ページの「これまでの活動」を最後に取った値を持つ列を追加(開いたときに通信を待たず出すため)。
+        // どちらも null 可の列の追加なので、既存の行には触れない。
+        await m.addColumn(localGalaxyStates, localGalaxyStates.activityStatsJson);
+        await m.addColumn(localGalaxyStates, localGalaxyStates.activityCountedAt);
       }
     },
   );

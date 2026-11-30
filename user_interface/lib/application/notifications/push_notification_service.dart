@@ -10,6 +10,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:lefture/app/router.dart';
 import 'package:lefture/app/routes.dart';
 import 'package:lefture/application/credit/credit_providers.dart';
+import 'package:lefture/application/galaxy/galaxy_star_count_provider.dart';
 import 'package:lefture/core/utils/dev_log.dart';
 import 'package:lefture/infrastructure/repositories/push_notification_repository.dart';
 import 'package:lefture/infrastructure/supabase/supabase_client.dart';
@@ -157,6 +158,8 @@ class PushNotificationService {
   void _showForegroundNotification(RemoteMessage message) {
     // 分析完了通知等を受信したタイミングでクレジット情報を最新化
     _ref.invalidate(creditSummaryProvider);
+    // 講義の分析が終わると講義の星が増えるので、集めた星の数も数え直す
+    unawaited(_ref.read(galaxyStarCountProvider.notifier).refresh());
 
     final notification = message.notification;
     if (notification == null) return;
@@ -180,6 +183,7 @@ class PushNotificationService {
 
   Future<void> _handleNotificationTap(RemoteMessage message) async {
     _ref.invalidate(creditSummaryProvider);
+    unawaited(_ref.read(galaxyStarCountProvider.notifier).refresh());
 
     final lectureId = message.data['lecture_id'] as String?;
     if (lectureId == null) return;

@@ -139,7 +139,15 @@ export interface ChatMessage {
   citations: ChatCitation[];
   context: ChatMessageContext;
   credits_charged_micro: number | null;
+  /** Learning Galaxy: 返答の行だけ。この往復の本人の発言から生まれた星のまとめ(星が無ければnull)。 */
+  galaxy_stars?: ChatGalaxyStars | null;
   created_at: string;
+}
+
+/** chat_messages.galaxy_stars と stars イベントの中身。count = 生まれた星の数(親＋子)。 */
+export interface ChatGalaxyStars {
+  count: number;
+  stars?: { id: string; title: string; star_count: number }[];
 }
 
 /** 生成中に「どの段階か」を画面に出すための状態。reading_attachmentsは添付した資料の確認・目次づくり。 */
@@ -166,6 +174,8 @@ export type ChatStreamEvent =
   | { type: 'delta'; text: string }
   | { type: 'replace'; text: string }
   | { type: 'done'; status: ChatMessageStatus; citations?: ChatCitation[]; credits_charged: number }
+  /** Learning Galaxy: 回答の完了後、この往復の発言から星が生まれて保存されたとき(done の後)に届く。 */
+  | ({ type: 'stars' } & ChatGalaxyStars)
   | { type: 'error'; error_code: string; message: string };
 
 /**

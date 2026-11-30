@@ -56,7 +56,7 @@ final class ChatConversationProvider
   }
 }
 
-String _$chatConversationHash() => r'68e9a98e01d93850ac2752a3b53bf3a3959e5487';
+String _$chatConversationHash() => r'160355cd106164c1015e308c5a07c8ea349e06d5';
 
 /// 今開いている会話の表示と送信(webappのuseChatConversationと同じ役割)。
 ///

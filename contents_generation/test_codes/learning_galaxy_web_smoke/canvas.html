@@ -1,0 +1,10 @@
+<!doctype html>
+<canvas hidden style="width:260px;height:300px"></canvas>
+<pre id="result"></pre>
+<script>
+const canvas = document.querySelector('canvas');
+const before = canvas.getBoundingClientRect();
+canvas.hidden = false;
+const after = canvas.getBoundingClientRect();
+document.querySelector('pre').textContent = JSON.stringify({ before: [before.width, before.height], after: [after.width, after.height] });
+</script>

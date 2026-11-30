@@ -31,9 +31,11 @@ class GalaxyLook {
     this.thickness = 0.05,
     this.innerDiskHoleNorm = 0.14,
     this.bgStarCount = 3200,
+    this.firstStarCount = 0,
+    this.dustOpacity = 1.0,
   });
 
-  /// 描画する星の数(中心＋腕)。集めた星の数とは別。
+  /// 描画する星の数(最初の星＋中心＋腕)。
   final int totalStars;
 
   /// 星のうち中心(バルジ)に置く割合。
@@ -51,9 +53,11 @@ class GalaxyLook {
   final double thickness;
   final double innerDiskHoleNorm;
   final int bgStarCount;
+  final int firstStarCount;
+  final double dustOpacity;
 
-  int get bulgeStars => (totalStars * bulgeShare).round();
-  int get diskStars => totalStars - bulgeStars;
+  int get bulgeStars => ((totalStars - firstStarCount) * bulgeShare).round();
+  int get diskStars => totalStars - firstStarCount - bulgeStars;
 
   GalaxyConfig toConfig({int seed = 42}) => GalaxyConfig(
         seed: seed,
@@ -66,6 +70,8 @@ class GalaxyLook {
         innerDiskHoleNorm: innerDiskHoleNorm,
         nebulaCount: nebulaCount,
         bgStarCount: bgStarCount,
+        firstStarCount: firstStarCount,
+        dustOpacity: dustOpacity,
       );
 
   static GalaxyLook lerp(GalaxyLook a, GalaxyLook b, double t) {
@@ -174,22 +180,32 @@ const Map<GalaxyStage, int> galaxyStageEarnedStars = {
 /// 集めた星の数から銀河の見た目を求める。段階の間は log(1 + 星の数) で補間し、
 /// 巨大な銀河より先は巨大な銀河のまま。
 ///
-/// 描く星の数だけは、1本のべき乗の式 [galaxyDrawnStarsForEarned] で決める(2026-11-28、試し中)。
-/// 半径・中心の光・星の大きさなど、ほかの値は段階の間の補間のまま。
+/// 最初の10個は1個ずつ描き、「小さい銀河」の段階まで星屑をなめらかに増やす。
 GalaxyLook galaxyLookForEarnedStars(int earnedStars) {
+  const firstStars = 10;
+  const newbornBackgroundStars = 660;
+  final highlighted = earnedStars.clamp(0, firstStars);
+  final smallEarned = galaxyStageEarnedStars[GalaxyStage.small]!;
+  final progress = (math.log(math.max(earnedStars, firstStars) / firstStars) /
+          math.log(smallEarned / firstStars))
+      .clamp(0.0, 1.0);
+  final dustBlend = progress * progress * (3 - 2 * progress);
+  final remaining = galaxyDrawnStarsForEarned(earnedStars) - highlighted;
   final look = _interpolatedLookForEarnedStars(earnedStars);
   return GalaxyLook(
-    totalStars: galaxyDrawnStarsForEarned(earnedStars),
+    totalStars: highlighted + (remaining * dustBlend).round(),
     bulgeShare: look.bulgeShare,
     radius: _radiusForEarnedStars(earnedStars, look.radius),
     bulgeRadiusNorm: look.bulgeRadiusNorm,
-    nebulaCount: look.nebulaCount,
+    nebulaCount: (look.nebulaCount * dustBlend).round(),
     glow: look.glow,
     starScale: look.starScale,
     arms: look.arms,
     thickness: look.thickness,
     innerDiskHoleNorm: look.innerDiskHoleNorm,
-    bgStarCount: look.bgStarCount,
+    bgStarCount: lerpDouble(newbornBackgroundStars, look.bgStarCount, dustBlend)!.round(),
+    firstStarCount: highlighted,
+    dustOpacity: 0.35 + 0.65 * dustBlend,
   );
 }
 

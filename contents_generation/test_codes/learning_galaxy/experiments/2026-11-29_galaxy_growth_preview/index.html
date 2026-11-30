@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Learning Galaxy</title>
+<style>
+:root {
+  color: #f5f6ff;
+  background: #080a13;
+  font: 15px/1.55 system-ui, -apple-system, "Hiragino Sans", sans-serif;
+  --panel: #111525;
+  --line: #28334e;
+  --muted: #a4afc8;
+  --accent: #a6c5ff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 36% 0, #1b2340, transparent 55%);
+}
+main { width: min(1240px, calc(100% - 64px)); margin: 0 auto; padding: 46px 0 30px; }
+header { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
+h1, h2, p, dl, dd, figure { margin: 0; }
+h1 { font-size: clamp(34px, 5vw, 64px); font-weight: 620; letter-spacing: -.06em; line-height: 1.07; }
+header p { color: var(--muted); margin-top: 10px; }
+button, input, select { font: inherit; }
+button, select, input[type="number"] {
+  color: inherit;
+  background: #181f33;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+button { cursor: pointer; min-height: 38px; padding: 7px 12px; }
+button:hover, select:hover { border-color: #7693c1; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) 330px;
+  grid-template-areas: "viewport controls" "comparison controls";
+  gap: 18px; align-items: start;
+}
+.viewport, .controls { border: 1px solid var(--line); border-radius: 18px; }
+.viewport { grid-area: viewport; position: relative; overflow: hidden; background: #0b0e1c; min-height: 440px; }
+canvas { display: block; position: absolute; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+canvas:active { cursor: grabbing; }
+figcaption {
+  position: absolute; bottom: 16px; left: 18px; right: 16px;
+  display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  pointer-events: none;
+}
+figcaption span { color: #c0c9dc; font-size: .82rem; text-shadow: 0 1px 7px #05050a, 0 1px 7px #05050a; }
+figcaption button { pointer-events: auto; background: #141b2c; }
+.controls { grid-area: controls; background: var(--panel); padding: 21px; }
+h2 { font-size: 1.05rem; font-weight: 650; }
+.metrics { margin: 13px 0 18px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.metrics > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 2px 0; }
+.metrics dt, label, small { color: var(--muted); font-size: .86rem; }
+.metrics dd, input[type="number"] { font-variant-numeric: tabular-nums; }
+.metrics dd { font-size: 1.05rem; font-weight: 620; }
+.slider-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+input[type="number"] { width: 105px; min-height: 35px; text-align: right; padding: 4px 8px; }
+input[type="range"] { display: block; margin: 14px 0 13px; width: 100%; accent-color: var(--accent); }
+.transport { display: grid; grid-template-columns: 1fr 1fr auto; gap: 7px; }
+.transport button { white-space: nowrap; }
+.primary { background: #a6c5ff; color: #101c35; border-color: #a6c5ff; font-weight: 700; }
+.primary:hover { background: #c2d8ff; }
+select { padding: 0 7px; }
+.caption { display: block; margin: 8px 0 16px; }
+.presets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.preset { display: grid; text-align: left; min-height: 49px; }
+.preset span { font-weight: 570; font-size: .9rem; }
+.preset small { font-variant-numeric: tabular-nums; }
+.preset[aria-pressed="true"] { border-color: var(--accent); background: #233451; }
+.comparison { grid-area: comparison; min-width: 0; }
+.comparison h2 { margin-bottom: 10px; }
+.samples { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.sample { display: block; width: 100%; overflow: hidden; padding: 0; text-align: left; background: var(--panel); }
+.sample[aria-pressed="true"] { border-color: var(--accent); }
+.sample canvas { position: static; height: auto; aspect-ratio: 2 / 1; cursor: inherit; touch-action: auto; }
+.sample span { display: block; padding: 7px 10px; }
+@media (max-width: 860px) {
+  main { width: calc(100% - 36px); padding-top: 28px; }
+  .layout { grid-template-columns: 1fr; grid-template-areas: "viewport" "controls" "comparison"; }
+  .viewport { min-height: 0; height: clamp(285px, 58vw, 470px); }
+  .samples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 420px) {
+  main { width: calc(100% - 24px); }
+  header { align-items: start; }
+  header p { font-size: .88rem; }
+  .controls { padding: 15px; }
+  figcaption { bottom: 10px; left: 12px; right: 10px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Learning Galaxy</h1>
+      <p data-label="subtitle"></p>
+    </div>
+    <button id="language" type="button" lang="en">English</button>
+  </header>
+  <div class="layout">
+    <figure class="viewport">
+      <canvas id="galaxy" role="img"></canvas>
+      <figcaption>
+        <span data-label="cameraHint"></span>
+        <button id="reset-view" type="button" data-label="resetView"></button>
+      </figcaption>
+    </figure>
+    <section class="controls" aria-labelledby="growth-title">
+      <h2 id="growth-title" data-label="growth"></h2>
+      <dl class="metrics">
+        <div><dt data-label="day"></dt><dd id="days">0</dd></div>
+        <div><dt data-label="drawn"></dt><dd id="drawn">0</dd></div>
+      </dl>
+      <div class="slider-label">
+        <label for="earned" data-label="earned"></label>
+        <input id="earned" type="number" min="0" step="1" value="0" inputmode="numeric">
+      </div>
+      <input id="timeline" type="range" min="0" max="10000" step="1" value="0">
+      <div class="transport">
+        <button id="play" class="primary" type="button"></button>
+        <button id="restart" type="button" data-label="restart"></button>
+        <select id="speed">
+          <option value="1">1×</option>
+          <option value="5">5×</option>
+          <option value="20">20×</option>
+        </select>
+      </div>
+      <small class="caption" data-label="playback"></small>
+      <div id="presets" class="presets" role="group"></div>
+    </section>
+    <section class="comparison" aria-labelledby="comparison-title">
+      <h2 id="comparison-title" data-label="comparison"></h2>
+      <div id="samples" class="samples"></div>
+    </section>
+  </div>
+</main>
+<script>
+'use strict';
+
+const labels = {
+  ja: {
+    subtitle: '星を集めると、銀河はどう育つ？', growth: '成長シミュレーター',
+    day: '経過日数', drawn: '銀河の描画星数', earned: '集めた星', timeline: '集めた星の数を調整',
+    play: '再生', pause: '一時停止', restart: '最初から', speed: '再生速度',
+    playback: '1日20個 · 2年間を再生', stages: '成長段階', canvas: '集めた星の数で育つ銀河',
+    cameraHint: '左右にドラッグして視点を回転', resetView: '視点を戻す',
+    comparison: '最初の星を見比べる', sample: (n) => `獲得 ${n}個`,
+    stageNames: ['生まれたて', '小さい', '中くらい', '大きい', '巨大', '巨大の先'],
+  },
+  en: {
+    subtitle: 'See how your galaxy grows as you collect stars.', growth: 'Growth simulator',
+    day: 'Days elapsed', drawn: 'Galaxy stars rendered', earned: 'Stars collected', timeline: 'Adjust stars collected',
+    play: 'Play', pause: 'Pause', restart: 'Restart', speed: 'Playback speed',
+    playback: '20 stars per day · 2 years of playback', stages: 'Growth stages', canvas: 'A galaxy that grows as stars are collected',
+    cameraHint: 'Drag left or right to rotate', resetView: 'Reset view',
+    comparison: 'Compare the first stars', sample: (n) => `${n} ${n === 1 ? 'star' : 'stars'} collected`,
+    stageNames: ['Newborn', 'Small', 'Medium', 'Large', 'Huge', 'Beyond huge'],
+  },
+};
+
+// Growth stages and camera rule from Flutter's galaxy_growth.dart.
+const STARS_PER_DAY = 20;
+const SIM_DAYS = 730;
+const DAY_MS = 200;
+const BEYOND = 67650;
+const FIRST_STARS = 10;
+const DEFAULT_YAW = .48;
+const stages = [
+  { earned: 0, stars: 500, bulge: .25, radius: .4, core: .10, nebula: 0, glow: .1, size: 3 },
+  { earned: 140, stars: 1000, bulge: .25, radius: .5, core: .15, nebula: 5, glow: .2, size: 2.2 },
+  { earned: 540, stars: 5000, bulge: .20, radius: .7, core: .20, nebula: 20, glow: .4, size: 1.5 },
+  { earned: 7300, stars: 20000, bulge: .15, radius: 1, core: .20, nebula: 40, glow: 1, size: 1 },
+  { earned: 18000, stars: 30000, bulge: .10, radius: 1.6, core: .30, nebula: 80, glow: 1.5, size: 1 },
+];
+const [newborn, , medium, , huge] = stages;
+const dustFullAt = stages[1].earned;
+const mediumDrawn = medium.stars - newborn.stars;
+const hugeDrawn = huge.stars - newborn.stars;
+const power = Math.log(hugeDrawn / mediumDrawn) / Math.log(huge.earned / medium.earned);
+const coefficient = mediumDrawn / medium.earned ** power;
+const maxLog = Math.log1p(huge.earned);
+const drawCount = (earned) => Math.round(coefficient * earned ** power);
+const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
+
+function lookForEarned(earned) {
+  const n = Math.min(earned, huge.earned);
+  const upper = stages.findIndex((stage, index) => index > 0 && n <= stage.earned);
+  const a = stages[upper - 1];
+  const b = stages[upper];
+  const t = (Math.log1p(n) - Math.log1p(a.earned)) / (Math.log1p(b.earned) - Math.log1p(a.earned));
+  const lerp = (key) => a[key] + (b[key] - a[key]) * t;
+  const count = drawCount(earned);
+  const radius = earned <= huge.earned ? lerp('radius') : huge.radius * Math.sqrt(count / hugeDrawn);
+  return {
+    count, radius, bulge: lerp('bulge'), core: lerp('core'), nebula: Math.round(lerp('nebula')),
+    glow: lerp('glow'), size: lerp('size'), zoom: 5.18 * radius ** -1.16,
+  };
+}
+
+function previewLookForEarned(earned) {
+  const look = lookForEarned(earned);
+  const highlighted = Math.min(earned, FIRST_STARS);
+  const progress = clamp(Math.log(Math.max(earned, FIRST_STARS) / FIRST_STARS) /
+    Math.log(dustFullAt / FIRST_STARS), 0, 1);
+  const dustBlend = progress * progress * (3 - 2 * progress);
+  const count = highlighted + Math.round((look.count - highlighted) * dustBlend);
+  return { ...look, count, highlighted, dustBlend, nebula: Math.round(look.nebula * dustBlend) };
+}
+
+const byId = (id) => document.getElementById(id);
+const canvas = byId('galaxy');
+const earnedInput = byId('earned');
+const timeline = byId('timeline');
+const playButton = byId('play');
+const speed = byId('speed');
+const presets = [...stages.map((stage) => stage.earned), BEYOND].map((value) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'preset';
+  const name = document.createElement('span');
+  const number = document.createElement('small');
+  button.append(name, number);
+  button.addEventListener('click', () => {
+    pause();
+    setEarned(value);
+  });
+  byId('presets').append(button);
+  return { value, button, name, number };
+});
+const samples = [0, 1, 3, FIRST_STARS].map((value) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'sample';
+  const surface = document.createElement('canvas');
+  surface.setAttribute('aria-hidden', 'true');
+  const name = document.createElement('span');
+  button.append(surface, name);
+  button.addEventListener('click', () => {
+    pause();
+    setEarned(value);
+    canvas.scrollIntoView({ block: 'nearest' });
+  });
+  byId('samples').append(button);
+  return { value, button, name, surface, view: previewLookForEarned(value) };
+});
+
+let lang = navigator.language.startsWith('ja') ? 'ja' : 'en';
+let earned = medium.earned;
+let look = previewLookForEarned(earned);
+let timer = null;
+let drawFrame = null;
+let yaw = DEFAULT_YAW;
+let drag = null;
+
+function updateReadout() {
+  const text = labels[lang];
+  const format = new Intl.NumberFormat(lang);
+  byId('days').textContent = format.format(Math.round(earned / STARS_PER_DAY));
+  byId('drawn').textContent = format.format(look.count);
+  timeline.setAttribute('aria-valuetext', format.format(earned));
+  playButton.textContent = timer === null ? text.play : text.pause;
+  presets.forEach(({ value, button }) => button.setAttribute('aria-pressed', String(value === earned)));
+  samples.forEach(({ value, button }) => button.setAttribute('aria-pressed', String(value === earned)));
+}
+
+function localize() {
+  const text = labels[lang];
+  document.documentElement.lang = lang;
+  const switcher = byId('language');
+  switcher.textContent = lang === 'ja' ? 'English' : '日本語';
+  switcher.lang = lang === 'ja' ? 'en' : 'ja';
+  for (const node of document.querySelectorAll('[data-label]')) node.textContent = text[node.dataset.label];
+  for (const [node, key] of [[canvas, 'canvas'], [timeline, 'timeline'], [speed, 'speed'], [byId('presets'), 'stages']]) {
+    node.setAttribute('aria-label', text[key]);
+  }
+  const format = new Intl.NumberFormat(lang);
+  presets.forEach(({ value, name, number }, index) => {
+    name.textContent = text.stageNames[index];
+    number.textContent = format.format(value);
+  });
+  samples.forEach(({ value, name }) => { name.textContent = text.sample(value); });
+  updateReadout();
+}
+
+function setEarned(next, syncInput = true) {
+  earned = clamp(Math.round(next), 0, BEYOND);
+  look = previewLookForEarned(earned);
+  if (syncInput) earnedInput.value = earned;
+  timeline.value = Math.round(clamp(Math.log1p(earned) / maxLog, 0, 1) * Number(timeline.max));
+  updateReadout();
+  scheduleDraw();
+}
+
+function pause() {
+  clearInterval(timer);
+  timer = null;
+  updateReadout();
+}
+
+function start() {
+  if (earned >= SIM_DAYS * STARS_PER_DAY) setEarned(0);
+  timer = setInterval(() => {
+    const day = Math.floor(earned / STARS_PER_DAY) + 1;
+    setEarned(day * STARS_PER_DAY);
+    if (day === SIM_DAYS) pause();
+  }, DAY_MS / Number(speed.value));
+  updateReadout();
+}
+
+playButton.addEventListener('click', () => timer === null ? start() : pause());
+byId('restart').addEventListener('click', () => { pause(); setEarned(0); start(); });
+speed.addEventListener('change', () => { if (timer !== null) { pause(); start(); } });
+byId('language').addEventListener('click', () => { lang = lang === 'ja' ? 'en' : 'ja'; localize(); });
+timeline.addEventListener('input', () => {
+  pause();
+  setEarned(Math.expm1(Number(timeline.value) / Number(timeline.max) * maxLog));
+});
+earnedInput.max = BEYOND;
+earnedInput.addEventListener('input', () => {
+  pause();
+  if (Number.isFinite(earnedInput.valueAsNumber)) setEarned(earnedInput.valueAsNumber, false);
+});
+earnedInput.addEventListener('change', () => { earnedInput.value = earned; });
+document.addEventListener('visibilitychange', () => { if (document.hidden && timer !== null) pause(); });
+
+function random(seed) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) >>> 0;
+    let value = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    value = (value + Math.imul(value ^ (value >>> 7), 61 | value)) ^ value;
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const TAU = 2 * Math.PI;
+const palette = ['#ffffff', '#b7d8ff', '#ffe7b0', '#ffb7b7'];
+const nebulaPalette = ['#ff5fa2', '#ff9a3d', '#b86bff', '#4fa8ff'];
+
+function sprite(color, stops) {
+  const image = document.createElement('canvas');
+  image.width = image.height = 40;
+  const ctx = image.getContext('2d');
+  const gradient = ctx.createRadialGradient(20, 20, 0, 20, 20, 20);
+  for (const [offset, alpha] of stops) {
+    const opacity = Math.round(alpha * 255).toString(16).padStart(2, '0');
+    gradient.addColorStop(offset, color + opacity);
+  }
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 40, 40);
+  return image;
+}
+
+const starSprites = palette.map(color => sprite(color, [[0, 1], [.15, .85], [.34, .3], [1, 0]]));
+const nebulaSprites = nebulaPalette.map(color => sprite(color, [[0, .45], [.27, .21], [.62, .05], [1, 0]]));
+const warmStar = sprite('#ffe0a4', [[0, 1], [.12, .9], [.28, .45], [.5, .12], [1, 0]]);
+const firstStars = Array.from({ length: FIRST_STARS }, (_, i) => {
+  const r = .047 + i * .002;
+  const angle = .68 + i * 2.399963;
+  return [r * Math.cos(angle), .008 * Math.sin(i * 1.8), r * Math.sin(angle)];
+});
+
+function buildStars(count, seed, bulge) {
+  const rnd = random(seed);
+  const normal = () => Math.sqrt(-2 * Math.log(Math.max(rnd(), 1e-9))) * Math.cos(TAU * rnd());
+  const data = new Float32Array(count * 6);
+  for (let i = 0; i < data.length; i += 6) {
+    const angle = TAU * rnd();
+    const r = bulge ? (rnd() < .25 ? rnd() ** 1.9 : .82 * (1 - rnd() ** 2.6)) : .14 + .86 * rnd() ** 1.4;
+    const thickness = bulge ? Math.acos(2 * rnd() - 1) - Math.PI / 2 : normal() * .044 * (.4 + .6 * r);
+    const theta = bulge ? angle : 5 * Math.log(r / .14) + Math.floor(rnd() * 3) * TAU / 3 + normal() * (.10 + r * .15);
+    const spread = bulge ? r * Math.cos(thickness) : r + normal() * .03 * r;
+    data[i] = spread * Math.cos(theta);
+    data[i + 1] = bulge ? r * Math.sin(thickness) * .45 : thickness;
+    data[i + 2] = spread * Math.sin(theta);
+    data[i + 3] = (bulge ? .67 : .34) + (1 - r) * (bulge ? 1.3 : .9) + rnd() ** 4 * .7;
+    data[i + 4] = (bulge ? .56 : .34) + (1 - r) * .33 + rnd() * .12;
+    const shade = rnd();
+    data[i + 5] = shade < .48 ? 0 : shade < .76 ? 1 : shade < .95 ? 2 : 3;
+  }
+  return data;
+}
+
+// Pre-generate independent layers so increasing the count reveals the same star sequence.
+const maxStars = drawCount(BEYOND);
+const coreStars = buildStars(Math.ceil(maxStars * .25), 42, true);
+const armStars = buildStars(maxStars, 83, false);
+const skyRandom = random(123);
+const background = Array.from({ length: 660 }, () => [
+  skyRandom(), skyRandom(), .55 + skyRandom() ** 3 * 1.45, .17 + skyRandom() * .51,
+]);
+const cloudRandom = random(77);
+const nebula = Array.from({ length: huge.nebula }, (_, i) => {
+  const r = .17 + cloudRandom() * .78;
+  const angle = 5 * Math.log(r / .14) + (i % 3) * TAU / 3 + cloudRandom() * .8;
+  return [r * Math.cos(angle), 0, r * Math.sin(angle), .13 + cloudRandom() * .22,
+    .30 + cloudRandom() * .38, Math.floor(cloudRandom() * 4)];
+});
+
+function draw(surface = canvas, view = look, angle = yaw) {
+  const { clientWidth: width, clientHeight: height } = surface;
+  const ctx = surface.getContext('2d', { alpha: false });
+  if (!ctx || !width || !height) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const pixelWidth = Math.round(width * dpr);
+  const pixelHeight = Math.round(height * dpr);
+  if (surface.width !== pixelWidth || surface.height !== pixelHeight) {
+    surface.width = pixelWidth;
+    surface.height = pixelHeight;
+  }
+  const base = Math.min(width, height);
+  const px = width / 2;
+  const py = height * .48;
+  const scale = base * .38 * view.zoom / 1.2;
+  const cy = Math.cos(angle);
+  const sy = Math.sin(angle);
+  const pitch = .55;
+  const cp = Math.cos(pitch);
+  const sp = Math.sin(pitch);
+  const roll = -.28;
+  const cr = Math.cos(roll);
+  const sr = Math.sin(roll);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = '#0c1020';
+  ctx.fillRect(0, 0, width, height);
+
+  // Keep the same background density in thumbnails and the full preview.
+  const skyCount = Math.min(background.length, Math.round(width * height * background.length / 340000));
+  for (let i = 0; i < skyCount; i++) {
+    const [x, y, radius, alpha] = background[i];
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(starSprites[0], x * width - radius, y * height - radius, radius * 2, radius * 2);
+  }
+  // Like Flutter, draw the center glow even when the galaxy contains no stars.
+  ctx.globalCompositeOperation = 'screen';
+  ctx.globalAlpha = 1;
+  ctx.save();
+  ctx.translate(px, py);
+  ctx.rotate(roll);
+  ctx.scale(1, .42 + .56 * sp);
+  const glow = Math.min(base * .8, base * .18 * view.zoom * view.glow);
+  const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, glow);
+  halo.addColorStop(0, 'rgba(193,221,255,.57)');
+  halo.addColorStop(.28, 'rgba(88,151,232,.27)');
+  halo.addColorStop(.64, 'rgba(88,75,172,.08)');
+  halo.addColorStop(1, 'rgba(88,75,172,0)');
+  ctx.fillStyle = halo;
+  ctx.fillRect(-glow, -glow, glow * 2, glow * 2);
+  ctx.restore();
+
+  function point(x, y, z, size, alpha, image, layerScale, cloud, emphasis = 0) {
+    x *= layerScale;
+    y *= layerScale;
+    z *= layerScale;
+    const tx = x * cy + z * sy;
+    const tz = -x * sy + z * cy;
+    const ty = y * cp - tz * sp;
+    const depth = y * sp + tz * cp + 2.5;
+    if (depth <= .2) return;
+    const left = px + (tx * cr - ty * sr) * scale / depth;
+    const top = py + (tx * sr + ty * cr) * scale / depth;
+    const spriteRadius = cloud ? Math.max(9, size * scale * view.radius / depth) : (size / depth) * view.size * base / 230;
+    const r = spriteRadius + emphasis * base * .002;
+    if (left + r < 0 || left - r > width || top + r < 0 || top - r > height) return;
+    ctx.globalAlpha = clamp(alpha / Math.sqrt(depth) + emphasis * .44, .08, 1);
+    ctx.drawImage(image, left - r, top - r, 2 * r, 2 * r);
+  }
+
+  for (let i = 0; i < view.nebula; i++) {
+    const [x, y, z, size, alpha, color] = nebula[i];
+    point(x, y, z, size, alpha, nebulaSprites[color], view.radius, true);
+  }
+  ctx.globalCompositeOperation = 'lighter';
+  const dust = view.count - view.highlighted;
+  const core = Math.round(dust * view.bulge);
+  const dustAlpha = .35 + .65 * view.dustBlend;
+  function starLayer(data, count, radius) {
+    for (let i = 0; i < count * 6; i += 6) {
+      point(data[i], data[i + 1], data[i + 2], data[i + 3], data[i + 4] * dustAlpha, starSprites[data[i + 5]], radius, false);
+    }
+  }
+  starLayer(coreStars, core, view.radius * view.core);
+  starLayer(armStars, dust - core, view.radius);
+  for (let i = 0; i < view.highlighted; i++) {
+    const [x, y, z] = firstStars[i];
+    point(x, y, z, 1.4, .62, warmStar, view.radius, false, 1 - view.dustBlend);
+  }
+}
+
+function scheduleDraw() {
+  if (drawFrame !== null) return;
+  drawFrame = requestAnimationFrame(() => { drawFrame = null; draw(); });
+}
+canvas.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  drag = { id: event.pointerId, x: event.clientX, yaw };
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointermove', (event) => {
+  if (drag?.id !== event.pointerId) return;
+  yaw = drag.yaw + (event.clientX - drag.x) * .009;
+  scheduleDraw();
+});
+canvas.addEventListener('lostpointercapture', () => { drag = null; });
+byId('reset-view').addEventListener('click', () => { yaw = DEFAULT_YAW; scheduleDraw(); });
+new ResizeObserver(scheduleDraw).observe(canvas);
+const comparisonResize = new ResizeObserver(() => {
+  samples.forEach(({ surface, view }) => draw(surface, view, DEFAULT_YAW));
+});
+comparisonResize.observe(byId('samples'));
+localize();
+setEarned(earned);
+</script>
+</body>
+</html>

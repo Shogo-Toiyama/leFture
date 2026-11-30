@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import type { TranslationKey } from '../../i18n/translations';
+import { ChatStarBurst, type StarBurst } from './ChatStarBurst';
 import {
   CHAT_CREDITS_PER_10K_TOKENS,
   CHAT_MAX_ATTACHMENTS_PER_MESSAGE,
@@ -77,6 +78,7 @@ interface ChatComposerProps {
   onStop?: () => void;
   /** 停止を押して、止まるのを待っている */
   stopping?: boolean;
+  starBurst: StarBurst | null;
   /** 送ったメッセージを編集中: 入力欄の上に出すバーの文言(「以降の2往復は削除されます」など) */
   editingLabel?: string | null;
   onCancelEdit?: () => void;
@@ -182,6 +184,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
   disabled,
   onStop,
   stopping = false,
+  starBurst,
   editingLabel,
   onCancelEdit,
   placeholder,
@@ -886,6 +889,7 @@ export const ChatComposer: React.FC<ChatComposerProps> = ({
       )}
 
       <div className={`chat-input-row ${overLimit ? 'is-over' : ''}`}>
+        <ChatStarBurst burst={starBurst} />
         {!picker && activeMention && (
           <MentionActionBar
             mention={activeMention}

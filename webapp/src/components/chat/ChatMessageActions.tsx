@@ -237,6 +237,13 @@ const MessageDetailsModal: React.FC<{ message: ChatMessage; onClose: () => void 
           </dd>
           <dt>{t('chatDetailSources')}</dt>
           <dd>{t('chatDetailSourcesCount', { count: formatNumber(message.citations.length) })}</dd>
+          {/* Learning Galaxy: この往復で生まれた星の数(0個なら出さない。色はほかの行と同じ) */}
+          {(message.galaxy_stars?.count ?? 0) > 0 && (
+            <>
+              <dt>{t('chatDetailStars')}</dt>
+              <dd>{t('chatDetailStarsCount', { count: formatNumber(message.galaxy_stars?.count ?? 0) })}</dd>
+            </>
+          )}
         </dl>
       </div>
     </div>

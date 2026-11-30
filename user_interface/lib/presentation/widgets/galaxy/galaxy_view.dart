@@ -6,6 +6,7 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lefture/application/galaxy/galaxy_data_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_state_provider.dart';
 import 'package:lefture/presentation/themes/app_colors.dart';
+import 'package:lefture/presentation/widgets/galaxy/galaxy_star_coverage.dart';
 
 // 定数はクラスの外に出しておくとコンパイル時定数として扱われやすい
 // ピンチで寄れる範囲の既定(成長プレビュー以外の画面はこれまでどおり)。
@@ -266,6 +267,7 @@ class GalaxyViewState extends ConsumerState<GalaxyView> with SingleTickerProvide
                           onProjected: (_) {},
                           sprite: galaxyData.sprite,
                           glowScale: widget.glowScale,
+                          glowOpacity: 0.45 + 0.55 * widget.config.dustOpacity,
                           starScale: widget.starScale,
                         ),
                         isComplex: true,
@@ -313,6 +315,7 @@ class _GalaxyPainter extends CustomPainter {
     required this.onProjected,
     required this.sprite,
     this.glowScale = 1.0,
+    this.glowOpacity = 1.0,
     this.starScale = 1.0,
   });
 
@@ -325,6 +328,7 @@ class _GalaxyPainter extends CustomPainter {
   final _ProjectedCallback onProjected;
   final ui.Image sprite;
   final double glowScale;
+  final double glowOpacity;
   final double starScale;
 
   // 定数を外に出して再利用可能に
@@ -337,6 +341,10 @@ class _GalaxyPainter extends CustomPainter {
   ];
   static const _glowGradientColors = [Color(0xE6D8F3FF), Color(0x7A6BCBFF), Color(0x001E1B2E)];
   static const _coreGradientColors = [Color(0x66FFB26B), Color(0x33FF4FA2), Color(0x00FF4FA2)];
+
+  List<Color> _glowColors(List<Color> colors) => glowOpacity == 1.0
+      ? colors
+      : colors.map((color) => color.withValues(alpha: color.a * glowOpacity)).toList(growable: false);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -369,6 +377,66 @@ class _GalaxyPainter extends CustomPainter {
     final anchorY = sprite.height.toDouble() / 2;
 
     // -------------------------------------------------------
+    // 0. Project galaxy stars(背景の星より先に、位置と覆っている所を求める)
+    // -------------------------------------------------------
+    final starTransforms = <RSTransform>[];
+    final starRects = <Rect>[];
+    final starColors = <Color>[];
+    final projList = <_ProjectedStar>[];
+    final coverage = GalaxyStarCoverage(size.width, size.height);
+
+    final zoomT = ((zoom - 0.6) / 2.4).clamp(0.0, 1.0); // 3.0 - 0.6 = 2.4
+    final zoomBoost = 0.55 + 0.9 * math.pow(zoomT, 2.2);
+
+    // Zoom Alpha Logic
+    final baseAlphaFactor = 0.3 + 0.5 * z01;
+
+    for (final s in stars) {
+      final px = s.pos.x;
+      final py = s.pos.y;
+      final pz = s.pos.z;
+
+      final rotX = m00 * px + m01 * py + m02 * pz + m03;
+      final rotY = m10 * px + m11 * py + m12 * pz + m13;
+      final rotZ = m20 * px + m21 * py + m22 * pz + m23;
+
+      final z = rotZ + 2.5;
+      if (z <= 0.2) continue;
+
+      final x2 = (rotX / (z * fov)) * scale + center.dx;
+      final y2 = (rotY / (z * fov)) * scale + center.dy;
+
+      // Culling (tight)
+      if (x2 < -20 || x2 > size.width + 20 || y2 < -20 || y2 > size.height + 20) continue;
+
+      projList.add(_ProjectedStar(star: s, screen: Offset(x2, y2), depth: z));
+
+      final sizePx = (s.size / z) * zoomBoost * densityScale * starScale;
+      if (sizePx < 0.2) continue;
+
+      // Alpha calc
+      final alpha = (s.bright / math.pow(z, 0.8) * baseAlphaFactor * (0.6 + 0.4 * starScale)).clamp(0.3, 1.0) * s.opacity;
+      if (alpha < 0.01) continue;
+
+      final visualScale = 1.2;
+      final sScale = (sizePx * 2 * visualScale) / spriteW;
+
+      // 銀河の星が覆っている所を数える(大きく明るい星ほど、背景の星を隠す)
+      coverage.add(x2, y2, alpha * (sizePx * 2 * visualScale / 3).clamp(0.3, 1.5));
+
+      starTransforms.add(RSTransform.fromComponents(
+        rotation: 0, scale: sScale, anchorX: anchorX, anchorY: anchorY,
+        translateX: x2, translateY: y2
+      ));
+      starRects.add(spriteRect);
+      starColors.add(_starPalette[s.type].withValues(alpha: alpha));
+    }
+
+
+    coverage.finish();
+    onProjected(projList);
+
+    // -------------------------------------------------------
     // 1. Background Stars
     // -------------------------------------------------------
     final bgTransforms = <RSTransform>[];
@@ -387,7 +455,10 @@ class _GalaxyPainter extends CustomPainter {
       final dist2 = dx * dx + dy * dy;
       final avoid = (dist2 / avoidRSq).clamp(0.55, 1.0);
 
-      final a = (s.baseA * avoid).clamp(0.01, 0.5);
+      // 銀河の星が詰まっている所(画面上)では、背景の星を薄くして消す(銀河の後ろに隠れて見える)
+      final hidden = coverage.visibilityAt(x, y);
+      final a = (s.baseA * avoid * hidden).clamp(0.0, 0.5);
+      if (a < 0.02) continue;
       final sScale = (s.r * 2.5) * densityScale / spriteW;
 
       bgTransforms.add(RSTransform.fromComponents(
@@ -430,7 +501,7 @@ class _GalaxyPainter extends CustomPainter {
     final glowPaint = Paint()
       ..blendMode = BlendMode.screen
       ..shader = ui.Gradient.radial(
-        Offset.zero, coreRadius, _glowGradientColors, const [0.0, 0.3, 0.8]
+        Offset.zero, coreRadius, _glowColors(_glowGradientColors), const [0.0, 0.3, 0.8]
       );
     canvas.drawCircle(Offset.zero, coreRadius, glowPaint);
     canvas.restore();
@@ -444,7 +515,7 @@ class _GalaxyPainter extends CustomPainter {
     final corePaint = Paint()
       ..blendMode = BlendMode.screen
       ..shader = ui.Gradient.radial(
-        Offset.zero, coreRadius * 0.55, _coreGradientColors, const [0.0, 0.5, 1.0]
+        Offset.zero, coreRadius * 0.55, _glowColors(_coreGradientColors), const [0.0, 0.5, 1.0]
       );
     canvas.drawCircle(Offset.zero, coreRadius * 0.55, corePaint);
     canvas.restore();
@@ -498,59 +569,8 @@ class _GalaxyPainter extends CustomPainter {
     }
 
     // -------------------------------------------------------
-    // 4. Stars Layer
+    // 4. Stars Layer(位置の計算は、背景の星の前に済ませてある)
     // -------------------------------------------------------
-    final starTransforms = <RSTransform>[];
-    final starRects = <Rect>[];
-    final starColors = <Color>[];
-    final projList = <_ProjectedStar>[];
-
-    final zoomT = ((zoom - 0.6) / 2.4).clamp(0.0, 1.0); // 3.0 - 0.6 = 2.4
-    final zoomBoost = 0.55 + 0.9 * math.pow(zoomT, 2.2);
-
-    // Zoom Alpha Logic
-    final baseAlphaFactor = 0.3 + 0.5 * z01;
-
-    for (final s in stars) {
-      final px = s.pos.x;
-      final py = s.pos.y;
-      final pz = s.pos.z;
-
-      final rotX = m00 * px + m01 * py + m02 * pz + m03;
-      final rotY = m10 * px + m11 * py + m12 * pz + m13;
-      final rotZ = m20 * px + m21 * py + m22 * pz + m23;
-
-      final z = rotZ + 2.5;
-      if (z <= 0.2) continue;
-
-      final x2 = (rotX / (z * fov)) * scale + center.dx;
-      final y2 = (rotY / (z * fov)) * scale + center.dy;
-
-      // Culling (tight)
-      if (x2 < -20 || x2 > size.width + 20 || y2 < -20 || y2 > size.height + 20) continue;
-
-      projList.add(_ProjectedStar(star: s, screen: Offset(x2, y2), depth: z));
-
-      final sizePx = (s.size / z) * zoomBoost * densityScale * starScale;
-      if (sizePx < 0.2) continue;
-
-      // Alpha calc
-      final alpha = (s.bright / math.pow(z, 0.8) * baseAlphaFactor * (0.6 + 0.4 * starScale)).clamp(0.3, 1.0);
-      if (alpha < 0.01) continue;
-
-      final visualScale = 1.2;
-      final sScale = (sizePx * 2 * visualScale) / spriteW;
-
-      starTransforms.add(RSTransform.fromComponents(
-        rotation: 0, scale: sScale, anchorX: anchorX, anchorY: anchorY,
-        translateX: x2, translateY: y2
-      ));
-      starRects.add(spriteRect);
-      starColors.add(_starPalette[s.type].withValues(alpha: alpha));
-    }
-
-    onProjected(projList);
-
     if (starTransforms.isNotEmpty) {
       canvas.drawAtlas(
         sprite, starTransforms, starRects, starColors,
@@ -564,7 +584,11 @@ class _GalaxyPainter extends CustomPainter {
     return oldDelegate.camRot != camRot ||
            oldDelegate.zoom != zoom ||
            oldDelegate.time != time ||
+           oldDelegate.stars != stars ||
+           oldDelegate.nebula != nebula ||
+           oldDelegate.bgStars != bgStars ||
            oldDelegate.glowScale != glowScale ||
+           oldDelegate.glowOpacity != glowOpacity ||
            oldDelegate.starScale != starScale;
   }
 }

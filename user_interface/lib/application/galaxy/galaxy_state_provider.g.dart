@@ -42,7 +42,7 @@ final class GalaxyStateNotifierProvider
 }
 
 String _$galaxyStateNotifierHash() =>
-    r'a528f3a0ab30f4a4a9bb6bf950561f69f849b1a3';
+    r'dfd235bd74cba718dea0d0e5d4a8d06a30340ccc';
 
 abstract class _$GalaxyStateNotifier extends $Notifier<GalaxyState> {
   GalaxyState build();

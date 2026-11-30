@@ -4,6 +4,8 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lefture/application/app_config/app_config_provider.dart';
 import 'package:lefture/application/credit/credit_providers.dart';
+import 'package:lefture/application/galaxy/galaxy_activity_stats_provider.dart';
+import 'package:lefture/application/galaxy/galaxy_star_count_provider.dart';
 import 'package:lefture/application/lecture/lecture_controller.dart';
 import 'package:lefture/core/utils/connectivity_utils.dart';
 import 'package:lefture/core/utils/dev_log.dart';
@@ -89,5 +91,9 @@ class AppLifecycleSyncWatcher {
 
   void _triggerCreditRefresh() {
     _ref.invalidate(creditSummaryProvider);
+    // 集めた星の数も、前面に戻ったとき・オンラインに戻ったときに数え直す(裏で分析が終わった講義の星など)
+    unawaited(_ref.read(galaxyStarCountProvider.notifier).refresh());
+    // 授業・チャットの数は、最後に取ってから数時間以上たっているときだけ(銀河ページの「これまでの活動」)
+    unawaited(_ref.read(galaxyActivityStatsProvider.notifier).refreshIfStale());
   }
 }

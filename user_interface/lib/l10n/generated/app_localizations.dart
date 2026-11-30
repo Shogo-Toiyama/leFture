@@ -6242,6 +6242,18 @@ abstract class AppLocalizations {
   /// **'{count}'**
   String aiChatDetailSourcesCount(String count);
 
+  /// AI chat answer details: label of the row showing how many Learning Galaxy stars were born from this exchange. The row is hidden when no star was born.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars created'**
+  String get aiChatDetailStars;
+
+  /// AI chat answer details: number of Learning Galaxy stars born from this exchange (Japanese adds the counter word 個).
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String aiChatDetailStarsCount(String count);
+
   /// AI chat. Ported from the web app string "chatShowMore".
   ///
   /// In en, this message translates to:
@@ -8263,6 +8275,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Star size'**
   String get galaxyTunerStarScale;
+
+  /// Title at the top of the galaxy page.
+  ///
+  /// In en, this message translates to:
+  /// **'Your galaxy'**
+  String get galaxyPageTitle;
+
+  /// Unit after the collected-star count at the top of the galaxy page, e.g. '540 stars'.
+  ///
+  /// In en, this message translates to:
+  /// **'stars'**
+  String get galaxyPageStarsUnit;
+
+  /// Heading of the activity card at the bottom of the galaxy page.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity so far'**
+  String get galaxyActivityTitle;
+
+  /// Button on the activity card that opens the full stats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get galaxyActivityMore;
+
+  /// Label on the activity card: how many lectures the user has taken.
+  ///
+  /// In en, this message translates to:
+  /// **'Lectures'**
+  String get galaxyStatLectures;
+
+  /// Label on the activity card: chat activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get galaxyStatChat;
+
+  /// Small note under the chat count on the activity card.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages you sent'**
+  String get galaxyStatChatNote;
+
+  /// Unit after the lecture count.
+  ///
+  /// In en, this message translates to:
+  /// **'lectures'**
+  String get galaxyUnitLectures;
+
+  /// Unit after the lecture hours.
+  ///
+  /// In en, this message translates to:
+  /// **'hours'**
+  String get galaxyUnitHours;
+
+  /// Unit after the chat message count.
+  ///
+  /// In en, this message translates to:
+  /// **'messages'**
+  String get galaxyUnitMessages;
+
+  /// Unit after a star count in the stats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'stars'**
+  String get galaxyUnitStars;
+
+  /// Title of the stats sheet opened from the galaxy page.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get galaxyStatsTitle;
+
+  /// Button that closes the stats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get galaxyStatsClose;
+
+  /// Section heading in the stats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars'**
+  String get galaxyStatsSectionStars;
+
+  /// Section heading in the stats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Lectures'**
+  String get galaxyStatsSectionLectures;
+
+  /// Section heading in the stats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get galaxyStatsSectionChat;
+
+  /// Row in the stats sheet: total stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars collected'**
+  String get galaxyStatsEarned;
+
+  /// Row in the stats sheet: stars that came from lectures.
+  ///
+  /// In en, this message translates to:
+  /// **'From lectures'**
+  String get galaxyStatsFromLectures;
+
+  /// Row in the stats sheet: stars that came from chat.
+  ///
+  /// In en, this message translates to:
+  /// **'From chat'**
+  String get galaxyStatsFromChat;
+
+  /// Row in the stats sheet: number of lectures.
+  ///
+  /// In en, this message translates to:
+  /// **'Lectures taken'**
+  String get galaxyStatsLectureCount;
+
+  /// Row in the stats sheet: total lecture hours.
+  ///
+  /// In en, this message translates to:
+  /// **'Lecture time'**
+  String get galaxyStatsLectureHours;
+
+  /// Row in the stats sheet: number of chat messages the user sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages sent'**
+  String get galaxyStatsMessages;
+
+  /// Note under the lecture time row.
+  ///
+  /// In en, this message translates to:
+  /// **'Time counts only lectures whose audio length is known.'**
+  String get galaxyStatsHoursHint;
+
+  /// Tooltip of the '...' button at the top right of the galaxy page.
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get galaxyMenuTooltip;
+
+  /// Menu item on the galaxy page: turn the galaxy's slow automatic rotation on or off.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-rotate'**
+  String get galaxyMenuAutoRotate;
+
+  /// Development-only menu item on the galaxy page that opens the parameter tuner and growth preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Lab'**
+  String get galaxyMenuLab;
+
+  /// Tooltip of the reload button on the galaxy page's activity card and Stats sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reload'**
+  String get galaxyReloadTooltip;
 }
 
 class _AppLocalizationsDelegate

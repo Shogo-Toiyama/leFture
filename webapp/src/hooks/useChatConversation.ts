@@ -68,6 +68,8 @@ export interface SendOptions {
 interface Options {
   /** 新しいスレッドがサーバー側で作られた瞬間に呼ばれる(URLを /chat/:id に切り替える等)。 */
   onThreadCreated?: (threadId: string) => void;
+  /** この往復の星が保存されたとき(数 = 親＋子)。 */
+  onStarsBorn?: (count: number) => void;
 }
 
 /** 通信切断後に、サーバー側での生成完了をDBで待つ間隔と回数(約2分)。 */
@@ -89,6 +91,8 @@ export function useChatConversation(threadId: string | null, options: Options = 
   const [loadingOlder, setLoadingOlder] = useState(false);
   /** 停止を押してから、止まった行が返るまで */
   const [stopping, setStopping] = useState(false);
+  /** Learning Galaxy: 星が生まれた合図(入力欄の「星の誕生エフェクト」を1回流す)。seqは合図ごとに増える。 */
+  const [starBurst, setStarBurst] = useState<{ seq: number; count: number } | null>(null);
   /** このスレッドの資料(外したものを除く、添付順)。 */
   const [attachments, setAttachments] = useState<ChatAttachment[]>([]);
 
@@ -98,6 +102,7 @@ export function useChatConversation(threadId: string | null, options: Options = 
   const activeThreadIdRef = useRef<string | null>(threadId);
   const mountedRef = useRef(true);
   const abortRef = useRef<AbortController | null>(null);
+  const pendingStarsRef = useRef(new Set<AbortController>());
   /**
    * 今受信している返答。返答のIDはmetaイベントで届くので、それより前に停止を押したら
    * stopRequestedを立てておき、metaが届いた瞬間に止める。
@@ -107,6 +112,8 @@ export function useChatConversation(threadId: string | null, options: Options = 
   );
   const onThreadCreatedRef = useRef(options.onThreadCreated);
   onThreadCreatedRef.current = options.onThreadCreated;
+  const onStarsBornRef = useRef(options.onStarsBorn);
+  onStarsBornRef.current = options.onStarsBorn;
 
   useEffect(() => {
     mountedRef.current = true;
@@ -114,6 +121,8 @@ export function useChatConversation(threadId: string | null, options: Options = 
       mountedRef.current = false;
       // 画面を離れたら受信だけ止める(サーバー側の生成・保存・課金は最後まで走る)
       abortRef.current?.abort();
+      for (const controller of pendingStarsRef.current) controller.abort();
+      pendingStarsRef.current.clear();
     };
   }, []);
 
@@ -130,8 +139,8 @@ export function useChatConversation(threadId: string | null, options: Options = 
     patchMessage(assistantId, { stopping: true, stopFailed: false });
     try {
       const row = await stopChatMessage(assistantId);
+      if (!mountedRef.current || streamRef.current?.controller !== controller) return;
       controller.abort();
-      if (!mountedRef.current) return;
       setMessages((prev) =>
         prev.map((m) =>
           m.id === assistantId
@@ -140,9 +149,11 @@ export function useChatConversation(threadId: string | null, options: Options = 
         )
       );
     } catch {
-      patchMessage(assistantId, { stopping: false, stopFailed: true });
+      if (streamRef.current?.controller === controller) {
+        patchMessage(assistantId, { stopping: false, stopFailed: true });
+      }
     } finally {
-      if (mountedRef.current) setStopping(false);
+      if (mountedRef.current && streamRef.current?.controller === controller) setStopping(false);
     }
   }, [patchMessage]);
 
@@ -257,7 +268,14 @@ export function useChatConversation(threadId: string | null, options: Options = 
     // その会話を開き直せばDBから読める)。止めないと送信中の状態が残り、
     // 切り替え先で入力欄が使えないままになる。
     abortRef.current?.abort();
+    abortRef.current = null;
+    streamRef.current = null;
+    for (const controller of pendingStarsRef.current) controller.abort();
+    pendingStarsRef.current.clear();
     activeThreadIdRef.current = threadId;
+    setSending(false);
+    setStopping(false);
+    setStarBurst(null);
     // 前の会話の資料を、切り替え先の会話で一瞬でも見せない
     setAttachments([]);
     if (threadId) {
@@ -349,11 +367,18 @@ export function useChatConversation(threadId: string | null, options: Options = 
 
       const controller = new AbortController();
       abortRef.current = controller;
-      const stream = { assistantId: null as string | null, controller, stopRequested: false };
+      const stream = {
+        assistantId: null as string | null,
+        controller,
+        stopRequested: false,
+        /** done を受け取った時点で送信を解放した(この後は stars を受け取るだけ) */
+        releasedAtDone: false,
+        receivedStars: false,
+      };
       streamRef.current = stream;
 
       const onEvent = (event: ChatStreamEvent) => {
-        if (!mountedRef.current) return;
+        if (!mountedRef.current || controller.signal.aborted) return;
         switch (event.type) {
           case 'meta': {
             receivedMeta = true;
@@ -408,12 +433,33 @@ export function useChatConversation(threadId: string | null, options: Options = 
           case 'done':
             patchMessage(assistantId, {
               status: event.status,
+              stopping: false,
               citations: event.citations ?? [],
               credits_charged_micro: Math.round((event.credits_charged ?? 0) * 1_000_000),
               stage: undefined,
               progressLabel: undefined,
               pendingSources: undefined,
             });
+            // 回答が出きったら、すぐ次を送れるようにする。ストリームは、この後に届くかもしれない
+            // stars(星が生まれた)のために開けたままにする(サーバーは星の保存を最大10秒待ってから閉じる)。
+            if (streamRef.current === stream) {
+              stream.releasedAtDone = true;
+              streamRef.current = null;
+              if (abortRef.current === controller) abortRef.current = null;
+              pendingStarsRef.current.add(controller);
+              setSending(false);
+              setStopping(false);
+            }
+            break;
+          case 'stars':
+            if (stream.receivedStars) break;
+            stream.receivedStars = true;
+            // Learning Galaxy: 回答の詳細に数を出し、入力欄のエフェクトを流す
+            patchMessage(assistantId, { galaxy_stars: { count: event.count, stars: event.stars } });
+            if (event.count > 0) {
+              setStarBurst((prev) => ({ seq: (prev?.seq ?? 0) + 1, count: event.count }));
+              onStarsBornRef.current?.(event.count);
+            }
             break;
           case 'error':
             patchMessage(assistantId, {
@@ -442,6 +488,8 @@ export function useChatConversation(threadId: string | null, options: Options = 
         );
       } catch (e) {
         if ((e as Error)?.name === 'AbortError' || !mountedRef.current) return;
+        // 回答はもう出きっている(星の知らせを待つ間に切れただけ)。保存済みの星は回答の詳細に後で出る
+        if (stream.releasedAtDone) return;
         const code = e instanceof ChatSendError ? e.code : 'NETWORK';
         if (code === 'NETWORK' && receivedMeta) {
           // 受信中に切れた。サーバー側では生成が続いているので、DBで完了を待つ。
@@ -464,15 +512,20 @@ export function useChatConversation(threadId: string | null, options: Options = 
           );
         }
       } finally {
+        pendingStarsRef.current.delete(controller);
         if (abortRef.current === controller) abortRef.current = null;
-        if (streamRef.current === stream) streamRef.current = null;
-        if (mountedRef.current) {
-          setSending(false);
-          // 返答のIDが届く前に終わった(送れなかった等)ので、待っていた停止は要らない
-          if (stream.stopRequested && !stream.assistantId) setStopping(false);
+        // 古い受信の終了が、次の送信や切り替え先の状態を上書きしない。
+        if (streamRef.current === stream) {
+          streamRef.current = null;
+          if (mountedRef.current) {
+            setSending(false);
+            setStopping(false);
+          }
         }
         // 添付した資料の状態(確認済み・断った)と、AIが付けた名前を読み直す
-        if ((localAttachments || localReferences) && receivedMeta) void refreshAttachments(activeThreadIdRef.current);
+        if ((localAttachments || localReferences) && receivedMeta && !controller.signal.aborted) {
+          void refreshAttachments(activeThreadIdRef.current);
+        }
       }
     },
     [sending, patchMessage, waitForServerCompletion, refreshAttachments, performStop]
@@ -531,6 +584,7 @@ export function useChatConversation(threadId: string | null, options: Options = 
     send,
     stop,
     stopping,
+    starBurst,
     retry,
     discard,
     reload,

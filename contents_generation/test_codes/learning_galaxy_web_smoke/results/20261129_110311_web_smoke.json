@@ -1,0 +1,44 @@
+{
+  "readyAtDone": true,
+  "duplicateNotificationIgnored": true,
+  "sendingAfterFirstClosed": true,
+  "firstMessageCount": 3,
+  "burstCanvas": [
+    328,
+    290,
+    false
+  ],
+  "burstHasPixels": true,
+  "switchedStreamAborted": true,
+  "noOldBurstAfterSwitch": true,
+  "savedCountAfterReturn": 3,
+  "paperBurstHasPixels": true,
+  "burstHiddenAfterEnd": true,
+  "zeroStarMatchesLegacy": true,
+  "zeroStarChecksum": 110470065,
+  "galaxyChecksums": {
+    "1": -509561399,
+    "540": -85027103,
+    "18000": -2116249705
+  },
+  "distinctGrowthFrames": true,
+  "drawCounts": [
+    0,
+    154,
+    4500,
+    29500
+  ],
+  "seed": 236837340,
+  "canvasFrameP95Ms": {
+    "0": 9.3,
+    "540": 7.3,
+    "18000": 15.1
+  },
+  "zeroBeforeCount": true,
+  "initialCount": 10,
+  "staleRequestIgnored": true,
+  "failedRefreshKeptCount": true,
+  "requestCancelledAtAccountSwitch": true,
+  "zeroAtAccountSwitch": true,
+  "secondAccountCount": 6
+}

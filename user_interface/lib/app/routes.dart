@@ -29,6 +29,8 @@ class AppRoutes {
 
   // Features
   static const learningGalaxy = '/learning_galaxy';
+  /// 開発ビルドだけ: 銀河の実験室(パラメーター調整・成長プレビュー)
+  static const galaxyLab = '/galaxy_lab';
   static const account = '/account';
   static const profile = '/profile';
   static const contact = '/contact';

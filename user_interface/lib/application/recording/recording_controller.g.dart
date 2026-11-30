@@ -99,7 +99,7 @@ final class RecordingControllerProvider
 }
 
 String _$recordingControllerHash() =>
-    r'841760791489853698e95b360ebf9ff8388e2fbd';
+    r'96fde7811796ba194c43e9131055fc6ecb53bfe3';
 
 abstract class _$RecordingController extends $Notifier<RecordingState> {
   RecordingState build();

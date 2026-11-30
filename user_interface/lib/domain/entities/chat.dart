@@ -108,6 +108,7 @@ class ChatMessage {
     this.citations = const [],
     this.context = const ChatMessageContext(),
     this.creditsChargedMicro,
+    this.galaxyStarCount = 0,
     required this.createdAt,
   });
 
@@ -119,11 +120,15 @@ class ChatMessage {
   final List<ChatCitation> citations;
   final ChatMessageContext context;
   final int? creditsChargedMicro;
+
+  /// Learning Galaxy: この往復の本人の発言から生まれた星の数(親＋子)。返答の行だけに入る。無ければ0。
+  /// サーバーの chat_messages.galaxy_stars = {"count", "stars": [...]}。
+  final int galaxyStarCount;
   final DateTime createdAt;
 
-  /// Supabaseから読む列(webappのMESSAGE_COLUMNSと同じ)。
+  /// Supabaseから読む列(webappのMESSAGE_COLUMNSと同じ。galaxy_starsはアプリだけが読む)。
   static const columns =
-      'id, thread_id, role, content, status, citations, context, credits_charged_micro, created_at';
+      'id, thread_id, role, content, status, citations, context, credits_charged_micro, galaxy_stars, created_at';
 
   double get creditsCharged => (creditsChargedMicro ?? 0) / 1000000;
 
@@ -142,8 +147,13 @@ class ChatMessage {
           )
         : const ChatMessageContext(),
     creditsChargedMicro: (map['credits_charged_micro'] as num?)?.toInt(),
+    galaxyStarCount: galaxyStarCountFrom(map['galaxy_stars']),
     createdAt: DateTime.parse(map['created_at'] as String),
   );
+
+  /// chat_messages.galaxy_stars(または stars イベントの中身)から星の数を読む。
+  static int galaxyStarCountFrom(Object? raw) =>
+      raw is Map ? ((raw['count'] as num?)?.toInt() ?? 0) : 0;
 
   ChatMessage copyWith({
     String? id,
@@ -153,6 +163,7 @@ class ChatMessage {
     List<ChatCitation>? citations,
     ChatMessageContext? context,
     int? creditsChargedMicro,
+    int? galaxyStarCount,
   }) => ChatMessage(
     id: id ?? this.id,
     threadId: threadId ?? this.threadId,
@@ -162,6 +173,7 @@ class ChatMessage {
     citations: citations ?? this.citations,
     context: context ?? this.context,
     creditsChargedMicro: creditsChargedMicro ?? this.creditsChargedMicro,
+    galaxyStarCount: galaxyStarCount ?? this.galaxyStarCount,
     createdAt: createdAt,
   );
 }
@@ -497,6 +509,7 @@ sealed class ChatStreamEvent {
           errorCode: (data['error_code'] as String?) ?? 'CHAT_FAILED',
           message: (data['message'] as String?) ?? '',
         ),
+        'stars' => ChatStarsEvent(ChatMessage.galaxyStarCountFrom(data)),
         _ => null,
       };
 }
@@ -567,6 +580,15 @@ class ChatDoneEvent extends ChatStreamEvent {
   final ChatMessageStatus status;
   final List<ChatCitation>? citations;
   final double creditsCharged;
+}
+
+/// Learning Galaxy: 回答が完了したあと、その往復の本人の発言から星が生まれて保存されたとき(done の後)に届く。
+/// 星が生まれなかった往復・保存が間に合わなかった往復では届かない。
+class ChatStarsEvent extends ChatStreamEvent {
+  const ChatStarsEvent(this.count);
+
+  /// 生まれた星の数(親＋子)。
+  final int count;
 }
 
 class ChatErrorEvent extends ChatStreamEvent {
