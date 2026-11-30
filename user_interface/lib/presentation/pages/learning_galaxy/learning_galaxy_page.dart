@@ -8,7 +8,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:lefture/app/routes.dart';
 import 'package:lefture/application/auth/auth_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_activity_stats_provider.dart';
-import 'package:lefture/application/galaxy/galaxy_data_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_growth.dart';
 import 'package:lefture/application/galaxy/galaxy_star_count_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_state_provider.dart';
