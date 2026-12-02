@@ -822,7 +822,7 @@ export const ja: Record<keyof typeof en, string> = {
   onboardingGetStartedButton: 'はじめる',
   onboardingIntroEyebrow: 'ようこそ',
   onboardingIntroTitle: 'さあ、あなただけの学びを始めましょう',
-  onboardingIntroSubtitle: 'あと少しだけ準備をさせてください。この3つのステップで、あなた専用のOrbitが整います。',
+  onboardingIntroSubtitle: '3つのステップで、最初の講義を録音する準備ができます。',
   onboardingIntroHint: '約2分で完了します',
   onboardingIntroStepLanguageTitle: '言語設定',
   onboardingIntroStepLanguageDesc: '表示言語と録音言語を選びます',
@@ -843,7 +843,7 @@ export const ja: Record<keyof typeof en, string> = {
   onboardingProfileDreamsTitle: '将来、何を目指していますか？',
   onboardingProfileDreamsSubtitle: '長期的な目標や、なりたい将来の姿など。',
   onboardingProfileDreamsHint: 'どんな目標に向かって勉強していますか？',
-  onboardingProfileBioTitle: '他にも、あなたらしさを教えてください',
+  onboardingProfileBioTitle: '自己紹介',
   onboardingProfileBioSubtitle: '性格や価値観、今頑張っていることなど。',
   onboardingProfileBioHint: '専攻や学習スタイルなど、自由に書いてください',
   onboardingProfileBioRequiredNote: '必須項目です。あなた専用のコンテンツ作りに欠かせません。',
@@ -854,6 +854,7 @@ export const ja: Record<keyof typeof en, string> = {
   onboardingPlanContinueWithCurrent: '今のプランのまま続ける',
   onboardingDoneTitle: '準備完了です',
   onboardingDoneSubtitle: 'さっそくコースを作成して、最初の講義を録音しましょう！',
+  onboardingCompletionSaveError: '設定の完了を保存できませんでした。もう一度お試しください。',
 
   // Chat (横断チャットボット)
   chatTitle: 'チャット',

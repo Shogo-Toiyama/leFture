@@ -126,7 +126,7 @@ const CheckmarkImpact: React.FC<{ visible: boolean }> = ({ visible }) => {
 };
 
 /** onboarding_done_step.dart相当。最終ステップ: 緑のチェックマークバースト演出。 */
-export const OnboardingDoneStep: React.FC<{ onFinish: () => void }> = ({ onFinish }) => {
+export const OnboardingDoneStep: React.FC<{ onFinish: () => void; saveFailed: boolean }> = ({ onFinish, saveFailed }) => {
   const { t } = useLanguage();
   const [mark, setMark] = useState(false);
   const [title, setTitle] = useState(false);
@@ -148,6 +148,7 @@ export const OnboardingDoneStep: React.FC<{ onFinish: () => void }> = ({ onFinis
       <CheckmarkImpact visible={mark} />
       <h1 className={`onb-done-title onb-fade-up ${title ? 'is-visible' : ''}`}>{t('onboardingDoneTitle')}</h1>
       <p className={`onb-done-subtitle onb-fade-up ${subtitle ? 'is-visible' : ''}`}>{t('onboardingDoneSubtitle')}</p>
+      {saveFailed && <p className="auth-error" role="alert">{t('onboardingCompletionSaveError')}</p>}
       <div className={`onb-fade-up ${button ? 'is-visible' : ''}`} style={{ width: '100%' }}>
         <button type="button" className="onb-cta-btn onb-cta-btn-pulse" onClick={onFinish}>
           {t('onboardingGetStartedButton')}

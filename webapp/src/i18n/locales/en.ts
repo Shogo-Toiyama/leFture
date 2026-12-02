@@ -823,7 +823,7 @@ export const en = {
   // Profile → Plan → Done の5画面構成)
   onboardingGetStartedButton: 'Get started',
   onboardingIntroEyebrow: 'Welcome',
-  onboardingIntroTitle: "Let's set up your Orbit",
+  onboardingIntroTitle: "Let's set up leFture",
   onboardingIntroSubtitle: "A few quick steps and you'll be ready to record your first lecture.",
   onboardingIntroHint: 'Takes about 2 minutes',
   onboardingIntroStepLanguageTitle: 'Language',
@@ -845,7 +845,7 @@ export const en = {
   onboardingProfileDreamsTitle: 'Where are you headed?',
   onboardingProfileDreamsSubtitle: "Long-term goals, a dream career, anything you're working toward.",
   onboardingProfileDreamsHint: 'What are you working toward?',
-  onboardingProfileBioTitle: "Anything else that's you?",
+  onboardingProfileBioTitle: 'A little about you',
   onboardingProfileBioSubtitle: 'Your personality, values, or what you’re grinding on right now.',
   onboardingProfileBioHint: 'Who are you, what do you study, how do you like to learn?',
   onboardingProfileBioRequiredNote: 'Required — this is what makes your content actually personal.',
@@ -856,6 +856,7 @@ export const en = {
   onboardingPlanContinueWithCurrent: 'Continue with current plan',
   onboardingDoneTitle: "You're all set",
   onboardingDoneSubtitle: "Let's create a course and record your first lecture!",
+  onboardingCompletionSaveError: 'Could not save your progress. Please try again.',
 
   // Chat (横断チャットボット)
   chatTitle: 'Chat',

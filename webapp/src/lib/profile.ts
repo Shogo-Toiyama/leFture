@@ -1,6 +1,7 @@
 import { supabase } from './supabase';
 import { apiFetch } from './api';
 import type { UserProfile, UserProfileMetadata } from '../types/profile';
+import { hasCompletedOnboarding } from '../types/profile';
 import { aiConsentPatch, hasAiConsent, type AiConsentKind } from './aiConsent';
 
 export async function getProfile(): Promise<UserProfile> {
@@ -66,8 +67,10 @@ export function setLanguagePreferences(
 }
 
 /** onboarding_page.dartのDoneステップ相当: onboarding_completed_atを立てる。 */
-export function markOnboardingCompleted(currentMetadata: UserProfileMetadata | null): Promise<UserProfile> {
-  return updateMetadata(currentMetadata, { onboarding_completed_at: new Date().toISOString() });
+export async function markOnboardingCompleted(): Promise<UserProfile> {
+  const fresh = await getProfile();
+  if (hasCompletedOnboarding(fresh)) return fresh;
+  return updateMetadata(fresh.metadata, { onboarding_completed_at: new Date().toISOString() });
 }
 
 /**
