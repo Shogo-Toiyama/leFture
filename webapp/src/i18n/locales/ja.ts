@@ -867,7 +867,7 @@ export const ja: Record<keyof typeof en, string> = {
     'AIサービスの送信先を更新しました(OpenAIを追加)。内容をご確認のうえ、あらためて同意をお願いします。',
   aiConsentChatTitle: 'AIチャットのデータ処理について',
   aiConsentChatMessage:
-    'チャットで入力した内容や添付した資料、質問に関係する講義ノートの一部は、回答を作るために、外部のAIサービス(Anthropic、Google、OpenAI)と検索サービス(Brave、Tavily)へ送信されます。氏名やメールアドレスは送信されません(入力した内容や資料に含まれる場合を除く)。',
+    'チャットで入力した内容や添付した資料、質問に関係する講義ノートの一部、およびプロフィールの一部(ユーザーネームなど)は、回答を作るために、外部のAIサービス(Anthropic、Google、OpenAI)と検索サービス(Brave、Tavily)へ送信されます。本名やメールアドレスは送信されません(入力した内容や資料に含まれる場合を除く)。',
   chatOpen: 'チャットを開く',
   chatPanelResize: 'ドラッグでチャットの幅を変える(ダブルクリックで元に戻す)',
   chatNewConversation: '新しい会話',

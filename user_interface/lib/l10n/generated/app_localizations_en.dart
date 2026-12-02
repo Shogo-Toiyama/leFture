@@ -330,7 +330,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiChatConsentDialogMessage =>
-      'What you type in the chat, files you attach, and the parts of your lecture notes that relate to your question are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your name and email address are not sent (unless they are in what you type or attach).';
+      'What you type in the chat, files you attach, the parts of your lecture notes that relate to your question, and some of your profile (such as your username) are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your full name and email address are not sent (unless they are in what you type or attach).';
 
   @override
   String get recordingDiscardButtonLabel => 'Discard Recording';

@@ -869,7 +869,7 @@ export const en = {
     "We've updated which AI services your recordings are sent to (OpenAI added). Please review the details and agree again.",
   aiConsentChatTitle: 'About AI Chat Data Processing',
   aiConsentChatMessage:
-    'What you type in the chat, files you attach, and the parts of your lecture notes that relate to your question are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your name and email address are not sent (unless they are in what you type or attach).',
+    'What you type in the chat, files you attach, the parts of your lecture notes that relate to your question, and some of your profile (such as your username) are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your full name and email address are not sent (unless they are in what you type or attach).',
   chatOpen: 'Open chat',
   chatPanelResize: 'Drag to resize the chat (double-click to reset)',
   chatNewConversation: 'New chat',

@@ -320,7 +320,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiChatConsentDialogMessage =>
-      'チャットで入力した内容や添付した資料、質問に関係する講義ノートの一部は、回答を作るために、外部のAIサービス(Anthropic、Google、OpenAI)と検索サービス(Brave、Tavily)へ送信されます。氏名やメールアドレスは送信されません(入力した内容や資料に含まれる場合を除く)。';
+      'チャットで入力した内容や添付した資料、質問に関係する講義ノートの一部、およびプロフィールの一部(ユーザーネームなど)は、回答を作るために、外部のAIサービス(Anthropic、Google、OpenAI)と検索サービス(Brave、Tavily)へ送信されます。本名やメールアドレスは送信されません(入力した内容や資料に含まれる場合を除く)。';
 
   @override
   String get recordingDiscardButtonLabel => '録音を破棄';
