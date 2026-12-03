@@ -1,0 +1,394 @@
+{
+  "timestamp": "2026-12-03T08:52:33.499524+00:00",
+  "dry_run": false,
+  "router_only": false,
+  "results": [
+    {
+      "label": "clear_false_1_summarize_binding",
+      "thread_title": "プログラミング言語の試験範囲",
+      "expected_star": false,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.26,
+        "input_tokens": 8787,
+        "output_tokens": 135,
+        "generate_star": false,
+        "star_reason": "none"
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.38,
+        "input_tokens": 4014,
+        "output_tokens": 144,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "復習したい気持ち",
+            "description": "学んだ内容を振り返って整理したいという気持ちを示した。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "trait",
+                "title": "復習で整理したい",
+                "description": "学んだことを改めて復習し、まとめて整理したいと考えている。",
+                "quote": "Binding semanticsの復習もう一回したい！！ここまとめて！！",
+                "attributes": {
+                  "strength": "weak"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.002982
+    },
+    {
+      "label": "clear_false_2_shadowing_check",
+      "thread_title": "プログラミング言語の試験範囲",
+      "expected_star": false,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.38,
+        "input_tokens": 8891,
+        "output_tokens": 142,
+        "generate_star": false,
+        "star_reason": "none"
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 0.68,
+        "input_tokens": 3783,
+        "output_tokens": 8,
+        "raw_stars_count": 0,
+        "validated_parents_count": 0,
+        "validated_stars": []
+      },
+      "total_cost_usd": 0.00288
+    },
+    {
+      "label": "clear_true_1_focus_tabs",
+      "thread_title": "授業への集中について",
+      "expected_star": true,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.32,
+        "input_tokens": 3716,
+        "output_tokens": 180,
+        "generate_star": true,
+        "star_reason": "The student provides a deep, candid insight into their own recurring cognitive struggle and their internal conflict regarding academic priorities."
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.94,
+        "input_tokens": 3566,
+        "output_tokens": 389,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "授業への集中が途切れる",
+            "description": "1年ほど前から授業に集中できない状態が続いていて、頭の中にいろいろなことが浮かんでいると感じている。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "experience",
+                "title": "1年ほど続く集中しづらさ",
+                "description": "この症状は最近だけでなく1年くらい続いていると話した。",
+                "quote": "この症状1年くらい続いてる",
+                "attributes": {
+                  "strength": "strong"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 2,
+                "kind": "trait",
+                "title": "頭の中がいつも忙しい",
+                "description": "いろいろなことが頭の中をくるくるしていて、授業が後回しになってしまうと感じている。",
+                "quote": "いろんなことが頭をくるくるして、「授業はSecond priority」ってなっちゃってる",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 3,
+                "kind": "insight",
+                "title": "授業を聞くことが時間の無駄に思える",
+                "description": "ちゃんと授業を聞いていると、時間がもったいないように感じてしまうと気づいている。",
+                "quote": "ちゃんと授業を聞いてるのが、時間がもったいないみたいに思っちゃうんだ",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.001878
+    },
+    {
+      "label": "clear_true_2_focus_adhd_curiosity",
+      "thread_title": "授業への集中について",
+      "expected_star": true,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.9,
+        "input_tokens": 5463,
+        "output_tokens": 210,
+        "generate_star": true,
+        "star_reason": "The student provides a specific, self-reflective account of how their mind works during class, including their genuine curiosity about technology and their realization about their patterns."
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.58,
+        "input_tokens": 4082,
+        "output_tokens": 486,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "授業中に思考が飛ぶ",
+            "description": "授業に集中しようと意識すると、すぐ別のことが頭をよぎり、思考が変なところへ飛んでいくと話した。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "trait",
+                "title": "思考がすぐ飛ぶ",
+                "description": "授業中、すぐに変なところへ思考が飛んでいくことが多いと感じている。",
+                "quote": "ほんとめちゃくちゃすぐに変なところに思考が飛んでいく",
+                "attributes": {
+                  "strength": "strong"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 2,
+                "kind": "experience",
+                "title": "字幕から思考が逸れた",
+                "description": "Zoomの英語授業で字幕の正確さに感心し、その仕組みを考えてChromeを開いて調べ始め、授業に戻ったときに別のことを考えていたと気づいた。",
+                "quote": "キャプションの正確さに感心してすごいなー、どうやってしてるんだろうな、どんなモデルを使ってるんだろうなって考えちゃって",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 3,
+                "kind": "interest",
+                "title": "字幕の仕組みへの興味",
+                "description": "授業の字幕がどう作られているのか、どんなモデルが使われているのかに興味を持ち、オープンソースのストリーミングSTTを調べたくなった。",
+                "quote": "僕が使えるオープンソースのストリーミングSTTってどんなのがあるんだろうって調べようとして",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.002467
+    },
+    {
+      "label": "borderline_1_lambda_order_check",
+      "thread_title": "ラムダとクロージャー",
+      "expected_star": false,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.15,
+        "input_tokens": 5775,
+        "output_tokens": 160,
+        "generate_star": false,
+        "star_reason": "none"
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.38,
+        "input_tokens": 3871,
+        "output_tokens": 183,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "テンプレートとジェネリクスの違い",
+            "description": "テンプレートとジェネリクスの違いを、チェックする順序の観点から自分なりに整理しようとした。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "insight",
+                "title": "チェック順序の違いに気づく",
+                "description": "テンプレートとジェネリクスの違いは、チェックを行う順序にあるのではないかと自分で考えを組み立てた。",
+                "quote": "違いはチェックする順序ってことで合ってる？",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.002268
+    },
+    {
+      "label": "borderline_2_lambda_confused",
+      "thread_title": "ラムダとクロージャー",
+      "expected_star": false,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 7.19,
+        "input_tokens": 6472,
+        "output_tokens": 141,
+        "generate_star": false,
+        "star_reason": "none"
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 1.92,
+        "input_tokens": 3827,
+        "output_tokens": 250,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "多相性の用語整理",
+            "description": "Ad hocとOverloadが同じ概念かどうか疑問を持ち、用語の違いを整理しようとしている。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "trait",
+                "title": "用語の違いを突き詰める",
+                "description": "違いが分からないままにせず、概念同士の関係を確かめようとする姿勢がある。",
+                "quote": "Ad hocとOverloadは同じ概念？",
+                "attributes": {
+                  "strength": "weak"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 2,
+                "kind": "interest",
+                "title": "概念の関係に興味がある",
+                "description": "Ad hocとOverloadの関係を難しいと感じつつも、知りたいと思っている。",
+                "quote": "この辺りすごいむずいなあ",
+                "attributes": {
+                  "strength": "weak"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.001762
+    },
+    {
+      "label": "borderline_3_panic_ui_ai_stance",
+      "thread_title": "パニックと例外処理の違い",
+      "expected_star": true,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.27,
+        "input_tokens": 4560,
+        "output_tokens": 191,
+        "generate_star": true,
+        "star_reason": "The student demonstrates critical thinking by questioning the real-world scalability and limitations of formal logic in non-deterministic domains like UI and AI."
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.48,
+        "input_tokens": 3915,
+        "output_tokens": 321,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "形式的検証への疑問",
+            "description": "証明を書いて検査する考え方に興味を持ち、その強さを認めつつ、すべての入力に対するテストは想像しにくいと感じている。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "insight",
+                "title": "限定的な分野だと感じる",
+                "description": "すべての入力に対するテストを作るイメージが湧かず、特定の分野でしか成り立たないと感じている。",
+                "quote": "なかなかすべての入力に対するテストを作るっていうイメージが沸かないから、すごい特定の分野でしか成り立たない気がするんだけど",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 2,
+                "kind": "value",
+                "title": "UIやAIへの適用に懐疑的",
+                "description": "アプリのUIやAIへの入力には使えないのではないかと考えている。",
+                "quote": "極論、アプリのUIとか、もっというとAIに対する入力とかには使えないよね。",
+                "attributes": {
+                  "strength": "weak"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.002091
+    },
+    {
+      "label": "borderline_4_shadowing_heuristic",
+      "thread_title": "プログラミング言語の試験範囲",
+      "expected_star": false,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.7,
+        "input_tokens": 9109,
+        "output_tokens": 160,
+        "generate_star": false,
+        "star_reason": "none"
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.08,
+        "input_tokens": 4695,
+        "output_tokens": 326,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "ズレの確認方法",
+            "description": "変数が生きているかどうかを確かめるコツを知りたいと尋ねた。shadowingの場合は隠している変数を取り払って考える方法を自分で考えている。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "interest",
+                "title": "生死の確かめ方への関心",
+                "description": "変数が生きているかを確認するコツを知りたがっている。",
+                "quote": "この、生きてるかどうかを確認するのはどうしたらいいんだろう？コツとかある？",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 2,
+                "kind": "idea",
+                "title": "隠れた変数を取り払う考え方",
+                "description": "shadowingで隠されている変数を取り払い、元の変数がまだ使えるかで生存を判断する自分なりの考え方を持っている。",
+                "quote": "隠してる方の変数を取り払った時にまだ元の変数が使えるなら、生きてるけどスコープ外が成り立つ",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.003263
+    }
+  ]
+}

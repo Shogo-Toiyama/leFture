@@ -1,0 +1,151 @@
+{
+  "timestamp": "2026-12-03T08:35:10.377462+00:00",
+  "dry_run": false,
+  "results": [
+    {
+      "label": "lambda_and_closure_check_turn",
+      "thread_title": "ラムダとクロージャー",
+      "expected_star": false,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.22,
+        "input_tokens": 5757,
+        "output_tokens": 154,
+        "generate_star": true,
+        "star_reason": "The student is actively synthesizing how different compilation strategies handle type safety, demonstrating an insight into compiler behavior."
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.71,
+        "input_tokens": 3844,
+        "output_tokens": 169,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "型チェックの順序を問う",
+            "description": "テンプレートとジェネリクスの違いを、チェックの順序で理解しようとしている。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "insight",
+                "title": "順序の違いで捉える",
+                "description": "テンプレートとジェネリクスの違いはチェックする順序にあるのではないかと、自分の言葉で整理しようとしている。",
+                "quote": "違いはチェックする順序ってことで合ってる？",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.002257
+    },
+    {
+      "label": "lambda_and_closure_confused_turn",
+      "thread_title": "ラムダとクロージャー",
+      "expected_star": false,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 0.98,
+        "input_tokens": 6454,
+        "output_tokens": 146,
+        "generate_star": true,
+        "star_reason": "The student expresses personal struggle and frustration with these abstract concepts, reflecting their learning journey."
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 1.7,
+        "input_tokens": 3800,
+        "output_tokens": 247,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "多相性の用語整理",
+            "description": "ad hocとOverloadが同じ概念か疑問を持ち、用語の違いを整理しようとしている。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "trait",
+                "title": "用語の違いを突き詰める",
+                "description": "似た概念の違いが分からないと感じたとき、どこが同じでどこが違うのかを確かめようとしている。",
+                "quote": "Ad hocとOverloadは同じ概念？",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 2,
+                "kind": "insight",
+                "title": "むずかしさを自覚",
+                "description": "この辺りの概念が難しいと感じていることを自分から言葉にしている。",
+                "quote": "この辺りすごいむずいなあ",
+                "attributes": {
+                  "strength": "weak"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.001569
+    },
+    {
+      "label": "panic_vs_exception_target_turn",
+      "thread_title": "パニックと例外処理の違い",
+      "expected_star": true,
+      "router": {
+        "model": "gemini/gemini-3.1-flash-lite",
+        "seconds": 1.57,
+        "input_tokens": 4542,
+        "output_tokens": 210,
+        "generate_star": true,
+        "star_reason": "The student is showing genuine insight and critical thinking about the limitations of software testing methodologies in real-world applications."
+      },
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "seconds": 2.82,
+        "input_tokens": 3888,
+        "output_tokens": 273,
+        "raw_stars_count": 1,
+        "validated_parents_count": 1,
+        "validated_stars": [
+          {
+            "title": "形式検証への期待と疑問",
+            "description": "証明で検査する仕組みが強力だと感じつつ、全入力のテストを想像しにくく、特定分野でしか成り立たないのではと疑問を持っている。",
+            "children": [
+              {
+                "idx": 1,
+                "kind": "value",
+                "title": "強力さへの関心",
+                "description": "証明で検査する方法が強いなら魅力的だと感じている。",
+                "quote": "これができるロジックならめちゃくちゃ強いけど",
+                "attributes": {
+                  "strength": "medium"
+                },
+                "visual_attributes": {}
+              },
+              {
+                "idx": 2,
+                "kind": "trait",
+                "title": "現実的な適用範囲を気にする",
+                "description": "UIやAIの入力のような身近な場面に使えるかどうかを気にしている。",
+                "quote": "アプリのUIとか、もっというとAIに対する入力とかには使えないよね。",
+                "attributes": {
+                  "strength": "weak"
+                },
+                "visual_attributes": {}
+              }
+            ]
+          }
+        ]
+      },
+      "total_cost_usd": 0.002107
+    }
+  ]
+}

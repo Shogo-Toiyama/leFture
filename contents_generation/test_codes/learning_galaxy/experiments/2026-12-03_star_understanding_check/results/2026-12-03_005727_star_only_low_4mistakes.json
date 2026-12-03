@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-12-03T08:57:27.621507+00:00",
+  "dry_run": false,
+  "router_only": false,
+  "star_only": true,
+  "star_reasoning": "low",
+  "results": [
+    {
+      "label": "clear_false_1_summarize_binding",
+      "thread_title": "プログラミング言語の試験範囲",
+      "expected_star": false,
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "reasoning": "low",
+        "seconds": 2.42,
+        "input_tokens": 4015,
+        "output_tokens": 9,
+        "raw_stars_count": 0,
+        "validated_parents_count": 0,
+        "validated_stars": []
+      },
+      "total_cost_usd": 0.000479
+    },
+    {
+      "label": "borderline_1_lambda_order_check",
+      "thread_title": "ラムダとクロージャー",
+      "expected_star": false,
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "reasoning": "low",
+        "seconds": 0.99,
+        "input_tokens": 3872,
+        "output_tokens": 9,
+        "raw_stars_count": 0,
+        "validated_parents_count": 0,
+        "validated_stars": []
+      },
+      "total_cost_usd": 0.000422
+    },
+    {
+      "label": "borderline_2_lambda_confused",
+      "thread_title": "ラムダとクロージャー",
+      "expected_star": false,
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "reasoning": "low",
+        "seconds": 2.71,
+        "input_tokens": 3828,
+        "output_tokens": 107,
+        "raw_stars_count": 0,
+        "validated_parents_count": 0,
+        "validated_stars": []
+      },
+      "total_cost_usd": 0.000517
+    },
+    {
+      "label": "borderline_4_shadowing_heuristic",
+      "thread_title": "プログラミング言語の試験範囲",
+      "expected_star": false,
+      "star_maker": {
+        "model": "anthropic/claude-haiku-5-5",
+        "reasoning": "low",
+        "seconds": 1.6,
+        "input_tokens": 4696,
+        "output_tokens": 9,
+        "raw_stars_count": 0,
+        "validated_parents_count": 0,
+        "validated_stars": []
+      },
+      "total_cost_usd": 0.000522
+    }
+  ]
+}
