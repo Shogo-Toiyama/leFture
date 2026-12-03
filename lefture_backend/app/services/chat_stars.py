@@ -31,7 +31,7 @@ from app.services.profile_extraction import output_language_name
 # 同日、本番のスレッド(3件)で none に変更(ユーザー判断): 星の数は low とほぼ同じ(9個 vs 9個)で、0.9〜7.0秒 → 1.4〜4.9秒。
 # 星にすべきでない発言(AIへの頼みごと)も弾けた。Gemini 3.1 Flash-Lite は速いが、AIへの頼みごとを星にした。
 STAR_MAKER_MODEL = "anthropic/claude-haiku-5-5"
-STAR_MAKER_REASONING = "none"
+STAR_MAKER_REASONING = "low"
 STAR_MAKER_MAX_OUTPUT_TOKENS = 4000
 MAX_PARENTS = 3
 MAX_CHILDREN = 4
