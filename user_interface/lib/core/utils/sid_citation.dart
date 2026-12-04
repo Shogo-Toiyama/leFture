@@ -46,8 +46,8 @@ class SidCitation {
 /// SID番号を正規の "s000042" 形式にフォーマットする。
 String formatSid(int number) => 's${number.toString().padLeft(6, '0')}';
 
-// 開きカッコとして受け付ける表記 (揺れ含む)
-const _openBrackets = ['⟦', '〚', '[['];
+// 開きカッコとして受け付ける表記 (揺れ含む。'[' は一重カッコの厳格SID判定用で最後に置く)
+const _openBrackets = ['⟦', '〚', '[[', '['];
 // 閉じカッコとして受け付ける表記 (揺れ含む)
 const _closeBrackets = ['⟧', '〛', ']]'];
 
@@ -55,6 +55,17 @@ const _closeBrackets = ['⟧', '〛', ']]'];
 const _dashChars = '-‐‑‒–—―−－~〜～';
 // カンマとして受け付ける文字 (ASCII , / 全角 / 読点 / セミコロン)
 const _commaChars = ',，、;；';
+
+final _strictSidItemPattern = RegExp(
+  r'^\s*[sS]\s*(?:0\d{1,5}|\d{4,6})'
+  r'(?:\s*[' + _dashChars + r']\s*[sS]\s*(?:0\d{1,5}|\d{4,6}))?\s*$',
+);
+
+bool _isStrictSidBody(String body) {
+  final parts = body.split(RegExp('[$_commaChars]')).where((p) => p.trim().isNotEmpty).toList();
+  if (parts.isEmpty) return false;
+  return parts.every(_strictSidItemPattern.hasMatch);
+}
 
 /// 中身の "s000010-s000012, s000020" のような文字列をSID番号リストに展開する。
 /// パースできない断片は黙って読み飛ばす(全体を失敗させない)。
@@ -122,10 +133,43 @@ List<SidCitation> parseSidCitations(String text) {
 
     final openStart = searchStart + openMatch.start;
     final bodyStart = searchStart + openMatch.end;
+    final openToken = openMatch.group(0)!;
 
-    final closeMatch = closePattern.firstMatch(text.substring(bodyStart));
+    if (openToken == '[') {
+      // 一重カッコは厳格に閉じる ']' まで（改行や別の '[' を跨がない）かつ中身が厳格SIDのみの場合だけ採用する。
+      final rest = text.substring(bodyStart);
+      final closeIdx = rest.indexOf(']');
+      final newlineIdx = rest.indexOf('\n');
+      final nextSingleOpenIdx = rest.indexOf('[');
+      if (closeIdx != -1 &&
+          (newlineIdx == -1 || closeIdx < newlineIdx) &&
+          (nextSingleOpenIdx == -1 || closeIdx < nextSingleOpenIdx)) {
+        final bodyEnd = bodyStart + closeIdx;
+        final citationEnd = bodyEnd + 1;
+        final body = text.substring(bodyStart, bodyEnd);
+        if (_isStrictSidBody(body)) {
+          final sids = _parseSidBody(body);
+          if (sids.isNotEmpty) {
+            results.add(SidCitation(
+              raw: text.substring(openStart, citationEnd),
+              start: openStart,
+              end: citationEnd,
+              sids: sids,
+            ));
+            searchStart = citationEnd;
+            continue;
+          }
+        }
+      }
+      searchStart = openStart + 1;
+      continue;
+    }
+
+    final closePatternForDouble = closePattern;
+    final doubleOpenPattern = RegExp(['⟦', '〚', '[['].map(RegExp.escape).join('|'));
+    final closeMatch = closePatternForDouble.firstMatch(text.substring(bodyStart));
     // 次の開きカッコの位置 (閉じ忘れ判定用)
-    final nextOpenMatch = openPattern.firstMatch(text.substring(bodyStart));
+    final nextOpenMatch = doubleOpenPattern.firstMatch(text.substring(bodyStart));
 
     int bodyEnd;
     int citationEnd;

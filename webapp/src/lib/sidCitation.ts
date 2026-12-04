@@ -15,7 +15,8 @@
  * 絶対に足さないこと。
  */
 
-const OPEN_BRACKETS = ['⟦', '〚', '[['];
+const OPEN_BRACKETS = ['⟦', '〚', '[[', '['];
+const DOUBLE_OPEN_BRACKETS = ['⟦', '〚', '[['];
 const CLOSE_BRACKETS = ['⟧', '〛', ']]'];
 const DASH_CHARS = '-‐‑‒–—―−－~〜～';
 const COMMA_CHARS = ',，、;；';
@@ -25,9 +26,19 @@ function escapeRegExp(s: string): string {
 }
 
 const OPEN_PATTERN = new RegExp(OPEN_BRACKETS.map(escapeRegExp).join('|'));
+const DOUBLE_OPEN_PATTERN = new RegExp(DOUBLE_OPEN_BRACKETS.map(escapeRegExp).join('|'));
 const CLOSE_PATTERN = new RegExp(CLOSE_BRACKETS.map(escapeRegExp).join('|'));
 const VALID_BODY_CHAR = new RegExp(`[sS0-9 \\t${DASH_CHARS}${COMMA_CHARS}]`);
 const SID_PATTERN = /[sS]\s*0*(\d{1,6})/;
+const STRICT_SID_ITEM_PATTERN = new RegExp(
+  `^\\s*[sS]\\s*(?:0\\d{1,5}|\\d{4,6})(?:\\s*[${DASH_CHARS}]\\s*[sS]\\s*(?:0\\d{1,5}|\\d{4,6}))?\\s*$`
+);
+
+function isStrictSidBody(body: string): boolean {
+  const parts = body.split(new RegExp(`[${COMMA_CHARS}]`)).filter((p) => p.trim().length > 0);
+  if (parts.length === 0) return false;
+  return parts.every((p) => STRICT_SID_ITEM_PATTERN.test(p));
+}
 
 export function formatSid(n: number): string {
   return `s${n.toString().padStart(6, '0')}`;
@@ -119,10 +130,44 @@ export function parseSidCitations(text: string): SidCitation[] {
 
     const openStart = searchStart + openMatch.index;
     const bodyStart = openStart + openMatch[0].length;
+    const openToken = openMatch[0];
 
     const rest = text.slice(bodyStart);
+
+    if (openToken === '[') {
+      // 一重カッコは厳格に閉じる ']' まで（改行や別の '[' を跨がない）かつ中身が厳格SIDのみの場合だけ採用する。
+      const closeIdx = rest.indexOf(']');
+      const newlineIdx = rest.indexOf('\n');
+      const nextSingleOpenIdx = rest.indexOf('[');
+      if (
+        closeIdx !== -1 &&
+        (newlineIdx === -1 || closeIdx < newlineIdx) &&
+        (nextSingleOpenIdx === -1 || closeIdx < nextSingleOpenIdx)
+      ) {
+        const bodyEnd = bodyStart + closeIdx;
+        const citationEnd = bodyEnd + 1;
+        const body = text.slice(bodyStart, bodyEnd);
+        if (isStrictSidBody(body)) {
+          const sids = parseSidBody(body);
+          if (sids.length > 0) {
+            results.push({
+              raw: text.slice(openStart, citationEnd),
+              start: openStart,
+              end: citationEnd,
+              sids,
+              sidStrings: sids.map(formatSid),
+            });
+            searchStart = citationEnd;
+            continue;
+          }
+        }
+      }
+      searchStart = openStart + 1;
+      continue;
+    }
+
     const closeMatch = CLOSE_PATTERN.exec(rest);
-    const nextOpenMatch = OPEN_PATTERN.exec(rest);
+    const nextOpenMatch = DOUBLE_OPEN_PATTERN.exec(rest);
 
     let bodyEnd: number;
     let citationEnd: number;

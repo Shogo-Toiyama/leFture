@@ -970,3 +970,55 @@ def _get_student_profile(uid: str) -> str:
         # フォールバック自体は残すが、失敗は必ずログに出す。
         print(f"[_get_student_profile] failed for uid={uid}, using fallback: {e}")
         return "A university student majoring in Computer Science interested in software engineering."
+
+
+_SID_DASH_CHARS = r"\-‐‑‒–—―−－~〜～"
+_SID_COMMA_CHARS = r",，、;；"
+_SID_COMMA_SPLIT_RE = re.compile(f"[{_SID_COMMA_CHARS}]")
+_STRICT_SID_ITEM_RE = re.compile(
+    rf"^\s*[sS]\s*(?:0\d{{1,5}}|\d{{4,6}})"
+    rf"(?:\s*[{_SID_DASH_CHARS}]\s*[sS]\s*(?:0\d{{1,5}}|\d{{4,6}}))?\s*$"
+)
+_LOOSE_SID_TOKEN_RE = re.compile(r"[sS]\s*\d{1,6}")
+_ALT_BRACKET_SID_RE = re.compile(r"〚([^〛\n]+)〛|\[\[([^\]\n]+)\]\]")
+_SINGLE_BRACKET_SID_RE = re.compile(r"(?<!\[)\[([^\[\]\n]+)\](?!\])")
+
+
+def is_strict_sid_body(body: str) -> bool:
+    """Return True if *body* consists solely of strict SID items (e.g. s000136-s000139)."""
+    parts = [p for p in _SID_COMMA_SPLIT_RE.split(body) if p.strip()]
+    if not parts:
+        return False
+    return all(_STRICT_SID_ITEM_RE.match(p) is not None for p in parts)
+
+
+def normalize_sid_citations(text: str) -> str:
+    """Normalize variant SID citation brackets (〚...〛, [[...]], strict [s...]) to ⟦...⟧."""
+    if not text:
+        return text
+
+    def _replace_alt(m: re.Match[str]) -> str:
+        inner = m.group(1) if m.group(1) is not None else m.group(2)
+        if inner and _LOOSE_SID_TOKEN_RE.search(inner):
+            return f"⟦{inner.strip()}⟧"
+        return m.group(0)
+
+    def _replace_single(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if is_strict_sid_body(inner):
+            return f"⟦{inner.strip()}⟧"
+        return m.group(0)
+
+    normalized = _ALT_BRACKET_SID_RE.sub(_replace_alt, text)
+    return _SINGLE_BRACKET_SID_RE.sub(_replace_single, normalized)
+
+
+def normalize_sid_citations_in_obj(obj: Any) -> Any:
+    """Recursively normalize SID citation brackets in strings inside dicts/lists."""
+    if isinstance(obj, str):
+        return normalize_sid_citations(obj)
+    if isinstance(obj, list):
+        return [normalize_sid_citations_in_obj(item) for item in obj]
+    if isinstance(obj, dict):
+        return {k: normalize_sid_citations_in_obj(v) for k, v in obj.items()}
+    return obj

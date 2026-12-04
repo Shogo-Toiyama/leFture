@@ -48,9 +48,14 @@ _BLOCK_SEP_RE = re.compile(
 )
 
 
-# 本文の引用記号: Deep Note・復習カードの⟦s000143⟧ ⟦s000325-s000331, s000341⟧、FunFactの⟦1⟧と揺れ(〚1〛 [[1]])。
+# 本文の引用記号: Deep Note・復習カードの⟦s000143⟧ ⟦s000325-s000331, s000341⟧、FunFactの⟦1⟧と揺れ(〚1〛 [[1]])、
+# および一重カッコの厳格なSID引用([s000136-s000139])。
 # 画面にも出ていないので、回答役にも利用者にも見せない
-_CITATION_MARK_RE = re.compile(r"[ \t]*(?:⟦[^⟧]*⟧|〚[^〛]*〛|\[\[\s*[sS]?\d[\d\s,，sS\-–—−]*\]\])")
+_SINGLE_SID_ITEM = r"[sS]\s*(?:0\d{1,5}|\d{4,6})(?:\s*[\-‐‑‒–—―−－~〜～]\s*[sS]\s*(?:0\d{1,5}|\d{4,6}))?"
+_CITATION_MARK_RE = re.compile(
+    rf"[ \t]*(?:⟦[^⟧]*⟧|〚[^〛]*〛|\[\[\s*[sS]?\d[\d\s,，sS\-–—−]*\]\]"
+    rf"|(?<!\[)\[\s*{_SINGLE_SID_ITEM}(?:\s*[,，、;；]\s*{_SINGLE_SID_ITEM})*\s*\](?!\]))"
+)
 _FIGURE_RE = re.compile(r"<!--\s*FIGURE:[^>]*-->")
 
 

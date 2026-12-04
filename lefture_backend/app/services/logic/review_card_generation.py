@@ -12,6 +12,7 @@ from app.services.helpers.helpers import (
     _build_bilingual_gloss_instruction,
     _render_conditional_sections,
     _get_previous_lecture_topics,
+    normalize_sid_citations_in_obj,
 )
 
 
@@ -286,7 +287,7 @@ class ReviewCardGenerationService:
             )
 
             if not res.json_parse_error and res.output_json and _has_expected_cards(res.output_json):
-                result = res.output_json
+                result = normalize_sid_citations_in_obj(res.output_json)
                 result["topic_idx"] = topic_idx # 紐付け用
                 # ③ 成功したらR2にキャッシュ保存
                 await asyncio.to_thread(storage_service.save_json_cache, cache_path, result)

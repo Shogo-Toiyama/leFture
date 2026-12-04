@@ -3,7 +3,13 @@ import asyncio
 from typing import Any, Dict, List
 from app.core.r2_storage import storage_service
 from app.services.helpers.llm_unified import LLMOptions, Message, UnifiedLLM
-from app.services.helpers.helpers import _load_prompt, TaskLogger, _sid_to_int, _build_bilingual_gloss_instruction
+from app.services.helpers.helpers import (
+    _load_prompt,
+    TaskLogger,
+    _sid_to_int,
+    _build_bilingual_gloss_instruction,
+    normalize_sid_citations,
+)
 
 class TopicDetailGenerationService:
     def __init__(self, llm: UnifiedLLM, logger: TaskLogger):
@@ -133,7 +139,7 @@ class TopicDetailGenerationService:
             if res.output_text:
                 detail = {
                     "topic_idx": topic_idx,
-                    "content": res.output_text
+                    "content": normalize_sid_citations(res.output_text)
                 }
                 # ③ 成功したらR2にキャッシュ保存
                 await asyncio.to_thread(storage_service.save_json_cache, cache_path, detail)
