@@ -1,0 +1,146 @@
+00:00 +0: loading /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart
+00:00 +0: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart: master completion with short
+Loading ffmpeg-kit-flutter.
+Loaded ffmpeg-kit-flutter-test-test-test-8.0.0.
+[DevLog] 16:49:10 [ContinuousEncode] started lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] finalize lecture=test session=1 inputBytes=32000 stage=drain_pipe
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=close_pipe elapsedMs=1
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=wait_native_exit elapsedMs=6
+[DevLog] 16:49:10 [ContinuousEncode] native execution ended lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] master ready lecture=test session=1 validated=false remuxed=true elapsedMs=25
+00:00 +1: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart: master completion with evicted
+[DevLog] 16:49:10 [ContinuousEncode] started lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] finalize lecture=test session=1 inputBytes=32000 stage=drain_pipe
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=close_pipe elapsedMs=2
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=wait_native_exit elapsedMs=4
+[DevLog] 16:49:10 [ContinuousEncode] native execution ended lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] exit status unavailable lecture=test session=1 error=PlatformException(SESSION_NOT_FOUND, null, null, null)
+[DevLog] 16:49:10 [ContinuousEncode] validating master after native exit lecture=test session=1 expected=0:00:01.000000
+[DevLog] 16:49:10 [ContinuousEncode] master ready lecture=test session=1 validated=true remuxed=true elapsedMs=15
+00:00 +2: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart: master completion with truncated
+[DevLog] 16:49:10 [ContinuousEncode] started lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] finalize lecture=test session=1 inputBytes=32000 stage=drain_pipe
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=close_pipe elapsedMs=4
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=wait_native_exit elapsedMs=5
+[DevLog] 16:49:10 [ContinuousEncode] native execution ended lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] exit status unavailable lecture=test session=1 error=PlatformException(SESSION_NOT_FOUND, null, null, null)
+[DevLog] 16:49:10 [ContinuousEncode] validating master after native exit lecture=test session=1 expected=0:00:01.000000
+[DevLog] 16:49:10 [ContinuousEncode] faststart remux failed: Bad state: master duration mismatch: expected=0:00:01.000000 actual=0:00:00.500000
+#0      AudioRecorderService._remuxMasterM4aForSeekablePlayback (package:lefture/core/services/audio_record/audio_recorder_service.dart:577:11)
+<asynchronous suspension>
+#1      AudioRecorderService.finalizeContinuousMasterEncode (package:lefture/core/services/audio_record/audio_recorder_service.dart:673:23)
+<asynchronous suspension>
+#2      Throws._matchFuture (package:matcher/src/expect/throws_matcher.dart:103:19)
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+#4      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart:140:9)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#9      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[DevLog] 16:49:10 [ContinuousEncode] master recovery needed lecture=test session=1 error=Bad state: master duration mismatch: expected=0:00:01.000000 actual=0:00:00.500000
+#0      AudioRecorderService._remuxMasterM4aForSeekablePlayback (package:lefture/core/services/audio_record/audio_recorder_service.dart:577:11)
+<asynchronous suspension>
+#1      AudioRecorderService.finalizeContinuousMasterEncode (package:lefture/core/services/audio_record/audio_recorder_service.dart:673:23)
+<asynchronous suspension>
+#2      Throws._matchFuture (package:matcher/src/expect/throws_matcher.dart:103:19)
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+#4      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart:140:9)
+<asynchronous suspension>
+#7      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#8      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#9      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+00:00 +3: /Users/shogo/Documents/Programming/leFture/user_interface/test/fixture_audio_recorder_service_test.dart: emits the fixture bytes in order and completes `done`
+00:00 +3: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart: master completion with raw_retry
+[DevLog] 16:49:10 [ContinuousEncode] started lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] finalize lecture=test session=1 inputBytes=32000 stage=drain_pipe
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=close_pipe elapsedMs=0
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=wait_native_exit elapsedMs=1
+[DevLog] 16:49:10 [ContinuousEncode] native execution ended lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] exit status unavailable lecture=test session=1 error=PlatformException(SESSION_NOT_FOUND, null, null, null)
+[DevLog] 16:49:10 [ContinuousEncode] validating master after native exit lecture=test session=1 expected=0:00:01.000000
+[DevLog] 16:49:10 [ContinuousEncode] faststart remux failed: Bad state: master duration mismatch: expected=0:00:01.000000 actual=0:00:00.500000
+#0      AudioRecorderService._remuxMasterM4aForSeekablePlayback (package:lefture/core/services/audio_record/audio_recorder_service.dart:577:11)
+<asynchronous suspension>
+#1      AudioRecorderService.finalizeContinuousMasterEncode (package:lefture/core/services/audio_record/audio_recorder_service.dart:673:23)
+<asynchronous suspension>
+#2      main.<anonymous closure> (file:///Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart:153:11)
+<asynchronous suspension>
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[DevLog] 16:49:10 [ContinuousEncode] master recovery needed lecture=test session=1 error=Bad state: master duration mismatch: expected=0:00:01.000000 actual=0:00:00.500000
+#0      AudioRecorderService._remuxMasterM4aForSeekablePlayback (package:lefture/core/services/audio_record/audio_recorder_service.dart:577:11)
+<asynchronous suspension>
+#1      AudioRecorderService.finalizeContinuousMasterEncode (package:lefture/core/services/audio_record/audio_recorder_service.dart:673:23)
+<asynchronous suspension>
+#2      main.<anonymous closure> (file:///Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart:153:11)
+<asynchronous suspension>
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[DevLog] 16:49:10 [ContinuousEncode] retrying from complete PCM lecture=test bytes=32000
+[DevLog] 16:49:10 [ContinuousEncode] PCM retry succeeded lecture=test elapsedMs=20
+00:00 +4: /Users/shogo/Documents/Programming/leFture/user_interface/test/fixture_audio_recorder_service_test.dart: emits the fixture bytes in order and completes `done`
+00:00 +4: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart: master completion with late_exit
+[DevLog] 16:49:10 [ContinuousEncode] started lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] finalize lecture=test session=1 inputBytes=32000 stage=drain_pipe
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=close_pipe elapsedMs=0
+[DevLog] 16:49:10 [ContinuousEncode] lecture=test stage=wait_native_exit elapsedMs=1
+00:00 +5: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart: master completion with late_exit
+00:00 +6: /Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart: master completion with late_exit
+[DevLog] 16:49:10 [ContinuousEncode] finalize failed lecture=test session=1 stage=wait_native_exit elapsedMs=105 error=TimeoutException after 0:00:00.100000: Future not completed
+#0      Future.timeout.<anonymous closure> (dart:async/future_impl.dart:1055:24)
+<asynchronous suspension>
+#1      AudioRecorderService.finalizeContinuousMasterEncode (package:lefture/core/services/audio_record/audio_recorder_service.dart:625:7)
+<asynchronous suspension>
+#2      main.<anonymous closure> (file:///Users/shogo/Documents/Programming/leFture/contents_generation/test_codes/recording_ffmpeg_completion/master_encode_test.dart:153:11)
+<asynchronous suspension>
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[DevLog] 16:49:10 [ContinuousEncode] native execution ended lecture=test session=1
+[DevLog] 16:49:10 [ContinuousEncode] native exit confirmed after timeout session=1
+[DevLog] 16:49:10 [ContinuousEncode] validating master after native exit lecture=test session=1 expected=0:00:01.000000
+[DevLog] 16:49:10 [ContinuousEncode] master ready lecture=test session=1 validated=true remuxed=true elapsedMs=113
+00:00 +7: /Users/shogo/Documents/Programming/leFture/user_interface/test/application/recording/upload_trace_test.dart: records DevLog lines after begin, skipping timer ticks
+[DevLog] 16:49:11 [Timer] Tick: 6
+[DevLog] 16:49:11 🔄 [UploadManager] Attempting master_audio_upload#abc
+00:00 +8: /Users/shogo/Documents/Programming/leFture/user_interface/test/application/recording/upload_trace_test.dart: failed save keeps its trace and outcome across a restart without a reporter
+[DevLog] 16:49:11 [SaveRecording] failed stage=finalize_master
+00:00 +9: /Users/shogo/Documents/Programming/leFture/user_interface/test/presentation/pages/recording/recording_page_test.dart: (setUpAll)
+00:00 +9: /Users/shogo/Documents/Programming/leFture/user_interface/test/presentation/pages/recording/recording_page_test.dart: 録音ページを開いてもListTileのdebugチェックに引っかからない
+00:02 +10: /Users/shogo/Documents/Programming/leFture/user_interface/test/presentation/pages/recording/recording_page_test.dart: 録音中に状態が更新されても、端を越えて引っ張った位置が引き戻されない
+00:03 +11: /Users/shogo/Documents/Programming/leFture/user_interface/test/presentation/pages/recording/recording_page_test.dart: (tearDownAll)
+00:03 +11: All tests passed!

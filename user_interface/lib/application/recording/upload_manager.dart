@@ -119,6 +119,7 @@ class UploadManager {
   StreamSubscription? _connectivitySubscription;
   Timer? _periodicRetryTimer;
   bool _isProcessing = false;
+  final _masterProgressLogs = <String, ({double progress, DateTime loggedAt})>{};
 
   void initialize() {
     UploadTrace.inspect = _repo.getUploadTraceStatus;
@@ -134,6 +135,7 @@ class UploadManager {
     FileDownloader().registerCallbacks(
       group: _masterAudioUploadGroup,
       taskStatusCallback: _handleMasterAudioTaskUpdate,
+      taskProgressCallback: _logMasterAudioProgress,
     );
     // start()はDB追跡(trackTasks)・サスペンド中に処理された更新の取り込み
     // (resumeFromBackground)・OSに存在を忘れられたタスクの再エンキュー
@@ -179,6 +181,11 @@ class UploadManager {
     _jobSubscription?.cancel();
     _connectivitySubscription?.cancel();
     _periodicRetryTimer?.cancel();
+    FileDownloader().unregisterCallbacks(
+      group: _masterAudioUploadGroup,
+      callback: _logMasterAudioProgress,
+    );
+    _masterProgressLogs.clear();
   }
 
   /// 外部から手動で呼び出す用（Refreshボタンなど）
@@ -753,7 +760,7 @@ class UploadManager {
         'Content-Disposition': '',
       },
       group: _masterAudioUploadGroup,
-      updates: Updates.status,
+      updates: Updates.statusAndProgress,
     );
 
     final enqueued = await FileDownloader().enqueue(task);
@@ -775,6 +782,8 @@ class UploadManager {
       '${AppConfig.backendBaseUrl}/worker/complete-master-audio-upload',
     );
 
+    final elapsed = Stopwatch()..start();
+    DevLog.add('[UploadManager] Master audio completion request started lecture=$lectureId');
     final http.Response completeResponse;
     try {
       completeResponse = await AuthedHttpClient(supabase).post(
@@ -787,6 +796,8 @@ class UploadManager {
         'Cloud Run timed out while completing master audio upload for lecture $lectureId',
       );
     }
+
+    DevLog.add('[UploadManager] Master audio completion response lecture=$lectureId http=${completeResponse.statusCode} elapsedMs=${elapsed.elapsedMilliseconds}');
 
     if (completeResponse.statusCode != 200) {
       AccountSuspendedException.throwIfMatches(completeResponse.statusCode, completeResponse.body);
@@ -802,7 +813,36 @@ class UploadManager {
   /// たびに呼ばれる(アプリ生存中はリアルタイムに、サスペンド中に完了/失敗
   /// していた分はinitialize()のFileDownloader().start()がリプレイする)。
   void _handleMasterAudioTaskUpdate(TaskStatusUpdate update) {
+    final jobId = update.task.taskId;
+    if (update.status == TaskStatus.enqueued || update.status.isFinalState) {
+      _masterProgressLogs.remove(jobId);
+    }
+    if (update.status.isFinalState) {
+      DevLog.add('[UploadManager] Master audio PUT result job=$jobId status=${update.status.name} http=${update.responseStatusCode}');
+    }
     unawaited(_processMasterAudioTaskUpdate(update));
+  }
+
+  void _logMasterAudioProgress(TaskProgressUpdate update) {
+    final progress = update.progress;
+    // The plugin also emits synthetic start, terminal and failure values.
+    if (!progress.isFinite || progress <= 0 || progress >= 1) return;
+    final jobId = update.task.taskId;
+    final now = DateTime.now();
+    final previous = _masterProgressLogs[jobId];
+    final reachedPayloadEnd = progress >= 0.999 &&
+        (previous == null || previous.progress < 0.999);
+    if (previous != null && progress >= previous.progress &&
+        !reachedPayloadEnd &&
+        (progress * 10).floor() == (previous.progress * 10).floor() &&
+        now.difference(previous.loggedAt) < const Duration(seconds: 15)) {
+      return;
+    }
+    _masterProgressLogs[jobId] = (progress: progress, loggedAt: now);
+    // Byte count is inferred from the native progress fraction and payload size.
+    final total = update.hasExpectedFileSize ? update.expectedFileSize : null;
+    final sent = total == null ? null : (progress * total).round();
+    DevLog.add('[UploadManager] Master audio PUT progress job=$jobId percent=${(progress * 100).toStringAsFixed(1)} estimatedSentBytes=$sent totalBytes=$total');
   }
 
   Future<void> _processMasterAudioTaskUpdate(TaskStatusUpdate update) async {
