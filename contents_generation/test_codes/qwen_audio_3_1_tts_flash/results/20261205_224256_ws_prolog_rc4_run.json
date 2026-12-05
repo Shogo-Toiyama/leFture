@@ -1,0 +1,736 @@
+{
+  "timestamp_utc": "20261205_224256",
+  "tag": "prolog_rc4",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanlingxin_v3.1",
+  "mode": "ws",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like a calm, grounded, warm, yet passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and naturally enthusiastic without sounding shrill.",
+  "language_hint": "ja",
+  "text_chars": 596,
+  "input_text": "<speak>\n<break time=\"0ms\"/>証拠がないからマジメになっちゃう罠<break time=\"1200ms\"/>\n\nさて、ここからが面白くて、ちょっと怖いところです！Prologの規則では、<break time=\"200ms\"/>ノットを使って「〜ではない」という否定を表すことができます。これを<break time=\"200ms\"/>否定失敗と呼びます。英語では、ネゲーション・アズ・フェイリュアといいます。\n\nここで大逆転が起きます！さっき「アリスがふざけているか」は、何も書いていないので<break time=\"200ms\"/>偽になりましたよね。すると、ノット・シリー・アリスは「偽ではない」、つまり<break time=\"200ms\"/>真になってしまいます。その結果、「アリスはマジメである！」と判定されちゃうんです。\n\nもしノットを使わずに、「アリスはマジメ？」と直接聞いたらどうでしょう。証拠がないので、<break time=\"200ms\"/>偽になります。でも、ノットを挟んだ瞬間、閉世界仮定のせいで、<break time=\"200ms\"/>「ふざけている証拠がない、だからふざけていない、だからマジメ！」と結論づけてしまうのです。\n\nこの仕組み、しっかり押さえておきましょう。\n<break time=\"1200ms\"/>\n</speak>",
+  "output_audio_path": "results/20261205_224256_ws_prolog_rc4_longanlingxin_v3.1.mp3",
+  "audio_duration_sec": 58.2,
+  "rtf": 0.101,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 217,
+    "output_tokens": 750,
+    "input_cost_usd": 4.991e-05,
+    "output_cost_usd": 0.0014025,
+    "total_cost_usd": 0.00145241
+  },
+  "request_id": "cd9a768b151e4eadaa27496794af34aa",
+  "streaming_direction": "output_only",
+  "ws_handshake_ms": 903.59,
+  "text_chunk_count": 1,
+  "text_input_done_ms": 0.3,
+  "chunk_count": 136,
+  "total_latency_ms": 5892.92,
+  "total_latency_sec": 5.893,
+  "ttfb_ms": 343.19,
+  "ttfb_sec": 0.343,
+  "audio_bytes": 1164091,
+  "usage": {
+    "input_tokens": 217,
+    "output_tokens": 750,
+    "total_tokens": 967,
+    "characters": 443
+  },
+  "text_send_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 0.0,
+      "chars": 596,
+      "text": "<speak>\n<break time=\"0ms\"/>証拠がないからマジメになっちゃう罠<break time=\"1200ms\"/>\n\nさて、ここからが面白くて、ちょっと怖いところです！Prologの規則では、<break time=\"200ms\"/>ノットを使って「〜ではない」という否定を表すことができます。これを<break time=\"200ms\"/>否定失敗と呼びます。英語では、ネゲーション・アズ・フェイリュアといいます。\n\nここで大逆転が起きます！さっき「アリスがふざけているか」は、何も書いていないので<break time=\"200ms\"/>偽になりましたよね。すると、ノット・シリー・アリスは「偽ではない」、つまり<break time=\"200ms\"/>真になってしまいます。その結果、「アリスはマジメである！」と判定されちゃうんです。\n\nもしノットを使わずに、「アリスはマジメ？」と直接聞いたらどうでしょう。証拠がないので、<break time=\"200ms\"/>偽になります。でも、ノットを挟んだ瞬間、閉世界仮定のせいで、<break time=\"200ms\"/>「ふざけている証拠がない、だからふざけていない、だからマジメ！」と結論づけてしまうのです。\n\nこの仕組み、しっかり押さえておきましょう。\n<break time=\"1200ms\"/>\n</speak>"
+    }
+  ],
+  "audio_chunk_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 343.2,
+      "bytes": 6331
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 521.16,
+      "bytes": 7200
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 521.64,
+      "bytes": 7200
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 554.3,
+      "bytes": 14400
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 705.76,
+      "bytes": 7200
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 705.9,
+      "bytes": 2880
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 706.01,
+      "bytes": 960
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 706.14,
+      "bytes": 10080
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 706.25,
+      "bytes": 10080
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 735.11,
+      "bytes": 3840
+    },
+    {
+      "chunk": 11,
+      "elapsed_ms": 735.65,
+      "bytes": 6720
+    },
+    {
+      "chunk": 12,
+      "elapsed_ms": 735.81,
+      "bytes": 7200
+    },
+    {
+      "chunk": 13,
+      "elapsed_ms": 761.93,
+      "bytes": 7200
+    },
+    {
+      "chunk": 14,
+      "elapsed_ms": 885.84,
+      "bytes": 14400
+    },
+    {
+      "chunk": 15,
+      "elapsed_ms": 886.0,
+      "bytes": 7200
+    },
+    {
+      "chunk": 16,
+      "elapsed_ms": 900.43,
+      "bytes": 14880
+    },
+    {
+      "chunk": 17,
+      "elapsed_ms": 921.23,
+      "bytes": 7200
+    },
+    {
+      "chunk": 18,
+      "elapsed_ms": 958.27,
+      "bytes": 7200
+    },
+    {
+      "chunk": 19,
+      "elapsed_ms": 1064.8,
+      "bytes": 14400
+    },
+    {
+      "chunk": 20,
+      "elapsed_ms": 1065.41,
+      "bytes": 7200
+    },
+    {
+      "chunk": 21,
+      "elapsed_ms": 1175.62,
+      "bytes": 14880
+    },
+    {
+      "chunk": 22,
+      "elapsed_ms": 1175.97,
+      "bytes": 7200
+    },
+    {
+      "chunk": 23,
+      "elapsed_ms": 1176.27,
+      "bytes": 960
+    },
+    {
+      "chunk": 24,
+      "elapsed_ms": 1176.71,
+      "bytes": 3840
+    },
+    {
+      "chunk": 25,
+      "elapsed_ms": 1308.42,
+      "bytes": 6240
+    },
+    {
+      "chunk": 26,
+      "elapsed_ms": 1339.74,
+      "bytes": 7200
+    },
+    {
+      "chunk": 27,
+      "elapsed_ms": 1382.56,
+      "bytes": 7680
+    },
+    {
+      "chunk": 28,
+      "elapsed_ms": 1419.7,
+      "bytes": 14400
+    },
+    {
+      "chunk": 29,
+      "elapsed_ms": 1450.38,
+      "bytes": 7200
+    },
+    {
+      "chunk": 30,
+      "elapsed_ms": 1507.13,
+      "bytes": 14400
+    },
+    {
+      "chunk": 31,
+      "elapsed_ms": 1533.58,
+      "bytes": 7680
+    },
+    {
+      "chunk": 32,
+      "elapsed_ms": 1557.4,
+      "bytes": 7200
+    },
+    {
+      "chunk": 33,
+      "elapsed_ms": 1699.42,
+      "bytes": 7200
+    },
+    {
+      "chunk": 34,
+      "elapsed_ms": 1699.55,
+      "bytes": 5760
+    },
+    {
+      "chunk": 35,
+      "elapsed_ms": 1699.65,
+      "bytes": 960
+    },
+    {
+      "chunk": 36,
+      "elapsed_ms": 1700.79,
+      "bytes": 3840
+    },
+    {
+      "chunk": 37,
+      "elapsed_ms": 1809.69,
+      "bytes": 6240
+    },
+    {
+      "chunk": 38,
+      "elapsed_ms": 1846.88,
+      "bytes": 7680
+    },
+    {
+      "chunk": 39,
+      "elapsed_ms": 1878.79,
+      "bytes": 7200
+    },
+    {
+      "chunk": 40,
+      "elapsed_ms": 1931.25,
+      "bytes": 14400
+    },
+    {
+      "chunk": 41,
+      "elapsed_ms": 1954.52,
+      "bytes": 7200
+    },
+    {
+      "chunk": 42,
+      "elapsed_ms": 2007.06,
+      "bytes": 14880
+    },
+    {
+      "chunk": 43,
+      "elapsed_ms": 2037.13,
+      "bytes": 7200
+    },
+    {
+      "chunk": 44,
+      "elapsed_ms": 2070.89,
+      "bytes": 7200
+    },
+    {
+      "chunk": 45,
+      "elapsed_ms": 2119.67,
+      "bytes": 14400
+    },
+    {
+      "chunk": 46,
+      "elapsed_ms": 2223.33,
+      "bytes": 7200
+    },
+    {
+      "chunk": 47,
+      "elapsed_ms": 2223.56,
+      "bytes": 14880
+    },
+    {
+      "chunk": 48,
+      "elapsed_ms": 2232.91,
+      "bytes": 7200
+    },
+    {
+      "chunk": 49,
+      "elapsed_ms": 2270.61,
+      "bytes": 7200
+    },
+    {
+      "chunk": 50,
+      "elapsed_ms": 2329.16,
+      "bytes": 14400
+    },
+    {
+      "chunk": 51,
+      "elapsed_ms": 2350.68,
+      "bytes": 7200
+    },
+    {
+      "chunk": 52,
+      "elapsed_ms": 2404.46,
+      "bytes": 14880
+    },
+    {
+      "chunk": 53,
+      "elapsed_ms": 2434.42,
+      "bytes": 7200
+    },
+    {
+      "chunk": 54,
+      "elapsed_ms": 2478.27,
+      "bytes": 7200
+    },
+    {
+      "chunk": 55,
+      "elapsed_ms": 2519.68,
+      "bytes": 14400
+    },
+    {
+      "chunk": 56,
+      "elapsed_ms": 2519.82,
+      "bytes": 7200
+    },
+    {
+      "chunk": 57,
+      "elapsed_ms": 2519.94,
+      "bytes": 960
+    },
+    {
+      "chunk": 58,
+      "elapsed_ms": 2520.43,
+      "bytes": 3840
+    },
+    {
+      "chunk": 59,
+      "elapsed_ms": 2659.31,
+      "bytes": 6720
+    },
+    {
+      "chunk": 60,
+      "elapsed_ms": 2749.01,
+      "bytes": 7200
+    },
+    {
+      "chunk": 61,
+      "elapsed_ms": 2750.5,
+      "bytes": 7200
+    },
+    {
+      "chunk": 62,
+      "elapsed_ms": 2776.67,
+      "bytes": 14400
+    },
+    {
+      "chunk": 63,
+      "elapsed_ms": 2805.96,
+      "bytes": 7680
+    },
+    {
+      "chunk": 64,
+      "elapsed_ms": 2862.27,
+      "bytes": 14400
+    },
+    {
+      "chunk": 65,
+      "elapsed_ms": 2885.34,
+      "bytes": 7200
+    },
+    {
+      "chunk": 66,
+      "elapsed_ms": 2929.65,
+      "bytes": 7200
+    },
+    {
+      "chunk": 67,
+      "elapsed_ms": 2979.87,
+      "bytes": 14880
+    },
+    {
+      "chunk": 68,
+      "elapsed_ms": 3005.43,
+      "bytes": 7200
+    },
+    {
+      "chunk": 69,
+      "elapsed_ms": 3050.45,
+      "bytes": 14400
+    },
+    {
+      "chunk": 70,
+      "elapsed_ms": 3050.71,
+      "bytes": 4320
+    },
+    {
+      "chunk": 71,
+      "elapsed_ms": 3050.98,
+      "bytes": 960
+    },
+    {
+      "chunk": 72,
+      "elapsed_ms": 3051.18,
+      "bytes": 3840
+    },
+    {
+      "chunk": 73,
+      "elapsed_ms": 3272.42,
+      "bytes": 6720
+    },
+    {
+      "chunk": 74,
+      "elapsed_ms": 3272.52,
+      "bytes": 7200
+    },
+    {
+      "chunk": 75,
+      "elapsed_ms": 3273.62,
+      "bytes": 7200
+    },
+    {
+      "chunk": 76,
+      "elapsed_ms": 3304.26,
+      "bytes": 14400
+    },
+    {
+      "chunk": 77,
+      "elapsed_ms": 3337.16,
+      "bytes": 7200
+    },
+    {
+      "chunk": 78,
+      "elapsed_ms": 3388.01,
+      "bytes": 14880
+    },
+    {
+      "chunk": 79,
+      "elapsed_ms": 3412.82,
+      "bytes": 7200
+    },
+    {
+      "chunk": 80,
+      "elapsed_ms": 3453.19,
+      "bytes": 7200
+    },
+    {
+      "chunk": 81,
+      "elapsed_ms": 3512.59,
+      "bytes": 14400
+    },
+    {
+      "chunk": 82,
+      "elapsed_ms": 3534.68,
+      "bytes": 7200
+    },
+    {
+      "chunk": 83,
+      "elapsed_ms": 3599.86,
+      "bytes": 14880
+    },
+    {
+      "chunk": 84,
+      "elapsed_ms": 3630.83,
+      "bytes": 7200
+    },
+    {
+      "chunk": 85,
+      "elapsed_ms": 3695.93,
+      "bytes": 7200
+    },
+    {
+      "chunk": 86,
+      "elapsed_ms": 3800.03,
+      "bytes": 14400
+    },
+    {
+      "chunk": 87,
+      "elapsed_ms": 3835.75,
+      "bytes": 7200
+    },
+    {
+      "chunk": 88,
+      "elapsed_ms": 3885.54,
+      "bytes": 14880
+    },
+    {
+      "chunk": 89,
+      "elapsed_ms": 3913.03,
+      "bytes": 7200
+    },
+    {
+      "chunk": 90,
+      "elapsed_ms": 3951.56,
+      "bytes": 7200
+    },
+    {
+      "chunk": 91,
+      "elapsed_ms": 4001.82,
+      "bytes": 14400
+    },
+    {
+      "chunk": 92,
+      "elapsed_ms": 4030.83,
+      "bytes": 7680
+    },
+    {
+      "chunk": 93,
+      "elapsed_ms": 4093.64,
+      "bytes": 14400
+    },
+    {
+      "chunk": 94,
+      "elapsed_ms": 4114.28,
+      "bytes": 7200
+    },
+    {
+      "chunk": 95,
+      "elapsed_ms": 4151.71,
+      "bytes": 7200
+    },
+    {
+      "chunk": 96,
+      "elapsed_ms": 4198.79,
+      "bytes": 14400
+    },
+    {
+      "chunk": 97,
+      "elapsed_ms": 4224.65,
+      "bytes": 7680
+    },
+    {
+      "chunk": 98,
+      "elapsed_ms": 4229.83,
+      "bytes": 7200
+    },
+    {
+      "chunk": 99,
+      "elapsed_ms": 4229.94,
+      "bytes": 480
+    },
+    {
+      "chunk": 100,
+      "elapsed_ms": 4230.07,
+      "bytes": 4320
+    },
+    {
+      "chunk": 101,
+      "elapsed_ms": 4367.4,
+      "bytes": 6240
+    },
+    {
+      "chunk": 102,
+      "elapsed_ms": 4401.58,
+      "bytes": 7200
+    },
+    {
+      "chunk": 103,
+      "elapsed_ms": 4435.35,
+      "bytes": 7680
+    },
+    {
+      "chunk": 104,
+      "elapsed_ms": 4490.5,
+      "bytes": 14400
+    },
+    {
+      "chunk": 105,
+      "elapsed_ms": 4510.28,
+      "bytes": 7200
+    },
+    {
+      "chunk": 106,
+      "elapsed_ms": 4559.44,
+      "bytes": 14400
+    },
+    {
+      "chunk": 107,
+      "elapsed_ms": 4588.03,
+      "bytes": 7200
+    },
+    {
+      "chunk": 108,
+      "elapsed_ms": 4628.12,
+      "bytes": 7680
+    },
+    {
+      "chunk": 109,
+      "elapsed_ms": 4685.08,
+      "bytes": 14400
+    },
+    {
+      "chunk": 110,
+      "elapsed_ms": 4710.11,
+      "bytes": 7200
+    },
+    {
+      "chunk": 111,
+      "elapsed_ms": 4752.01,
+      "bytes": 14400
+    },
+    {
+      "chunk": 112,
+      "elapsed_ms": 4845.08,
+      "bytes": 7200
+    },
+    {
+      "chunk": 113,
+      "elapsed_ms": 4845.28,
+      "bytes": 960
+    },
+    {
+      "chunk": 114,
+      "elapsed_ms": 4845.5,
+      "bytes": 3840
+    },
+    {
+      "chunk": 115,
+      "elapsed_ms": 4967.71,
+      "bytes": 6720
+    },
+    {
+      "chunk": 116,
+      "elapsed_ms": 5001.71,
+      "bytes": 7200
+    },
+    {
+      "chunk": 117,
+      "elapsed_ms": 5039.82,
+      "bytes": 7200
+    },
+    {
+      "chunk": 118,
+      "elapsed_ms": 5095.04,
+      "bytes": 14880
+    },
+    {
+      "chunk": 119,
+      "elapsed_ms": 5121.92,
+      "bytes": 7200
+    },
+    {
+      "chunk": 120,
+      "elapsed_ms": 5167.13,
+      "bytes": 14400
+    },
+    {
+      "chunk": 121,
+      "elapsed_ms": 5198.6,
+      "bytes": 7200
+    },
+    {
+      "chunk": 122,
+      "elapsed_ms": 5238.05,
+      "bytes": 7200
+    },
+    {
+      "chunk": 123,
+      "elapsed_ms": 5372.83,
+      "bytes": 14880
+    },
+    {
+      "chunk": 124,
+      "elapsed_ms": 5372.97,
+      "bytes": 7200
+    },
+    {
+      "chunk": 125,
+      "elapsed_ms": 5373.19,
+      "bytes": 14400
+    },
+    {
+      "chunk": 126,
+      "elapsed_ms": 5397.03,
+      "bytes": 7200
+    },
+    {
+      "chunk": 127,
+      "elapsed_ms": 5435.51,
+      "bytes": 7200
+    },
+    {
+      "chunk": 128,
+      "elapsed_ms": 5493.56,
+      "bytes": 14880
+    },
+    {
+      "chunk": 129,
+      "elapsed_ms": 5513.78,
+      "bytes": 7200
+    },
+    {
+      "chunk": 130,
+      "elapsed_ms": 5611.7,
+      "bytes": 7200
+    },
+    {
+      "chunk": 131,
+      "elapsed_ms": 5622.14,
+      "bytes": 8640
+    },
+    {
+      "chunk": 132,
+      "elapsed_ms": 5622.18,
+      "bytes": 960
+    },
+    {
+      "chunk": 133,
+      "elapsed_ms": 5622.24,
+      "bytes": 10080
+    },
+    {
+      "chunk": 134,
+      "elapsed_ms": 5623.66,
+      "bytes": 10080
+    },
+    {
+      "chunk": 135,
+      "elapsed_ms": 5623.7,
+      "bytes": 3840
+    },
+    {
+      "chunk": 136,
+      "elapsed_ms": 5623.74,
+      "bytes": 1440
+    }
+  ]
+}

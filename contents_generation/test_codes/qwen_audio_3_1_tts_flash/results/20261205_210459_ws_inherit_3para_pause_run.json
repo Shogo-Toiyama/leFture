@@ -1,0 +1,1086 @@
+{
+  "timestamp_utc": "20261205_210459",
+  "tag": "inherit_3para_pause",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanlingxin_v3.1",
+  "mode": "ws",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like a calm, grounded, warm, yet passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and naturally enthusiastic without sounding shrill.",
+  "language_hint": "ja",
+  "text_chars": 816,
+  "input_text": "<speak>\n継承には大きく分けて、インターフェースの継承と、サブクラス化継承の2種類があります。<break time=\"600ms\"/>インターフェースの継承は、クラスが「なにができるか」という約束だけを受け取る方式です。<break time=\"600ms\"/>一方でサブクラス化継承は、基底クラスの操作だけでなく、中に書かれたコードも受け取ります。<break time=\"1300ms\"/>\n\n判断のポイントは、基底クラスがインターフェースの関数、つまり操作の約束だけでなく、実装、つまり実際のコードも持っているかどうかです。<break time=\"600ms\"/>両方を持つ場合に、サブクラス化継承の出番になります。<break time=\"600ms\"/>また、複数の派生クラスに共通するコードがあるときは、抽象基底クラスを使うのが適切です。<break time=\"600ms\"/>抽象基底クラスは、共通の操作と実装をまとめつつ、一部のメソッドだけを派生クラスに実装させる基底クラスです。<break time=\"1300ms\"/>\n\nサブクラス化継承では、役割の違う2つのクラスを作ります。<break time=\"600ms\"/>1つ目は基底クラスのBです。外部に公開する操作と、その実装を持ちます。<break time=\"600ms\"/>さらに、外からは見えない非公開のメンバーであるプライベートや、派生クラスからだけ使える保護されたメンバーも定義します。<break time=\"600ms\"/>2つ目は派生クラスのDです。Bの公開インターフェースと実装を受け継ぎ、そのうえで独自の機能を追加します。<break time=\"600ms\"/>派生クラスは、基底クラスができることをすべてできて、さらに自分の機能も持つ、という関係になります。<break time=\"1300ms\"/>\n</speak>",
+  "output_audio_path": "results/20261205_210459_ws_inherit_3para_pause_longanlingxin_v3.1.mp3",
+  "audio_duration_sec": 87.168,
+  "rtf": 0.102,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 321,
+    "output_tokens": 1070,
+    "input_cost_usd": 7.383e-05,
+    "output_cost_usd": 0.0020009,
+    "total_cost_usd": 0.00207473
+  },
+  "request_id": "720fdac9d4834a8d83a7c7621f38fd7b",
+  "streaming_direction": "output_only",
+  "ws_handshake_ms": 1137.39,
+  "text_chunk_count": 1,
+  "text_input_done_ms": 0.47,
+  "chunk_count": 206,
+  "total_latency_ms": 8889.55,
+  "total_latency_sec": 8.89,
+  "ttfb_ms": 350.37,
+  "ttfb_sec": 0.35,
+  "audio_bytes": 1743451,
+  "usage": {
+    "input_tokens": 321,
+    "output_tokens": 1070,
+    "total_tokens": 1391,
+    "characters": 690
+  },
+  "text_send_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 0.0,
+      "chars": 816,
+      "text": "<speak>\n継承には大きく分けて、インターフェースの継承と、サブクラス化継承の2種類があります。<break time=\"600ms\"/>インターフェースの継承は、クラスが「なにができるか」という約束だけを受け取る方式です。<break time=\"600ms\"/>一方でサブクラス化継承は、基底クラスの操作だけでなく、中に書かれたコードも受け取ります。<break time=\"1300ms\"/>\n\n判断のポイントは、基底クラスがインターフェースの関数、つまり操作の約束だけでなく、実装、つまり実際のコードも持っているかどうかです。<break time=\"600ms\"/>両方を持つ場合に、サブクラス化継承の出番になります。<break time=\"600ms\"/>また、複数の派生クラスに共通するコードがあるときは、抽象基底クラスを使うのが適切です。<break time=\"600ms\"/>抽象基底クラスは、共通の操作と実装をまとめつつ、一部のメソッドだけを派生クラスに実装させる基底クラスです。<break time=\"1300ms\"/>\n\nサブクラス化継承では、役割の違う2つのクラスを作ります。<break time=\"600ms\"/>1つ目は基底クラスのBです。外部に公開する操作と、その実装を持ちます。<break time=\"600ms\"/>さらに、外からは見えない非公開のメンバーであるプライベートや、派生クラスからだけ使える保護されたメンバーも定義します。<break time=\"600ms\"/>2つ目は派生クラスのDです。Bの公開インターフェースと実装を受け継ぎ、そのうえで独自の機能を追加します。<break time=\"600ms\"/>派生クラスは、基底クラスができることをすべてできて、さらに自分の機能も持つ、という関係になります。<break time=\"1300ms\"/>\n</speak>"
+    }
+  ],
+  "audio_chunk_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 350.39,
+      "bytes": 6331
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 534.5,
+      "bytes": 7200
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 534.86,
+      "bytes": 7200
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 569.27,
+      "bytes": 14400
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 733.15,
+      "bytes": 7200
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 733.36,
+      "bytes": 14880
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 733.5,
+      "bytes": 7200
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 737.31,
+      "bytes": 7200
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 849.93,
+      "bytes": 14400
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 850.54,
+      "bytes": 7200
+    },
+    {
+      "chunk": 11,
+      "elapsed_ms": 941.78,
+      "bytes": 14880
+    },
+    {
+      "chunk": 12,
+      "elapsed_ms": 942.07,
+      "bytes": 7200
+    },
+    {
+      "chunk": 13,
+      "elapsed_ms": 942.3,
+      "bytes": 2880
+    },
+    {
+      "chunk": 14,
+      "elapsed_ms": 942.53,
+      "bytes": 960
+    },
+    {
+      "chunk": 15,
+      "elapsed_ms": 942.8,
+      "bytes": 9600
+    },
+    {
+      "chunk": 16,
+      "elapsed_ms": 943.09,
+      "bytes": 2400
+    },
+    {
+      "chunk": 17,
+      "elapsed_ms": 1091.84,
+      "bytes": 6240
+    },
+    {
+      "chunk": 18,
+      "elapsed_ms": 1124.43,
+      "bytes": 7200
+    },
+    {
+      "chunk": 19,
+      "elapsed_ms": 1194.08,
+      "bytes": 7200
+    },
+    {
+      "chunk": 20,
+      "elapsed_ms": 1372.74,
+      "bytes": 14880
+    },
+    {
+      "chunk": 21,
+      "elapsed_ms": 1373.01,
+      "bytes": 7200
+    },
+    {
+      "chunk": 22,
+      "elapsed_ms": 1465.0,
+      "bytes": 14400
+    },
+    {
+      "chunk": 23,
+      "elapsed_ms": 1541.16,
+      "bytes": 7200
+    },
+    {
+      "chunk": 24,
+      "elapsed_ms": 1601.85,
+      "bytes": 7200
+    },
+    {
+      "chunk": 25,
+      "elapsed_ms": 1649.47,
+      "bytes": 14880
+    },
+    {
+      "chunk": 26,
+      "elapsed_ms": 1753.46,
+      "bytes": 7200
+    },
+    {
+      "chunk": 27,
+      "elapsed_ms": 1760.88,
+      "bytes": 5760
+    },
+    {
+      "chunk": 28,
+      "elapsed_ms": 1761.26,
+      "bytes": 960
+    },
+    {
+      "chunk": 29,
+      "elapsed_ms": 1772.03,
+      "bytes": 10080
+    },
+    {
+      "chunk": 30,
+      "elapsed_ms": 1772.46,
+      "bytes": 1920
+    },
+    {
+      "chunk": 31,
+      "elapsed_ms": 1903.8,
+      "bytes": 6240
+    },
+    {
+      "chunk": 32,
+      "elapsed_ms": 1939.43,
+      "bytes": 7200
+    },
+    {
+      "chunk": 33,
+      "elapsed_ms": 1974.2,
+      "bytes": 7200
+    },
+    {
+      "chunk": 34,
+      "elapsed_ms": 2032.55,
+      "bytes": 14880
+    },
+    {
+      "chunk": 35,
+      "elapsed_ms": 2060.64,
+      "bytes": 7200
+    },
+    {
+      "chunk": 36,
+      "elapsed_ms": 2101.31,
+      "bytes": 14400
+    },
+    {
+      "chunk": 37,
+      "elapsed_ms": 2139.22,
+      "bytes": 7200
+    },
+    {
+      "chunk": 38,
+      "elapsed_ms": 2179.12,
+      "bytes": 7680
+    },
+    {
+      "chunk": 39,
+      "elapsed_ms": 2229.62,
+      "bytes": 14400
+    },
+    {
+      "chunk": 40,
+      "elapsed_ms": 2255.42,
+      "bytes": 7200
+    },
+    {
+      "chunk": 41,
+      "elapsed_ms": 2305.36,
+      "bytes": 14400
+    },
+    {
+      "chunk": 42,
+      "elapsed_ms": 2324.09,
+      "bytes": 7200
+    },
+    {
+      "chunk": 43,
+      "elapsed_ms": 2430.76,
+      "bytes": 7680
+    },
+    {
+      "chunk": 44,
+      "elapsed_ms": 2437.23,
+      "bytes": 2880
+    },
+    {
+      "chunk": 45,
+      "elapsed_ms": 2437.54,
+      "bytes": 480
+    },
+    {
+      "chunk": 46,
+      "elapsed_ms": 2437.95,
+      "bytes": 10080
+    },
+    {
+      "chunk": 47,
+      "elapsed_ms": 2443.27,
+      "bytes": 10080
+    },
+    {
+      "chunk": 48,
+      "elapsed_ms": 2443.46,
+      "bytes": 5760
+    },
+    {
+      "chunk": 49,
+      "elapsed_ms": 2582.61,
+      "bytes": 6720
+    },
+    {
+      "chunk": 50,
+      "elapsed_ms": 2622.54,
+      "bytes": 7200
+    },
+    {
+      "chunk": 51,
+      "elapsed_ms": 2677.78,
+      "bytes": 7200
+    },
+    {
+      "chunk": 52,
+      "elapsed_ms": 2744.18,
+      "bytes": 14880
+    },
+    {
+      "chunk": 53,
+      "elapsed_ms": 2781.31,
+      "bytes": 7200
+    },
+    {
+      "chunk": 54,
+      "elapsed_ms": 2836.37,
+      "bytes": 14400
+    },
+    {
+      "chunk": 55,
+      "elapsed_ms": 2943.64,
+      "bytes": 7200
+    },
+    {
+      "chunk": 56,
+      "elapsed_ms": 2943.83,
+      "bytes": 7200
+    },
+    {
+      "chunk": 57,
+      "elapsed_ms": 2956.99,
+      "bytes": 14880
+    },
+    {
+      "chunk": 58,
+      "elapsed_ms": 2980.21,
+      "bytes": 7200
+    },
+    {
+      "chunk": 59,
+      "elapsed_ms": 3032.04,
+      "bytes": 14400
+    },
+    {
+      "chunk": 60,
+      "elapsed_ms": 3059.87,
+      "bytes": 7200
+    },
+    {
+      "chunk": 61,
+      "elapsed_ms": 3102.86,
+      "bytes": 7200
+    },
+    {
+      "chunk": 62,
+      "elapsed_ms": 3147.36,
+      "bytes": 14880
+    },
+    {
+      "chunk": 63,
+      "elapsed_ms": 3181.36,
+      "bytes": 7200
+    },
+    {
+      "chunk": 64,
+      "elapsed_ms": 3229.05,
+      "bytes": 14400
+    },
+    {
+      "chunk": 65,
+      "elapsed_ms": 3259.61,
+      "bytes": 7200
+    },
+    {
+      "chunk": 66,
+      "elapsed_ms": 3296.67,
+      "bytes": 7200
+    },
+    {
+      "chunk": 67,
+      "elapsed_ms": 3342.56,
+      "bytes": 14880
+    },
+    {
+      "chunk": 68,
+      "elapsed_ms": 3467.41,
+      "bytes": 7200
+    },
+    {
+      "chunk": 69,
+      "elapsed_ms": 3467.58,
+      "bytes": 4320
+    },
+    {
+      "chunk": 70,
+      "elapsed_ms": 3467.86,
+      "bytes": 960
+    },
+    {
+      "chunk": 71,
+      "elapsed_ms": 3468.69,
+      "bytes": 10080
+    },
+    {
+      "chunk": 72,
+      "elapsed_ms": 3468.87,
+      "bytes": 1920
+    },
+    {
+      "chunk": 73,
+      "elapsed_ms": 3585.02,
+      "bytes": 6240
+    },
+    {
+      "chunk": 74,
+      "elapsed_ms": 3623.27,
+      "bytes": 7200
+    },
+    {
+      "chunk": 75,
+      "elapsed_ms": 3663.37,
+      "bytes": 7200
+    },
+    {
+      "chunk": 76,
+      "elapsed_ms": 3738.36,
+      "bytes": 14880
+    },
+    {
+      "chunk": 77,
+      "elapsed_ms": 3807.92,
+      "bytes": 7200
+    },
+    {
+      "chunk": 78,
+      "elapsed_ms": 3988.15,
+      "bytes": 14400
+    },
+    {
+      "chunk": 79,
+      "elapsed_ms": 3988.47,
+      "bytes": 7200
+    },
+    {
+      "chunk": 80,
+      "elapsed_ms": 3989.76,
+      "bytes": 9120
+    },
+    {
+      "chunk": 81,
+      "elapsed_ms": 3989.9,
+      "bytes": 480
+    },
+    {
+      "chunk": 82,
+      "elapsed_ms": 3999.31,
+      "bytes": 10080
+    },
+    {
+      "chunk": 83,
+      "elapsed_ms": 3999.74,
+      "bytes": 1920
+    },
+    {
+      "chunk": 84,
+      "elapsed_ms": 4117.5,
+      "bytes": 6720
+    },
+    {
+      "chunk": 85,
+      "elapsed_ms": 4156.26,
+      "bytes": 7200
+    },
+    {
+      "chunk": 86,
+      "elapsed_ms": 4185.02,
+      "bytes": 7200
+    },
+    {
+      "chunk": 87,
+      "elapsed_ms": 4233.25,
+      "bytes": 14400
+    },
+    {
+      "chunk": 88,
+      "elapsed_ms": 4267.24,
+      "bytes": 7200
+    },
+    {
+      "chunk": 89,
+      "elapsed_ms": 4317.09,
+      "bytes": 14880
+    },
+    {
+      "chunk": 90,
+      "elapsed_ms": 4342.83,
+      "bytes": 7200
+    },
+    {
+      "chunk": 91,
+      "elapsed_ms": 4381.32,
+      "bytes": 7200
+    },
+    {
+      "chunk": 92,
+      "elapsed_ms": 4510.8,
+      "bytes": 14400
+    },
+    {
+      "chunk": 93,
+      "elapsed_ms": 4511.36,
+      "bytes": 7680
+    },
+    {
+      "chunk": 94,
+      "elapsed_ms": 4512.11,
+      "bytes": 14400
+    },
+    {
+      "chunk": 95,
+      "elapsed_ms": 4535.37,
+      "bytes": 7200
+    },
+    {
+      "chunk": 96,
+      "elapsed_ms": 4542.41,
+      "bytes": 7200
+    },
+    {
+      "chunk": 97,
+      "elapsed_ms": 4542.8,
+      "bytes": 960
+    },
+    {
+      "chunk": 98,
+      "elapsed_ms": 4548.76,
+      "bytes": 10080
+    },
+    {
+      "chunk": 99,
+      "elapsed_ms": 4549.12,
+      "bytes": 1920
+    },
+    {
+      "chunk": 100,
+      "elapsed_ms": 4693.14,
+      "bytes": 6240
+    },
+    {
+      "chunk": 101,
+      "elapsed_ms": 4732.41,
+      "bytes": 7200
+    },
+    {
+      "chunk": 102,
+      "elapsed_ms": 4765.03,
+      "bytes": 7680
+    },
+    {
+      "chunk": 103,
+      "elapsed_ms": 4815.86,
+      "bytes": 14400
+    },
+    {
+      "chunk": 104,
+      "elapsed_ms": 4844.91,
+      "bytes": 7200
+    },
+    {
+      "chunk": 105,
+      "elapsed_ms": 4896.37,
+      "bytes": 14400
+    },
+    {
+      "chunk": 106,
+      "elapsed_ms": 4920.26,
+      "bytes": 7680
+    },
+    {
+      "chunk": 107,
+      "elapsed_ms": 5037.24,
+      "bytes": 7200
+    },
+    {
+      "chunk": 108,
+      "elapsed_ms": 5039.33,
+      "bytes": 14400
+    },
+    {
+      "chunk": 109,
+      "elapsed_ms": 5068.21,
+      "bytes": 7200
+    },
+    {
+      "chunk": 110,
+      "elapsed_ms": 5089.46,
+      "bytes": 14400
+    },
+    {
+      "chunk": 111,
+      "elapsed_ms": 5123.92,
+      "bytes": 7680
+    },
+    {
+      "chunk": 112,
+      "elapsed_ms": 5187.33,
+      "bytes": 7200
+    },
+    {
+      "chunk": 113,
+      "elapsed_ms": 5205.15,
+      "bytes": 14400
+    },
+    {
+      "chunk": 114,
+      "elapsed_ms": 5231.12,
+      "bytes": 7200
+    },
+    {
+      "chunk": 115,
+      "elapsed_ms": 5236.3,
+      "bytes": 7200
+    },
+    {
+      "chunk": 116,
+      "elapsed_ms": 5236.57,
+      "bytes": 960
+    },
+    {
+      "chunk": 117,
+      "elapsed_ms": 5240.7,
+      "bytes": 10080
+    },
+    {
+      "chunk": 118,
+      "elapsed_ms": 5266.81,
+      "bytes": 10080
+    },
+    {
+      "chunk": 119,
+      "elapsed_ms": 5267.08,
+      "bytes": 5760
+    },
+    {
+      "chunk": 120,
+      "elapsed_ms": 5387.72,
+      "bytes": 6720
+    },
+    {
+      "chunk": 121,
+      "elapsed_ms": 5426.5,
+      "bytes": 7200
+    },
+    {
+      "chunk": 122,
+      "elapsed_ms": 5454.44,
+      "bytes": 7200
+    },
+    {
+      "chunk": 123,
+      "elapsed_ms": 5564.11,
+      "bytes": 14400
+    },
+    {
+      "chunk": 124,
+      "elapsed_ms": 5564.44,
+      "bytes": 7200
+    },
+    {
+      "chunk": 125,
+      "elapsed_ms": 5594.87,
+      "bytes": 14880
+    },
+    {
+      "chunk": 126,
+      "elapsed_ms": 5623.11,
+      "bytes": 7200
+    },
+    {
+      "chunk": 127,
+      "elapsed_ms": 5650.75,
+      "bytes": 7200
+    },
+    {
+      "chunk": 128,
+      "elapsed_ms": 5754.6,
+      "bytes": 7200
+    },
+    {
+      "chunk": 129,
+      "elapsed_ms": 5764.14,
+      "bytes": 8640
+    },
+    {
+      "chunk": 130,
+      "elapsed_ms": 5764.55,
+      "bytes": 960
+    },
+    {
+      "chunk": 131,
+      "elapsed_ms": 5768.55,
+      "bytes": 10080
+    },
+    {
+      "chunk": 132,
+      "elapsed_ms": 5768.82,
+      "bytes": 1920
+    },
+    {
+      "chunk": 133,
+      "elapsed_ms": 5913.36,
+      "bytes": 6240
+    },
+    {
+      "chunk": 134,
+      "elapsed_ms": 5950.7,
+      "bytes": 7680
+    },
+    {
+      "chunk": 135,
+      "elapsed_ms": 5986.37,
+      "bytes": 7200
+    },
+    {
+      "chunk": 136,
+      "elapsed_ms": 6114.94,
+      "bytes": 14400
+    },
+    {
+      "chunk": 137,
+      "elapsed_ms": 6115.24,
+      "bytes": 7200
+    },
+    {
+      "chunk": 138,
+      "elapsed_ms": 6117.54,
+      "bytes": 14880
+    },
+    {
+      "chunk": 139,
+      "elapsed_ms": 6155.43,
+      "bytes": 7200
+    },
+    {
+      "chunk": 140,
+      "elapsed_ms": 6181.29,
+      "bytes": 7200
+    },
+    {
+      "chunk": 141,
+      "elapsed_ms": 6241.29,
+      "bytes": 14400
+    },
+    {
+      "chunk": 142,
+      "elapsed_ms": 6268.69,
+      "bytes": 7200
+    },
+    {
+      "chunk": 143,
+      "elapsed_ms": 6317.74,
+      "bytes": 14880
+    },
+    {
+      "chunk": 144,
+      "elapsed_ms": 6416.46,
+      "bytes": 7200
+    },
+    {
+      "chunk": 145,
+      "elapsed_ms": 6424.95,
+      "bytes": 4320
+    },
+    {
+      "chunk": 146,
+      "elapsed_ms": 6425.11,
+      "bytes": 960
+    },
+    {
+      "chunk": 147,
+      "elapsed_ms": 6425.26,
+      "bytes": 9600
+    },
+    {
+      "chunk": 148,
+      "elapsed_ms": 6425.43,
+      "bytes": 2400
+    },
+    {
+      "chunk": 149,
+      "elapsed_ms": 6615.36,
+      "bytes": 6240
+    },
+    {
+      "chunk": 150,
+      "elapsed_ms": 6615.83,
+      "bytes": 7200
+    },
+    {
+      "chunk": 151,
+      "elapsed_ms": 6641.67,
+      "bytes": 7200
+    },
+    {
+      "chunk": 152,
+      "elapsed_ms": 6685.98,
+      "bytes": 14880
+    },
+    {
+      "chunk": 153,
+      "elapsed_ms": 6719.69,
+      "bytes": 7200
+    },
+    {
+      "chunk": 154,
+      "elapsed_ms": 6765.24,
+      "bytes": 14400
+    },
+    {
+      "chunk": 155,
+      "elapsed_ms": 6798.89,
+      "bytes": 7200
+    },
+    {
+      "chunk": 156,
+      "elapsed_ms": 6838.5,
+      "bytes": 7200
+    },
+    {
+      "chunk": 157,
+      "elapsed_ms": 6893.16,
+      "bytes": 14880
+    },
+    {
+      "chunk": 158,
+      "elapsed_ms": 6919.73,
+      "bytes": 7200
+    },
+    {
+      "chunk": 159,
+      "elapsed_ms": 6967.89,
+      "bytes": 14400
+    },
+    {
+      "chunk": 160,
+      "elapsed_ms": 6998.3,
+      "bytes": 7200
+    },
+    {
+      "chunk": 161,
+      "elapsed_ms": 7040.74,
+      "bytes": 7200
+    },
+    {
+      "chunk": 162,
+      "elapsed_ms": 7129.41,
+      "bytes": 14880
+    },
+    {
+      "chunk": 163,
+      "elapsed_ms": 7129.52,
+      "bytes": 7200
+    },
+    {
+      "chunk": 164,
+      "elapsed_ms": 7129.84,
+      "bytes": 8640
+    },
+    {
+      "chunk": 165,
+      "elapsed_ms": 7130.78,
+      "bytes": 960
+    },
+    {
+      "chunk": 166,
+      "elapsed_ms": 7130.88,
+      "bytes": 10080
+    },
+    {
+      "chunk": 167,
+      "elapsed_ms": 7130.98,
+      "bytes": 1920
+    },
+    {
+      "chunk": 168,
+      "elapsed_ms": 7272.99,
+      "bytes": 6240
+    },
+    {
+      "chunk": 169,
+      "elapsed_ms": 7307.33,
+      "bytes": 7200
+    },
+    {
+      "chunk": 170,
+      "elapsed_ms": 7346.2,
+      "bytes": 7680
+    },
+    {
+      "chunk": 171,
+      "elapsed_ms": 7395.09,
+      "bytes": 14400
+    },
+    {
+      "chunk": 172,
+      "elapsed_ms": 7424.24,
+      "bytes": 7200
+    },
+    {
+      "chunk": 173,
+      "elapsed_ms": 7473.76,
+      "bytes": 14400
+    },
+    {
+      "chunk": 174,
+      "elapsed_ms": 7507.73,
+      "bytes": 7200
+    },
+    {
+      "chunk": 175,
+      "elapsed_ms": 7540.83,
+      "bytes": 7680
+    },
+    {
+      "chunk": 176,
+      "elapsed_ms": 7653.82,
+      "bytes": 14400
+    },
+    {
+      "chunk": 177,
+      "elapsed_ms": 7654.26,
+      "bytes": 7200
+    },
+    {
+      "chunk": 178,
+      "elapsed_ms": 7685.91,
+      "bytes": 14400
+    },
+    {
+      "chunk": 179,
+      "elapsed_ms": 7732.07,
+      "bytes": 7200
+    },
+    {
+      "chunk": 180,
+      "elapsed_ms": 7798.54,
+      "bytes": 7680
+    },
+    {
+      "chunk": 181,
+      "elapsed_ms": 7874.02,
+      "bytes": 14400
+    },
+    {
+      "chunk": 182,
+      "elapsed_ms": 7922.2,
+      "bytes": 14400
+    },
+    {
+      "chunk": 183,
+      "elapsed_ms": 7922.46,
+      "bytes": 2880
+    },
+    {
+      "chunk": 184,
+      "elapsed_ms": 7928.9,
+      "bytes": 960
+    },
+    {
+      "chunk": 185,
+      "elapsed_ms": 7930.19,
+      "bytes": 10080
+    },
+    {
+      "chunk": 186,
+      "elapsed_ms": 7931.61,
+      "bytes": 1920
+    },
+    {
+      "chunk": 187,
+      "elapsed_ms": 8081.84,
+      "bytes": 6240
+    },
+    {
+      "chunk": 188,
+      "elapsed_ms": 8184.53,
+      "bytes": 7680
+    },
+    {
+      "chunk": 189,
+      "elapsed_ms": 8184.74,
+      "bytes": 7200
+    },
+    {
+      "chunk": 190,
+      "elapsed_ms": 8201.07,
+      "bytes": 14400
+    },
+    {
+      "chunk": 191,
+      "elapsed_ms": 8236.44,
+      "bytes": 7200
+    },
+    {
+      "chunk": 192,
+      "elapsed_ms": 8286.22,
+      "bytes": 14880
+    },
+    {
+      "chunk": 193,
+      "elapsed_ms": 8311.47,
+      "bytes": 7200
+    },
+    {
+      "chunk": 194,
+      "elapsed_ms": 8359.36,
+      "bytes": 7200
+    },
+    {
+      "chunk": 195,
+      "elapsed_ms": 8429.84,
+      "bytes": 14400
+    },
+    {
+      "chunk": 196,
+      "elapsed_ms": 8455.08,
+      "bytes": 7200
+    },
+    {
+      "chunk": 197,
+      "elapsed_ms": 8478.05,
+      "bytes": 14880
+    },
+    {
+      "chunk": 198,
+      "elapsed_ms": 8507.43,
+      "bytes": 7200
+    },
+    {
+      "chunk": 199,
+      "elapsed_ms": 8540.94,
+      "bytes": 7200
+    },
+    {
+      "chunk": 200,
+      "elapsed_ms": 8701.85,
+      "bytes": 7200
+    },
+    {
+      "chunk": 201,
+      "elapsed_ms": 8702.06,
+      "bytes": 8640
+    },
+    {
+      "chunk": 202,
+      "elapsed_ms": 8702.19,
+      "bytes": 960
+    },
+    {
+      "chunk": 203,
+      "elapsed_ms": 8702.32,
+      "bytes": 10080
+    },
+    {
+      "chunk": 204,
+      "elapsed_ms": 8702.47,
+      "bytes": 10080
+    },
+    {
+      "chunk": 205,
+      "elapsed_ms": 8702.59,
+      "bytes": 5760
+    },
+    {
+      "chunk": 206,
+      "elapsed_ms": 8702.7,
+      "bytes": 1440
+    }
+  ]
+}
