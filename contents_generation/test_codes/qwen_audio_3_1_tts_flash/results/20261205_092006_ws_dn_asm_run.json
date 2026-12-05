@@ -1,0 +1,641 @@
+{
+  "timestamp_utc": "20261205_092006",
+  "tag": "dn_asm",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "mode": "ws",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like an electric, warm, and passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and genuinely excited to make concepts click, with lively intonation and natural conversational pacing.",
+  "language_hint": "ja",
+  "text_chars": 415,
+  "input_text": "文字列を置く領域の確保。\n\n文字列を入れる場所は、アセンブラ指示子による領域確保(assembler directive for storage allocation)で用意します。ここでは .space 指示子を使い、指定したバイト数のメモリ領域を確保します。.space 20 は20バイトを確保するという意味です。\n\n入力用の領域の大きさは、20バイトと決めました。理由は、名前が19バイトを超えることはまずないと見込んだからです。名前の長さの目安として、姓と名を合わせて19バイト以内に収まれば十分だと考えました。\n\nプログラム全体は .data セクションにまとめます。プロンプト(入力を促すメッセージ)と入力用の領域を、次のように定義します。\n\n.data\nprompt: .asciiz \"Enter name: \" # 入力を促す文字列\nuserInput: .space 20 # 入力を受け取る20バイトの領域",
+  "output_audio_path": "results/20261205_092006_ws_dn_asm_longanhuan_v3.1.mp3",
+  "audio_duration_sec": 63.312,
+  "rtf": 0.094,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 213,
+    "output_tokens": 790,
+    "input_cost_usd": 4.899e-05,
+    "output_cost_usd": 0.0014773,
+    "total_cost_usd": 0.00152629
+  },
+  "request_id": "f14635474b62453ca70815d624a03c0d",
+  "streaming_direction": "output_only",
+  "ws_handshake_ms": 1926.93,
+  "text_chunk_count": 1,
+  "text_input_done_ms": 0.32,
+  "chunk_count": 117,
+  "total_latency_ms": 5959.03,
+  "total_latency_sec": 5.959,
+  "ttfb_ms": 339.03,
+  "ttfb_sec": 0.339,
+  "audio_bytes": 1266331,
+  "usage": {
+    "input_tokens": 213,
+    "output_tokens": 790,
+    "total_tokens": 1003,
+    "characters": 506
+  },
+  "text_send_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 0.0,
+      "chars": 415,
+      "text": "文字列を置く領域の確保。\n\n文字列を入れる場所は、アセンブラ指示子による領域確保(assembler directive for storage allocation)で用意します。ここでは .space 指示子を使い、指定したバイト数のメモリ領域を確保します。.space 20 は20バイトを確保するという意味です。\n\n入力用の領域の大きさは、20バイトと決めました。理由は、名前が19バイトを超えることはまずないと見込んだからです。名前の長さの目安として、姓と名を合わせて19バイト以内に収まれば十分だと考えました。\n\nプログラム全体は .data セクションにまとめます。プロンプト(入力を促すメッセージ)と入力用の領域を、次のように定義します。\n\n.data\nprompt: .asciiz \"Enter name: \" # 入力を促す文字列\nuserInput: .space 20 # 入力を受け取る20バイトの領域"
+    }
+  ],
+  "audio_chunk_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 339.06,
+      "bytes": 7771
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 529.21,
+      "bytes": 7680
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 529.38,
+      "bytes": 8160
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 772.55,
+      "bytes": 15840
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 772.84,
+      "bytes": 8160
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 773.06,
+      "bytes": 15840
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 773.26,
+      "bytes": 8160
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 773.47,
+      "bytes": 8160
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 773.7,
+      "bytes": 15840
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 993.98,
+      "bytes": 8160
+    },
+    {
+      "chunk": 11,
+      "elapsed_ms": 994.12,
+      "bytes": 15840
+    },
+    {
+      "chunk": 12,
+      "elapsed_ms": 994.23,
+      "bytes": 8160
+    },
+    {
+      "chunk": 13,
+      "elapsed_ms": 994.35,
+      "bytes": 7680
+    },
+    {
+      "chunk": 14,
+      "elapsed_ms": 995.54,
+      "bytes": 16320
+    },
+    {
+      "chunk": 15,
+      "elapsed_ms": 1070.95,
+      "bytes": 7680
+    },
+    {
+      "chunk": 16,
+      "elapsed_ms": 1193.4,
+      "bytes": 16320
+    },
+    {
+      "chunk": 17,
+      "elapsed_ms": 1310.09,
+      "bytes": 7680
+    },
+    {
+      "chunk": 18,
+      "elapsed_ms": 1391.64,
+      "bytes": 8160
+    },
+    {
+      "chunk": 19,
+      "elapsed_ms": 1515.67,
+      "bytes": 15840
+    },
+    {
+      "chunk": 20,
+      "elapsed_ms": 1547.69,
+      "bytes": 8160
+    },
+    {
+      "chunk": 21,
+      "elapsed_ms": 1622.48,
+      "bytes": 15840
+    },
+    {
+      "chunk": 22,
+      "elapsed_ms": 1658.93,
+      "bytes": 8160
+    },
+    {
+      "chunk": 23,
+      "elapsed_ms": 1694.11,
+      "bytes": 8160
+    },
+    {
+      "chunk": 24,
+      "elapsed_ms": 1747.09,
+      "bytes": 15840
+    },
+    {
+      "chunk": 25,
+      "elapsed_ms": 1774.87,
+      "bytes": 8160
+    },
+    {
+      "chunk": 26,
+      "elapsed_ms": 1832.01,
+      "bytes": 15840
+    },
+    {
+      "chunk": 27,
+      "elapsed_ms": 1863.85,
+      "bytes": 8160
+    },
+    {
+      "chunk": 28,
+      "elapsed_ms": 1894.94,
+      "bytes": 7680
+    },
+    {
+      "chunk": 29,
+      "elapsed_ms": 2039.83,
+      "bytes": 16320
+    },
+    {
+      "chunk": 30,
+      "elapsed_ms": 2040.26,
+      "bytes": 7680
+    },
+    {
+      "chunk": 31,
+      "elapsed_ms": 2040.67,
+      "bytes": 16320
+    },
+    {
+      "chunk": 32,
+      "elapsed_ms": 2054.58,
+      "bytes": 7680
+    },
+    {
+      "chunk": 33,
+      "elapsed_ms": 2094.43,
+      "bytes": 8160
+    },
+    {
+      "chunk": 34,
+      "elapsed_ms": 2144.34,
+      "bytes": 15840
+    },
+    {
+      "chunk": 35,
+      "elapsed_ms": 2173.63,
+      "bytes": 8160
+    },
+    {
+      "chunk": 36,
+      "elapsed_ms": 2226.31,
+      "bytes": 15840
+    },
+    {
+      "chunk": 37,
+      "elapsed_ms": 2254.4,
+      "bytes": 8160
+    },
+    {
+      "chunk": 38,
+      "elapsed_ms": 2304.24,
+      "bytes": 8160
+    },
+    {
+      "chunk": 39,
+      "elapsed_ms": 2378.62,
+      "bytes": 15840
+    },
+    {
+      "chunk": 40,
+      "elapsed_ms": 2440.36,
+      "bytes": 8160
+    },
+    {
+      "chunk": 41,
+      "elapsed_ms": 2569.81,
+      "bytes": 15840
+    },
+    {
+      "chunk": 42,
+      "elapsed_ms": 2569.97,
+      "bytes": 8160
+    },
+    {
+      "chunk": 43,
+      "elapsed_ms": 2570.14,
+      "bytes": 7680
+    },
+    {
+      "chunk": 44,
+      "elapsed_ms": 2608.18,
+      "bytes": 16320
+    },
+    {
+      "chunk": 45,
+      "elapsed_ms": 2637.48,
+      "bytes": 7680
+    },
+    {
+      "chunk": 46,
+      "elapsed_ms": 2701.68,
+      "bytes": 16320
+    },
+    {
+      "chunk": 47,
+      "elapsed_ms": 2718.77,
+      "bytes": 7680
+    },
+    {
+      "chunk": 48,
+      "elapsed_ms": 2766.0,
+      "bytes": 8160
+    },
+    {
+      "chunk": 49,
+      "elapsed_ms": 2832.19,
+      "bytes": 15840
+    },
+    {
+      "chunk": 50,
+      "elapsed_ms": 2890.4,
+      "bytes": 8160
+    },
+    {
+      "chunk": 51,
+      "elapsed_ms": 2986.75,
+      "bytes": 15840
+    },
+    {
+      "chunk": 52,
+      "elapsed_ms": 3091.93,
+      "bytes": 8160
+    },
+    {
+      "chunk": 53,
+      "elapsed_ms": 3103.9,
+      "bytes": 8160
+    },
+    {
+      "chunk": 54,
+      "elapsed_ms": 3196.18,
+      "bytes": 15840
+    },
+    {
+      "chunk": 55,
+      "elapsed_ms": 3252.4,
+      "bytes": 8160
+    },
+    {
+      "chunk": 56,
+      "elapsed_ms": 3304.33,
+      "bytes": 15840
+    },
+    {
+      "chunk": 57,
+      "elapsed_ms": 3330.41,
+      "bytes": 8160
+    },
+    {
+      "chunk": 58,
+      "elapsed_ms": 3370.11,
+      "bytes": 7680
+    },
+    {
+      "chunk": 59,
+      "elapsed_ms": 3418.73,
+      "bytes": 16320
+    },
+    {
+      "chunk": 60,
+      "elapsed_ms": 3447.86,
+      "bytes": 7680
+    },
+    {
+      "chunk": 61,
+      "elapsed_ms": 3498.53,
+      "bytes": 16320
+    },
+    {
+      "chunk": 62,
+      "elapsed_ms": 3614.36,
+      "bytes": 7680
+    },
+    {
+      "chunk": 63,
+      "elapsed_ms": 3614.66,
+      "bytes": 8160
+    },
+    {
+      "chunk": 64,
+      "elapsed_ms": 3615.05,
+      "bytes": 15840
+    },
+    {
+      "chunk": 65,
+      "elapsed_ms": 3644.3,
+      "bytes": 8160
+    },
+    {
+      "chunk": 66,
+      "elapsed_ms": 3694.08,
+      "bytes": 15840
+    },
+    {
+      "chunk": 67,
+      "elapsed_ms": 3723.99,
+      "bytes": 8160
+    },
+    {
+      "chunk": 68,
+      "elapsed_ms": 3763.3,
+      "bytes": 8160
+    },
+    {
+      "chunk": 69,
+      "elapsed_ms": 3813.81,
+      "bytes": 15840
+    },
+    {
+      "chunk": 70,
+      "elapsed_ms": 3842.86,
+      "bytes": 8160
+    },
+    {
+      "chunk": 71,
+      "elapsed_ms": 3895.1,
+      "bytes": 15840
+    },
+    {
+      "chunk": 72,
+      "elapsed_ms": 3924.03,
+      "bytes": 8160
+    },
+    {
+      "chunk": 73,
+      "elapsed_ms": 3966.46,
+      "bytes": 7680
+    },
+    {
+      "chunk": 74,
+      "elapsed_ms": 4021.75,
+      "bytes": 16320
+    },
+    {
+      "chunk": 75,
+      "elapsed_ms": 4044.19,
+      "bytes": 7680
+    },
+    {
+      "chunk": 76,
+      "elapsed_ms": 4138.96,
+      "bytes": 16320
+    },
+    {
+      "chunk": 77,
+      "elapsed_ms": 4139.41,
+      "bytes": 7680
+    },
+    {
+      "chunk": 78,
+      "elapsed_ms": 4162.05,
+      "bytes": 8160
+    },
+    {
+      "chunk": 79,
+      "elapsed_ms": 4211.8,
+      "bytes": 15840
+    },
+    {
+      "chunk": 80,
+      "elapsed_ms": 4242.72,
+      "bytes": 8160
+    },
+    {
+      "chunk": 81,
+      "elapsed_ms": 4301.42,
+      "bytes": 15840
+    },
+    {
+      "chunk": 82,
+      "elapsed_ms": 4326.08,
+      "bytes": 8160
+    },
+    {
+      "chunk": 83,
+      "elapsed_ms": 4366.69,
+      "bytes": 8160
+    },
+    {
+      "chunk": 84,
+      "elapsed_ms": 4418.77,
+      "bytes": 15840
+    },
+    {
+      "chunk": 85,
+      "elapsed_ms": 4443.96,
+      "bytes": 8160
+    },
+    {
+      "chunk": 86,
+      "elapsed_ms": 4497.33,
+      "bytes": 15840
+    },
+    {
+      "chunk": 87,
+      "elapsed_ms": 4526.54,
+      "bytes": 8160
+    },
+    {
+      "chunk": 88,
+      "elapsed_ms": 4571.34,
+      "bytes": 15840
+    },
+    {
+      "chunk": 89,
+      "elapsed_ms": 4571.51,
+      "bytes": 3360
+    },
+    {
+      "chunk": 90,
+      "elapsed_ms": 4571.84,
+      "bytes": 960
+    },
+    {
+      "chunk": 91,
+      "elapsed_ms": 4734.29,
+      "bytes": 8160
+    },
+    {
+      "chunk": 92,
+      "elapsed_ms": 4765.71,
+      "bytes": 7680
+    },
+    {
+      "chunk": 93,
+      "elapsed_ms": 4803.14,
+      "bytes": 8160
+    },
+    {
+      "chunk": 94,
+      "elapsed_ms": 4854.36,
+      "bytes": 15840
+    },
+    {
+      "chunk": 95,
+      "elapsed_ms": 4876.55,
+      "bytes": 8160
+    },
+    {
+      "chunk": 96,
+      "elapsed_ms": 4926.8,
+      "bytes": 15840
+    },
+    {
+      "chunk": 97,
+      "elapsed_ms": 4954.78,
+      "bytes": 8160
+    },
+    {
+      "chunk": 98,
+      "elapsed_ms": 4995.4,
+      "bytes": 8160
+    },
+    {
+      "chunk": 99,
+      "elapsed_ms": 5044.17,
+      "bytes": 15840
+    },
+    {
+      "chunk": 100,
+      "elapsed_ms": 5073.28,
+      "bytes": 8160
+    },
+    {
+      "chunk": 101,
+      "elapsed_ms": 5183.45,
+      "bytes": 15840
+    },
+    {
+      "chunk": 102,
+      "elapsed_ms": 5183.56,
+      "bytes": 8160
+    },
+    {
+      "chunk": 103,
+      "elapsed_ms": 5195.97,
+      "bytes": 7680
+    },
+    {
+      "chunk": 104,
+      "elapsed_ms": 5265.89,
+      "bytes": 16320
+    },
+    {
+      "chunk": 105,
+      "elapsed_ms": 5282.65,
+      "bytes": 7680
+    },
+    {
+      "chunk": 106,
+      "elapsed_ms": 5333.15,
+      "bytes": 16320
+    },
+    {
+      "chunk": 107,
+      "elapsed_ms": 5358.46,
+      "bytes": 7680
+    },
+    {
+      "chunk": 108,
+      "elapsed_ms": 5401.08,
+      "bytes": 8160
+    },
+    {
+      "chunk": 109,
+      "elapsed_ms": 5454.35,
+      "bytes": 15840
+    },
+    {
+      "chunk": 110,
+      "elapsed_ms": 5473.5,
+      "bytes": 8160
+    },
+    {
+      "chunk": 111,
+      "elapsed_ms": 5537.19,
+      "bytes": 15840
+    },
+    {
+      "chunk": 112,
+      "elapsed_ms": 5556.21,
+      "bytes": 8160
+    },
+    {
+      "chunk": 113,
+      "elapsed_ms": 5594.58,
+      "bytes": 8160
+    },
+    {
+      "chunk": 114,
+      "elapsed_ms": 5710.73,
+      "bytes": 15840
+    },
+    {
+      "chunk": 115,
+      "elapsed_ms": 5764.88,
+      "bytes": 8160
+    },
+    {
+      "chunk": 116,
+      "elapsed_ms": 5769.21,
+      "bytes": 4800
+    },
+    {
+      "chunk": 117,
+      "elapsed_ms": 5769.4,
+      "bytes": 1440
+    }
+  ]
+}

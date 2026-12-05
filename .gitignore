@@ -85,3 +85,8 @@ contents_generation/test_codes/learning_galaxy/experiments/2026-11-24_lecture_st
 contents_generation/test_codes/learning_galaxy/experiments/2026-11-29_chat_star_maker/inputs/
 # gemini4_hydrogen_swap: raw inputs (production data)
 contents_generation/test_codes/gemini4_hydrogen_swap/inputs/
+# qwen_audio_3_1_tts_flash: isolated experiment venv and generated audio outputs
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/.venv/
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/inputs/
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.opus
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.pcm

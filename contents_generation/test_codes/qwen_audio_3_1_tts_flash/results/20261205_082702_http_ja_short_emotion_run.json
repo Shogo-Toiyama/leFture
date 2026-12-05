@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "20261205_082702",
+  "tag": "ja_short_emotion",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "mode": "http",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like an electric, warm, and passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and genuinely excited to make concepts click, with lively intonation and natural conversational pacing.",
+  "language_hint": "ja",
+  "text_chars": 102,
+  "input_text": "[sighing] うーん、この証明の式、最初は見ただけで頭が痛くなるよね。[excited] でも安心して！実は使うルールはたった二つだけなんだ。[laughing] 拍子抜けするくらいシンプルでしょ？",
+  "output_audio_path": "results/20261205_082702_http_ja_short_emotion_longanhuan_v3.1.mp3",
+  "audio_duration_sec": 15.504,
+  "rtf": 0.24,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 48,
+    "output_tokens": 193,
+    "input_cost_usd": 1.104e-05,
+    "output_cost_usd": 0.00036091,
+    "total_cost_usd": 0.00037195
+  },
+  "request_id": "483c1185-e35e-9071-b16d-ae81d811e760",
+  "audio_id": "audio_483c1185-e35e-9071-b16d-ae81d811e760",
+  "expires_at": 1796545623,
+  "api_latency_ms": 2486.3,
+  "api_latency_sec": 2.486,
+  "download_latency_ms": 1234.12,
+  "download_latency_sec": 1.234,
+  "total_latency_ms": 3720.42,
+  "total_latency_sec": 3.72,
+  "ttfb_ms": null,
+  "ttfb_sec": null,
+  "audio_bytes": 310171,
+  "usage": {
+    "input_tokens": 48,
+    "output_tokens": 193,
+    "total_tokens": 241,
+    "characters": 118
+  }
+}

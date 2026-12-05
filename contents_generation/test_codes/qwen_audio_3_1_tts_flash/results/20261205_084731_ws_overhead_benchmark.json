@@ -1,0 +1,242 @@
+{
+  "timestamp_utc": "20261205_084731",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "region": "ap-southeast-1",
+  "full_text": "おっ、そこめちゃくちゃいい疑問だね！[excited] デッドロックとライブロックの違い、最初はちょっと混乱しやすいんだよね。でもイメージで掴むと、一発でスッキリ理解できるよ。まずデッドロックは、二人が狭い廊下で真正面から鉢合わせした状態なんだ。お互いに「相手がどくまで絶対動かないぞ」って固まっちゃってるイメージだね。この状態だと、二人とも完全にフリーズして一歩も進めないよね。[laughing] それに対してライブロックは、お互い「あ、すみません！」って同時に右に避けちゃうんだ。しかも次の瞬間、また同時に左に避けてしまって、一生すれ違えない状態なんだよ。つまり、CPUは必死に動いているのに、肝心の仕事がまったく進まないのがポイントだよ。この廊下のイメージが掴めたら、講義のコードも一気に読めるようになるからね！",
+  "full_text_chars": 360,
+  "1_ws_single": {
+    "audio_path": "results/20261205_084731_bench_1_ws_single.mp3",
+    "audio_duration_sec": 52.2,
+    "ttfb_sec": 0.33,
+    "ws_handshake_ms": 865.85,
+    "total_latency_sec": 4.786,
+    "usage": {
+      "input_tokens": 201,
+      "output_tokens": 651,
+      "total_tokens": 852,
+      "characters": 434
+    },
+    "estimated_cost": {
+      "rate_per_1m_tokens_usd": {
+        "input": 0.23,
+        "output": 1.87
+      },
+      "input_tokens": 201,
+      "output_tokens": 651,
+      "input_cost_usd": 4.623e-05,
+      "output_cost_usd": 0.00121737,
+      "total_cost_usd": 0.0012636
+    }
+  },
+  "2_ws_split_10": {
+    "call_count": 10,
+    "sum_audio_duration_sec": 57.408,
+    "sum_ws_handshake_ms": 8337.54,
+    "sum_total_latency_ms": 13240.02,
+    "sum_input_tokens": 201,
+    "sum_output_tokens": 704,
+    "sum_cost_usd": 0.00136271,
+    "runs": [
+      {
+        "index": 1,
+        "chars": 18,
+        "duration_sec": 3.0,
+        "ttfb_ms": 332.04,
+        "ws_handshake_ms": 828.25,
+        "total_latency_ms": 856.66,
+        "usage": {
+          "input_tokens": 11,
+          "output_tokens": 36,
+          "total_tokens": 47,
+          "characters": 20
+        },
+        "cost_usd": 6.985e-05
+      },
+      {
+        "index": 2,
+        "chars": 45,
+        "duration_sec": 5.304,
+        "ttfb_ms": 337.2,
+        "ws_handshake_ms": 730.95,
+        "total_latency_ms": 1046.91,
+        "usage": {
+          "input_tokens": 19,
+          "output_tokens": 65,
+          "total_tokens": 84,
+          "characters": 50
+        },
+        "cost_usd": 0.00012592
+      },
+      {
+        "index": 3,
+        "chars": 25,
+        "duration_sec": 4.752,
+        "ttfb_ms": 352.91,
+        "ws_handshake_ms": 1010.54,
+        "total_latency_ms": 1007.66,
+        "usage": {
+          "input_tokens": 16,
+          "output_tokens": 58,
+          "total_tokens": 74,
+          "characters": 30
+        },
+        "cost_usd": 0.00011214
+      },
+      {
+        "index": 4,
+        "chars": 35,
+        "duration_sec": 6.12,
+        "ttfb_ms": 428.08,
+        "ws_handshake_ms": 823.0,
+        "total_latency_ms": 1925.61,
+        "usage": {
+          "input_tokens": 24,
+          "output_tokens": 75,
+          "total_tokens": 99,
+          "characters": 47
+        },
+        "cost_usd": 0.00014577
+      },
+      {
+        "index": 5,
+        "chars": 37,
+        "duration_sec": 5.304,
+        "ttfb_ms": 463.84,
+        "ws_handshake_ms": 862.55,
+        "total_latency_ms": 1385.15,
+        "usage": {
+          "input_tokens": 20,
+          "output_tokens": 65,
+          "total_tokens": 85,
+          "characters": 44
+        },
+        "cost_usd": 0.00012615
+      },
+      {
+        "index": 6,
+        "chars": 30,
+        "duration_sec": 5.784,
+        "ttfb_ms": 475.58,
+        "ws_handshake_ms": 768.74,
+        "total_latency_ms": 1352.19,
+        "usage": {
+          "input_tokens": 21,
+          "output_tokens": 71,
+          "total_tokens": 92,
+          "characters": 39
+        },
+        "cost_usd": 0.0001376
+      },
+      {
+        "index": 7,
+        "chars": 53,
+        "duration_sec": 7.872,
+        "ttfb_ms": 379.79,
+        "ws_handshake_ms": 841.4,
+        "total_latency_ms": 1703.78,
+        "usage": {
+          "input_tokens": 23,
+          "output_tokens": 97,
+          "total_tokens": 120,
+          "characters": 59
+        },
+        "cost_usd": 0.00018668
+      },
+      {
+        "index": 8,
+        "chars": 38,
+        "duration_sec": 7.224,
+        "ttfb_ms": 357.76,
+        "ws_handshake_ms": 791.44,
+        "total_latency_ms": 1313.26,
+        "usage": {
+          "input_tokens": 25,
+          "output_tokens": 89,
+          "total_tokens": 114,
+          "characters": 50
+        },
+        "cost_usd": 0.00017218
+      },
+      {
+        "index": 9,
+        "chars": 42,
+        "duration_sec": 6.984,
+        "ttfb_ms": 648.46,
+        "ws_handshake_ms": 863.39,
+        "total_latency_ms": 1578.39,
+        "usage": {
+          "input_tokens": 22,
+          "output_tokens": 86,
+          "total_tokens": 108,
+          "characters": 50
+        },
+        "cost_usd": 0.00016588
+      },
+      {
+        "index": 10,
+        "chars": 37,
+        "duration_sec": 5.064,
+        "ttfb_ms": 327.69,
+        "ws_handshake_ms": 817.28,
+        "total_latency_ms": 1070.41,
+        "usage": {
+          "input_tokens": 20,
+          "output_tokens": 62,
+          "total_tokens": 82,
+          "characters": 45
+        },
+        "cost_usd": 0.00012054
+      }
+    ]
+  },
+  "3_ws_duplex_sentence": {
+    "audio_path": "results/20261205_084731_bench_3_ws_duplex_sentence.mp3",
+    "audio_duration_sec": 56.952,
+    "ttfb_sec": 0.34,
+    "ws_handshake_ms": 869.47,
+    "text_input_done_ms": 1118.23,
+    "total_latency_sec": 8.823,
+    "usage": {
+      "input_tokens": 201,
+      "output_tokens": 705,
+      "total_tokens": 906,
+      "characters": 434
+    },
+    "estimated_cost": {
+      "rate_per_1m_tokens_usd": {
+        "input": 0.23,
+        "output": 1.87
+      },
+      "input_tokens": 201,
+      "output_tokens": 705,
+      "input_cost_usd": 4.623e-05,
+      "output_cost_usd": 0.00131835,
+      "total_cost_usd": 0.00136458
+    }
+  },
+  "4_ws_no_instruction": {
+    "audio_path": "results/20261205_084731_bench_4_ws_no_instruction.mp3",
+    "audio_duration_sec": 53.472,
+    "ttfb_sec": 0.545,
+    "ws_handshake_ms": 787.84,
+    "total_latency_sec": 7.342,
+    "usage": {
+      "input_tokens": 201,
+      "output_tokens": 667,
+      "total_tokens": 868,
+      "characters": 434
+    },
+    "estimated_cost": {
+      "rate_per_1m_tokens_usd": {
+        "input": 0.23,
+        "output": 1.87
+      },
+      "input_tokens": 201,
+      "output_tokens": 667,
+      "input_cost_usd": 4.623e-05,
+      "output_cost_usd": 0.00124729,
+      "total_cost_usd": 0.00129352
+    }
+  }
+}

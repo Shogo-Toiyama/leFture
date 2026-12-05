@@ -1,0 +1,355 @@
+{
+  "timestamp_utc": "20261205_083540",
+  "tag": "ja_stream_duplex",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "mode": "ws-duplex",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like an electric, warm, and passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and genuinely excited to make concepts click, with lively intonation and natural conversational pacing.",
+  "language_hint": "ja",
+  "text_chars": 139,
+  "input_text": "おっ、そこめちゃくちゃいい疑問だね！[excited] デッドロックとライブロックの違い、最初ってちょっと混乱しやすいんだけど、イメージで掴むと一発でスッキリするよ。[laughing] 狭い廊下で動けなくなるのがデッドロック、お互いに避け続けて進めないのがライブロックなんだ！",
+  "output_audio_path": "results/20261205_083540_ws-duplex_ja_stream_duplex_longanhuan_v3.1.mp3",
+  "audio_duration_sec": 21.36,
+  "rtf": 0.678,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 67,
+    "output_tokens": 263,
+    "input_cost_usd": 1.541e-05,
+    "output_cost_usd": 0.00049181,
+    "total_cost_usd": 0.00050722
+  },
+  "request_id": "9a4d3887baf54ebe8c5e9faf6a49baa4",
+  "streaming_direction": "duplex_in_and_out",
+  "ws_handshake_ms": 776.21,
+  "text_chunk_count": 10,
+  "text_input_done_ms": 763.29,
+  "chunk_count": 49,
+  "total_latency_ms": 14479.93,
+  "total_latency_sec": 14.48,
+  "ttfb_ms": 446.88,
+  "ttfb_sec": 0.447,
+  "audio_bytes": 427291,
+  "usage": {
+    "input_tokens": 67,
+    "output_tokens": 263,
+    "total_tokens": 330,
+    "characters": 157
+  },
+  "text_send_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 0.61,
+      "chars": 15,
+      "text": "おっ、そこめちゃくちゃいい疑問"
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 85.93,
+      "chars": 15,
+      "text": "だね！[excited] デッ"
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 170.85,
+      "chars": 15,
+      "text": "ドロックとライブロックの違い、"
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 256.37,
+      "chars": 15,
+      "text": "最初ってちょっと混乱しやすいん"
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 341.88,
+      "chars": 15,
+      "text": "だけど、イメージで掴むと一発で"
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 423.51,
+      "chars": 8,
+      "text": "スッキリするよ。"
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 509.08,
+      "chars": 15,
+      "text": "[laughing] 狭い廊下"
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 592.85,
+      "chars": 15,
+      "text": "で動けなくなるのがデッドロック"
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 677.55,
+      "chars": 15,
+      "text": "、お互いに避け続けて進めないの"
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 763.03,
+      "chars": 11,
+      "text": "がライブロックなんだ！"
+    }
+  ],
+  "audio_chunk_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 447.53,
+      "bytes": 7771
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 470.37,
+      "bytes": 7680
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 625.0,
+      "bytes": 8160
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 672.41,
+      "bytes": 15840
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 696.61,
+      "bytes": 8160
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 739.32,
+      "bytes": 9600
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 739.52,
+      "bytes": 960
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 818.39,
+      "bytes": 8160
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 835.5,
+      "bytes": 8160
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 844.12,
+      "bytes": 7680
+    },
+    {
+      "chunk": 11,
+      "elapsed_ms": 959.07,
+      "bytes": 16320
+    },
+    {
+      "chunk": 12,
+      "elapsed_ms": 959.71,
+      "bytes": 7680
+    },
+    {
+      "chunk": 13,
+      "elapsed_ms": 1442.95,
+      "bytes": 8160
+    },
+    {
+      "chunk": 14,
+      "elapsed_ms": 1443.29,
+      "bytes": 960
+    },
+    {
+      "chunk": 15,
+      "elapsed_ms": 1444.46,
+      "bytes": 8160
+    },
+    {
+      "chunk": 16,
+      "elapsed_ms": 1444.67,
+      "bytes": 7680
+    },
+    {
+      "chunk": 17,
+      "elapsed_ms": 1444.85,
+      "bytes": 8160
+    },
+    {
+      "chunk": 18,
+      "elapsed_ms": 1445.06,
+      "bytes": 15840
+    },
+    {
+      "chunk": 19,
+      "elapsed_ms": 1445.26,
+      "bytes": 8160
+    },
+    {
+      "chunk": 20,
+      "elapsed_ms": 1445.53,
+      "bytes": 15840
+    },
+    {
+      "chunk": 21,
+      "elapsed_ms": 4468.91,
+      "bytes": 8160
+    },
+    {
+      "chunk": 22,
+      "elapsed_ms": 4469.25,
+      "bytes": 8160
+    },
+    {
+      "chunk": 23,
+      "elapsed_ms": 4469.67,
+      "bytes": 15840
+    },
+    {
+      "chunk": 24,
+      "elapsed_ms": 4469.98,
+      "bytes": 8160
+    },
+    {
+      "chunk": 25,
+      "elapsed_ms": 4470.31,
+      "bytes": 7680
+    },
+    {
+      "chunk": 26,
+      "elapsed_ms": 4470.6,
+      "bytes": 4800
+    },
+    {
+      "chunk": 27,
+      "elapsed_ms": 7757.38,
+      "bytes": 960
+    },
+    {
+      "chunk": 28,
+      "elapsed_ms": 7758.59,
+      "bytes": 8160
+    },
+    {
+      "chunk": 29,
+      "elapsed_ms": 7758.9,
+      "bytes": 8160
+    },
+    {
+      "chunk": 30,
+      "elapsed_ms": 7759.25,
+      "bytes": 7680
+    },
+    {
+      "chunk": 31,
+      "elapsed_ms": 7759.49,
+      "bytes": 16320
+    },
+    {
+      "chunk": 32,
+      "elapsed_ms": 7759.68,
+      "bytes": 7680
+    },
+    {
+      "chunk": 33,
+      "elapsed_ms": 7759.87,
+      "bytes": 16320
+    },
+    {
+      "chunk": 34,
+      "elapsed_ms": 11036.64,
+      "bytes": 7680
+    },
+    {
+      "chunk": 35,
+      "elapsed_ms": 11036.99,
+      "bytes": 3360
+    },
+    {
+      "chunk": 36,
+      "elapsed_ms": 11037.29,
+      "bytes": 960
+    },
+    {
+      "chunk": 37,
+      "elapsed_ms": 11038.43,
+      "bytes": 8160
+    },
+    {
+      "chunk": 38,
+      "elapsed_ms": 11038.73,
+      "bytes": 7680
+    },
+    {
+      "chunk": 39,
+      "elapsed_ms": 11039.09,
+      "bytes": 8160
+    },
+    {
+      "chunk": 40,
+      "elapsed_ms": 11039.34,
+      "bytes": 15840
+    },
+    {
+      "chunk": 41,
+      "elapsed_ms": 11039.54,
+      "bytes": 8160
+    },
+    {
+      "chunk": 42,
+      "elapsed_ms": 11039.76,
+      "bytes": 15840
+    },
+    {
+      "chunk": 43,
+      "elapsed_ms": 14294.77,
+      "bytes": 8160
+    },
+    {
+      "chunk": 44,
+      "elapsed_ms": 14295.1,
+      "bytes": 8160
+    },
+    {
+      "chunk": 45,
+      "elapsed_ms": 14295.46,
+      "bytes": 15840
+    },
+    {
+      "chunk": 46,
+      "elapsed_ms": 14295.95,
+      "bytes": 15840
+    },
+    {
+      "chunk": 47,
+      "elapsed_ms": 14296.26,
+      "bytes": 3360
+    },
+    {
+      "chunk": 48,
+      "elapsed_ms": 14296.54,
+      "bytes": 960
+    },
+    {
+      "chunk": 49,
+      "elapsed_ms": 14296.85,
+      "bytes": 1920
+    }
+  ]
+}

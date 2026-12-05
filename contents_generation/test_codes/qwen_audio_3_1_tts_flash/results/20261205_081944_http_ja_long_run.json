@@ -1,0 +1,46 @@
+{
+  "timestamp_utc": "20261205_081944",
+  "tag": "ja_long",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "mode": "http",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like an electric, warm, and passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and genuinely excited to make concepts click, with lively intonation and natural conversational pacing.",
+  "language_hint": "ja",
+  "text_chars": 279,
+  "output_audio_path": "results/20261205_081944_http_ja_long_longanhuan_v3.1.mp3",
+  "audio_duration_sec": 45.024,
+  "rtf": 0.16,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 169,
+    "output_tokens": 562,
+    "input_cost_usd": 3.887e-05,
+    "output_cost_usd": 0.00105094,
+    "total_cost_usd": 0.00108981
+  },
+  "request_id": "8555afbf-182d-98cf-bf86-aae282d6940d",
+  "audio_id": "audio_8555afbf-182d-98cf-bf86-aae282d6940d",
+  "expires_at": 1796545185,
+  "api_latency_ms": 5616.26,
+  "api_latency_sec": 5.616,
+  "download_latency_ms": 1584.55,
+  "download_latency_sec": 1.585,
+  "total_latency_ms": 7200.81,
+  "total_latency_sec": 7.201,
+  "ttfb_ms": null,
+  "ttfb_sec": null,
+  "audio_bytes": 900571,
+  "usage": {
+    "input_tokens": 169,
+    "output_tokens": 562,
+    "total_tokens": 731,
+    "characters": 338
+  }
+}

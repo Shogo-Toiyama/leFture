@@ -1,0 +1,116 @@
+{
+  "timestamp_utc": "20261205_194907",
+  "tag": "v3_fengyue_1500ms",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanfengyue_v3.1",
+  "mode": "ws",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like a calm, grounded, warm, yet passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and naturally enthusiastic without sounding shrill.",
+  "language_hint": "ja",
+  "text_chars": 60,
+  "input_text": "<speak>こんにちは！<break time=\"1500ms\"/>私はレフチャー！一緒に勉強しない？</speak>",
+  "output_audio_path": "results/20261205_194907_ws_v3_fengyue_1500ms_longanfengyue_v3.1.mp3",
+  "audio_duration_sec": 5.232,
+  "rtf": 0.221,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 14,
+    "output_tokens": 46,
+    "input_cost_usd": 3.22e-06,
+    "output_cost_usd": 8.602e-05,
+    "total_cost_usd": 8.924e-05
+  },
+  "request_id": "7d9eb776f2c34bb286271f140f7631a2",
+  "streaming_direction": "output_only",
+  "ws_handshake_ms": 786.08,
+  "text_chunk_count": 1,
+  "text_input_done_ms": 0.21,
+  "chunk_count": 12,
+  "total_latency_ms": 1154.96,
+  "total_latency_sec": 1.155,
+  "ttfb_ms": 352.13,
+  "ttfb_sec": 0.352,
+  "audio_bytes": 104731,
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 46,
+    "total_tokens": 60,
+    "characters": 28
+  },
+  "text_send_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 0.0,
+      "chars": 60,
+      "text": "<speak>こんにちは！<break time=\"1500ms\"/>私はレフチャー！一緒に勉強しない？</speak>"
+    }
+  ],
+  "audio_chunk_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 352.15,
+      "bytes": 7771
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 445.84,
+      "bytes": 9600
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 632.72,
+      "bytes": 10080
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 634.77,
+      "bytes": 9600
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 684.53,
+      "bytes": 10080
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 722.44,
+      "bytes": 8160
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 757.46,
+      "bytes": 8160
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 825.37,
+      "bytes": 7680
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 964.42,
+      "bytes": 16320
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 964.62,
+      "bytes": 7680
+    },
+    {
+      "chunk": 11,
+      "elapsed_ms": 964.73,
+      "bytes": 8160
+    },
+    {
+      "chunk": 12,
+      "elapsed_ms": 964.82,
+      "bytes": 1440
+    }
+  ]
+}
