@@ -79,3 +79,38 @@ Data: 4 runs (v1, v2 low, v2 medium, v3) on 12/01 topic 1, their topic_evaluatio
    gets no signal that generators are a recap.
 5. Lower-level, likely downstream: invalid code fragment, a Map line losing its condition, a forced next-topic
    link (next-topic input is only a title + keywords).
+
+## Production check: invented professor emphasis (v0 prompt), 2026-12-05
+Scope: the developer's 40 lectures since 2026-10-01, 848 cards; regex for テスト/試験/クイズ…出る/狙われる,
+教授が…強調/重要/注意, ここ(超)重要; each hit checked against the topic transcript (keywords, then the cited sids).
+- 12/01 lecture: no such claim on the production cards.
+- Claims attributed to the professor (7):
+  - false: 11/25 dynamic dispatch T1 「テストでめちゃくちゃ引っかかりやすい」 (no test remark in s1-432; already
+    replaced by v5); 11/25 iterators T3 「教授が『ここ超重要！』と問いかけた」 (s878-902: a question, no "important").
+  - unsupported: 11/06 T5 「教授が強調した落とし穴」 (s612-620 is a walkthrough of what goes wrong);
+    11/25 network T2 「教授が強調していたのは…2点だけ」 (no citation; not verified).
+  - partly supported / overstated: 11/06 T1 「教授が特に強調した」 (s111 "There's a bigger problem");
+    11/10 T5 「試験でも狙われる最大のポイント」 (s1460-1462 a test remark exists; "最大" overstated).
+  - supported: 10/13 T6 「教授が強調したように…効率性」 (s1610-1613 "a big idea ... It's the efficiency").
+- 「ここが重要！」 in the card's own voice (4): not a claim about the professor; topics do contain "important".
+- Both Haiku-era (10/13, 11/06, 11/10) and Hydrogen-era (11/25) cards do it → prompt-driven: v0 gotcha
+  "the professor yelled 'Pay attention to this!'", "Highlight the professor's absolute core message",
+  "If a test pitfall was mentioned, include it", callout "Professor's Pro-Tip". v5 removes these and requires
+  explicit transcript evidence. Limit: the regex may miss other phrasings.
+
+## How Hydrogen creates excitement vs. Haiku (same v0 prompt), 2026-12-05
+Sample: 4 hook / 4 core_why / 4 gotcha cards each from production Hydrogen (11/24-12/05, 120 cards) and Haiku
+(11/05-11/23, 232 cards); scratchpad tone_samples.txt. Core difference: Hydrogen creates excitement from the
+content (build a tension, then release); Haiku announces it (「ワクワクしませんか？」「ワクワクしますよね！」 appended to
+a flat explanation; callouts like 「ポイントは〜です」「教授の一番の警告はこれです！」).
+Hydrogen techniques observed:
+- Paradox as a punchline: 「通信速度が10倍になったのに、ケーブルを伸ばせる距離は10分の1に縮んじゃう」.
+- Voicing the reader's objection (tsukkomi) then the reveal: 「『なんでそんな面倒なルールがあるの！？』とツッコミたくなる…
+  でも実は…超合理的な理由が隠れているんです！」, 「ちょっと待ってください。…それなら、なぜ…？」→「理由はここです」.
+- Characters with lines: Prolog = 「知ったかぶり博士」 saying 「俺が知らないってことは、そんな事実は存在しないってことだ！」;
+  a bridge thinking 「おっ、引っ越したな」; named people (Xさん, Yさん, アリス).
+- Stakes: 「大惨事」「バグの温床」「ここからが面白くてちょっと怖いところ！」「大逆転が起きます！」.
+- Story: 「昔は…しかし…そこで登場したのが…です！」.
+- Concrete scale: 「1本の太い回線（20Gbps）があるかのように」「スレッドのおよそ10分の1から100分の1」「何千もの接続」.
+- Twist stated plainly: 「…『アリスはマジメである！』と判定されちゃうんです！」.
+- Intensifiers and casual endings: 超, 圧倒的, 超パワーアップ版, みんな大好き, 〜ちゃう; bold in most paragraphs.

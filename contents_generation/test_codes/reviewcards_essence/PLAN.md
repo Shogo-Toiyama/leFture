@@ -69,3 +69,47 @@ now lecture_datetime, created_at only as fallback; 12/01 → 11/25 verified).
 - Map = the key points from the plan, no new ones; each line true as written. FINAL CHECK: Map lines true, code valid.
 - Tease: show a natural connection if there is one, otherwise just say what comes next.
 v5 on 11/25 topic 1: results/REPORT_20261205_v5_a60ab00c_topic1.md
+v5 on 12/01 topic 1 (results/*_run_3b78cbfb_v5_topic1, $0.003030): callback treats generators as last time's
+material, shape "comparison of iteration methods", emphasis none (correct), gotcha = forEach vs iterator
+(nested loops: forEach hard, iterators can hold i and j). Reflected to production in place (backup in inputs/).
+Remaining minor: invalid JS `for word of gen(3)`.
+Haiku + v0 on 12/01 topic 1 (results/*_run_3b78cbfb_v0_topic1, $0.003478): requested by the developer to see the
+original prompt on Haiku (previous-lecture fix active). Compared in the reply/report for tone and length.
+
+## v6 (prompts/v6_*), after Haiku + v0 showed the flatness came from the prompt (1,580 → 802 chars, ！6 → 3, ？2 → 0)
+Developer: do not restrict reader-directed lines at all (not bothersome; restrictions kill the fun). Add "narrow
+the topics, not the explanation".
+- Removed the "Point the emotion at the subject, not at the reader" rule and FINAL CHECK item; restored the
+  original emotion line (incl. "relief when the idea finally clicks").
+- New WHAT THE CARDS bullet: selecting key points limits which ideas appear, not how much is said; "loose" is
+  about precision, not length. Be generous: fewer topics must not mean a shorter or flatter card.
+
+## v7 (prompts/v7_*), after v6 (1,038 chars, ！4, ？0, no bold)
+- Bold: Haiku ignores "bold ... if applicable" (production blocks with bold: Gemini 2.5 Flash 55%, Haiku 5.5 6%,
+  Hydrogen 52%). Now: every paragraph/quote/callout bolds its 1-2 most important phrases.
+- Excitement (developer): new VOICE bullet "Make the reader excited to read on" — build up to the idea
+  (surprise, puzzle, the question the student wonders about then the reveal, why it is clever/useful/crazy,
+  expectation vs. reality) as examples, not a checklist; "when unsure, choose the livelier version" to offset
+  Haiku's restraint.
+
+## v8 (prompts/v8_*): v7 + the articulated Hydrogen techniques (ANALYSIS.md) replacing the v7 excitement bullet:
+"create excitement, don't announce it" — paradox up front, voice the objection then reveal, characters with a
+line, stakes, story (hero arrives), concrete scale, the twist; examples, not a checklist. v7's content
+regressions are treated as run-to-run variation and re-checked here.
+
+## v9 (prompts/v9_*): v8 + FINAL CHECK item "Exciting, not flat" (each hook/core_why/gotcha has at least one
+tension-and-release moment created from the content; flat cards are rewritten keeping the content).
+Hypothesis: the FINAL CHECK (correctness/constraints only since v2) governs tone; v8's technique list alone did
+nothing (！2, ？0). If v9 is livelier, the last check drives tone; if not, Haiku is near its ceiling for this prompt.
+
+## v10 (prompts/v10_*): v9 minus every prohibition in the excitement guidance.
+v9 result ($0.003295): ！4, ？0, emotion 3 — the FINAL CHECK item barely helped. Suspected cause: v8 said
+"Tacking 'Isn't this exciting?' onto a flat explanation does not work", which forbade Haiku's own way of being
+lively (the lines the developer liked in Haiku + v0) while Haiku did not adopt Hydrogen's techniques.
+v10: simple open excitement is explicitly welcome; tension-and-release techniques are offered on top;
+FINAL CHECK item 5 accepts any lively moment.
+v10 result (results/*_run_3b78cbfb_v10_topic1, $0.003431): 1,302 chars, ！6 (= Haiku + v0), ？0, bold 15; hook
+compares the two ways (vending machine vs. a clerk who hands out everything); content accurate. Developer: adopted.
+v10 is now the production prompt; 12/01 topic 1 cards replaced with this output (backups in inputs/).
+Lesson: adding tone instructions moved Haiku a little; prohibitions ("does not work", reader-state rule) removed the
+liveliness it had.
