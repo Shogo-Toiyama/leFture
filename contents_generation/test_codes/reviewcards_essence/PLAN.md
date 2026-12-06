@@ -113,3 +113,17 @@ compares the two ways (vending machine vs. a clerk who hands out everything); co
 v10 is now the production prompt; 12/01 topic 1 cards replaced with this output (backups in inputs/).
 Lesson: adding tone instructions moved Haiku a little; prohibitions ("does not work", reader-state rule) removed the
 liveliness it had.
+
+## v11 (prompts/v11_*): v10 with technique 3 expanded (developer: Hydrogen's quoted dialogue makes ideas stick).
+Data: 「」 per card Hydrogen 2.02 vs Haiku 0.88; speech lines (「…」と言う/聞く/思う) 0.19 vs 0.10; v10 on 12/01 T1:
+0.75 and 0. Technique 3 now: personify the parts of a mechanism and write their exchange as a short dialogue
+(who asks what, what the other answers), a concept's own voice, the reader's inner voice, named people;
+playful lines are fine if they match what really happens. Shortened on request; example changed to a non-CS one (immune system) so it does not overlap the test topic. Not run yet.
+
+## v11 adopted (2026-12-06)
+v11 on 12/01 topic 1 ($0.003279): ！8, 「」1, no dialogue, bold 6, content accurate (nested-loop condition right).
+v10 vs v11 on 12/01 topic 4 ($0.002846 / $0.001898 with cache): v10 918 chars ！3 ？0; v11 1,271 chars ！7 ？2,
+personification (an operation "answers" pending; await "makes room"), hamburger example kept. Production
+(Hydrogen + v0) 1,612 chars, crammed. Developer chose v11 as the production prompt; existing cards are not
+regenerated (the developer has already studied them).
+Review-cards experiment total: 16 calls, $0.048356.
