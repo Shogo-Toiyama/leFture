@@ -122,11 +122,22 @@ class TopicDetailGenerationService:
             trimmed_transcript = "\n".join(trimmed_lines)
             self.logger.log(f"   [Logic] Generating detail contents for Topic {topic_idx}: {topic_title}")
 
+            # キーワードは名前だけ渡す。定義文(有料プランのみ生成)は「講義では…示された」のような
+            # 書き方なので、DeepNotesにそのまま写り込んで授業への言及が増える(2026-12-05の実験で確認、
+            # contents_generation/test_codes/deepnote_intuition)。
+            topic_for_prompt = {
+                **topic,
+                "keywords": [
+                    k.get("keyword") if isinstance(k, dict) else k
+                    for k in (topic.get("keywords") or [])
+                ],
+            }
+
             messages = [
                 Message(role="system", content=prompt_template,
                         cache_control={"type": "ephemeral"} if use_prompt_cache else None),
                 Message(role="user", content=(
-                    f"Topic segment:\n{json.dumps(topic, ensure_ascii=False)}\n\n"
+                    f"Topic segment:\n{json.dumps(topic_for_prompt, ensure_ascii=False)}\n\n"
                     f"Partial transcript with scope markers:\n{trimmed_transcript}\n\n"
                     "Use [topic] lines as the primary content. "
                     "Use [context] lines only when they clarify the topic."
