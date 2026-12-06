@@ -92,3 +92,5 @@ contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.opus
 contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.pcm
 # deepnote_intuition: raw inputs (production transcript and notes)
 contents_generation/test_codes/deepnote_intuition/inputs/
+# reviewcards_essence: raw inputs (production transcript and cards)
+contents_generation/test_codes/reviewcards_essence/inputs/

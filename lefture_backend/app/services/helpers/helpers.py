@@ -637,19 +637,27 @@ def _merge_graph_mutation(current_graph: dict, mutations: dict, todays_topics: l
 _UNKNOWN_RECORDING_LANGUAGE_LABEL = "the same language as the original spoken audio (do not translate under any circumstances)"
 
 
-def _find_previous_lecture_id_sync(supabase, course_id: str | None, created_at: str | None) -> str | None:
+def _find_previous_lecture_id_sync(
+    supabase, course_id: str | None, lecture_datetime: str | None, created_at: str | None = None
+) -> str | None:
     """
-    同じcourse_id内で、created_atより古く・最新の(=直前の)Lecture IDを返す。
-    削除済みLectureは対象外。course_id/created_atが無ければ判定不能としてNone。
+    同じcourse_id内で、授業日(lecture_datetime)がこの講義より前で最新の(=直前の)Lecture IDを返す。
+    削除済みLectureは対象外。
+    作成日時(created_at)ではなく授業日で探す: 後から登録した過去の授業(例: 11/25の授業を12/2に登録)が
+    あると、作成日時の順では「前回」が別の講義になってしまう(2026-12-05に確認)。
+    lecture_datetimeが無いときだけ従来どおりcreated_atで探す。どちらも無ければ判定不能としてNone。
     """
-    if not course_id or not created_at:
+    if not course_id:
+        return None
+    column, value = ("lecture_datetime", lecture_datetime) if lecture_datetime else ("created_at", created_at)
+    if not value:
         return None
     prev_res = supabase.table("lectures")\
         .select("id")\
         .eq("course_id", course_id)\
         .is_("deleted_at", "null")\
-        .lt("created_at", created_at)\
-        .order("created_at", desc=True)\
+        .lt(column, value)\
+        .order(column, desc=True)\
         .limit(1)\
         .execute()
     return prev_res.data[0]["id"] if prev_res.data else None
@@ -658,10 +666,12 @@ def _find_previous_lecture_id_sync(supabase, course_id: str | None, created_at: 
 def _get_previous_lecture_id(lecture_id: str) -> str | None:
     """lecture_idだけから、直前のLecture IDを引く(course_id/created_atの取得込み)。"""
     supabase = get_supabase_client()
-    lec_res = supabase.table("lectures").select("course_id, created_at").eq("id", lecture_id).single().execute()
+    lec_res = supabase.table("lectures").select("course_id, lecture_datetime, created_at").eq("id", lecture_id).single().execute()
     if not lec_res.data:
         return None
-    return _find_previous_lecture_id_sync(supabase, lec_res.data.get("course_id"), lec_res.data.get("created_at"))
+    return _find_previous_lecture_id_sync(
+        supabase, lec_res.data.get("course_id"), lec_res.data.get("lecture_datetime"), lec_res.data.get("created_at")
+    )
 
 
 def _get_previous_lecture_topics(lecture_id: str) -> list[dict]:
@@ -770,11 +780,12 @@ def _get_sentence_review_context(lecture_id: str) -> tuple[str, str, str]:
         supabase = get_supabase_client()
 
         # 1. 今回の講義の course_id と created_at と recording_language を取得
-        lec_res = supabase.table("lectures").select("course_id, created_at, recording_language").eq("id", lecture_id).single().execute()
+        lec_res = supabase.table("lectures").select("course_id, lecture_datetime, created_at, recording_language").eq("id", lecture_id).single().execute()
         if not (lec_res and lec_res.data):
             return course_title, keywords_list, recording_language
 
         course_id = lec_res.data.get("course_id")
+        lecture_datetime = lec_res.data.get("lecture_datetime")
         created_at = lec_res.data.get("created_at")
         recording_language = lec_res.data.get("recording_language") or _UNKNOWN_RECORDING_LANGUAGE_LABEL
 
@@ -787,9 +798,9 @@ def _get_sentence_review_context(lecture_id: str) -> tuple[str, str, str]:
             except Exception:
                 pass
 
-        # 3. 直前の講義（同じ course_id 内で今回の講義より古く、最新のもの）の ID を取得
+        # 3. 直前の講義（同じ course_id 内で授業日が今回より前で、最新のもの）の ID を取得
         try:
-            prev_lecture_id = _find_previous_lecture_id_sync(supabase, course_id, created_at)
+            prev_lecture_id = _find_previous_lecture_id_sync(supabase, course_id, lecture_datetime, created_at)
             # 4. 直前講義のキーワード一覧を取得し、録音言語に合致する単語のみを抽出
             if prev_lecture_id:
                 kw_res = supabase.table("keywords")\

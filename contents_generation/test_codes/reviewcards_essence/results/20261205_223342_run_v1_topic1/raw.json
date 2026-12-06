@@ -1,0 +1,291 @@
+{
+ "meta": {
+  "mode": "run",
+  "prompt_version": "v1",
+  "model": "anthropic/claude-haiku-5-5",
+  "lecture_id": "3b78cbfb-0c0f-59fc-8b64-ca68d2cc5715",
+  "topic": {
+   "idx": 1,
+   "title": "ジェネレーター、イテレーター、関数による反復処理",
+   "start_sid": "s000026",
+   "end_sid": "s000248"
+  },
+  "max_tokens_guard": 12000,
+  "wall_seconds": 12.4,
+  "token_cost_usd": 0.002981
+ },
+ "calls": [
+  {
+   "model": "anthropic/claude-haiku-5-5",
+   "request_kwargs": {
+    "model": "anthropic/claude-haiku-5-5",
+    "temperature": 0.2,
+    "num_retries": 3,
+    "max_tokens": 12000,
+    "reasoning_effort": "low",
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    }
+   },
+   "system_chars": 19848,
+   "user_chars": 22898,
+   "elapsed_seconds": 11.55,
+   "input_tokens": 17211,
+   "output_tokens": 2084,
+   "finish_reason": "stop",
+   "json_parse_error": null,
+   "cost_usd": 0.002981,
+   "output_json": {
+    "topic_evaluation": {
+     "micro_topics": [
+      {
+       "idx": 1,
+       "title": "ジェネレーターの基本",
+       "summary": "ジェネレーターは値を一つずつ生み出す関数で、呼び出すとイテレーターとイテラブルの両方として振る舞う。",
+       "start_sid": "s000027",
+       "end_sid": "s000059"
+      },
+      {
+       "idx": 2,
+       "title": "Kotlinの無限シーケンス",
+       "summary": "Kotlinではジェネレーターをシーケンスと呼び、無限に値を生み出してtakeで必要な分だけ取り出せる。",
+       "start_sid": "s000061",
+       "end_sid": "s000096"
+      },
+      {
+       "idx": 3,
+       "title": "一方向イテレーションの確認",
+       "summary": "ジェネレーターは次の値へ一方向にしか進めず、クラスベースのイテレーターは前後に動ける。",
+       "start_sid": "s000097",
+       "end_sid": "s000120"
+      },
+      {
+       "idx": 4,
+       "title": "関数渡しによる反復処理",
+       "summary": "forEachはラムダ式を受け取り、コレクション自身が内部で反復して関数を呼び出す。",
+       "start_sid": "s000121",
+       "end_sid": "s000172"
+      },
+      {
+       "idx": 5,
+       "title": "反復中の変更と入れ子ループ",
+       "summary": "反復中の要素変更は危険で、外部イテレーターなら入れ子ループが書けるがforEachでは難しい。",
+       "start_sid": "s000173",
+       "end_sid": "s000242"
+      }
+     ],
+     "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ返す関数で、イテレーターとイテラブルの両方の顔を持つ、(2) 関数を渡すforEachは便利だが、外部イテレーターのように入れ子ループや自由な位置の操作が難しい。Hook: 一方通行の自動販売機のような比喩。Core Why: key point 1。Gotcha: 反復中の変更の危険と入れ子ループの壁。Left out: Kotlinやその他言語の細かい構文、PHPの話題、Rubyの文法の詳細。これらは詳細ノートに残す。",
+     "core_concept_identified": "ジェネレーターと関数による反復の本質"
+    },
+    "review_cards": [
+     {
+      "card_type": "hook",
+      "hero_emoji": "🍬",
+      "title": "一度に一つずつ出てくる自販機",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "前回は、委譲と継承の使い分けや、継承の中で親と子がどう初期化されるかを見ましたよね。今日はその流れを受けて、「値を順番に取り出す仕組み」を扱います。"
+       },
+       {
+        "type": "quote",
+        "text": "ジェネレーターは、ボタンを押すたびに一個ずつお菓子が出てくる自販機みたいなものなんです！全部を一度に並べなくてもいいんですよ。"
+       }
+      ]
+     },
+     {
+      "card_type": "core_why",
+      "hero_emoji": "⚙️",
+      "title": "ジェネレーターは一つずつ渡す関数",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "ジェネレーター（Generator）は、途中で止まったり再開したりできる関数です。講義では、ジェネレーターは本質的に閉包（closure）を使ってイテラブルなオブジェクトを模倣し、値の並びを生み出すと説明されました。⟦s000027-s000029⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "ここが面白いところです！JavaScriptでは関数に星印を付けるとジェネレーターになり、yieldで値を一つ返して止まります。呼び出しだけでは中身は動かず、next()を呼んだときに初めて次のyieldまで進みます。⟦s000032-s000040⟧"
+       },
+       {
+        "type": "code",
+        "code_string": "g = gen(10)\nr = g.next()\nif r.done: break\nprint(r.value)",
+        "language": "javascript",
+        "explanation": "next()を呼ぶたびに、次のyieldまで実行が進みます。doneがtrueになると、もう値がないことを意味します。⟦s000040-s000043⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "さらに不思議なのは、ジェネレーターを呼ぶと、イテレーターとイテラブルの両方の性質を持つオブジェクトが返ってくることです。通常はイテラブルがイテレーターを渡しますが、ここでは一つにまとまっているんです。⟦s000046-s000054⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "gotcha",
+      "hero_emoji": "🚧",
+      "title": "一方通行と反復中の変更の罠",
+      "content_blocks": [
+       {
+        "type": "callout",
+        "alert_type": "warning",
+        "text": "ジェネレーターは次の値へ進むだけの一方通行です。前に戻ることはできません。C++のイテレーターのように行き来したい場合は、ジェネレーターでは無理だと覚えておいてください。⟦s000105-s000112⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "もう一つ大事な注意点があります。反復の途中でコレクションに要素を追加したり削除したりすると、イテレーターが無効になってしまい、思わぬ問題が起きるかもしれません。講義でも、基本的には反復中に変更しないよう強く勧められました。⟦s000195-s000199⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "next_action",
+      "hero_emoji": "🚀",
+      "title": "反復の地図をつかもう",
+      "content_blocks": [
+       {
+        "type": "list",
+        "items": [
+         "ジェネレーターは値を一つずつ返すイテレーターとイテラブルの両顔を持つ関数",
+         "forEachは関数を渡して反復を任せるが、入れ子ループは外部イテレーターの方が得意"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "では、「並んだ要素の処理を誰が担当するのか」という問題はどうでしょう？次回は並行処理の世界に入り、処理の待ち時間をどう使うのかを見ていきます。お楽しみに！"
+       },
+       {
+        "type": "paragraph",
+        "text": "このカードは要点だけを集めたものです。詳しい全体像は、詳細ノート（Deep Notes）にしっかり書かれているので、そちらもぜひ確認してください。"
+       }
+      ]
+     }
+    ]
+   },
+   "output_text": null
+  }
+ ],
+ "result": [
+  {
+   "topic_evaluation": {
+    "micro_topics": [
+     {
+      "idx": 1,
+      "title": "ジェネレーターの基本",
+      "summary": "ジェネレーターは値を一つずつ生み出す関数で、呼び出すとイテレーターとイテラブルの両方として振る舞う。",
+      "start_sid": "s000027",
+      "end_sid": "s000059"
+     },
+     {
+      "idx": 2,
+      "title": "Kotlinの無限シーケンス",
+      "summary": "Kotlinではジェネレーターをシーケンスと呼び、無限に値を生み出してtakeで必要な分だけ取り出せる。",
+      "start_sid": "s000061",
+      "end_sid": "s000096"
+     },
+     {
+      "idx": 3,
+      "title": "一方向イテレーションの確認",
+      "summary": "ジェネレーターは次の値へ一方向にしか進めず、クラスベースのイテレーターは前後に動ける。",
+      "start_sid": "s000097",
+      "end_sid": "s000120"
+     },
+     {
+      "idx": 4,
+      "title": "関数渡しによる反復処理",
+      "summary": "forEachはラムダ式を受け取り、コレクション自身が内部で反復して関数を呼び出す。",
+      "start_sid": "s000121",
+      "end_sid": "s000172"
+     },
+     {
+      "idx": 5,
+      "title": "反復中の変更と入れ子ループ",
+      "summary": "反復中の要素変更は危険で、外部イテレーターなら入れ子ループが書けるがforEachでは難しい。",
+      "start_sid": "s000173",
+      "end_sid": "s000242"
+     }
+    ],
+    "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ返す関数で、イテレーターとイテラブルの両方の顔を持つ、(2) 関数を渡すforEachは便利だが、外部イテレーターのように入れ子ループや自由な位置の操作が難しい。Hook: 一方通行の自動販売機のような比喩。Core Why: key point 1。Gotcha: 反復中の変更の危険と入れ子ループの壁。Left out: Kotlinやその他言語の細かい構文、PHPの話題、Rubyの文法の詳細。これらは詳細ノートに残す。",
+    "core_concept_identified": "ジェネレーターと関数による反復の本質"
+   },
+   "review_cards": [
+    {
+     "card_type": "hook",
+     "hero_emoji": "🍬",
+     "title": "一度に一つずつ出てくる自販機",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "前回は、委譲と継承の使い分けや、継承の中で親と子がどう初期化されるかを見ましたよね。今日はその流れを受けて、「値を順番に取り出す仕組み」を扱います。"
+      },
+      {
+       "type": "quote",
+       "text": "ジェネレーターは、ボタンを押すたびに一個ずつお菓子が出てくる自販機みたいなものなんです！全部を一度に並べなくてもいいんですよ。"
+      }
+     ]
+    },
+    {
+     "card_type": "core_why",
+     "hero_emoji": "⚙️",
+     "title": "ジェネレーターは一つずつ渡す関数",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "ジェネレーター（Generator）は、途中で止まったり再開したりできる関数です。講義では、ジェネレーターは本質的に閉包（closure）を使ってイテラブルなオブジェクトを模倣し、値の並びを生み出すと説明されました。⟦s000027-s000029⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "ここが面白いところです！JavaScriptでは関数に星印を付けるとジェネレーターになり、yieldで値を一つ返して止まります。呼び出しだけでは中身は動かず、next()を呼んだときに初めて次のyieldまで進みます。⟦s000032-s000040⟧"
+      },
+      {
+       "type": "code",
+       "code_string": "g = gen(10)\nr = g.next()\nif r.done: break\nprint(r.value)",
+       "language": "javascript",
+       "explanation": "next()を呼ぶたびに、次のyieldまで実行が進みます。doneがtrueになると、もう値がないことを意味します。⟦s000040-s000043⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "さらに不思議なのは、ジェネレーターを呼ぶと、イテレーターとイテラブルの両方の性質を持つオブジェクトが返ってくることです。通常はイテラブルがイテレーターを渡しますが、ここでは一つにまとまっているんです。⟦s000046-s000054⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "gotcha",
+     "hero_emoji": "🚧",
+     "title": "一方通行と反復中の変更の罠",
+     "content_blocks": [
+      {
+       "type": "callout",
+       "alert_type": "warning",
+       "text": "ジェネレーターは次の値へ進むだけの一方通行です。前に戻ることはできません。C++のイテレーターのように行き来したい場合は、ジェネレーターでは無理だと覚えておいてください。⟦s000105-s000112⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "もう一つ大事な注意点があります。反復の途中でコレクションに要素を追加したり削除したりすると、イテレーターが無効になってしまい、思わぬ問題が起きるかもしれません。講義でも、基本的には反復中に変更しないよう強く勧められました。⟦s000195-s000199⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "next_action",
+     "hero_emoji": "🚀",
+     "title": "反復の地図をつかもう",
+     "content_blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ジェネレーターは値を一つずつ返すイテレーターとイテラブルの両顔を持つ関数",
+        "forEachは関数を渡して反復を任せるが、入れ子ループは外部イテレーターの方が得意"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "では、「並んだ要素の処理を誰が担当するのか」という問題はどうでしょう？次回は並行処理の世界に入り、処理の待ち時間をどう使うのかを見ていきます。お楽しみに！"
+      },
+      {
+       "type": "paragraph",
+       "text": "このカードは要点だけを集めたものです。詳しい全体像は、詳細ノート（Deep Notes）にしっかり書かれているので、そちらもぜひ確認してください。"
+      }
+     ]
+    }
+   ],
+   "topic_idx": 1
+  }
+ ]
+}

@@ -1,0 +1,298 @@
+{
+ "meta": {
+  "mode": "run",
+  "prompt_version": "v3",
+  "model": "anthropic/claude-haiku-5-5",
+  "lecture_id": "3b78cbfb-0c0f-59fc-8b64-ca68d2cc5715",
+  "topic": {
+   "idx": 1,
+   "title": "ジェネレーター、イテレーター、関数による反復処理",
+   "start_sid": "s000026",
+   "end_sid": "s000248"
+  },
+  "max_tokens_guard": 12000,
+  "reasoning_effort": "low",
+  "wall_seconds": 13.5,
+  "token_cost_usd": 0.003054
+ },
+ "calls": [
+  {
+   "model": "anthropic/claude-haiku-5-5",
+   "request_kwargs": {
+    "model": "anthropic/claude-haiku-5-5",
+    "temperature": 0.2,
+    "num_retries": 3,
+    "max_tokens": 12000,
+    "reasoning_effort": "low",
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    }
+   },
+   "system_chars": 22081,
+   "user_chars": 21786,
+   "elapsed_seconds": 12.38,
+   "input_tokens": 16990,
+   "output_tokens": 2239,
+   "finish_reason": "stop",
+   "json_parse_error": null,
+   "cost_usd": 0.003054,
+   "output_json": {
+    "topic_evaluation": {
+     "micro_topics": [
+      {
+       "idx": 1,
+       "title": "ジェネレーターの基本と言語比較",
+       "summary": "ジェネレーターは値を順に生み出す関数で、JavaScriptやKotlinでの書き方と動きを見る。",
+       "start_sid": "s000027",
+       "end_sid": "s000059"
+      },
+      {
+       "idx": 2,
+       "title": "イテレーターは一方向だけ",
+       "summary": "ジェネレーターは次の値へ一方向にしか進めず、クラスベースのイテレーターとの違いを確認する。",
+       "start_sid": "s000096",
+       "end_sid": "s000120"
+      },
+      {
+       "idx": 3,
+       "title": "関数を渡す反復処理",
+       "summary": "forEachのように関数を渡して各要素を処理する方式を説明する。",
+       "start_sid": "s000121",
+       "end_sid": "s000172"
+      },
+      {
+       "idx": 4,
+       "title": "反復中の変更と入れ子ループ",
+       "summary": "反復中の要素変更は危険で、一つのイテレーターでは入れ子ループができないことを示す。",
+       "start_sid": "s000173",
+       "end_sid": "s000241"
+      }
+     ],
+     "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ取り出せる仕組みで、イテレーターと同じ『次を取る』インターフェースで使える。(2) 一方向にしか進めない制約があり、反復中の変更や入れ子ループは一つのイテレーターでは危険・不可能になる。Shape: 並列の考え方だが、ジェネレーターの仕組みからその制約へつなぐ流れ。Hook: 順番に料理を出す屋台のたとえ。Core Why: key point 1。Gotcha: key point 2（一方向性と入れ子ループの壁）。Emphasis: 教授が反復中の要素削除は避けるべきと強調し、また入れ子ループができない点を重視しているので callout に置く。Left out: 各言語の細かい文法、Haskellのtake、PHPの脆弱性、C++の双方向イテレーターの詳細、Python内包表記の実装話。",
+     "core_concept_identified": "ジェネレーターと一方向の反復処理"
+    },
+    "review_cards": [
+     {
+      "card_type": "hook",
+      "hero_emoji": "🍢",
+      "title": "順番に串を出す屋台",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "前回はクラスの継承について見てきましたね。今回はそこから一歩進んで、データを順番に取り出す仕組みを見ていきます！"
+       },
+       {
+        "type": "quote",
+        "text": "ジェネレーターは、注文のたびに焼きたての串を一本ずつ出してくれる屋台みたいなもの。全部を一度に山積みにせず、欲しい時に次の一本を出してくれるんです！"
+       }
+      ]
+     },
+     {
+      "card_type": "core_why",
+      "hero_emoji": "🔁",
+      "title": "次が欲しい時だけ値を出す",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "ジェネレーター（Generator）は、値を順番に生み出す特別な関数です。ふつうの関数は一度呼ぶと最後まで走りきりますが、ジェネレーターは値を一つ出したら途中で止まって、次に頼まれるまで待っていてくれます。⟦s000028⟧⟦s000029⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "ここで大事なのは、ジェネレーターを呼んだ時点ではまだ中身が動いていないことです。『次をちょうだい』と言われて初めて、yieldという命令まで進んで値を返します。⟦s000036⟧⟦s000040⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "info",
+        "text": "教授が強調していたのは、ジェネレーターがイテラブル（Iterable）とイテレーター（Iterator）の両方の役割を持てるという点です。『次の値を取る』という同じ形で、for文にも使えます。⟦s000038⟧⟦s000039⟧"
+       },
+       {
+        "type": "code",
+        "code_string": "for word of gen(3) { console.log(word); }",
+        "language": "javascript",
+        "explanation": "JavaScriptでは、ジェネレーターをそのままfor文で回せます。値が出るたびに順番に処理されるイメージです。⟦s000057⟧⟦s000058⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "gotcha",
+      "hero_emoji": "🚧",
+      "title": "一方向だけの壁",
+      "content_blocks": [
+       {
+        "type": "callout",
+        "alert_type": "warning",
+        "text": "ジェネレーターは次の値へ進むことしかできません。前の値に戻ることはできないので、ここを間違えないようにしましょう！⟦s000105⟧⟦s000107⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "例えばC++のイテレーターは前後どちらにも動けますが、ジェネレーターは『次、次、次』だけです。屋台の串と同じで、一度渡した串を取り戻すことはできません。⟦s000110⟧⟦s000111⟧⟦s000112⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "さらに、一つのイテレーターを使い回す場合は注意が必要です。反復の途中で要素を追加や削除すると、イテレーターが無効になってしまい、思わぬ不具合の原因になります。⟦s000196⟧⟦s000198⟧⟦s000199⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "もう一つの壁が入れ子ループです。二つのfor文が同じ一つの位置を共有してしまうため、外側と内側で別々に指し示せず、クラス自体がイテレーターを兼ねる設計では入れ子ループができません。⟦s000231⟧⟦s000233⟧⟦s000235⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "next_action",
+      "hero_emoji": "🚀",
+      "title": "地図と次への扉",
+      "content_blocks": [
+       {
+        "type": "list",
+        "items": [
+         "ジェネレーターは次の値だけを順に出す、一方向の値の供給源です。",
+         "イテレーターは一つの位置で進むため、変更や入れ子ループには注意が必要です。",
+         "関数を渡すforEachは便利ですが、入れ子の比較には向きにくい場面があります。"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "では、一方向の壁を抱えたままで並べて比較するにはどうすればいいのか、次は並行処理モデルと非同期ランタイムの世界で、処理の順番を調整する仕組みを一緒に見ていきましょう！"
+       },
+       {
+        "type": "paragraph",
+        "text": "このカードは要点だけをまとめたものなので、詳しい流れや例はDeep Notesで確認してくださいね。"
+       }
+      ]
+     }
+    ]
+   },
+   "output_text": null
+  }
+ ],
+ "result": [
+  {
+   "topic_evaluation": {
+    "micro_topics": [
+     {
+      "idx": 1,
+      "title": "ジェネレーターの基本と言語比較",
+      "summary": "ジェネレーターは値を順に生み出す関数で、JavaScriptやKotlinでの書き方と動きを見る。",
+      "start_sid": "s000027",
+      "end_sid": "s000059"
+     },
+     {
+      "idx": 2,
+      "title": "イテレーターは一方向だけ",
+      "summary": "ジェネレーターは次の値へ一方向にしか進めず、クラスベースのイテレーターとの違いを確認する。",
+      "start_sid": "s000096",
+      "end_sid": "s000120"
+     },
+     {
+      "idx": 3,
+      "title": "関数を渡す反復処理",
+      "summary": "forEachのように関数を渡して各要素を処理する方式を説明する。",
+      "start_sid": "s000121",
+      "end_sid": "s000172"
+     },
+     {
+      "idx": 4,
+      "title": "反復中の変更と入れ子ループ",
+      "summary": "反復中の要素変更は危険で、一つのイテレーターでは入れ子ループができないことを示す。",
+      "start_sid": "s000173",
+      "end_sid": "s000241"
+     }
+    ],
+    "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ取り出せる仕組みで、イテレーターと同じ『次を取る』インターフェースで使える。(2) 一方向にしか進めない制約があり、反復中の変更や入れ子ループは一つのイテレーターでは危険・不可能になる。Shape: 並列の考え方だが、ジェネレーターの仕組みからその制約へつなぐ流れ。Hook: 順番に料理を出す屋台のたとえ。Core Why: key point 1。Gotcha: key point 2（一方向性と入れ子ループの壁）。Emphasis: 教授が反復中の要素削除は避けるべきと強調し、また入れ子ループができない点を重視しているので callout に置く。Left out: 各言語の細かい文法、Haskellのtake、PHPの脆弱性、C++の双方向イテレーターの詳細、Python内包表記の実装話。",
+    "core_concept_identified": "ジェネレーターと一方向の反復処理"
+   },
+   "review_cards": [
+    {
+     "card_type": "hook",
+     "hero_emoji": "🍢",
+     "title": "順番に串を出す屋台",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "前回はクラスの継承について見てきましたね。今回はそこから一歩進んで、データを順番に取り出す仕組みを見ていきます！"
+      },
+      {
+       "type": "quote",
+       "text": "ジェネレーターは、注文のたびに焼きたての串を一本ずつ出してくれる屋台みたいなもの。全部を一度に山積みにせず、欲しい時に次の一本を出してくれるんです！"
+      }
+     ]
+    },
+    {
+     "card_type": "core_why",
+     "hero_emoji": "🔁",
+     "title": "次が欲しい時だけ値を出す",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "ジェネレーター（Generator）は、値を順番に生み出す特別な関数です。ふつうの関数は一度呼ぶと最後まで走りきりますが、ジェネレーターは値を一つ出したら途中で止まって、次に頼まれるまで待っていてくれます。⟦s000028⟧⟦s000029⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "ここで大事なのは、ジェネレーターを呼んだ時点ではまだ中身が動いていないことです。『次をちょうだい』と言われて初めて、yieldという命令まで進んで値を返します。⟦s000036⟧⟦s000040⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "info",
+       "text": "教授が強調していたのは、ジェネレーターがイテラブル（Iterable）とイテレーター（Iterator）の両方の役割を持てるという点です。『次の値を取る』という同じ形で、for文にも使えます。⟦s000038⟧⟦s000039⟧"
+      },
+      {
+       "type": "code",
+       "code_string": "for word of gen(3) { console.log(word); }",
+       "language": "javascript",
+       "explanation": "JavaScriptでは、ジェネレーターをそのままfor文で回せます。値が出るたびに順番に処理されるイメージです。⟦s000057⟧⟦s000058⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "gotcha",
+     "hero_emoji": "🚧",
+     "title": "一方向だけの壁",
+     "content_blocks": [
+      {
+       "type": "callout",
+       "alert_type": "warning",
+       "text": "ジェネレーターは次の値へ進むことしかできません。前の値に戻ることはできないので、ここを間違えないようにしましょう！⟦s000105⟧⟦s000107⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "例えばC++のイテレーターは前後どちらにも動けますが、ジェネレーターは『次、次、次』だけです。屋台の串と同じで、一度渡した串を取り戻すことはできません。⟦s000110⟧⟦s000111⟧⟦s000112⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "さらに、一つのイテレーターを使い回す場合は注意が必要です。反復の途中で要素を追加や削除すると、イテレーターが無効になってしまい、思わぬ不具合の原因になります。⟦s000196⟧⟦s000198⟧⟦s000199⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "もう一つの壁が入れ子ループです。二つのfor文が同じ一つの位置を共有してしまうため、外側と内側で別々に指し示せず、クラス自体がイテレーターを兼ねる設計では入れ子ループができません。⟦s000231⟧⟦s000233⟧⟦s000235⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "next_action",
+     "hero_emoji": "🚀",
+     "title": "地図と次への扉",
+     "content_blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ジェネレーターは次の値だけを順に出す、一方向の値の供給源です。",
+        "イテレーターは一つの位置で進むため、変更や入れ子ループには注意が必要です。",
+        "関数を渡すforEachは便利ですが、入れ子の比較には向きにくい場面があります。"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "では、一方向の壁を抱えたままで並べて比較するにはどうすればいいのか、次は並行処理モデルと非同期ランタイムの世界で、処理の順番を調整する仕組みを一緒に見ていきましょう！"
+      },
+      {
+       "type": "paragraph",
+       "text": "このカードは要点だけをまとめたものなので、詳しい流れや例はDeep Notesで確認してくださいね。"
+      }
+     ]
+    }
+   ],
+   "topic_idx": 1
+  }
+ ]
+}

@@ -1,0 +1,304 @@
+{
+ "meta": {
+  "mode": "run",
+  "prompt_version": "v4",
+  "model": "anthropic/claude-haiku-5-5",
+  "lecture_id": "3b78cbfb-0c0f-59fc-8b64-ca68d2cc5715",
+  "topic": {
+   "idx": 1,
+   "title": "ジェネレーター、イテレーター、関数による反復処理",
+   "start_sid": "s000026",
+   "end_sid": "s000248"
+  },
+  "max_tokens_guard": 12000,
+  "reasoning_effort": "low",
+  "wall_seconds": 11.3,
+  "token_cost_usd": 0.003056
+ },
+ "calls": [
+  {
+   "model": "anthropic/claude-haiku-5-5",
+   "request_kwargs": {
+    "model": "anthropic/claude-haiku-5-5",
+    "temperature": 0.2,
+    "num_retries": 3,
+    "max_tokens": 12000,
+    "reasoning_effort": "low",
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    }
+   },
+   "system_chars": 23312,
+   "user_chars": 21591,
+   "elapsed_seconds": 10.65,
+   "input_tokens": 17224,
+   "output_tokens": 2179,
+   "finish_reason": "stop",
+   "json_parse_error": null,
+   "cost_usd": 0.003056,
+   "output_json": {
+    "topic_evaluation": {
+     "micro_topics": [
+      {
+       "idx": 1,
+       "title": "ジェネレーターの基本と言語比較",
+       "summary": "JavaScriptやKotlinのジェネレーターが、呼ばれるたびに値を一つずつ返す仕組みを確認する。",
+       "start_sid": "s000027",
+       "end_sid": "s000059"
+      },
+      {
+       "idx": 2,
+       "title": "無限シーケンスとtake",
+       "summary": "Kotlinのsequenceは無限に続くが、takeで必要な分だけ取り出せる。",
+       "start_sid": "s000062",
+       "end_sid": "s000096"
+      },
+      {
+       "idx": 3,
+       "title": "ジェネレーターとクラス型イテレーターの違い",
+       "summary": "ジェネレーターは一方向にしか進めず、クラス型イテレーターは前後に動ける場合がある。",
+       "start_sid": "s000097",
+       "end_sid": "s000120"
+      },
+      {
+       "idx": 4,
+       "title": "関数を渡す反復処理(forEach)",
+       "summary": "forEachは反復の仕事をコンテナ自身に任せ、渡された関数を各要素に適用する。",
+       "start_sid": "s000121",
+       "end_sid": "s000172"
+      },
+      {
+       "idx": 5,
+       "title": "反復中の変更と入れ子ループ",
+       "summary": "反復中の要素削除は危険で、単一の位置だけを持つイテレーターは入れ子ループに向かない。",
+       "start_sid": "s000173",
+       "end_sid": "s000241"
+      }
+     ],
+     "card_mapping_strategy": "Key points: (1) ジェネレーターは値が要求されたときだけ一つずつ返す関数で、イテレーターとして使える。(2) 関数を渡すforEachはコンテナが反復を担当し、一方向イテレーターでは入れ子ループや反復中の変更に注意が必要。Shape: 並列の概念（ジェネレーターとイテレーター、forEachの違い）。Hook: 順番に料理を一皿ずつ出す給仕の比喩。Core Why: key point 1。Gotcha: key point 2。Emphasis: 反復中のコレクション変更は危険だと強調された。Left out: 言語ごとの構文詳細、PHPの脆弱性の話、C++のイテレーターの細かい仕様。",
+     "core_concept_identified": "必要な分だけ値を渡す反復の仕組み"
+    },
+    "review_cards": [
+     {
+      "card_type": "hook",
+      "hero_emoji": "🍽️",
+      "title": "一皿ずつ出てくるレストラン",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "前回は、反復可能オブジェクトと反復子がデータを一つずつたどる仕組みを学びましたよね。今日はその続きとして、必要になった時だけ値を出してくれる特別な仕組みを見ていきます！"
+       },
+       {
+        "type": "quote",
+        "text": "ジェネレーターは、注文が来るたびに一皿ずつ出してくれる厨房のようなもの。全部を一度に並べないのがポイントです！"
+       }
+      ]
+     },
+     {
+      "card_type": "core_why",
+      "hero_emoji": "⏸️",
+      "title": "ジェネレーターは一皿ずつ",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "ジェネレーター(Generator)は、値が要求されたときだけ計算を進める関数です。ポイントは、呼び出しただけでは中身が動かず、次の値を求められて初めて動き出すところ。ここがワクワクする仕組みなんです！ ⟦s000028⟧⟦s000040⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "中で使われる yield は、「ここで一度止めて値を返す」という合図です。次に要求されると、止まった場所から再開します。 ⟦s000033⟧⟦s000040⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "info",
+        "text": "教授が特に強調したのは、ジェネレーターが iterable と iterator の両方の顔を持つという点です。JavaScriptではそのまま next を呼べますが、Kotlinでは iterator を別途取り出す必要があります。 ⟦s000038⟧⟦s000077⟧"
+       },
+       {
+        "type": "code",
+        "code_string": "for (word of gen(3)) { console.log(word); }",
+        "language": "javascript",
+        "explanation": "ジェネレーターは普通のループ構文でそのまま値を一つずつ受け取れます。 ⟦s000057⟧⟦s000058⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "gotcha",
+      "hero_emoji": "🔁",
+      "title": "forEachと変更の落とし穴",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "もう一つの見方は、ループを書く側ではなく、コンテナ側に反復を任せる方法です。forEach では、渡された関数が各要素に一つずつ適用されます。コンテナが中身の順番を知っているので、利用者は反復の手順を気にしなくて済みます。 ⟦s000149⟧⟦s000152⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "warning",
+        "text": "教授が強調したのは、反復中に要素を追加・削除すると、イテレーターが無効になって問題が起きるという点です。ここは試験にも出やすい落とし穴です！ ⟦s000196⟧⟦s000199⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "さらに、単一の位置しか持たないイテレーターは入れ子ループ（ループの中にループ）に向きません。内側のループが同じ位置を書き換えてしまうからです。一方で、イテレーターを二つ用意すれば i と j で比べられます。 ⟦s000231⟧⟦s000235⟧⟦s000210⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "next_action",
+      "hero_emoji": "🚀",
+      "title": "反復の地図と次へ",
+      "content_blocks": [
+       {
+        "type": "list",
+        "items": [
+         "ジェネレーターは、値を要求されたときだけ一つずつ返す関数。",
+         "forEachはコンテナが反復を担当し、関数を各要素に適用する。",
+         "反復中の要素変更は危険で、入れ子ループには複数の位置が必要。"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "次は並行処理モデルと非同期ランタイムに進みます。順番に待つだけでは遅い仕事を、どう同時に進めるのかを一緒に考えていきましょう！"
+       },
+       {
+        "type": "paragraph",
+        "text": "ここではキーポイントだけをまとめました。詳しい全体像は、詳細ノート(Deep Notes)で確認してください。"
+       }
+      ]
+     }
+    ]
+   },
+   "output_text": null
+  }
+ ],
+ "result": [
+  {
+   "topic_evaluation": {
+    "micro_topics": [
+     {
+      "idx": 1,
+      "title": "ジェネレーターの基本と言語比較",
+      "summary": "JavaScriptやKotlinのジェネレーターが、呼ばれるたびに値を一つずつ返す仕組みを確認する。",
+      "start_sid": "s000027",
+      "end_sid": "s000059"
+     },
+     {
+      "idx": 2,
+      "title": "無限シーケンスとtake",
+      "summary": "Kotlinのsequenceは無限に続くが、takeで必要な分だけ取り出せる。",
+      "start_sid": "s000062",
+      "end_sid": "s000096"
+     },
+     {
+      "idx": 3,
+      "title": "ジェネレーターとクラス型イテレーターの違い",
+      "summary": "ジェネレーターは一方向にしか進めず、クラス型イテレーターは前後に動ける場合がある。",
+      "start_sid": "s000097",
+      "end_sid": "s000120"
+     },
+     {
+      "idx": 4,
+      "title": "関数を渡す反復処理(forEach)",
+      "summary": "forEachは反復の仕事をコンテナ自身に任せ、渡された関数を各要素に適用する。",
+      "start_sid": "s000121",
+      "end_sid": "s000172"
+     },
+     {
+      "idx": 5,
+      "title": "反復中の変更と入れ子ループ",
+      "summary": "反復中の要素削除は危険で、単一の位置だけを持つイテレーターは入れ子ループに向かない。",
+      "start_sid": "s000173",
+      "end_sid": "s000241"
+     }
+    ],
+    "card_mapping_strategy": "Key points: (1) ジェネレーターは値が要求されたときだけ一つずつ返す関数で、イテレーターとして使える。(2) 関数を渡すforEachはコンテナが反復を担当し、一方向イテレーターでは入れ子ループや反復中の変更に注意が必要。Shape: 並列の概念（ジェネレーターとイテレーター、forEachの違い）。Hook: 順番に料理を一皿ずつ出す給仕の比喩。Core Why: key point 1。Gotcha: key point 2。Emphasis: 反復中のコレクション変更は危険だと強調された。Left out: 言語ごとの構文詳細、PHPの脆弱性の話、C++のイテレーターの細かい仕様。",
+    "core_concept_identified": "必要な分だけ値を渡す反復の仕組み"
+   },
+   "review_cards": [
+    {
+     "card_type": "hook",
+     "hero_emoji": "🍽️",
+     "title": "一皿ずつ出てくるレストラン",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "前回は、反復可能オブジェクトと反復子がデータを一つずつたどる仕組みを学びましたよね。今日はその続きとして、必要になった時だけ値を出してくれる特別な仕組みを見ていきます！"
+      },
+      {
+       "type": "quote",
+       "text": "ジェネレーターは、注文が来るたびに一皿ずつ出してくれる厨房のようなもの。全部を一度に並べないのがポイントです！"
+      }
+     ]
+    },
+    {
+     "card_type": "core_why",
+     "hero_emoji": "⏸️",
+     "title": "ジェネレーターは一皿ずつ",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "ジェネレーター(Generator)は、値が要求されたときだけ計算を進める関数です。ポイントは、呼び出しただけでは中身が動かず、次の値を求められて初めて動き出すところ。ここがワクワクする仕組みなんです！ ⟦s000028⟧⟦s000040⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "中で使われる yield は、「ここで一度止めて値を返す」という合図です。次に要求されると、止まった場所から再開します。 ⟦s000033⟧⟦s000040⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "info",
+       "text": "教授が特に強調したのは、ジェネレーターが iterable と iterator の両方の顔を持つという点です。JavaScriptではそのまま next を呼べますが、Kotlinでは iterator を別途取り出す必要があります。 ⟦s000038⟧⟦s000077⟧"
+      },
+      {
+       "type": "code",
+       "code_string": "for (word of gen(3)) { console.log(word); }",
+       "language": "javascript",
+       "explanation": "ジェネレーターは普通のループ構文でそのまま値を一つずつ受け取れます。 ⟦s000057⟧⟦s000058⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "gotcha",
+     "hero_emoji": "🔁",
+     "title": "forEachと変更の落とし穴",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "もう一つの見方は、ループを書く側ではなく、コンテナ側に反復を任せる方法です。forEach では、渡された関数が各要素に一つずつ適用されます。コンテナが中身の順番を知っているので、利用者は反復の手順を気にしなくて済みます。 ⟦s000149⟧⟦s000152⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "warning",
+       "text": "教授が強調したのは、反復中に要素を追加・削除すると、イテレーターが無効になって問題が起きるという点です。ここは試験にも出やすい落とし穴です！ ⟦s000196⟧⟦s000199⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "さらに、単一の位置しか持たないイテレーターは入れ子ループ（ループの中にループ）に向きません。内側のループが同じ位置を書き換えてしまうからです。一方で、イテレーターを二つ用意すれば i と j で比べられます。 ⟦s000231⟧⟦s000235⟧⟦s000210⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "next_action",
+     "hero_emoji": "🚀",
+     "title": "反復の地図と次へ",
+     "content_blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ジェネレーターは、値を要求されたときだけ一つずつ返す関数。",
+        "forEachはコンテナが反復を担当し、関数を各要素に適用する。",
+        "反復中の要素変更は危険で、入れ子ループには複数の位置が必要。"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "次は並行処理モデルと非同期ランタイムに進みます。順番に待つだけでは遅い仕事を、どう同時に進めるのかを一緒に考えていきましょう！"
+      },
+      {
+       "type": "paragraph",
+       "text": "ここではキーポイントだけをまとめました。詳しい全体像は、詳細ノート(Deep Notes)で確認してください。"
+      }
+     ]
+    }
+   ],
+   "topic_idx": 1
+  }
+ ]
+}
