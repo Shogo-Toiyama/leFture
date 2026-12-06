@@ -16,7 +16,13 @@
 - **Dedicated Experiment Directory**: Always conduct experiments inside `contents_generation/test_codes/<new_folder>`. Create a dedicated directory and build the self-contained experiment environment there.
 - **Production-Identical Environment**: All experiment environments must fetch real data, contexts, and parameters from Supabase and production backend code to mirror production execution as closely as possible.
 - **Mandatory Dry-Run Before API Calls**: Always execute dry-runs (empty/mock calls or full validation without external token spends) to confirm that the script, parameters, prompt formatting, and schemas run without errors before making actual API calls.
-- **Lean, Sequential Experiments (strict)**: The point of a test is to pick a good model or prompt at the minimum cost, time and resources, not to cover every case or every combination. Use a few characteristic cases (about 3-15), not the whole dataset. Compare models first on ~3 distinct cases, read the outputs, pick one, and only then test the prompt on more cases with that one model. Start with ONE configuration; if the result is unsatisfying, add or remove one element and try again. Never run a grid of settings x all data x repeats. State the expected cost before running (keep it to cents), and ask before expanding the sample or exceeding it.
+- **Lean, Sequential Experiments (strict)**: This is solo development; every API call is paid by the developer, and even 0.1 cent matters. "A few cents" is not cheap.
+  - **Analyze first, run once.** Before any paid call, find the causes from code, prompts, DB and existing outputs (free). Write pass/fail criteria in advance so that ONE run confirms the hypothesis, and so that a failed run shows which part failed.
+  - **Default is 1 call** (one case, one configuration). A model comparison is 1 call per model. Never run cases x models x repeats. More runs are fine when truly needed; propose them with the reason, and keep the count as small as the question allows.
+  - **Smallest input that reproduces the problem**: feed only the slice where the failure occurs, not the whole topic, lecture or dataset. Use production outputs already stored as the free baseline instead of regenerating them.
+  - Keep production parity (model, reasoning, code path) but cap `max_tokens` as a guard, and do a free local dry-run first.
+  - Expand only after reading the result: if good, at most one slightly bigger run; if bad, narrow to the failing part. Ask before each expansion.
+  - State the expected cost in cents with its basis (tokens x verified price) before running.
 - **Metrics & Reporting**: Explicitly report execution speed (latency/TTFT), token consumption, cost (including the cost of the test itself), tone of the response, or any other targeted metrics.
 - **Persistent Result Artifacts**: Assign appropriate, timestamped names to test runs and save all execution results and summaries inside the experiment folder (`results/`).
 
