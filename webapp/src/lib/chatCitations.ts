@@ -117,9 +117,48 @@ const CITE_RE = /([ \t]?)(?:⟦([^⟦⟧\n]{1,60})⟧|\[([^[\]\n]{1,60})\](?!\()
  *   ときだけ引用とみなし、[0.5] のような出典番号でない数の区切りつき表記は残す。
  * コード・数式の中と、英数字の直後の [..](配列の添字 a[1] 等)は触らない。
  */
+const FENCED_CODE_SPLIT_RE = /(```[\s\S]*?(?:```|$))/;
+const REPAIR_TOKEN_RE = /`|⟦([^⟦⟧\n]{1,60})(?:›`?|〛|\]\]|\])/g;
+
+/**
+ * LLMが区切り記号の閉じ(›)やバッククォート(`)等に引きずられて ⟦1.20›` / ⟦1.20] のように
+ * 崩した引用を、コード保護分割より前に ⟦1.20⟧ へ修復する。
+ */
+function repairMalformedCitations(markdown: string): string {
+  if (!markdown.includes('⟦')) return markdown;
+  const blocks = markdown.split(FENCED_CODE_SPLIT_RE);
+  return blocks
+    .map((seg, idx) => {
+      if (idx % 2 === 1 || !seg.includes('⟦')) return seg;
+      const out: string[] = [];
+      let pos = 0;
+      let inInlineCode = false;
+      REPAIR_TOKEN_RE.lastIndex = 0;
+      for (const m of seg.matchAll(REPAIR_TOKEN_RE)) {
+        if (m[0] === '`') {
+          inInlineCode = !inInlineCode;
+          continue;
+        }
+        if (inInlineCode) continue;
+        const inner = m[1];
+        const items = inner.split(/[,、，]/);
+        if (items.every((x) => CITE_ITEM_RE.test(x))) {
+          out.push(seg.slice(pos, m.index));
+          out.push(`⟦${inner}⟧`);
+          pos = (m.index ?? 0) + m[0].length;
+        }
+      }
+      if (pos === 0) return seg;
+      out.push(seg.slice(pos));
+      return out.join('');
+    })
+    .join('');
+}
+
 export function linkifyCitations(markdown: string, refs: ReadonlySet<string>): string {
   if (!markdown) return markdown;
-  const segments = markdown.split(PROTECTED_SPLIT_RE);
+  const repaired = repairMalformedCitations(markdown);
+  const segments = repaired.split(PROTECTED_SPLIT_RE);
   return segments
     .map((segment, i) => {
       // splitの奇数番目がコード・数式

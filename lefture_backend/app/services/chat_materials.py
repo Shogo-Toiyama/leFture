@@ -79,6 +79,10 @@ class Material:
     # LLMLingua-2 でソフト圧縮された材料か
     compressed: bool = False
 
+    def __post_init__(self) -> None:
+        # 入力の区切りを ⟦n.k⟧ で表すため、元の教材や過去チャットに含まれる引用記号は事前に剥がす
+        self.content = strip_citations(self.content or "")
+
 
     @property
     def is_web(self) -> bool:
@@ -417,7 +421,7 @@ def _source_group(m: Material) -> str:
 def format_sources_block(materials: list[Material]) -> str:
     """
     回答役に渡す出典一覧。番号は本文中の[n] / [Wn]と対応し、出どころ(授業の内容・過去のチャット・添付資料・Web)ごとに見出しを分ける。
-    本文は区切りごとに ‹n.k› を付け、回答役には [n.k] / [n.k-m] で引用させる(chat_units)。
+    本文は区切りごとに ⟦n.k⟧ を付け、回答役には ⟦n.k⟧ / ⟦n.k-m⟧ で引用させる(chat_units)。
     """
     items = numbered(materials)
 
@@ -473,6 +477,40 @@ _ATTACHMENT_CITE_RE = re.compile(r"^\s*A\d{1,2}(?:[./][^⟦⟧]*)?\s*$")
 _CITE_ITEM_RE = re.compile(
     r"^\s*(W?\d{1,2})(?:\s*\.\s*(\d{1,3})(?:\s*[-–]\s*(?:W?\d{1,2}\s*\.\s*)?(\d{1,3}))?)?\s*$"
 )
+# LLMが区切り記号の閉じ(›)やバッククォート(`)等に引きずられて ⟦1.20›` / ⟦1.20] のように崩した引用を、
+# インラインコード(`...`)分割より前に修復する。コードブロック外かつインラインコード外(パリティ偶数)だけ直す。
+_FENCED_CODE_SPLIT_RE = re.compile(r"(```[\s\S]*?(?:```|$))")
+_REPAIR_TOKEN_RE = re.compile(r"`|⟦(?P<inner>[^⟦⟧\n]{1,60})(?:›`?|〛|\]\]|\])")
+
+
+def _repair_malformed_citations(text: str) -> str:
+    if "⟦" not in text:
+        return text
+    blocks = _FENCED_CODE_SPLIT_RE.split(text)
+    for i in range(0, len(blocks), 2):
+        seg = blocks[i]
+        if "⟦" not in seg:
+            continue
+        out: list[str] = []
+        pos = 0
+        in_inline_code = False
+        for m in _REPAIR_TOKEN_RE.finditer(seg):
+            tok = m.group(0)
+            if tok == "`":
+                in_inline_code = not in_inline_code
+                continue
+            if in_inline_code:
+                continue
+            inner = m.group("inner")
+            items = re.split(r"[,、，]", inner)
+            if all(_CITE_ITEM_RE.match(x) for x in items):
+                out.append(seg[pos:m.start()])
+                out.append(f"⟦{inner}⟧")
+                pos = m.end()
+        if pos > 0:
+            out.append(seg[pos:])
+            blocks[i] = "".join(out)
+    return "".join(blocks)
 
 
 def _rewrite_citations(answer_text: str, refs: dict[str, int]) -> tuple[str, list[tuple[str, Optional[tuple[int, int]]]]]:
@@ -520,7 +558,8 @@ def _rewrite_citations(answer_text: str, refs: dict[str, int]) -> tuple[str, lis
             marks.append((ref, span))
         return (space + out) if out else ""
 
-    segments = _PROTECTED_SPLIT_RE.split(answer_text or "")
+    repaired = _repair_malformed_citations(answer_text or "")
+    segments = _PROTECTED_SPLIT_RE.split(repaired)
     for i in range(0, len(segments), 2):  # 奇数番目がコード・数式
         segments[i] = _CITE_RE.sub(rewrite, segments[i])
     return "".join(segments), marks

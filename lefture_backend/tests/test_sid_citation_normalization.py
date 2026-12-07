@@ -12,7 +12,8 @@ from app.services.helpers.helpers import (  # noqa: E402
     normalize_sid_citations,
     normalize_sid_citations_in_obj,
 )
-from app.services.chat_units import strip_citations  # noqa: E402
+from app.services.chat_units import mark_units, strip_citations  # noqa: E402
+from app.services.chat_materials import Material, format_sources_block, normalize_citations  # noqa: E402
 
 
 class TestSidCitationNormalization(unittest.TestCase):
@@ -73,8 +74,42 @@ class TestSidCitationNormalization(unittest.TestCase):
         )
 
     def test_chat_units_strip_citations(self):
-        src = "まとめられました。[s000136-s000139] 次の文⟦s000140⟧と arr[s1]。"
-        self.assertEqual(strip_citations(src), "まとめられました。 次の文と arr[s1]。")
+        src = "まとめられました。[s000136-s000139] 次の文⟦s000140⟧と arr[s1]と ⟦att:abc-123⟧。"
+        self.assertEqual(strip_citations(src), "まとめられました。 次の文と arr[s1]と ⟦att:abc-123⟧。")
+
+    def test_mark_units_uses_double_brackets_and_strips_old_citations(self):
+        mat = Material(
+            key="chat_turn:t1:1",
+            kind="chat_turn",
+            label="Prev Chat",
+            content="前の回答です⟦2.5⟧。次の文です⟦s000010⟧。",
+        )
+        self.assertNotIn("⟦2.5⟧", mat.content)
+        self.assertNotIn("⟦s000010⟧", mat.content)
+        formatted = format_sources_block([mat])
+        self.assertIn("⟦1.1⟧", formatted)
+        self.assertNotIn("‹1.1›", formatted)
+
+    def test_normalize_citations_repairs_angle_and_trailing_backtick(self):
+        # 実際の崩れパターン: ⟦1.20›` や ⟦1.24›` でインラインコードと誤爆する形
+        mat = Material(
+            key="lec:1",
+            kind="lecture",
+            label="Lecture",
+            content="\n\n".join(f"Unit {i} content is detailed enough." for i in range(1, 30)),
+        )
+        broken = (
+            "`server.c` と `client.c` で重複しちゃうことだったんだって⟦1.20›`。これだとバグの温床になるよね⟦1.21›`。\n"
+            "役割を分ける**のが大事！⟦1.24›`\n"
+            "コード内 `` `⟦1.20›` `` や `⟦1.20›` は残る。"
+        )
+        normalized = normalize_citations(broken, [mat])
+        self.assertIn("だって⟦1.20⟧。", normalized)
+        self.assertIn("よね⟦1.21⟧。", normalized)
+        self.assertIn("大事！⟦1.24⟧", normalized)
+        self.assertIn("`⟦1.20›`", normalized)
+        # 21以降の文がインラインコードにならず、後ろの引用も壊れていないこと
+        self.assertNotIn("›`", normalized.split("大事！")[0])
 
 
 if __name__ == "__main__":

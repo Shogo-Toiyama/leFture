@@ -90,6 +90,10 @@ contents_generation/test_codes/qwen_audio_3_1_tts_flash/.venv/
 contents_generation/test_codes/qwen_audio_3_1_tts_flash/inputs/
 contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.opus
 contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.pcm
+# audio_script_llm: raw Supabase lecture inputs and generated audio outputs
+contents_generation/test_codes/audio_script_llm/inputs/
+contents_generation/test_codes/audio_script_llm/results/*.opus
+contents_generation/test_codes/audio_script_llm/results/*.pcm
 # deepnote_intuition: raw inputs (production transcript and notes)
 contents_generation/test_codes/deepnote_intuition/inputs/
 # reviewcards_essence: raw inputs (production transcript and cards)

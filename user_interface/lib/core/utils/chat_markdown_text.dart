@@ -154,10 +154,53 @@ bool _isIndexLike(String text, int offset) =>
 /// - 昔の形 [3] / [3.5] も読む。こちらは区間・添字と紛れるので、数字だけのまとまりは全部が実在する出典番号の
 ///   ときだけ引用とみなし、[0.5] のような出典番号でない数の区切りつき表記は残す。
 /// コード・数式の中と、英数字の直後の [..](配列の添字 a[1] 等)は触らない。
+final _fencedCodeSplit = RegExp(r'(```[\s\S]*?(?:```|$))');
+final _repairToken = RegExp(r'`|⟦([^⟦⟧\n]{1,60})(?:›`?|〛|\]\]|\])');
+
+/// LLMが区切り記号の閉じ(›)やバッククォート(`)等に引きずられて ⟦1.20›` / ⟦1.20] のように
+/// 崩した引用を、コード保護分割より前に ⟦1.20⟧ へ修復する。
+String _repairMalformedCitations(String markdown) {
+  if (!markdown.contains('⟦')) return markdown;
+  final out = StringBuffer();
+  for (final part in _splitProtected(markdown, _fencedCodeSplit)) {
+    if (part.protected || !part.text.contains('⟦')) {
+      out.write(part.text);
+      continue;
+    }
+    final seg = part.text;
+    final segOut = StringBuffer();
+    var pos = 0;
+    var inInlineCode = false;
+    for (final m in _repairToken.allMatches(seg)) {
+      final tok = m[0]!;
+      if (tok == '`') {
+        inInlineCode = !inInlineCode;
+        continue;
+      }
+      if (inInlineCode) continue;
+      final inner = m[1]!;
+      final items = inner.split(RegExp(r'[,、，]'));
+      if (items.every(_citeItem.hasMatch)) {
+        segOut.write(seg.substring(pos, m.start));
+        segOut.write('⟦$inner⟧');
+        pos = m.end;
+      }
+    }
+    if (pos == 0) {
+      out.write(seg);
+    } else {
+      segOut.write(seg.substring(pos));
+      out.write(segOut.toString());
+    }
+  }
+  return out.toString();
+}
+
 String linkifyCitations(String markdown, Set<String> refs) {
   if (markdown.isEmpty) return markdown;
+  final repaired = _repairMalformedCitations(markdown);
   final out = StringBuffer();
-  for (final part in _splitProtected(markdown, _protectedSplit)) {
+  for (final part in _splitProtected(repaired, _protectedSplit)) {
     out.write(part.protected ? part.text : _linkifySegment(part.text, refs));
   }
   return out.toString();

@@ -1,5 +1,5 @@
 """
-回答役に渡す出典の本文を「区切り」に分けて番号を振る(‹3.5› = 出典3の5番目の区切り)。
+回答役に渡す出典の本文を「区切り」に分けて番号を振る(⟦3.5⟧ = 出典3の5番目の区切り)。
 
 回答役は [3] ではなく [3.5] / [3.5-7](連続する範囲) で引用し、指された区切りがそのまま
 根拠の箇所になる(後から原文を探して照合しない)。2026-10-02〜03の実験
@@ -53,7 +53,7 @@ _BLOCK_SEP_RE = re.compile(
 # 画面にも出ていないので、回答役にも利用者にも見せない
 _SINGLE_SID_ITEM = r"[sS]\s*(?:0\d{1,5}|\d{4,6})(?:\s*[\-‐‑‒–—―−－~〜～]\s*[sS]\s*(?:0\d{1,5}|\d{4,6}))?"
 _CITATION_MARK_RE = re.compile(
-    rf"[ \t]*(?:⟦[^⟧]*⟧|〚[^〛]*〛|\[\[\s*[sS]?\d[\d\s,，sS\-–—−]*\]\]"
+    rf"[ \t]*(?:⟦(?!att:)[^⟧]*⟧|〚[^〛]*〛|\[\[\s*[sS]?\d[\d\s,，sS\-–—−]*\]\]"
     rf"|(?<!\[)\[\s*{_SINGLE_SID_ITEM}(?:\s*[,，、;；]\s*{_SINGLE_SID_ITEM})*\s*\](?!\]))"
 )
 _FIGURE_RE = re.compile(r"<!--\s*FIGURE:[^>]*-->")
@@ -167,11 +167,11 @@ def split_units(text: str, source_type: str = "") -> list[Unit]:
 
 
 def mark_units(text: str, units: list[Unit], ref: str) -> str:
-    """各区切りの先頭に ‹ref.k› を入れた本文(回答役に渡す形)。"""
+    """各区切りの先頭に ⟦ref.k⟧ を入れた本文(回答役に渡す形)。"""
     out, pos = [], 0
     for k, u in enumerate(units, 1):
         out.append(text[pos:u.start])
-        out.append(f"‹{ref}.{k}› ")
+        out.append(f"⟦{ref}.{k}⟧ ")
         pos = u.start
     out.append(text[pos:])
     return "".join(out)
