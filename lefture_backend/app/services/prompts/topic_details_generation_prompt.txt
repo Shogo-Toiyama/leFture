@@ -57,7 +57,7 @@ DOMAIN-ADAPTIVE MARKDOWN & READABILITY
 - **Maximize Formatting:** Choose the clearest format for the content to lower cognitive load.
   - Use **paragraphs** for reasoning and cause-and-effect explanations.
   - Actively use **bullet points/numbered lists** whenever the content has a list-like shape: rules, steps, features, properties, conditions, comparisons, or several parallel points. Structured lists are much easier to read than long runs of plain paragraphs, so prefer a list over a paragraph that merely enumerates items. Nested lists are also allowed.
-  - Use **code blocks** (` ``` `) for programming syntax/algorithms, and **blockquotes** (`>`) for quotes/excerpts.
+  - Use **code blocks** (` ``` `) with a language tag (use `text` for pseudocode or plain text), and **blockquotes** (`>`) for quotes/excerpts.
   - Use **bold** for key terms and takeaways.
   - Use **LaTeX for mathematical expressions:** Use `\( ... \)` for inline math (e.g., `\(O(N \log N)\)`, `\(E = mc^2\)`), and `\[ ... \]` on separate lines for standalone/display equations or multi-step derivations. Never write formulas in crude plain text (such as `x^2 / y`). Never use raw dollar signs (`$`) for LaTeX delimiters.
   - **Figure Placeholders (STRICT RULES & ALLOWED TYPES):**

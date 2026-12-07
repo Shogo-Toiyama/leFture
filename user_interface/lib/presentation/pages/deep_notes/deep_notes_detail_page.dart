@@ -1,3 +1,4 @@
+import 'package:lefture/presentation/widgets/code_block.dart';
 import 'package:lefture/application/sync/lecture_content_sync.dart';
 import 'package:lefture/infrastructure/local_db/app_database_provider.dart';
 import 'package:flutter/material.dart';
@@ -1584,10 +1585,16 @@ class _NoteDetailContent extends HookWidget {
                         ...cjkSafeInlineSyntaxes,
                         MarkdownMathInlineSyntax(),
                       ],
-                      blockSyntaxes: const [MarkdownMathBlockSyntax()],
-                      builders: markdownMathBuilders(
-                        defaultColor: AppColors.paper.textPencil,
-                      ),
+                      blockSyntaxes: [
+                        CodeFenceSyntax(markdown: topic.summary),
+                        const MarkdownMathBlockSyntax(),
+                      ],
+                      builders: {
+                        'pre': CodeBlockBuilder(),
+                        ...markdownMathBuilders(
+                          defaultColor: AppColors.paper.textPencil,
+                        ),
+                      },
                       styleSheet:
                           MarkdownStyleSheet.fromTheme(
                             Theme.of(context),
@@ -1613,13 +1620,7 @@ class _NoteDetailContent extends HookWidget {
                               fontStyle: FontStyle.normal,
                             ),
                             codeblockPadding: const EdgeInsets.all(8),
-                            codeblockDecoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.05),
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(
-                                color: Colors.black.withValues(alpha: 0.1),
-                              ),
-                            ),
+                            codeblockDecoration: const BoxDecoration(),
                             blockquote: TextStyle(
                               color: AppColors.paper.textPencil,
                               fontSize: 15,
@@ -1719,7 +1720,10 @@ class _NoteDetailContent extends HookWidget {
                         ...cjkSafeInlineSyntaxes,
                         MarkdownMathInlineSyntax(),
                       ],
-                      blockSyntaxes: const [MarkdownMathBlockSyntax()],
+                      blockSyntaxes: [
+                        CodeFenceSyntax(markdown: topic.content),
+                        const MarkdownMathBlockSyntax(),
+                      ],
                       builders: {
                         if (topic.content.isNotEmpty)
                           ...annotationMarkdownBuilders(annotationBuilder),
@@ -1776,13 +1780,7 @@ class _NoteDetailContent extends HookWidget {
                             vertical: 6,
                           ),
                           codeblockPadding: const EdgeInsets.all(16),
-                          codeblockDecoration: BoxDecoration(
-                            color: Colors.black.withValues(alpha: 0.05),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(
-                              color: Colors.black.withValues(alpha: 0.1),
-                            ),
-                          ),
+                          codeblockDecoration: const BoxDecoration(),
                           blockquote: TextStyle(
                             color: AppColors.paper.textPencil,
                             fontSize: 16,

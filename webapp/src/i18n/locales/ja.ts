@@ -895,6 +895,8 @@ export const ja: Record<keyof typeof en, string> = {
   chatStageOrganizingMaterials: '関連する資料を整理しています…',
   chatReconnecting: '接続が切れました。返答ができあがるのを待っています…',
   chatCreditsUsed: '{credits}クレジット',
+  codeBlockCopy: 'コードをコピー',
+  codeBlockCopied: 'コードをコピーしました',
   chatActionCopy: 'コピー',
   chatActionCopied: 'コピーしました',
   chatActionMore: 'その他',

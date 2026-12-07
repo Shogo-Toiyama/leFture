@@ -3542,6 +3542,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get codeBlockCopy => 'Copy code';
+
+  @override
+  String get codeBlockCopied => 'Code copied';
+
+  @override
   String get aiChatActionCopy => 'Copy';
 
   @override

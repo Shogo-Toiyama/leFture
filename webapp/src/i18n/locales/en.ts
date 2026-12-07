@@ -897,6 +897,8 @@ export const en = {
   chatStageOrganizingMaterials: 'Organizing relevant materials…',
   chatReconnecting: 'Connection lost. Waiting for the reply to finish…',
   chatCreditsUsed: '{credits} credits',
+  codeBlockCopy: 'Copy code',
+  codeBlockCopied: 'Code copied',
   chatActionCopy: 'Copy',
   chatActionCopied: 'Copied',
   chatActionMore: 'More',

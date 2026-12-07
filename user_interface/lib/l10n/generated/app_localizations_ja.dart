@@ -3385,6 +3385,12 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get codeBlockCopy => 'コードをコピー';
+
+  @override
+  String get codeBlockCopied => 'コードをコピーしました';
+
+  @override
   String get aiChatActionCopy => 'コピー';
 
   @override

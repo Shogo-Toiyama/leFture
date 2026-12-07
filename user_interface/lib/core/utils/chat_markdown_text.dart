@@ -7,6 +7,8 @@
 // 太字の直し(fixBoldPunctuationSpacing)は、アプリ全体で使っている CjkSafeBoldSyntax
 // (markdown_bold_syntax.dart)が同じ問題を解いているので移していない。
 
+import 'markdown_fences.dart';
+
 /// ```…``` と `…` を境界にして、コード以外の部分だけ処理する。
 final _codeSplit = RegExp(r'(```[\s\S]*?(?:```|$)|`[^`\n]*`)');
 
@@ -46,7 +48,9 @@ List<({String text, bool protected})> _splitProtected(
 /// - 数式ではない $(値段の「$5 と $10」など)を `\$` にエスケープする。判定はPandocと同じ:
 ///   開きの $ の直後が空白でなく、閉じの $ の直前が空白でなく、閉じの直後が数字でないときだけ数式。
 /// 生成中に閉じがまだ届いていない `$x` は、届くまでは文字のまま表示される。
-String prepareMath(String markdown) {
+String prepareMath(String markdown) => mapOutsideCodeFences(markdown, _prepareMathOutsideFences);
+
+String _prepareMathOutsideFences(String markdown) {
   if (markdown.isEmpty) return markdown;
   final out = StringBuffer();
   for (final part in _splitProtected(markdown, _codeSplit)) {
@@ -196,7 +200,12 @@ String _repairMalformedCitations(String markdown) {
   return out.toString();
 }
 
-String linkifyCitations(String markdown, Set<String> refs) {
+String linkifyCitations(String markdown, Set<String> refs) => mapOutsideCodeFences(
+  markdown,
+  (segment) => _linkifyCitationsOutsideFences(segment, refs),
+);
+
+String _linkifyCitationsOutsideFences(String markdown, Set<String> refs) {
   if (markdown.isEmpty) return markdown;
   final repaired = _repairMalformedCitations(markdown);
   final out = StringBuffer();

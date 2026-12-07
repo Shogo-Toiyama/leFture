@@ -6188,6 +6188,18 @@ abstract class AppLocalizations {
   /// **'{credits} credits'**
   String aiChatCreditsUsed(String credits);
 
+  /// No description provided for @codeBlockCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get codeBlockCopy;
+
+  /// No description provided for @codeBlockCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeBlockCopied;
+
   /// AI chat. Ported from the web app string "chatActionCopy".
   ///
   /// In en, this message translates to:

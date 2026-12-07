@@ -4616,6 +4616,8 @@
       }
     }
   },
+  "codeBlockCopy": "Copy code",
+  "codeBlockCopied": "Code copied",
   "aiChatActionCopy": "Copy",
   "@aiChatActionCopy": {
     "description": "AI chat. Ported from the web app string \"chatActionCopy\"."

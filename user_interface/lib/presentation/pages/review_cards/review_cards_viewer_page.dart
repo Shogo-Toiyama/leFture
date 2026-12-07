@@ -1,3 +1,4 @@
+import 'package:lefture/presentation/widgets/code_block.dart';
 // lib/presentation/pages/review_cards/review_cards_viewer_page.dart
 
 import 'dart:async';
@@ -2658,6 +2659,7 @@ class _ReviewCardBlockView extends HookWidget {
       fontStyle: italic ? FontStyle.italic : FontStyle.normal,
     );
     return MarkdownStyleSheet.fromTheme(Theme.of(context)).copyWith(
+      codeblockDecoration: const BoxDecoration(),
       p: style,
       strong: style.copyWith(
         fontWeight: FontWeight.bold,
@@ -2714,7 +2716,12 @@ class _ReviewCardBlockView extends HookWidget {
       ...cjkSafeInlineSyntaxes,
       MarkdownMathInlineSyntax(),
     ];
-    const blockSyntaxes = [MarkdownMathBlockSyntax()];
+    final blockSyntaxes = [
+      CodeFenceSyntax(
+        markdown: block.type == 'code' ? block.explanation : reviewCardBlockRawMarkdownSource(block),
+      ),
+      const MarkdownMathBlockSyntax(),
+    ];
     final annotationsKey = ValueKey(cacheKey);
     switch (block.type) {
       case 'quote':
@@ -2788,58 +2795,61 @@ class _ReviewCardBlockView extends HookWidget {
         final isLatex = block.language?.toLowerCase() == 'latex';
         return Container(
           width: double.infinity,
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.black.withValues(alpha: 0.1)),
-          ),
+          padding: isLatex ? const EdgeInsets.all(14) : null,
+          decoration: isLatex
+              ? BoxDecoration(
+                  color: Colors.black.withValues(alpha: 0.05),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.black.withValues(alpha: 0.1)),
+                )
+              : null,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // このScrollViewはめくりスワイプの認識器より深いので、コード
               // ブロック上の横ドラッグは自然にこちらが勝つ(アリーナでは深い方が
               // 先にポインタを受け取る)。専用のガードは不要。
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: isLatex
-                    ? Stack(
-                        alignment: Alignment.centerLeft,
-                        children: [
-                          Positioned.fill(
-                            child: ClipRect(
-                              child: OverflowBox(
-                                alignment: Alignment.centerLeft,
-                                maxWidth: double.infinity,
-                                maxHeight: double.infinity,
-                                child: Text(
-                                  '\\[${block.codeString ?? ''}\\]',
-                                  style: (codeStyle ?? const TextStyle())
-                                      .copyWith(color: Colors.transparent, height: 1.5),
-                                ),
-                              ),
+              if (isLatex)
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Stack(
+                    alignment: Alignment.centerLeft,
+                    children: [
+                      Positioned.fill(
+                        child: ClipRect(
+                          child: OverflowBox(
+                            alignment: Alignment.centerLeft,
+                            maxWidth: double.infinity,
+                            maxHeight: double.infinity,
+                            child: Text(
+                              '\\[${block.codeString ?? ''}\\]',
+                              style: (codeStyle ?? const TextStyle())
+                                  .copyWith(color: Colors.transparent, height: 1.5),
                             ),
                           ),
-                          SelectionContainer.disabled(
-                            child: IgnorePointer(
-                              child: Math.tex(
-                                block.codeString ?? '',
-                                mathStyle: MathStyle.display,
-                                textStyle: (codeStyle ?? const TextStyle()).copyWith(height: 1.5),
-                                onErrorFallback: (_) => Text(
-                                  '\\[${block.codeString ?? ''}\\]',
-                                  style: (codeStyle ?? const TextStyle()).copyWith(height: 1.5),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      )
-                    : Text(
-                        block.codeString ?? '',
-                        style: (codeStyle ?? const TextStyle()).copyWith(height: 1.5),
+                        ),
                       ),
-              ),
+                      SelectionContainer.disabled(
+                        child: IgnorePointer(
+                          child: Math.tex(
+                            block.codeString ?? '',
+                            mathStyle: MathStyle.display,
+                            textStyle: (codeStyle ?? const TextStyle()).copyWith(height: 1.5),
+                            onErrorFallback: (_) => Text(
+                              '\\[${block.codeString ?? ''}\\]',
+                              style: (codeStyle ?? const TextStyle()).copyWith(height: 1.5),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                CodeBlock(
+                  source: block.codeString ?? '',
+                  language: block.language ?? '',
+                ),
               if ((block.explanation ?? '').isNotEmpty) ...[
                 const SizedBox(height: 10),
                 MarkdownBody(

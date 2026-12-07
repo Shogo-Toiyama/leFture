@@ -20,6 +20,7 @@ from typing import Any, Awaitable, Callable, Optional
 
 from app.services.chat_attachments import estimate_tokens
 from app.services.chat_units import Unit, mark_units, passage, split_units, strip_citations
+from app.services.helpers.markdown_fences import split_fenced_code
 
 # 回答役(Haiku 5.5)のプロンプト枠(65Kトークン)のうち、探索役が集めた材料の合計上限
 MATERIALS_MAX_TOKENS = 15000
@@ -558,11 +559,16 @@ def _rewrite_citations(answer_text: str, refs: dict[str, int]) -> tuple[str, lis
             marks.append((ref, span))
         return (space + out) if out else ""
 
-    repaired = _repair_malformed_citations(answer_text or "")
-    segments = _PROTECTED_SPLIT_RE.split(repaired)
-    for i in range(0, len(segments), 2):  # 奇数番目がコード・数式
-        segments[i] = _CITE_RE.sub(rewrite, segments[i])
-    return "".join(segments), marks
+    output = []
+    for segment, fenced in split_fenced_code(answer_text or ""):
+        if fenced:
+            output.append(segment)
+            continue
+        parts = _PROTECTED_SPLIT_RE.split(_repair_malformed_citations(segment))
+        for i in range(0, len(parts), 2):  # Odd indices contain code or math.
+            parts[i] = _CITE_RE.sub(rewrite, parts[i])
+        output.extend(parts)
+    return "".join(output), marks
 
 
 def _unit_counts(materials: list[Material]) -> dict[str, int]:

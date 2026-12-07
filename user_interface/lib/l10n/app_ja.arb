@@ -1026,6 +1026,8 @@
   "aiChatStageOrganizingMaterials": "関連する資料を整理しています…",
   "aiChatReconnecting": "接続が切れました。返答ができあがるのを待っています…",
   "aiChatCreditsUsed": "{credits}クレジット",
+  "codeBlockCopy": "コードをコピー",
+  "codeBlockCopied": "コードをコピーしました",
   "aiChatActionCopy": "コピー",
   "aiChatActionCopied": "コピーしました",
   "aiChatActionMore": "その他",

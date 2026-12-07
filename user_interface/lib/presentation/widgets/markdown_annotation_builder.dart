@@ -22,15 +22,14 @@
 // block rendered shifted by the code block's length. Registering it means
 // fenced code text (always `pre > code`, per the `markdown` package) now
 // picks up the 'code' inline style automatically via _inlineStyleStack,
-// but we lose flutter_markdown's built-in horizontal-scroll/Scrollbar
-// wrapper and codeblockPadding for 'pre', so both are reproduced by hand
-// below (_inPreBlock / codeblockPadding).
+// and is rendered by the shared code box while keeping annotation spans.
 //
 // Offsets in an [Annotation] are measured against flattenMarkdownText's
 // output (plain, Markdown-syntax-stripped text), reconstructed here by
 // concatenating every visited text leaf in document order.
 
 import 'package:flutter/material.dart';
+import 'package:lefture/presentation/widgets/code_block.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:markdown/markdown.dart' as md;
@@ -172,13 +171,24 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
   Set<String> _seenTerms = {};
   int _termSkipDepth = 0;
   static const _termSectionTags = {'h1', 'h2', 'h3', 'h4'};
-  static const _termSkipTags = {'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'pre', 'code'};
+  static const _termSkipTags = {
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'pre',
+    'code',
+  };
   // 'pre'がbuildersに登録されると、flutter_markdownはコードブロック用の
   // 横スクロール/パディング処理(_ScrollControllerBuilder+codeblockPadding)を
   // 一切適用しなくなる(builder.dartのvisitText参照)。オフセット計算を合わせる
   // ために'pre'を登録する必要がある以上、その見た目はここで手動再現する。
   final EdgeInsetsGeometry codeblockPadding;
   bool _inPreBlock = false;
+  MarkdownCodeBlockData? _codeBlock;
+  Widget? _codeBody;
   int _offset = 0;
   final List<TextStyle> _inlineStyleStack = [];
   // visitText()で生成したTapGestureRecognizerを全て保持しておく。InlineSpanは
@@ -207,7 +217,10 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
   void visitElementBefore(md.Element element) {
     final style = _inlineStyles[element.tag];
     if (style != null) _inlineStyleStack.add(style);
-    if (element.tag == 'pre') _inPreBlock = true;
+    if (element.tag == 'pre') {
+      _inPreBlock = true;
+      _codeBlock = MarkdownCodeBlockData.fromElement(element);
+    }
     if (_termSectionTags.contains(element.tag)) _seenTerms = {};
     if (_termSkipTags.contains(element.tag)) _termSkipDepth++;
   }
@@ -227,6 +240,19 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
     if (_termSkipTags.contains(element.tag) && _termSkipDepth > 0) {
       _termSkipDepth--;
     }
+    if (element.tag == 'pre') {
+      final block = _codeBlock;
+      final body = _codeBody;
+      _codeBlock = null;
+      _codeBody = null;
+      if (block != null) {
+        return CodeBlock(
+          source: block.source,
+          language: block.language,
+          body: body,
+        );
+      }
+    }
     return null; // let flutter_markdown build the default wrapping widget
   }
 
@@ -237,6 +263,9 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
     for (final s in _inlineStyleStack) {
       effectiveStyle = effectiveStyle?.merge(s) ?? s;
     }
+
+    final block = _codeBlock;
+    if (block != null) effectiveStyle = codeBlockTextStyle(false);
 
     final leafStart = _offset;
     final leafEnd = leafStart + content.length;
@@ -256,6 +285,17 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
       cuts.add(leafStart + m.start);
       cuts.add(leafStart + m.end);
     }
+    final tokenStyles = <({int end, Color? color})>[];
+    if (block != null) {
+      var end = leafStart;
+      for (final token in highlightCode(content, block.language)) {
+        if (token.text.isEmpty) continue;
+        end += token.text.length;
+        cuts.add(end);
+        tokenStyles.add((end: end, color: token.color));
+      }
+    }
+    var tokenIndex = 0;
     final boundaries = cuts.toList()..sort();
 
     final spans = <InlineSpan>[];
@@ -267,6 +307,17 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
         segStart - leafStart,
         segEnd - leafStart,
       );
+
+      while (tokenIndex < tokenStyles.length &&
+          tokenStyles[tokenIndex].end <= segStart) {
+        tokenIndex++;
+      }
+      final tokenColor = tokenIndex < tokenStyles.length
+          ? tokenStyles[tokenIndex].color
+          : null;
+      final segmentStyle = tokenColor == null
+          ? effectiveStyle
+          : effectiveStyle?.copyWith(color: tokenColor);
 
       // 重なった注釈は開始位置の早いものを優先する(従来と同じ)。
       Annotation? annotation;
@@ -288,7 +339,7 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
         spans.add(
           TextSpan(
             text: segText,
-            style: _decoratedStyle(effectiveStyle, a),
+            style: _decoratedStyle(segmentStyle, a),
             recognizer: recognizer,
           ),
         );
@@ -339,13 +390,17 @@ class MarkdownAnnotationBuilder extends MarkdownElementBuilder {
         continue;
       }
 
-      spans.add(TextSpan(text: segText, style: effectiveStyle));
+      spans.add(TextSpan(text: segText, style: segmentStyle));
     }
 
     final Widget result = spans.isEmpty
         ? Text.rich(TextSpan(text: content, style: effectiveStyle))
         : Text.rich(TextSpan(children: spans));
 
+    if (block != null) {
+      _codeBody = result;
+      return result;
+    }
     if (!_inPreBlock) return result;
     return Padding(
       padding: codeblockPadding,

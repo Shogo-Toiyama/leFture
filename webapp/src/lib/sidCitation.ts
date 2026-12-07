@@ -1,3 +1,5 @@
+import { fencedCodeRanges, mapOutsideCodeFences } from './markdownFences';
+
 /**
  * SID引用記法 (⟦s000010-s000012⟧) のパース/修復/除去。
  * user_interface/lib/core/utils/sid_citation.dart の移植。
@@ -122,6 +124,8 @@ export interface SidCitation {
  */
 export function parseSidCitations(text: string): SidCitation[] {
   const results: SidCitation[] = [];
+  const fences = fencedCodeRanges(text);
+  let fenceIndex = 0;
   let searchStart = 0;
 
   while (searchStart < text.length) {
@@ -129,10 +133,16 @@ export function parseSidCitations(text: string): SidCitation[] {
     if (!openMatch) break;
 
     const openStart = searchStart + openMatch.index;
+    while (fenceIndex < fences.length && fences[fenceIndex].end <= openStart) fenceIndex++;
+    const fence = fences[fenceIndex];
+    if (fence && openStart >= fence.start) {
+      searchStart = fence.end;
+      continue;
+    }
     const bodyStart = openStart + openMatch[0].length;
     const openToken = openMatch[0];
 
-    const rest = text.slice(bodyStart);
+    const rest = text.slice(bodyStart, fence?.start);
 
     if (openToken === '[') {
       // 一重カッコは厳格に閉じる ']' まで（改行や別の '[' を跨がない）かつ中身が厳格SIDのみの場合だけ採用する。
@@ -177,7 +187,7 @@ export function parseSidCitations(text: string): SidCitation[] {
     } else {
       // 閉じカッコが無いケースの修復
       let cursor = bodyStart;
-      while (cursor < text.length && VALID_BODY_CHAR.test(text[cursor])) cursor += 1;
+      while (cursor < (fence?.start ?? text.length) && VALID_BODY_CHAR.test(text[cursor])) cursor += 1;
       bodyEnd = cursor;
       citationEnd = cursor;
     }
@@ -276,7 +286,7 @@ const FIGURE_PLACEHOLDER_PATTERN = /<!--\s*FIGURE:[\s\S]*?-->/g;
  * 全体のtrim等は行わない。
  */
 export function stripFigurePlaceholders(text: string): string {
-  return text.replace(FIGURE_PLACEHOLDER_PATTERN, '');
+  return mapOutsideCodeFences(text, segment => segment.replace(FIGURE_PLACEHOLDER_PATTERN, ''));
 }
 
 /**
@@ -285,10 +295,10 @@ export function stripFigurePlaceholders(text: string): string {
  */
 export function replaceFigurePlaceholders(text: string): string {
   let index = 0;
-  return text.replace(FIGURE_PLACEHOLDER_PATTERN, () => {
+  return mapOutsideCodeFences(text, segment => segment.replace(FIGURE_PLACEHOLDER_PATTERN, () => {
     const replacement = `\n\n![figure](figure:${index})\n\n`;
     index += 1;
     return replacement;
-  });
+  }));
 }
 

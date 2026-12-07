@@ -11,6 +11,7 @@ from typing import Optional, List, Dict, Any
 
 from app.core.config import PROMPTS_DIR
 from app.core.supabase import get_supabase_client
+from app.services.helpers.markdown_fences import split_fenced_code
 
 
 async def _get_audio_duration_seconds(source: str) -> float:
@@ -1020,8 +1021,12 @@ def normalize_sid_citations(text: str) -> str:
             return f"⟦{inner.strip()}⟧"
         return m.group(0)
 
-    normalized = _ALT_BRACKET_SID_RE.sub(_replace_alt, text)
-    return _SINGLE_BRACKET_SID_RE.sub(_replace_single, normalized)
+    return "".join(
+        segment if fenced else _SINGLE_BRACKET_SID_RE.sub(
+            _replace_single, _ALT_BRACKET_SID_RE.sub(_replace_alt, segment)
+        )
+        for segment, fenced in split_fenced_code(text)
+    )
 
 
 def normalize_sid_citations_in_obj(obj: Any) -> Any:
@@ -1031,5 +1036,9 @@ def normalize_sid_citations_in_obj(obj: Any) -> Any:
     if isinstance(obj, list):
         return [normalize_sid_citations_in_obj(item) for item in obj]
     if isinstance(obj, dict):
-        return {k: normalize_sid_citations_in_obj(v) for k, v in obj.items()}
+        return {
+            key: value if obj.get("type") == "code" and key == "code_string"
+            else normalize_sid_citations_in_obj(value)
+            for key, value in obj.items()
+        }
     return obj

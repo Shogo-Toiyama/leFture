@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code blocks</title>
+<style>
+  #preview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #preview > section { min-width: 0; padding: 22px; background: #fffaf3; color: #342c27; }
+  #preview > section + section { background: #11151e; color: #e3e7ef; }
+  @media(max-width: 600px) { #preview { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div id="root"></div>
+<script type="module" src="./preview.tsx"></script>
+</html>

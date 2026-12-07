@@ -18,6 +18,8 @@
 library;
 
 /// 1つの引用グループ(⟦...⟧ 1個分)のパース結果。
+import 'markdown_fences.dart';
+
 class SidCitation {
   const SidCitation({
     required this.raw,
@@ -122,6 +124,8 @@ List<int> _parseSidBody(String body) {
 /// 引用とみなして自動修復する。
 List<SidCitation> parseSidCitations(String text) {
   final results = <SidCitation>[];
+  final fences = fencedCodeRanges(text).toList();
+  var fenceIndex = 0;
 
   final openPattern = RegExp(_openBrackets.map(RegExp.escape).join('|'));
   final closePattern = RegExp(_closeBrackets.map(RegExp.escape).join('|'));
@@ -132,12 +136,20 @@ List<SidCitation> parseSidCitations(String text) {
     if (openMatch == null) break;
 
     final openStart = searchStart + openMatch.start;
+    while (fenceIndex < fences.length && fences[fenceIndex].end <= openStart) {
+      fenceIndex++;
+    }
+    final fence = fenceIndex < fences.length ? fences[fenceIndex] : null;
+    if (fence != null && openStart >= fence.start) {
+      searchStart = fence.end;
+      continue;
+    }
     final bodyStart = searchStart + openMatch.end;
     final openToken = openMatch.group(0)!;
 
     if (openToken == '[') {
       // 一重カッコは厳格に閉じる ']' まで（改行や別の '[' を跨がない）かつ中身が厳格SIDのみの場合だけ採用する。
-      final rest = text.substring(bodyStart);
+      final rest = text.substring(bodyStart, fence?.start);
       final closeIdx = rest.indexOf(']');
       final newlineIdx = rest.indexOf('\n');
       final nextSingleOpenIdx = rest.indexOf('[');
@@ -183,7 +195,7 @@ List<SidCitation> parseSidCitations(String text) {
       // SID引用として意味を成す文字 (s/S/数字/区切り/空白) が続く範囲までを引用とみなす。
       final validBodyChar = RegExp('[sS0-9 \t$_dashChars$_commaChars]');
       var cursor = bodyStart;
-      while (cursor < text.length && validBodyChar.hasMatch(text[cursor])) {
+      while (cursor < (fence?.start ?? text.length) && validBodyChar.hasMatch(text[cursor])) {
         cursor++;
       }
       bodyEnd = cursor;

@@ -635,6 +635,7 @@ class ChatAssistantMessage extends StatelessWidget {
     Widget markdown = ChatMarkdown(
       markdown: m.content,
       colors: c,
+      streaming: isGenerating,
       citationsByRef: byRef,
       onCitationTap: onCitationTap,
       onOpenLink: onOpenLink,

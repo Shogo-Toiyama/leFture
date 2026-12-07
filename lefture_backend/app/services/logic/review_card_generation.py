@@ -84,7 +84,7 @@ REVIEW_CARD_SCHEMA: Dict[str, Any] = {
                                     "alert_type": {"type": "string", "enum": ["info", "warning", "error"]},
                                     "text": _STR,
                                 }),
-                                _block_schema("code", ["code_string"],
+                                _block_schema("code", ["code_string", "language"],
                                               {"code_string": _STR, "language": _STR, "explanation": _STR}),
                                 _block_schema("list", ["items"], {"items": {"type": "array", "items": _STR}}),
                             ]

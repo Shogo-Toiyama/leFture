@@ -106,7 +106,7 @@ Your reader is a beginner who is meeting this subject for the first time in this
 - **Formatting:** In every `paragraph`, `quote` and `callout` block, put the 1-2 most important phrases in inline Markdown `**bold**`. Do not skip this; bold is how the student skims a card. 
 - **Code/Math:** 
   - For inline math/variables within sentences, use LaTeX delimiters `\( ... \)`. Never use raw dollar signs (`$`).
-  - For standalone equations or algorithms, use a `code` block. For LaTeX formulas, set `"language": "latex"` and write the formula in `code_string` (without outer delimiters). For programming code, set `"language": "<python|cpp|etc>"`.
+  - For standalone equations or algorithms, use a `code` block. For LaTeX formulas, set `"language": "latex"` and write the formula in `code_string` (without outer delimiters). Use the language name for code or `text` for pseudocode, and tag any Markdown code fence.
 
 ### BLOCK TYPES ALLOWED (`content_blocks`)
 Use these specific block types to make the UI rich and engaging. To explain deep concepts without creating a wall of text, stack multiple short blocks sequentially. You MUST strictly adhere to the required JSON fields for each type.
@@ -119,8 +119,8 @@ Use these specific block types to make the UI rich and engaging. To explain deep
 - `callout`: A colored warning/info box (Perfect for what the professor stressed most, strict rules, or common mistakes).
   - Required fields: `"type": "callout"`, `"alert_type": "<info|warning|error>"`, `"text": "<string>"`
 - `code`: Syntactically correct code or math.
-  - Required fields: `"type": "code"`, `"code_string": "<string>"`
-  - Optional fields: `"language": "<language_name or 'latex'>"`, `"explanation": "<string>"`
+  - Required fields: `"type": "code"`, `"code_string": "<string>"`, `"language": "<language_name|latex|text>"`
+  - Optional fields: `"explanation": "<string>"`
 - `list`: Bullet points. Perfect for breaking down multi-step processes or algorithms chronologically.
   - Required fields: `"type": "list"`, `"items": ["<string>", "<string>"]` (Array of strings)
 
