@@ -44,19 +44,20 @@ Example C — this is the first topic of today's lecture, so the hook opens with
   ]
 }
 <!--END_IF-->
-- Next Action card, Part 2 (What's Next):
+- Next Action card, Part 3 (What's Next):
 <!--IF:FINAL_TOPIC-->
         This is the final topic of today's lecture. Do NOT fabricate a "next topic" or a cliffhanger. Instead, write a 2-4 sentence lecture-closing reflection: connect this final concept back to the broader arc of today's lecture, using ONLY the topic titles/keywords listed in `<lecture_topics>` — do not invent details about any of those past topics beyond what their given keywords imply. Leave the student with a sense of completion rather than a false teaser.
 
-Example B — this is the final topic of today's lecture, so Part 2 becomes a closing reflection using `<lecture_topics>` instead of a cliffhanger:
+Example B — this is the final topic of today's lecture, so Part 3 becomes a closing reflection using `<lecture_topics>` instead of a cliffhanger:
 {
   "card_type": "next_action",
-  "hero_emoji": "🎓",
+  "hero_emoji": "<an emoji fitting this card's content>",
   "title": "...",
   "content_blocks": [
-    { "type": "list", "items": ["<key point 1, one memorable line>", "<key point 2, one memorable line>"] },
-    { "type": "paragraph", "text": "<2-4 sentence lecture-closing reflection tying this concept back to the broader arc of today's lecture, grounded only in LECTURE_TOPICS titles/keywords — no invented details>" },
-    { "type": "paragraph", "text": "<one short sentence, in your own words, saying these cards hold only the key points and the detailed notes have the full picture>" }
+    { "type": "paragraph", "text": "<takeaway: what to remember from this topic, as 2-4 true statements>" },
+    { "type": "paragraph", "text": "<a short heading line for this self-study list, written in your own words for this topic>" },
+    { "type": "list", "items": ["<omitted item 1> ⟦sXXXXXX⟧", "<omitted item 2> ⟦sXXXXXX⟧"] },
+    { "type": "paragraph", "text": "<2-4 sentence lecture-closing reflection tying this concept back to the broader arc of today's lecture, grounded only in LECTURE_TOPICS titles/keywords — no invented details>" }
   ]
 }
 <!--ELSE-->

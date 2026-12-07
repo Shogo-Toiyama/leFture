@@ -127,3 +127,24 @@ personification (an operation "answers" pending; await "makes room"), hamburger 
 (Hydrogen + v0) 1,612 chars, crammed. Developer chose v11 as the production prompt; existing cards are not
 regenerated (the developer has already studied them).
 Review-cards experiment total: 16 calls, $0.048356.
+
+## v12 (prompts/v12_*), developer request 2026-12-06
+The developer does read the "not on these cards" list, and free-plan users have no Deep Notes, so the
+pointer to Deep Notes is wrong for them. next_action back to 3 parts:
+1. Takeaway — a 2-4 sentence paragraph of what to remember (planned key points as takeaways, true as written),
+   not a recap of what the cards did; 2. Uncovered self-study list (grounded in "Name What You Leave Out",
+   skip condition, own-words heading, citations required — as in v0, without any notes mention);
+3. What's Next (tease or closing reflection). All Deep Notes / detailed-notes mentions removed from the prompt;
+strategy "Name What You Leave Out" now feeds the list; Example A (no omissions) restored; FINAL CHECK updated.
+
+## v13 (prompts/v13_*): v12 + the main example rewritten (developer: the example itself was not high-energy and
+too thin; generic 🎯/🚀 emojis get copied). Example cards (branch prediction, English) now use the techniques:
+gambler metaphor, voiced objection ("a computer that just guesses?!") then the twist, a BTB/gshare dialogue,
+stakes ("ghost" instructions), a RAT snapshot speaking, bold in every block, slightly more text; emojis tied to
+each card (🎲 🔮 👻 🛤️). New rule: each card's emoji fits that card's own content. Example A/B emojis →
+placeholders.
+v13 result (results/*_run_3b78cbfb_v13_topic1, $0.003353): next_action = takeaway ("覚えておきたいのは二つです…"),
+self-study list of 6 cited items, tease; no notes mention; topic-specific emojis (🎟️🔁🪤🧭). Tone about the same
+as v11 (！6, 1,002 chars): Haiku copies the example's structure but not its energy. Recurring minor error: forEach's
+nested-loop weakness attributed to a shared position. Developer adopted v13 as the production prompt (2026-12-06).
+Review-cards experiment total: 17 calls, $0.051709.
