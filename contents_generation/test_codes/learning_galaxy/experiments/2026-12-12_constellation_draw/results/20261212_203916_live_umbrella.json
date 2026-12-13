@@ -1,0 +1,248 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "latency_s": 21.72,
+ "tokens": {
+  "in": 4486,
+  "out": 3970
+ },
+ "cost_usd": 0.003083,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 26,
+  "art_stroke_count_ok": true,
+  "art_styles_used": [
+   "dashed",
+   "main",
+   "sub"
+  ],
+  "art_uses_3_styles": true,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "art_commands_total": 67,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 126.3,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "core_on_defining_point": "human (look at the picture)",
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output": {
+  "drawing_plan": "An open umbrella seen from the front and slightly below, so the canopy curves overhead with its scalloped rim, ribs and panel seams visible. I draw the large parts first: the dome canopy with scalloped edge, then the ribs and inner seams, then the central shaft with ferrule, the curved J-handle with grip wrap, the finial and the fine stitches along the rim.",
+  "art": [
+   {
+    "style": "main",
+    "d": "M150,330 Q180,150 500,110 Q820,150 850,330 L790,392 Q740,350 690,396 Q640,350 590,390 Q545,350 500,398 Q455,350 410,390 Q360,350 310,396 Q260,350 210,392 Z"
+   },
+   {
+    "style": "main",
+    "d": "M500,398 L500,690"
+   },
+   {
+    "style": "main",
+    "d": "M500,690 L500,718 Q500,738 472,738 Q444,738 444,712"
+   },
+   {
+    "style": "main",
+    "d": "M490,118 L500,88 L510,118"
+   },
+   {
+    "style": "sub",
+    "d": "M500,110 L210,392"
+   },
+   {
+    "style": "sub",
+    "d": "M500,110 L310,396"
+   },
+   {
+    "style": "sub",
+    "d": "M500,110 L410,390"
+   },
+   {
+    "style": "sub",
+    "d": "M500,110 L590,390"
+   },
+   {
+    "style": "sub",
+    "d": "M500,110 L690,396"
+   },
+   {
+    "style": "sub",
+    "d": "M500,110 L790,392"
+   },
+   {
+    "style": "sub",
+    "d": "M250,330 Q500,200 750,330"
+   },
+   {
+    "style": "sub",
+    "d": "M485,398 L515,398 L515,420 L485,420 Z"
+   },
+   {
+    "style": "sub",
+    "d": "M492,420 L492,690"
+   },
+   {
+    "style": "sub",
+    "d": "M508,420 L508,690"
+   },
+   {
+    "style": "dashed",
+    "d": "M240,300 Q260,250 330,220"
+   },
+   {
+    "style": "dashed",
+    "d": "M660,220 Q740,250 760,300"
+   },
+   {
+    "style": "dashed",
+    "d": "M380,190 Q430,160 460,150"
+   },
+   {
+    "style": "dashed",
+    "d": "M540,150 Q600,170 640,220"
+   },
+   {
+    "style": "dashed",
+    "d": "M230,372 L238,386"
+   },
+   {
+    "style": "dashed",
+    "d": "M290,384 L298,398"
+   },
+   {
+    "style": "dashed",
+    "d": "M710,384 L718,398"
+   },
+   {
+    "style": "dashed",
+    "d": "M770,372 L762,386"
+   },
+   {
+    "style": "dashed",
+    "d": "M496,640 L504,644"
+   },
+   {
+    "style": "dashed",
+    "d": "M496,656 L504,660"
+   },
+   {
+    "style": "dashed",
+    "d": "M496,672 L504,676"
+   },
+   {
+    "style": "dashed",
+    "d": "M452,702 Q470,708 488,702"
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 86,
+    "r": 4
+   },
+   {
+    "x": 150,
+    "y": 330,
+    "r": 4
+   },
+   {
+    "x": 850,
+    "y": 330,
+    "r": 4
+   },
+   {
+    "x": 500,
+    "y": 690,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "506594a5-f2b1-4805-917c-d4197663105e",
+    "x": 500,
+    "y": 110
+   },
+   {
+    "id": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "x": 150,
+    "y": 330
+   },
+   {
+    "id": "59d71b9c-8f5b-403f-829a-ff41ecae4f10",
+    "x": 850,
+    "y": 330
+   },
+   {
+    "id": "626f811b-1670-4367-9864-ae2373120706",
+    "x": 300,
+    "y": 220
+   },
+   {
+    "id": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "x": 260,
+    "y": 392
+   },
+   {
+    "id": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "x": 740,
+    "y": 396
+   },
+   {
+    "id": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "x": 500,
+    "y": 398
+   },
+   {
+    "id": "c4f05098-f260-4847-9e5a-96820d75535f",
+    "x": 444,
+    "y": 712
+   }
+  ],
+  "lines": [
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "63482bfa-09b9-4a9a-8683-43a42280ad9d"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "59d71b9c-8f5b-403f-829a-ff41ecae4f10"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "626f811b-1670-4367-9864-ae2373120706"
+   },
+   {
+    "a": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "b": "b1519f48-5a99-412c-a9fb-83c72f356e79"
+   },
+   {
+    "a": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "b": "f1252ec6-4962-4283-af43-fbe45f06bbe6"
+   },
+   {
+    "a": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "b": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e"
+   },
+   {
+    "a": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "b": "59d71b9c-8f5b-403f-829a-ff41ecae4f10"
+   },
+   {
+    "a": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "b": "c4f05098-f260-4847-9e5a-96820d75535f"
+   }
+  ]
+ }
+}

@@ -1,0 +1,651 @@
+{
+ "model": "gemini/gemini-4-hydrogen",
+ "reasoning": "low",
+ "latency_s": 15.78,
+ "tokens": {
+  "in": 2093,
+  "out": 3835
+ },
+ "cost_usd": 0.031902,
+ "cost_usd_billing_engine": 0.000471,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 34,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 7,
+   "medium": 4,
+   "thin": 23
+  },
+  "art_dashed": 6,
+  "art_filled": 2,
+  "dots": 3,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 120,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 219.3,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 7,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   1.0,
+   0.99
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s1": 0.0,
+   "s5": 0.0,
+   "s6": 0.1,
+   "s4": 0.0,
+   "s7": 1.1,
+   "s3": 0.0
+  },
+  "max_star_to_art_distance": 1.1,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "A three-quarter profile of a standing fox facing left, with its head slightly turned, ears perked, and bushy tail sweeping behind. Key parts include the pointed muzzle, tall triangular ears, slender legs with dark-furred paws, a full chest ruff, and a thick tail. Fine fur direction lines, ear tufts, facial markings, and paw details give it texture and life.",
+  "art": [
+   {
+    "d": "M130,340 L195,310 L235,260 L240,180 L275,245 L300,240 L310,170 L345,255 L350,315",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M130,340 Q155,365 205,368 Q225,385 215,430 Q220,480 280,500",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M350,315 Q430,370 530,395 Q590,410 620,440",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,440 Q720,380 810,360 Q860,350 890,360 Q870,415 805,465 Q720,515 625,505",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,500 Q275,580 285,660 L275,785 L255,815 Q260,825 280,822 L300,815 L305,780 L325,650 Q335,580 345,540",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M345,540 Q365,610 375,680 L370,775 L355,795 Q365,805 385,800 L398,790 L395,765 L395,660 Q390,590 380,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M345,540 Q440,565 535,555",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,440 Q655,510 660,590 Q665,630 645,670 L615,795 L595,825 Q605,835 625,830 L640,820 L645,785 L685,655 Q700,590 675,510",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,555 Q560,610 565,660 L540,775 L520,795 Q530,805 550,800 L562,790 L565,760 L590,655 Q595,600 580,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M130,340 Q145,332 152,342 Q142,350 130,340 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M150,360 Q180,362 205,355",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M210,305 Q228,292 248,302 Q232,316 210,305 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M248,200 L252,240 L268,245",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M308,190 L304,242 L330,255",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,225 Q265,220 272,232",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M312,218 Q322,215 328,228",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M205,368 Q245,360 285,335",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M225,405 Q265,435 280,475",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,445 Q285,480 295,525",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M285,420 Q320,455 335,505",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M315,390 Q350,425 365,470",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M795,380 Q825,405 815,445",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,445 Q710,410 770,395",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,475 Q720,455 785,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,385 Q450,400 490,410",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M475,415 Q520,425 560,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M278,760 L302,765",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M372,750 L394,752",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M618,770 L642,775",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M542,750 L564,752",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M265,815 L270,822 M278,815 L283,822",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M605,823 L610,830 M618,822 L623,829",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,830 Q320,838 415,825",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M510,825 Q595,842 665,832",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 228,
+    "y": 304,
+    "r": 4
+   },
+   {
+    "x": 165,
+    "y": 348,
+    "r": 2
+   },
+   {
+    "x": 175,
+    "y": 352,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 130,
+    "y": 340
+   },
+   {
+    "n": 1,
+    "x": 310,
+    "y": 170
+   },
+   {
+    "n": 2,
+    "x": 280,
+    "y": 500
+   },
+   {
+    "n": 3,
+    "x": 260,
+    "y": 820
+   },
+   {
+    "n": 4,
+    "x": 620,
+    "y": 440
+   },
+   {
+    "n": 5,
+    "x": 600,
+    "y": 830
+   },
+   {
+    "n": 6,
+    "x": 890,
+    "y": 360
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 0,
+    "b": 2
+   },
+   {
+    "a": 1,
+    "b": 4
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 2,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 4,
+    "b": 6
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A three-quarter profile of a standing fox facing left, with its head slightly turned, ears perked, and bushy tail sweeping behind. Key parts include the pointed muzzle, tall triangular ears, slender legs with dark-furred paws, a full chest ruff, and a thick tail. Fine fur direction lines, ear tufts, facial markings, and paw details give it texture and life.",
+  "art": [
+   {
+    "d": "M130,340 L195,310 L235,260 L240,180 L275,245 L300,240 L310,170 L345,255 L350,315",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M130,340 Q155,365 205,368 Q225,385 215,430 Q220,480 280,500",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M350,315 Q430,370 530,395 Q590,410 620,440",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,440 Q720,380 810,360 Q860,350 890,360 Q870,415 805,465 Q720,515 625,505",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,500 Q275,580 285,660 L275,785 L255,815 Q260,825 280,822 L300,815 L305,780 L325,650 Q335,580 345,540",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M345,540 Q365,610 375,680 L370,775 L355,795 Q365,805 385,800 L398,790 L395,765 L395,660 Q390,590 380,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M345,540 Q440,565 535,555",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,440 Q655,510 660,590 Q665,630 645,670 L615,795 L595,825 Q605,835 625,830 L640,820 L645,785 L685,655 Q700,590 675,510",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,555 Q560,610 565,660 L540,775 L520,795 Q530,805 550,800 L562,790 L565,760 L590,655 Q595,600 580,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M130,340 Q145,332 152,342 Q142,350 130,340 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M150,360 Q180,362 205,355",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M210,305 Q228,292 248,302 Q232,316 210,305 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M248,200 L252,240 L268,245",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M308,190 L304,242 L330,255",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,225 Q265,220 272,232",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M312,218 Q322,215 328,228",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M205,368 Q245,360 285,335",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M225,405 Q265,435 280,475",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,445 Q285,480 295,525",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M285,420 Q320,455 335,505",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M315,390 Q350,425 365,470",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M795,380 Q825,405 815,445",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,445 Q710,410 770,395",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,475 Q720,455 785,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,385 Q450,400 490,410",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M475,415 Q520,425 560,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M278,760 L302,765",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M372,750 L394,752",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M618,770 L642,775",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M542,750 L564,752",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M265,815 L270,822 M278,815 L283,822",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M605,823 L610,830 M618,822 L623,829",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,830 Q320,838 415,825",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M510,825 Q595,842 665,832",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 228,
+    "y": 304,
+    "r": 4
+   },
+   {
+    "x": 165,
+    "y": 348,
+    "r": 2
+   },
+   {
+    "x": 175,
+    "y": 352,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "id": "s2",
+    "x": 130,
+    "y": 340
+   },
+   {
+    "id": "s1",
+    "x": 310,
+    "y": 170
+   },
+   {
+    "id": "s5",
+    "x": 280,
+    "y": 500
+   },
+   {
+    "id": "s6",
+    "x": 260,
+    "y": 820
+   },
+   {
+    "id": "s4",
+    "x": 620,
+    "y": 440
+   },
+   {
+    "id": "s7",
+    "x": 600,
+    "y": 830
+   },
+   {
+    "id": "s3",
+    "x": 890,
+    "y": 360
+   }
+  ],
+  "lines": [
+   {
+    "a": "s2",
+    "b": "s1"
+   },
+   {
+    "a": "s2",
+    "b": "s5"
+   },
+   {
+    "a": "s1",
+    "b": "s4"
+   },
+   {
+    "a": "s5",
+    "b": "s6"
+   },
+   {
+    "a": "s5",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s7"
+   },
+   {
+    "a": "s4",
+    "b": "s3"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

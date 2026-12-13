@@ -1,0 +1,185 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 9.81,
+ "tokens": {
+  "in": 2804,
+  "out": 1471
+ },
+ "cost_usd": 0.001016,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 76.8,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 10,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 1,
+  "no_crossings": false,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.39,
+   0.64
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s1": 14.3,
+   "s7": 0.0,
+   "s2": 0.0,
+   "s4": 8.7,
+   "s5": 5.6,
+   "s3": 0.0,
+   "s6": 0.0,
+   "s8": 0.0,
+   "s9": 3.7,
+   "s10": 4.3
+  },
+  "max_star_to_art_distance": 14.3,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The armchair fills the outer area: its tall back is behind the reader, with broad arms and a seat below. The subject is a seated person, with the head above the torso, bent arms holding an open book, and legs extending down to the feet. The book is the distinguishing feature; the stars emphasize its spread and the reader’s pose rather than the chair setting.",
+  "points": [
+   {
+    "n": 0,
+    "name": "head",
+    "x": 510,
+    "y": 345
+   },
+   {
+    "n": 1,
+    "name": "left elbow",
+    "x": 375,
+    "y": 574
+   },
+   {
+    "n": 2,
+    "name": "left book edge",
+    "x": 365,
+    "y": 449
+   },
+   {
+    "n": 3,
+    "name": "left page",
+    "x": 430,
+    "y": 500
+   },
+   {
+    "n": 4,
+    "name": "right page",
+    "x": 570,
+    "y": 500
+   },
+   {
+    "n": 5,
+    "name": "right book edge",
+    "x": 630,
+    "y": 452
+   },
+   {
+    "n": 6,
+    "name": "right elbow",
+    "x": 630,
+    "y": 570
+   },
+   {
+    "n": 7,
+    "name": "torso",
+    "x": 500,
+    "y": 640
+   },
+   {
+    "n": 8,
+    "name": "left foot",
+    "x": 420,
+    "y": 750
+   },
+   {
+    "n": 9,
+    "name": "right foot",
+    "x": 610,
+    "y": 750
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 7,
+    "part": "head and body axis"
+   },
+   {
+    "a": 7,
+    "b": 1,
+    "part": "left arm"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "left forearm to book"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "left page"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "open-book spread"
+   },
+   {
+    "a": 4,
+    "b": 5,
+    "part": "right page"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "book to right forearm"
+   },
+   {
+    "a": 6,
+    "b": 7,
+    "part": "right arm"
+   },
+   {
+    "a": 7,
+    "b": 8,
+    "part": "left leg"
+   },
+   {
+    "a": 7,
+    "b": 9,
+    "part": "right leg"
+   }
+  ],
+  "check": "The stars and lines alone suggest a seated reader holding an open book; I used the book spread and the bent arms to make the pose legible, leaving the chair as setting."
+ }
+}

@@ -1,0 +1,481 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "latency_s": 6.45,
+ "tokens": {
+  "in": 2742,
+  "out": 1195
+ },
+ "cost_usd": 0.001064,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 16,
+  "art_stroke_count_ok": false,
+  "art_widths_used": {
+   "bold": 4,
+   "medium": 6,
+   "thin": 6
+  },
+  "art_dashed": 2,
+  "art_filled": 1,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 44,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 51.0,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 9,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   1.0,
+   0.59
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s6": 62.2,
+   "s5": 0.0,
+   "s3": 0.0,
+   "s7": 0.0,
+   "s4": 0.0,
+   "s8": 0.0,
+   "s1": 0.0,
+   "s2": 7.1,
+   "s9": 62.1
+  },
+  "max_star_to_art_distance": 62.2,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "Side view of a bicycle, slightly from above, with two large spoked wheels as ellipses, a diamond frame with top tube, down tube and seat stays, a handlebar rising at the front, a saddle on a post, and a chainring with pedal crank. Details: spokes on the wheels, tire tread highlight, chain line between chainring and rear cog, and the fork joining the front hub.",
+  "art": [
+   {
+    "d": "M250,700 A150,150 0 1 0 250.1,700 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,700 A150,150 0 1 0 750.1,700 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,700 L500,700 L390,430 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,430 L620,430 L500,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,430 L750,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,430 L680,250 L740,240",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,240 L760,220 L770,250",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M370,400 L400,370 L430,400 L400,410 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M390,430 L380,370",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,700 A60,60 0 1 0 500.1,700 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,700 L440,700",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M250,700 L500,640",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,700 L620,440",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,700 Q230,530 250,550",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M500,700 L510,780 L470,800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,430 L580,420",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 700,
+    "r": 6
+   },
+   {
+    "x": 740,
+    "y": 240,
+    "r": 4
+   },
+   {
+    "x": 250,
+    "y": 700,
+    "r": 6
+   },
+   {
+    "x": 750,
+    "y": 700,
+    "r": 6
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 100,
+    "y": 700
+   },
+   {
+    "n": 1,
+    "x": 250,
+    "y": 550
+   },
+   {
+    "n": 2,
+    "x": 390,
+    "y": 430
+   },
+   {
+    "n": 3,
+    "x": 500,
+    "y": 700
+   },
+   {
+    "n": 4,
+    "x": 620,
+    "y": 430
+   },
+   {
+    "n": 5,
+    "x": 750,
+    "y": 700
+   },
+   {
+    "n": 6,
+    "x": 740,
+    "y": 240
+   },
+   {
+    "n": 7,
+    "x": 400,
+    "y": 380
+   },
+   {
+    "n": 8,
+    "x": 900,
+    "y": 700
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 6
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 8
+   },
+   {
+    "a": 2,
+    "b": 7
+   },
+   {
+    "a": 3,
+    "b": 0
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "Side view of a bicycle, slightly from above, with two large spoked wheels as ellipses, a diamond frame with top tube, down tube and seat stays, a handlebar rising at the front, a saddle on a post, and a chainring with pedal crank. Details: spokes on the wheels, tire tread highlight, chain line between chainring and rear cog, and the fork joining the front hub.",
+  "art": [
+   {
+    "d": "M250,700 A150,150 0 1 0 250.1,700 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,700 A150,150 0 1 0 750.1,700 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,700 L500,700 L390,430 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,430 L620,430 L500,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,430 L750,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,430 L680,250 L740,240",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,240 L760,220 L770,250",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M370,400 L400,370 L430,400 L400,410 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M390,430 L380,370",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,700 A60,60 0 1 0 500.1,700 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,700 L440,700",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M250,700 L500,640",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,700 L620,440",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,700 Q230,530 250,550",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M500,700 L510,780 L470,800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,430 L580,420",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 700,
+    "r": 6
+   },
+   {
+    "x": 740,
+    "y": 240,
+    "r": 4
+   },
+   {
+    "x": 250,
+    "y": 700,
+    "r": 6
+   },
+   {
+    "x": 750,
+    "y": 700,
+    "r": 6
+   }
+  ],
+  "points": [
+   {
+    "id": "s6",
+    "x": 100,
+    "y": 700
+   },
+   {
+    "id": "s5",
+    "x": 250,
+    "y": 550
+   },
+   {
+    "id": "s3",
+    "x": 390,
+    "y": 430
+   },
+   {
+    "id": "s7",
+    "x": 500,
+    "y": 700
+   },
+   {
+    "id": "s4",
+    "x": 620,
+    "y": 430
+   },
+   {
+    "id": "s8",
+    "x": 750,
+    "y": 700
+   },
+   {
+    "id": "s1",
+    "x": 740,
+    "y": 240
+   },
+   {
+    "id": "s2",
+    "x": 400,
+    "y": 380
+   },
+   {
+    "id": "s9",
+    "x": 900,
+    "y": 700
+   }
+  ],
+  "lines": [
+   {
+    "a": "s6",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s1"
+   },
+   {
+    "a": "s4",
+    "b": "s8"
+   },
+   {
+    "a": "s8",
+    "b": "s9"
+   },
+   {
+    "a": "s3",
+    "b": "s2"
+   },
+   {
+    "a": "s7",
+    "b": "s6"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

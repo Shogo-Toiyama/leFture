@@ -1,0 +1,156 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261212_213105_live_umbrella_gpt-6-luna.json",
+ "latency_s": 9.58,
+ "tokens": {
+  "in": 2214,
+  "out": 1407
+ },
+ "cost_usd": 0.000925,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 42,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 4,
+   "medium": 14,
+   "thin": 24
+  },
+  "art_dashed": 3,
+  "art_filled": 0,
+  "dots": 8,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 109,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 138.3,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 7,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.67,
+   0.83
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 0.0,
+   "s2": 2.8,
+   "s4": 0.0,
+   "s6": 0.0,
+   "s5": 0.0,
+   "s3": 2.8,
+   "s7": 0.0,
+   "s8": 0.0
+  },
+  "max_star_to_art_distance": 2.8,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "reading": "The umbrella has a broad domed canopy across the upper half, with ribs radiating from its crown to scalloped points along the lower edge. Its frame is the crown-to-canopy spokes and the central shaft, which continues below the canopy to a curved hook handle. The scalloped canopy and long central shaft are the defining features.",
+  "points": [
+   {
+    "n": 0,
+    "name": "canopy crown",
+    "x": 500,
+    "y": 170
+   },
+   {
+    "n": 1,
+    "name": "left rib",
+    "x": 400,
+    "y": 335
+   },
+   {
+    "n": 2,
+    "name": "left scallop",
+    "x": 270,
+    "y": 505
+   },
+   {
+    "n": 3,
+    "name": "shaft at canopy edge",
+    "x": 500,
+    "y": 540
+   },
+   {
+    "n": 4,
+    "name": "right scallop",
+    "x": 730,
+    "y": 505
+   },
+   {
+    "n": 5,
+    "name": "right rib",
+    "x": 600,
+    "y": 335
+   },
+   {
+    "n": 6,
+    "name": "lower shaft",
+    "x": 500,
+    "y": 700
+   },
+   {
+    "n": 7,
+    "name": "hook bend",
+    "x": 590,
+    "y": 805
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "left canopy rib"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "left canopy rib to scallop"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "part": "central canopy rib"
+   },
+   {
+    "a": 0,
+    "b": 5,
+    "part": "right canopy rib"
+   },
+   {
+    "a": 5,
+    "b": 4,
+    "part": "right canopy rib to scallop"
+   },
+   {
+    "a": 3,
+    "b": 6,
+    "part": "umbrella shaft"
+   },
+   {
+    "a": 6,
+    "b": 7,
+    "part": "shaft to hook handle"
+   }
+  ],
+  "check": "The stars and lines alone read as an open umbrella with a ribbed canopy, central shaft, and hooked handle; I kept the canopy branches and shaft as a simple, connected stick figure."
+ }
+}

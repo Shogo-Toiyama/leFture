@@ -1,0 +1,189 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v2",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 9.88,
+ "tokens": {
+  "in": 2632,
+  "out": 1436
+ },
+ "cost_usd": 0.000981,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 94.3,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 11,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.38,
+   0.71
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s1": 9.8,
+   "s2": 0.0,
+   "s3": 1.9,
+   "s4": 0.8,
+   "s6": 1.0,
+   "s5": 3.0,
+   "s7": 0.0,
+   "s8": 10.7,
+   "s9": 11.6,
+   "s10": 0.0
+  },
+  "max_star_to_art_distance": 11.6,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The large outer strokes form an armchair, with its back and arms around a seated reader. The person is centered in the chair: the head is above the open book, the hands hold it at either side, and the torso continues down into bent legs. The head, book, hands, and seated pose are the defining features.",
+  "points": [
+   {
+    "n": 0,
+    "name": "head",
+    "x": 510,
+    "y": 350
+   },
+   {
+    "n": 1,
+    "name": "left shoulder",
+    "x": 450,
+    "y": 440
+   },
+   {
+    "n": 2,
+    "name": "right shoulder",
+    "x": 570,
+    "y": 440
+   },
+   {
+    "n": 3,
+    "name": "book center",
+    "x": 500,
+    "y": 520
+   },
+   {
+    "n": 4,
+    "name": "left hand",
+    "x": 370,
+    "y": 545
+   },
+   {
+    "n": 5,
+    "name": "right hand",
+    "x": 630,
+    "y": 540
+   },
+   {
+    "n": 6,
+    "name": "torso",
+    "x": 500,
+    "y": 630
+   },
+   {
+    "n": 7,
+    "name": "left knee",
+    "x": 435,
+    "y": 715
+   },
+   {
+    "n": 8,
+    "name": "right knee",
+    "x": 580,
+    "y": 715
+   },
+   {
+    "n": 9,
+    "name": "chair seat",
+    "x": 500,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "left side of neck and shoulder"
+   },
+   {
+    "a": 0,
+    "b": 2,
+    "part": "right side of neck and shoulder"
+   },
+   {
+    "a": 1,
+    "b": 3,
+    "part": "left arm toward the book"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "right arm toward the book"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "left hand holding the book"
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "part": "right hand holding the book"
+   },
+   {
+    "a": 3,
+    "b": 6,
+    "part": "seated torso"
+   },
+   {
+    "a": 6,
+    "b": 7,
+    "part": "left bent leg"
+   },
+   {
+    "a": 6,
+    "b": 8,
+    "part": "right bent leg"
+   },
+   {
+    "a": 7,
+    "b": 9,
+    "part": "left side of the chair seat"
+   },
+   {
+    "a": 8,
+    "b": 9,
+    "part": "right side of the chair seat"
+   }
+  ]
+ }
+}

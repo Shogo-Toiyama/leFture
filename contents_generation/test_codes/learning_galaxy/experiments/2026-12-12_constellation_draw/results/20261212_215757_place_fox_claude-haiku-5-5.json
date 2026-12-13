@@ -1,0 +1,185 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "art_from": "results/20261212_214945_live_fox_gpt-6.1-terra.json",
+ "latency_s": 9.58,
+ "tokens": {
+  "in": 3014,
+  "out": 1875
+ },
+ "cost_usd": 0.001239,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 39,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 11,
+   "thin": 19
+  },
+  "art_dashed": 0,
+  "art_filled": 2,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 156,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 261.7,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   1.0,
+   1.0
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s4": 0.0,
+   "s1": 0.0,
+   "s3": 0.0,
+   "s2": 0.0,
+   "s5": 0.0,
+   "s6": 0.0,
+   "s7": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "landmarks": [
+   {
+    "name": "snout tip",
+    "x": 920,
+    "y": 460
+   },
+   {
+    "name": "tip of the top ear",
+    "x": 750,
+    "y": 260
+   },
+   {
+    "name": "tip of the far ear",
+    "x": 820,
+    "y": 385
+   },
+   {
+    "name": "tail tip",
+    "x": 70,
+    "y": 390
+   },
+   {
+    "name": "back between shoulders",
+    "x": 500,
+    "y": 400
+   },
+   {
+    "name": "rear hip",
+    "x": 305,
+    "y": 579
+   },
+   {
+    "name": "hind paw",
+    "x": 335,
+    "y": 839
+   },
+   {
+    "name": "front paw",
+    "x": 680,
+    "y": 850
+   },
+   {
+    "name": "chest",
+    "x": 754,
+    "y": 540
+   },
+   {
+    "name": "neck",
+    "x": 680,
+    "y": 450
+   },
+   {
+    "name": "chin",
+    "x": 305,
+    "y": 579
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 920,
+    "y": 460
+   },
+   {
+    "n": 1,
+    "x": 750,
+    "y": 260
+   },
+   {
+    "n": 2,
+    "x": 500,
+    "y": 400
+   },
+   {
+    "n": 3,
+    "x": 70,
+    "y": 390
+   },
+   {
+    "n": 4,
+    "x": 305,
+    "y": 579
+   },
+   {
+    "n": 5,
+    "x": 335,
+    "y": 839
+   },
+   {
+    "n": 6,
+    "x": 680,
+    "y": 850
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 2,
+    "b": 6
+   }
+  ]
+ }
+}

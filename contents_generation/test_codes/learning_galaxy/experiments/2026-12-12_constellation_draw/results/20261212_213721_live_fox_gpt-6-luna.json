@@ -1,0 +1,851 @@
+{
+ "model": "gpt-6-luna",
+ "reasoning": "low",
+ "latency_s": 17.04,
+ "tokens": {
+  "in": 1544,
+  "out": 2575
+ },
+ "cost_usd": 0.001813,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 49,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 14,
+   "medium": 13,
+   "thin": 22
+  },
+  "art_dashed": 2,
+  "art_filled": 0,
+  "dots": 6,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 172,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 159.6,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   1.0,
+   0.85
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s7": 0.0,
+   "s5": 0.0,
+   "s4": 0.0,
+   "s3": 2.2,
+   "s1": 0.0,
+   "s2": 0.0,
+   "s6": 0.0
+  },
+  "max_star_to_art_distance": 2.2,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "A red fox stands in a three-quarter side view facing right, with its head slightly turned toward us and its long bushy tail sweeping low behind it. A tapered muzzle, upright ears, layered cheek fur, lean body, angular legs, and a pale-tipped tail establish its silhouette; fine strokes suggest fur direction, joints, and facial features.",
+  "art": [
+   {
+    "d": "M594,391 Q648,339 696,346 Q742,351 786,385 L818,397 Q796,411 766,410 Q744,442 707,454 Q661,463 625,438",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M614,391 Q642,358 667,358 L655,304 Q654,290 669,300 L706,350",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M688,350 L714,299 Q720,286 730,304 L731,367",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M665,320 Q675,333 686,348 M718,315 Q725,334 726,350",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M641,374 Q679,365 706,379 Q730,393 749,410",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M710,400 Q734,411 755,402 Q771,394 786,396",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M781,386 L816,397 L783,405",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M637,394 Q661,415 686,416 Q710,416 733,404",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M687,415 Q697,430 705,445 M702,417 Q713,427 720,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M701,381 Q710,376 718,382",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,405 Q556,400 522,411 Q474,426 433,420 Q391,412 354,430",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M613,438 Q579,467 533,470 Q483,469 440,447",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M431,420 Q405,452 380,477 Q356,502 326,519",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M437,444 Q411,473 386,497 Q362,518 342,532",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M354,430 Q327,416 298,425 Q267,434 239,464",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M326,519 Q294,554 251,581 Q203,611 151,646 Q127,663 101,685",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M342,532 Q309,578 267,609 Q224,642 169,673 Q135,690 101,685",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M101,685 Q120,684 133,669 Q145,653 151,646",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M292,443 Q258,465 232,495 Q209,522 184,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M184,550 Q174,583 151,610",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M211,526 Q230,546 242,569",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M356,430 Q344,472 350,503 Q356,524 378,537",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M387,497 Q402,526 421,550 Q443,571 464,580",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M464,580 Q488,586 513,574 L535,560",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M440,447 Q466,478 482,512 Q497,540 513,574",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,560 Q550,592 553,625 L552,704 Q551,727 535,740 L510,740",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M513,574 Q523,612 523,650 L521,704 Q519,727 501,736 L478,736",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,740 Q526,748 546,743 L563,738",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M478,736 Q495,745 516,741",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M625,438 Q636,474 641,511 L635,592 Q632,614 617,629 L590,638",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M613,440 Q605,480 609,520 L606,591 Q603,617 586,630 L561,636",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,638 Q603,646 622,641 L640,636",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M561,636 Q576,644 595,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M364,469 Q395,484 427,483 M380,487 Q407,502 432,502",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M473,439 Q515,447 550,439 M477,450 Q505,458 528,455",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M558,417 Q582,422 602,432 M564,426 Q583,432 597,438",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M248,470 Q274,480 292,500 M229,493 Q250,503 267,522 M210,517 Q230,527 245,544",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M338,521 Q321,513 304,516 M323,536 Q306,531 290,536",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M642,384 Q650,377 659,375 M648,387 Q655,382 662,381",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M681,395 Q691,400 697,406 M678,404 Q687,410 694,413",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M735,386 Q744,382 750,386",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M738,420 Q750,425 761,420 M731,429 Q744,435 753,430",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M392,454 Q407,462 420,462 M400,465 Q414,472 425,472",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M543,473 Q557,467 569,458 M550,481 Q562,475 573,468",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M101,685 Q114,681 126,676",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M635,511 Q624,521 612,525 M638,535 Q626,544 609,546",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M547,625 Q536,632 525,634 M546,651 Q534,657 523,657",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,419 Q453,411 476,414",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M612,447 Q594,463 578,471",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 786,
+    "y": 396,
+    "r": 4
+   },
+   {
+    "x": 710,
+    "y": 381,
+    "r": 3
+   },
+   {
+    "x": 722,
+    "y": 382,
+    "r": 3
+   },
+   {
+    "x": 700,
+    "y": 403,
+    "r": 2
+   },
+   {
+    "x": 276,
+    "y": 486,
+    "r": 2
+   },
+   {
+    "x": 113,
+    "y": 681,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 101,
+    "y": 685
+   },
+   {
+    "n": 1,
+    "x": 211,
+    "y": 526
+   },
+   {
+    "n": 2,
+    "x": 380,
+    "y": 477
+   },
+   {
+    "n": 3,
+    "x": 535,
+    "y": 439
+   },
+   {
+    "n": 4,
+    "x": 669,
+    "y": 300
+   },
+   {
+    "n": 5,
+    "x": 816,
+    "y": 397
+   },
+   {
+    "n": 6,
+    "x": 640,
+    "y": 636
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 6
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A red fox stands in a three-quarter side view facing right, with its head slightly turned toward us and its long bushy tail sweeping low behind it. A tapered muzzle, upright ears, layered cheek fur, lean body, angular legs, and a pale-tipped tail establish its silhouette; fine strokes suggest fur direction, joints, and facial features.",
+  "art": [
+   {
+    "d": "M594,391 Q648,339 696,346 Q742,351 786,385 L818,397 Q796,411 766,410 Q744,442 707,454 Q661,463 625,438",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M614,391 Q642,358 667,358 L655,304 Q654,290 669,300 L706,350",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M688,350 L714,299 Q720,286 730,304 L731,367",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M665,320 Q675,333 686,348 M718,315 Q725,334 726,350",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M641,374 Q679,365 706,379 Q730,393 749,410",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M710,400 Q734,411 755,402 Q771,394 786,396",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M781,386 L816,397 L783,405",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M637,394 Q661,415 686,416 Q710,416 733,404",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M687,415 Q697,430 705,445 M702,417 Q713,427 720,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M701,381 Q710,376 718,382",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,405 Q556,400 522,411 Q474,426 433,420 Q391,412 354,430",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M613,438 Q579,467 533,470 Q483,469 440,447",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M431,420 Q405,452 380,477 Q356,502 326,519",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M437,444 Q411,473 386,497 Q362,518 342,532",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M354,430 Q327,416 298,425 Q267,434 239,464",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M326,519 Q294,554 251,581 Q203,611 151,646 Q127,663 101,685",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M342,532 Q309,578 267,609 Q224,642 169,673 Q135,690 101,685",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M101,685 Q120,684 133,669 Q145,653 151,646",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M292,443 Q258,465 232,495 Q209,522 184,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M184,550 Q174,583 151,610",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M211,526 Q230,546 242,569",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M356,430 Q344,472 350,503 Q356,524 378,537",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M387,497 Q402,526 421,550 Q443,571 464,580",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M464,580 Q488,586 513,574 L535,560",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M440,447 Q466,478 482,512 Q497,540 513,574",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,560 Q550,592 553,625 L552,704 Q551,727 535,740 L510,740",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M513,574 Q523,612 523,650 L521,704 Q519,727 501,736 L478,736",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,740 Q526,748 546,743 L563,738",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M478,736 Q495,745 516,741",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M625,438 Q636,474 641,511 L635,592 Q632,614 617,629 L590,638",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M613,440 Q605,480 609,520 L606,591 Q603,617 586,630 L561,636",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,638 Q603,646 622,641 L640,636",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M561,636 Q576,644 595,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M364,469 Q395,484 427,483 M380,487 Q407,502 432,502",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M473,439 Q515,447 550,439 M477,450 Q505,458 528,455",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M558,417 Q582,422 602,432 M564,426 Q583,432 597,438",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M248,470 Q274,480 292,500 M229,493 Q250,503 267,522 M210,517 Q230,527 245,544",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M338,521 Q321,513 304,516 M323,536 Q306,531 290,536",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M642,384 Q650,377 659,375 M648,387 Q655,382 662,381",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M681,395 Q691,400 697,406 M678,404 Q687,410 694,413",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M735,386 Q744,382 750,386",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M738,420 Q750,425 761,420 M731,429 Q744,435 753,430",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M392,454 Q407,462 420,462 M400,465 Q414,472 425,472",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M543,473 Q557,467 569,458 M550,481 Q562,475 573,468",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M101,685 Q114,681 126,676",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M635,511 Q624,521 612,525 M638,535 Q626,544 609,546",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M547,625 Q536,632 525,634 M546,651 Q534,657 523,657",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,419 Q453,411 476,414",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M612,447 Q594,463 578,471",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 786,
+    "y": 396,
+    "r": 4
+   },
+   {
+    "x": 710,
+    "y": 381,
+    "r": 3
+   },
+   {
+    "x": 722,
+    "y": 382,
+    "r": 3
+   },
+   {
+    "x": 700,
+    "y": 403,
+    "r": 2
+   },
+   {
+    "x": 276,
+    "y": 486,
+    "r": 2
+   },
+   {
+    "x": 113,
+    "y": 681,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "id": "s7",
+    "x": 101,
+    "y": 685
+   },
+   {
+    "id": "s5",
+    "x": 211,
+    "y": 526
+   },
+   {
+    "id": "s4",
+    "x": 380,
+    "y": 477
+   },
+   {
+    "id": "s3",
+    "x": 535,
+    "y": 439
+   },
+   {
+    "id": "s1",
+    "x": 669,
+    "y": 300
+   },
+   {
+    "id": "s2",
+    "x": 816,
+    "y": 397
+   },
+   {
+    "id": "s6",
+    "x": 640,
+    "y": 636
+   }
+  ],
+  "lines": [
+   {
+    "a": "s7",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s1"
+   },
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s6"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

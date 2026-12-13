@@ -1,0 +1,224 @@
+{
+ "model": "gpt-6-luna",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 12.09,
+ "tokens": {
+  "in": 2273,
+  "out": 1893
+ },
+ "cost_usd": 0.001174,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 83.2,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 10,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.38,
+   0.77
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s1": 0.0,
+   "s2": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s6": 0.0,
+   "s5": 0.0,
+   "s7": 0.0,
+   "s8": 0.0,
+   "s10": 0.0,
+   "s9": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "landmarks": [
+   {
+    "name": "top of head",
+    "x": 510,
+    "y": 270
+   },
+   {
+    "name": "chin",
+    "x": 510,
+    "y": 420
+   },
+   {
+    "name": "left shoulder",
+    "x": 400,
+    "y": 460
+   },
+   {
+    "name": "right shoulder",
+    "x": 605,
+    "y": 466
+   },
+   {
+    "name": "left hand at book",
+    "x": 375,
+    "y": 574
+   },
+   {
+    "name": "right hand at book",
+    "x": 630,
+    "y": 570
+   },
+   {
+    "name": "book center fold",
+    "x": 505,
+    "y": 585
+   },
+   {
+    "name": "waist",
+    "x": 500,
+    "y": 668
+   },
+   {
+    "name": "left foot",
+    "x": 382,
+    "y": 757
+   },
+   {
+    "name": "right foot",
+    "x": 637,
+    "y": 744
+   },
+   {
+    "name": "left armchair back edge",
+    "x": 180,
+    "y": 540
+   },
+   {
+    "name": "right armchair arm",
+    "x": 850,
+    "y": 575
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 510,
+    "y": 270
+   },
+   {
+    "n": 1,
+    "x": 510,
+    "y": 420
+   },
+   {
+    "n": 2,
+    "x": 400,
+    "y": 460
+   },
+   {
+    "n": 3,
+    "x": 605,
+    "y": 466
+   },
+   {
+    "n": 4,
+    "x": 375,
+    "y": 574
+   },
+   {
+    "n": 5,
+    "x": 630,
+    "y": 570
+   },
+   {
+    "n": 6,
+    "x": 505,
+    "y": 585
+   },
+   {
+    "n": 7,
+    "x": 500,
+    "y": 668
+   },
+   {
+    "n": 8,
+    "x": 382,
+    "y": 757
+   },
+   {
+    "n": 9,
+    "x": 637,
+    "y": 744
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 1,
+    "b": 3
+   },
+   {
+    "a": 2,
+    "b": 4
+   },
+   {
+    "a": 3,
+    "b": 5
+   },
+   {
+    "a": 4,
+    "b": 6
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 6,
+    "b": 7
+   },
+   {
+    "a": 7,
+    "b": 8
+   },
+   {
+    "a": 7,
+    "b": 9
+   }
+  ]
+ }
+}

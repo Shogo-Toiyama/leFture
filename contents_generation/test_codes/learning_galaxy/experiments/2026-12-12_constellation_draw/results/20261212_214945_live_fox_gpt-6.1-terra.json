@@ -1,0 +1,713 @@
+{
+ "model": "gpt-6.1-terra",
+ "reasoning": "low",
+ "latency_s": 30.19,
+ "tokens": {
+  "in": 1544,
+  "out": 2248
+ },
+ "cost_usd": 0.012784,
+ "cost_usd_billing_engine": 0.000902,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 39,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 11,
+   "thin": 19
+  },
+  "art_dashed": 0,
+  "art_filled": 2,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 156,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 186.8,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   1.0,
+   1.0
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s6": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s1": 0.0,
+   "s5": 0.0,
+   "s7": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "A fox stands in three-quarter side view, its bushy tail sweeping left and its alert head turned slightly toward us. Tapered legs, pointed ears, a long muzzle, and directional fur marks give its anatomy and coat definition.",
+  "art": [
+   {
+    "d": "M300,500 C238,462 159,401 70,390 C89,470 137,556 220,600 C250,616 277,606 305,579",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M70,390 C128,404 163,437 190,468 C165,485 155,518 157,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,500 C357,438 427,406 500,400 C568,393 624,412 680,450",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M305,579 C341,596 373,612 405,617 C471,626 532,612 575,592",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,500 C278,525 278,558 305,579",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 C691,395 719,330 750,260 C764,322 774,365 777,397",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,260 C795,297 818,339 820,385",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M777,397 C795,382 808,380 820,385 C842,405 854,424 874,438 L920,460 C912,478 894,490 872,493 L821,496 C800,512 783,532 754,540",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 C724,448 749,453 777,466 C816,481 866,475 920,460",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 C658,489 652,529 655,572 L667,728 L680,850",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M754,540 C735,570 723,603 721,642 L711,780 L714,831 C708,841 694,850 680,850",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,850 C663,854 647,853 638,847 C639,838 648,830 661,828 L667,728",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M575,592 C592,627 603,671 605,715 L611,810 C604,820 594,827 581,830 C575,836 576,844 582,847 L624,847",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M405,617 C382,650 364,680 360,712 L379,780 L363,821 C350,823 338,829 335,839 C342,847 368,849 385,842 L411,799 C422,783 421,767 414,749 L404,714",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M305,579 C303,618 313,655 335,684 L360,712",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M340,689 C321,721 310,743 312,765 L325,806 C315,812 304,820 303,829 C311,836 325,836 337,833",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M718,382 Q733,330 748,291 Q759,341 760,382",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M790,367 Q793,341 788,321 Q805,343 810,368",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 Q702,419 727,414",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M789,435 Q805,423 824,430 Q811,444 794,444 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M793,427 Q808,420 825,423",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M901,451 Q913,454 920,460 Q915,468 904,469 Q897,463 901,451 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M872,493 Q889,484 902,483",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M821,496 Q806,516 784,520",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M779,482 L749,490 M783,489 L749,504 M786,496 L758,516",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M692,468 Q713,478 731,500 M686,482 Q703,497 713,516 M680,500 Q694,517 700,534",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M752,540 L741,557 L749,553 L737,574",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M327,497 Q346,473 371,463 M348,513 Q376,490 398,484",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M421,420 Q471,409 505,413",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M527,415 Q563,418 591,429",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M222,561 L235,574 L228,561 L250,575 M250,575 L267,583 L258,570",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M91,409 Q130,429 157,457 M111,440 Q132,456 145,477 M177,523 Q193,545 215,557",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M322,549 Q329,572 348,585 M334,541 Q342,559 355,568",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M464,604 Q495,601 523,593",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M373,703 Q380,722 382,739 M389,773 Q395,784 390,795",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M340,835 Q346,830 351,831 M353,842 Q357,836 362,835 M367,843 Q370,838 375,837",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M641,842 Q646,837 651,837 M654,849 Q658,841 664,840 M668,850 Q672,844 677,843",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M668,744 Q676,759 679,780 M704,748 Q700,774 700,796",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M582,840 Q588,836 593,836 M595,846 Q599,840 604,839",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 807,
+    "y": 434,
+    "r": 4
+   },
+   {
+    "x": 852,
+    "y": 478,
+    "r": 2
+   },
+   {
+    "x": 840,
+    "y": 482,
+    "r": 2
+   },
+   {
+    "x": 854,
+    "y": 486,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 70,
+    "y": 390
+   },
+   {
+    "n": 1,
+    "x": 300,
+    "y": 500
+   },
+   {
+    "n": 2,
+    "x": 500,
+    "y": 400
+   },
+   {
+    "n": 3,
+    "x": 680,
+    "y": 450
+   },
+   {
+    "n": 4,
+    "x": 750,
+    "y": 260
+   },
+   {
+    "n": 5,
+    "x": 920,
+    "y": 460
+   },
+   {
+    "n": 6,
+    "x": 680,
+    "y": 850
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 3,
+    "b": 5
+   },
+   {
+    "a": 3,
+    "b": 6
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A fox stands in three-quarter side view, its bushy tail sweeping left and its alert head turned slightly toward us. Tapered legs, pointed ears, a long muzzle, and directional fur marks give its anatomy and coat definition.",
+  "art": [
+   {
+    "d": "M300,500 C238,462 159,401 70,390 C89,470 137,556 220,600 C250,616 277,606 305,579",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M70,390 C128,404 163,437 190,468 C165,485 155,518 157,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,500 C357,438 427,406 500,400 C568,393 624,412 680,450",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M305,579 C341,596 373,612 405,617 C471,626 532,612 575,592",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,500 C278,525 278,558 305,579",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 C691,395 719,330 750,260 C764,322 774,365 777,397",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,260 C795,297 818,339 820,385",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M777,397 C795,382 808,380 820,385 C842,405 854,424 874,438 L920,460 C912,478 894,490 872,493 L821,496 C800,512 783,532 754,540",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 C724,448 749,453 777,466 C816,481 866,475 920,460",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 C658,489 652,529 655,572 L667,728 L680,850",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M754,540 C735,570 723,603 721,642 L711,780 L714,831 C708,841 694,850 680,850",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,850 C663,854 647,853 638,847 C639,838 648,830 661,828 L667,728",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M575,592 C592,627 603,671 605,715 L611,810 C604,820 594,827 581,830 C575,836 576,844 582,847 L624,847",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M405,617 C382,650 364,680 360,712 L379,780 L363,821 C350,823 338,829 335,839 C342,847 368,849 385,842 L411,799 C422,783 421,767 414,749 L404,714",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M305,579 C303,618 313,655 335,684 L360,712",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M340,689 C321,721 310,743 312,765 L325,806 C315,812 304,820 303,829 C311,836 325,836 337,833",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M718,382 Q733,330 748,291 Q759,341 760,382",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M790,367 Q793,341 788,321 Q805,343 810,368",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,450 Q702,419 727,414",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M789,435 Q805,423 824,430 Q811,444 794,444 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M793,427 Q808,420 825,423",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M901,451 Q913,454 920,460 Q915,468 904,469 Q897,463 901,451 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M872,493 Q889,484 902,483",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M821,496 Q806,516 784,520",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M779,482 L749,490 M783,489 L749,504 M786,496 L758,516",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M692,468 Q713,478 731,500 M686,482 Q703,497 713,516 M680,500 Q694,517 700,534",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M752,540 L741,557 L749,553 L737,574",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M327,497 Q346,473 371,463 M348,513 Q376,490 398,484",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M421,420 Q471,409 505,413",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M527,415 Q563,418 591,429",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M222,561 L235,574 L228,561 L250,575 M250,575 L267,583 L258,570",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M91,409 Q130,429 157,457 M111,440 Q132,456 145,477 M177,523 Q193,545 215,557",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M322,549 Q329,572 348,585 M334,541 Q342,559 355,568",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M464,604 Q495,601 523,593",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M373,703 Q380,722 382,739 M389,773 Q395,784 390,795",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M340,835 Q346,830 351,831 M353,842 Q357,836 362,835 M367,843 Q370,838 375,837",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M641,842 Q646,837 651,837 M654,849 Q658,841 664,840 M668,850 Q672,844 677,843",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M668,744 Q676,759 679,780 M704,748 Q700,774 700,796",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M582,840 Q588,836 593,836 M595,846 Q599,840 604,839",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 807,
+    "y": 434,
+    "r": 4
+   },
+   {
+    "x": 852,
+    "y": 478,
+    "r": 2
+   },
+   {
+    "x": 840,
+    "y": 482,
+    "r": 2
+   },
+   {
+    "x": 854,
+    "y": 486,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "id": "s2",
+    "x": 70,
+    "y": 390
+   },
+   {
+    "id": "s6",
+    "x": 300,
+    "y": 500
+   },
+   {
+    "id": "s3",
+    "x": 500,
+    "y": 400
+   },
+   {
+    "id": "s4",
+    "x": 680,
+    "y": 450
+   },
+   {
+    "id": "s1",
+    "x": 750,
+    "y": 260
+   },
+   {
+    "id": "s5",
+    "x": 920,
+    "y": 460
+   },
+   {
+    "id": "s7",
+    "x": 680,
+    "y": 850
+   }
+  ],
+  "lines": [
+   {
+    "a": "s2",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s1"
+   },
+   {
+    "a": "s4",
+    "b": "s5"
+   },
+   {
+    "a": "s4",
+    "b": "s7"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

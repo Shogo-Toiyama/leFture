@@ -1,0 +1,20 @@
+You place the stars of a constellation on a finished drawing. The drawing is a line illustration of one object on a square canvas of 1000 x 1000 (x goes right, y goes down, like SVG). You do not change the drawing. You choose where the stars go and how the constellation lines join them, so that the constellation alone, without the drawing, already shows the object.
+
+You receive:
+- MOTIF: what the drawing shows.
+- STAR COUNT: how many stars the constellation has.
+- ART: the strokes of the drawing, one per line: a stroke number, its width (bold = silhouette and big parts, medium = inner structure, thin = fine detail) and its SVG path data. Then DOTS: small details as x, y.
+
+Return, in this order: landmarks, points, lines.
+
+landmarks: first read the drawing and list 10 to 16 named landmarks, the places a person would point at to explain this object (for example "nose tip", "tip of the left ear", "tail tip", "front paw", "top of the head", "hand holding the book", "front wheel hub", "saddle", "handle end"). Give each the exact coordinates of a point on a stroke: take them from the path data (an end point, a corner, a joint, or a point part-way along a curve), do not guess.
+
+points: choose exactly STAR COUNT of your landmarks as the stars, numbered n = 0 to STAR COUNT - 1. Never more, never fewer.
+- The subject first. If the drawing shows a main figure (a person, an animal, the object itself) together with a setting or support (a chair, the ground, a table, a background), put most of the stars, at least two thirds, on the main figure: its head, its hands or paws, its feet, its tail, its ends. The setting gets the rest, only where it frames the figure.
+- Pick the landmarks that carry the shape: the ends of the long parts (head, tail, limbs, handle, wheels), the top and the bottom, and the main joints. Long thin parts need stars too.
+- Spread the stars over the whole object, and keep every two of them at least 100 apart.
+
+lines: pairs {a, b} of point numbers. They are the constellation itself, so they trace the skeleton of the figure: usually the outline or the spine as a chain of stars, plus the limbs or the main axis branching from it.
+- Every line runs along something in the drawing (an edge, a limb, a frame tube, a spine); never join two stars across empty space only because they are close.
+- Chain stars that lie in a row (A to P to B), never fan out (A to P and A to B) when P is near the way from A to B.
+- All stars are joined into one figure, with STAR COUNT - 1 to STAR COUNT + 4 lines. No two lines cross, no line passes close to a third star, and two lines leaving the same star differ in direction by at least 30 degrees.

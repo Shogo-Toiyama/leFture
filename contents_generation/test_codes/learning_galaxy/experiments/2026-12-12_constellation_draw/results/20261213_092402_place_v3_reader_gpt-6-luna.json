@@ -1,0 +1,185 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 11.35,
+ "tokens": {
+  "in": 2804,
+  "out": 1590
+ },
+ "cost_usd": 0.001075,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 76.2,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 10,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 3,
+  "no_crossings": false,
+  "points_near_other_lines": 2,
+  "no_line_through_a_point": false,
+  "narrow_angle_pairs": 3,
+  "no_narrow_angles": false,
+  "star_cover_w_h": [
+   0.55,
+   0.72
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s1": 9.8,
+   "s2": 0.0,
+   "s3": 1.7,
+   "s4": 0.1,
+   "s6": 0.0,
+   "s5": 0.0,
+   "s7": 0.0,
+   "s8": 4.3,
+   "s9": 2.2,
+   "s10": 0.0
+  },
+  "max_star_to_art_distance": 9.8,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The armchair fills the outer drawing: its tall back is on the left, with broad arms and a low seat. The subject is a seated person, with the head above the torso, arms reaching down to an open book, and legs extending toward the feet. The book and reading pose distinguish the figure; the chair seat provides the final setting point.",
+  "points": [
+   {
+    "n": 0,
+    "name": "head",
+    "x": 500,
+    "y": 345
+   },
+   {
+    "n": 1,
+    "name": "torso",
+    "x": 510,
+    "y": 470
+   },
+   {
+    "n": 2,
+    "name": "left page",
+    "x": 420,
+    "y": 500
+   },
+   {
+    "n": 3,
+    "name": "right page",
+    "x": 580,
+    "y": 500
+   },
+   {
+    "n": 4,
+    "name": "left hand",
+    "x": 375,
+    "y": 574
+   },
+   {
+    "n": 5,
+    "name": "right hand",
+    "x": 630,
+    "y": 570
+   },
+   {
+    "n": 6,
+    "name": "lap",
+    "x": 500,
+    "y": 640
+   },
+   {
+    "n": 7,
+    "name": "left foot",
+    "x": 420,
+    "y": 740
+   },
+   {
+    "n": 8,
+    "name": "right foot",
+    "x": 610,
+    "y": 740
+   },
+   {
+    "n": 9,
+    "name": "chair seat",
+    "x": 750,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "head-to-torso axis"
+   },
+   {
+    "a": 1,
+    "b": 4,
+    "part": "left arm"
+   },
+   {
+    "a": 4,
+    "b": 2,
+    "part": "left hand reaching to the book"
+   },
+   {
+    "a": 1,
+    "b": 5,
+    "part": "right arm"
+   },
+   {
+    "a": 5,
+    "b": 3,
+    "part": "right hand reaching to the book"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "open book"
+   },
+   {
+    "a": 1,
+    "b": 6,
+    "part": "torso to lap"
+   },
+   {
+    "a": 6,
+    "b": 7,
+    "part": "left leg"
+   },
+   {
+    "a": 6,
+    "b": 8,
+    "part": "right leg"
+   },
+   {
+    "a": 6,
+    "b": 9,
+    "part": "lap across the chair seat"
+   }
+  ],
+  "check": "The stars and lines alone suggest a seated reader holding an open book, with legs below and the chair seat extending to the right; I kept the book as a simple two-page span and used the last point to show the seat."
+ }
+}

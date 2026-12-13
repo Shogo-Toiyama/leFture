@@ -1,0 +1,397 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "latency_s": 7.09,
+ "tokens": {
+  "in": 2740,
+  "out": 1134
+ },
+ "cost_usd": 0.001052,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 13,
+  "art_stroke_count_ok": false,
+  "art_widths_used": {
+   "bold": 5,
+   "medium": 1,
+   "thin": 7
+  },
+  "art_dashed": 3,
+  "art_filled": 1,
+  "dots": 3,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 46,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 134.2,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 7,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.99,
+   0.92
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 0.0,
+   "s2": 0.0,
+   "s3": 0.0,
+   "s5": 0.0,
+   "s6": 0.0,
+   "s4": 0.0,
+   "s7": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "A fox seen from the side, three-quarter view, sitting low with its bushy tail curling around the front paws. The head is raised slightly to the right with pointed ears, a narrow snout, and a white-tipped tail; the body, legs and tail are overlapped so the near front leg hides the far one. Fur direction, a cheek ruff, and the dark leg socks give it its foxy character.",
+  "art": [
+   {
+    "d": "M180,640 C170,560 230,480 330,460 C380,400 470,380 540,400 C600,360 690,370 740,420 L790,392 L772,462 C800,500 812,540 800,600 C780,660 720,690 660,690 L300,700 C240,702 190,690 180,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,400 C560,340 600,300 640,300 L660,360 C690,350 720,365 740,420",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,310 L668,358",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740,420 C760,430 772,450 772,462",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M690,372 L700,440",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M300,700 L290,840 L320,846 L340,706",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,700 L420,838 L450,840 L450,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M290,840 L320,846 M420,838 L450,840",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,640 C120,650 60,720 70,800 C100,770 140,760 210,700 C230,680 220,650 180,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M180,650 C130,690 110,740 120,780",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,600 C730,660 700,720 630,700",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M400,470 C450,500 520,520 600,500",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M560,650 C600,640 640,650 660,670",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 672,
+    "y": 330,
+    "r": 5
+   },
+   {
+    "x": 690,
+    "y": 360,
+    "r": 3
+   },
+   {
+    "x": 740,
+    "y": 540,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 640,
+    "y": 300
+   },
+   {
+    "n": 1,
+    "x": 540,
+    "y": 400
+   },
+   {
+    "n": 2,
+    "x": 330,
+    "y": 460
+   },
+   {
+    "n": 3,
+    "x": 180,
+    "y": 640
+   },
+   {
+    "n": 4,
+    "x": 300,
+    "y": 700
+   },
+   {
+    "n": 5,
+    "x": 800,
+    "y": 600
+   },
+   {
+    "n": 6,
+    "x": 70,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 6
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 1,
+    "b": 5
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A fox seen from the side, three-quarter view, sitting low with its bushy tail curling around the front paws. The head is raised slightly to the right with pointed ears, a narrow snout, and a white-tipped tail; the body, legs and tail are overlapped so the near front leg hides the far one. Fur direction, a cheek ruff, and the dark leg socks give it its foxy character.",
+  "art": [
+   {
+    "d": "M180,640 C170,560 230,480 330,460 C380,400 470,380 540,400 C600,360 690,370 740,420 L790,392 L772,462 C800,500 812,540 800,600 C780,660 720,690 660,690 L300,700 C240,702 190,690 180,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,400 C560,340 600,300 640,300 L660,360 C690,350 720,365 740,420",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,310 L668,358",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740,420 C760,430 772,450 772,462",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M690,372 L700,440",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M300,700 L290,840 L320,846 L340,706",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,700 L420,838 L450,840 L450,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M290,840 L320,846 M420,838 L450,840",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,640 C120,650 60,720 70,800 C100,770 140,760 210,700 C230,680 220,650 180,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M180,650 C130,690 110,740 120,780",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,600 C730,660 700,720 630,700",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M400,470 C450,500 520,520 600,500",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M560,650 C600,640 640,650 660,670",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 672,
+    "y": 330,
+    "r": 5
+   },
+   {
+    "x": 690,
+    "y": 360,
+    "r": 3
+   },
+   {
+    "x": 740,
+    "y": 540,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "s1",
+    "x": 640,
+    "y": 300
+   },
+   {
+    "id": "s2",
+    "x": 540,
+    "y": 400
+   },
+   {
+    "id": "s3",
+    "x": 330,
+    "y": 460
+   },
+   {
+    "id": "s5",
+    "x": 180,
+    "y": 640
+   },
+   {
+    "id": "s6",
+    "x": 300,
+    "y": 700
+   },
+   {
+    "id": "s4",
+    "x": 800,
+    "y": 600
+   },
+   {
+    "id": "s7",
+    "x": 70,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s7"
+   },
+   {
+    "a": "s5",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s4"
+   },
+   {
+    "a": "s2",
+    "b": "s4"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

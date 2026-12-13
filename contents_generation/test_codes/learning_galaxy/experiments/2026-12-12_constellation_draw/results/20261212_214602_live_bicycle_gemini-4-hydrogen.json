@@ -1,0 +1,861 @@
+{
+ "model": "gemini/gemini-4-hydrogen",
+ "reasoning": "low",
+ "latency_s": 18.21,
+ "tokens": {
+  "in": 2093,
+  "out": 4505
+ },
+ "cost_usd": 0.036927,
+ "cost_source": "tokens x web price (billing engine has no price for this model)",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 46,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 17,
+   "medium": 8,
+   "thin": 21
+  },
+  "art_dashed": 2,
+  "art_filled": 1,
+  "dots": 5,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 109,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 104.4,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 10,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.61,
+   1.0
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s5": 0.0,
+   "s8": 0.0,
+   "s2": 5.5,
+   "s6": 0.0,
+   "s4": 0.0,
+   "s1": 0.0,
+   "s3": 0.0,
+   "s7": 0.0,
+   "s9": 0.0
+  },
+  "max_star_to_art_distance": 5.5,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "A classic road bicycle drawn from a three-quarter angle slightly above, facing right, so the wheels form tilted ellipses and the handlebars and saddle show depth. The main diamond frame, front fork, crankset, chain, and spoked wheels are rendered with bold silhouettes and fine mechanical details like brake cables, pedals, and a water bottle cage.",
+  "art": [
+   {
+    "d": "M260,435 A155,185 0 1,0 260,805 A155,185 0 1,0 260,435 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,455 A138,165 0 1,0 260,785 A138,165 0 1,0 260,455 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,460 A160,190 0 1,0 720,840 A160,190 0 1,0 720,460 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,480 A142,170 0 1,0 720,820 A142,170 0 1,0 720,480 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L630,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L430,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L645,465",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M630,400 L650,470",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L260,620",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L260,620",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,470 L720,650",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M642,475 L710,648",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L345,370",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M295,360 Q340,348 390,362 Q380,375 335,372 Q300,370 295,360 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M630,400 L640,345",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M560,320 Q600,335 640,345 Q685,355 730,370",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M560,320 L542,328",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M730,370 L745,382",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M575,326 Q565,345 572,355",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M715,365 Q720,385 712,395",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,602 A32,38 0 1,0 430,678 A32,38 0 1,0 430,602 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L470,710",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M455,710 L485,710",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L395,575",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M380,575 L410,575",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,602 L260,602",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M430,678 L260,638",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L260,455",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L260,785",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L122,620",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L398,620",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L165,505",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L355,735",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L355,505",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L165,735",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L720,480",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L720,820",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L578,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L862,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L620,530",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L820,770",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L820,530",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L620,770",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M572,355 Q600,410 645,465",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M712,395 Q690,440 660,485",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,570 L555,535 L570,550 L530,585 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 260,
+    "y": 620,
+    "r": 7
+   },
+   {
+    "x": 720,
+    "y": 650,
+    "r": 7
+   },
+   {
+    "x": 430,
+    "y": 640,
+    "r": 8
+   },
+   {
+    "x": 260,
+    "y": 785,
+    "r": 3
+   },
+   {
+    "x": 720,
+    "y": 820,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 260,
+    "y": 620
+   },
+   {
+    "n": 1,
+    "x": 260,
+    "y": 805
+   },
+   {
+    "n": 2,
+    "x": 340,
+    "y": 360
+   },
+   {
+    "n": 3,
+    "x": 430,
+    "y": 640
+   },
+   {
+    "n": 4,
+    "x": 630,
+    "y": 400
+   },
+   {
+    "n": 5,
+    "x": 560,
+    "y": 320
+   },
+   {
+    "n": 6,
+    "x": 730,
+    "y": 370
+   },
+   {
+    "n": 7,
+    "x": 720,
+    "y": 650
+   },
+   {
+    "n": 8,
+    "x": 720,
+    "y": 840
+   }
+  ],
+  "lines": [
+   {
+    "a": 1,
+    "b": 0
+   },
+   {
+    "a": 0,
+    "b": 2
+   },
+   {
+    "a": 0,
+    "b": 3
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 2,
+    "b": 4
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 4,
+    "b": 6
+   },
+   {
+    "a": 4,
+    "b": 7
+   },
+   {
+    "a": 7,
+    "b": 8
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A classic road bicycle drawn from a three-quarter angle slightly above, facing right, so the wheels form tilted ellipses and the handlebars and saddle show depth. The main diamond frame, front fork, crankset, chain, and spoked wheels are rendered with bold silhouettes and fine mechanical details like brake cables, pedals, and a water bottle cage.",
+  "art": [
+   {
+    "d": "M260,435 A155,185 0 1,0 260,805 A155,185 0 1,0 260,435 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,455 A138,165 0 1,0 260,785 A138,165 0 1,0 260,455 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,460 A160,190 0 1,0 720,840 A160,190 0 1,0 720,460 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,480 A142,170 0 1,0 720,820 A142,170 0 1,0 720,480 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L630,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L430,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L645,465",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M630,400 L650,470",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L260,620",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L260,620",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,470 L720,650",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M642,475 L710,648",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,420 L345,370",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M295,360 Q340,348 390,362 Q380,375 335,372 Q300,370 295,360 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M630,400 L640,345",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M560,320 Q600,335 640,345 Q685,355 730,370",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M560,320 L542,328",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M730,370 L745,382",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M575,326 Q565,345 572,355",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M715,365 Q720,385 712,395",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,602 A32,38 0 1,0 430,678 A32,38 0 1,0 430,602 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L470,710",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M455,710 L485,710",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,640 L395,575",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M380,575 L410,575",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,602 L260,602",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M430,678 L260,638",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L260,455",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L260,785",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L122,620",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L398,620",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L165,505",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L355,735",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L355,505",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,620 L165,735",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L720,480",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L720,820",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L578,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L862,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L620,530",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L820,770",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L820,530",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,650 L620,770",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M572,355 Q600,410 645,465",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M712,395 Q690,440 660,485",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,570 L555,535 L570,550 L530,585 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 260,
+    "y": 620,
+    "r": 7
+   },
+   {
+    "x": 720,
+    "y": 650,
+    "r": 7
+   },
+   {
+    "x": 430,
+    "y": 640,
+    "r": 8
+   },
+   {
+    "x": 260,
+    "y": 785,
+    "r": 3
+   },
+   {
+    "x": 720,
+    "y": 820,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "s5",
+    "x": 260,
+    "y": 620
+   },
+   {
+    "id": "s8",
+    "x": 260,
+    "y": 805
+   },
+   {
+    "id": "s2",
+    "x": 340,
+    "y": 360
+   },
+   {
+    "id": "s6",
+    "x": 430,
+    "y": 640
+   },
+   {
+    "id": "s4",
+    "x": 630,
+    "y": 400
+   },
+   {
+    "id": "s1",
+    "x": 560,
+    "y": 320
+   },
+   {
+    "id": "s3",
+    "x": 730,
+    "y": 370
+   },
+   {
+    "id": "s7",
+    "x": 720,
+    "y": 650
+   },
+   {
+    "id": "s9",
+    "x": 720,
+    "y": 840
+   }
+  ],
+  "lines": [
+   {
+    "a": "s8",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s2"
+   },
+   {
+    "a": "s5",
+    "b": "s6"
+   },
+   {
+    "a": "s2",
+    "b": "s6"
+   },
+   {
+    "a": "s2",
+    "b": "s4"
+   },
+   {
+    "a": "s6",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s1"
+   },
+   {
+    "a": "s4",
+    "b": "s3"
+   },
+   {
+    "a": "s4",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s9"
+   }
+  ],
+  "numbering_ok": true
+ },
+ "cost_usd_billing_engine": 0.000544
+}

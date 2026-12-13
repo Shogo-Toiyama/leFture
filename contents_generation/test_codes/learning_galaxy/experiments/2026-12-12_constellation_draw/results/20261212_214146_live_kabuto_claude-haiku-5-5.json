@@ -1,0 +1,418 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "latency_s": 7.2,
+ "tokens": {
+  "in": 2750,
+  "out": 1177
+ },
+ "cost_usd": 0.001078,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 13,
+  "art_stroke_count_ok": false,
+  "art_widths_used": {
+   "bold": 4,
+   "medium": 3,
+   "thin": 6
+  },
+  "art_dashed": 2,
+  "art_filled": 1,
+  "dots": 7,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 41,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 223.6,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   1.0,
+   0.96
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s1": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s5": 0.0,
+   "s6": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "Front three-quarter view from slightly above, showing the bowl of the kabuto with its raised central ridge, the flared neck guard (shikoro) at the back and sides, and the large side plates. Details: the rivets along the bowl plates, the crest (maedate) at the front, the lacing of the plates, and the rim edge with a highlight.",
+  "art": [
+   {
+    "d": "M200,520 C200,300 340,160 500,160 C660,160 800,300 800,520",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M200,520 C190,600 230,690 300,720 L700,720 C770,690 810,600 800,520",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,720 C260,800 280,900 340,940 L660,940 C720,900 740,800 700,720",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,160 L500,110 Q470,70 440,80 Q480,100 500,130",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M500,160 Q500,140 500,110",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M240,470 C300,430 380,420 500,420 C620,420 700,430 760,470",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,380 C330,260 420,200 500,200",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740,380 C670,260 580,200 500,200",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,560 C300,600 400,610 500,610 C600,610 700,600 770,560",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M300,720 C330,760 330,800 320,830 M700,720 C670,760 670,800 680,830",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M380,600 C360,680 360,820 380,920 M620,600 C640,680 640,820 620,920",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M240,470 Q210,500 215,560 M760,470 Q790,500 785,560",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,260 C420,230 450,215 480,210",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 360,
+    "y": 300,
+    "r": 4
+   },
+   {
+    "x": 440,
+    "y": 240,
+    "r": 4
+   },
+   {
+    "x": 560,
+    "y": 240,
+    "r": 4
+   },
+   {
+    "x": 640,
+    "y": 300,
+    "r": 4
+   },
+   {
+    "x": 330,
+    "y": 480,
+    "r": 3
+   },
+   {
+    "x": 670,
+    "y": 480,
+    "r": 3
+   },
+   {
+    "x": 500,
+    "y": 330,
+    "r": 4
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 200,
+    "y": 520
+   },
+   {
+    "n": 1,
+    "x": 500,
+    "y": 110
+   },
+   {
+    "n": 2,
+    "x": 800,
+    "y": 520
+   },
+   {
+    "n": 3,
+    "x": 300,
+    "y": 720
+   },
+   {
+    "n": 4,
+    "x": 700,
+    "y": 720
+   },
+   {
+    "n": 5,
+    "x": 340,
+    "y": 940
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 0
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "Front three-quarter view from slightly above, showing the bowl of the kabuto with its raised central ridge, the flared neck guard (shikoro) at the back and sides, and the large side plates. Details: the rivets along the bowl plates, the crest (maedate) at the front, the lacing of the plates, and the rim edge with a highlight.",
+  "art": [
+   {
+    "d": "M200,520 C200,300 340,160 500,160 C660,160 800,300 800,520",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M200,520 C190,600 230,690 300,720 L700,720 C770,690 810,600 800,520",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,720 C260,800 280,900 340,940 L660,940 C720,900 740,800 700,720",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,160 L500,110 Q470,70 440,80 Q480,100 500,130",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M500,160 Q500,140 500,110",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M240,470 C300,430 380,420 500,420 C620,420 700,430 760,470",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,380 C330,260 420,200 500,200",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740,380 C670,260 580,200 500,200",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,560 C300,600 400,610 500,610 C600,610 700,600 770,560",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M300,720 C330,760 330,800 320,830 M700,720 C670,760 670,800 680,830",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M380,600 C360,680 360,820 380,920 M620,600 C640,680 640,820 620,920",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M240,470 Q210,500 215,560 M760,470 Q790,500 785,560",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,260 C420,230 450,215 480,210",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 360,
+    "y": 300,
+    "r": 4
+   },
+   {
+    "x": 440,
+    "y": 240,
+    "r": 4
+   },
+   {
+    "x": 560,
+    "y": 240,
+    "r": 4
+   },
+   {
+    "x": 640,
+    "y": 300,
+    "r": 4
+   },
+   {
+    "x": 330,
+    "y": 480,
+    "r": 3
+   },
+   {
+    "x": 670,
+    "y": 480,
+    "r": 3
+   },
+   {
+    "x": 500,
+    "y": 330,
+    "r": 4
+   }
+  ],
+  "points": [
+   {
+    "id": "s2",
+    "x": 200,
+    "y": 520
+   },
+   {
+    "id": "s1",
+    "x": 500,
+    "y": 110
+   },
+   {
+    "id": "s3",
+    "x": 800,
+    "y": 520
+   },
+   {
+    "id": "s4",
+    "x": 300,
+    "y": 720
+   },
+   {
+    "id": "s5",
+    "x": 700,
+    "y": 720
+   },
+   {
+    "id": "s6",
+    "x": 340,
+    "y": 940
+   }
+  ],
+  "lines": [
+   {
+    "a": "s2",
+    "b": "s1"
+   },
+   {
+    "a": "s1",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s2"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

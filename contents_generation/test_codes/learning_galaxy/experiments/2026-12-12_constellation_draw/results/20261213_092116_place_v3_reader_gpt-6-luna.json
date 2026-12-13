@@ -1,0 +1,180 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 9.64,
+ "tokens": {
+  "in": 2804,
+  "out": 1590
+ },
+ "cost_usd": 0.001075,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 56.2,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 9,
+  "line_count_ok": true,
+  "one_connected_figure": false,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.79,
+   0.6
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 9.8,
+   "s3": 0.0,
+   "s5": 1.5,
+   "s6": 2.6,
+   "s4": 0.0,
+   "s8": 0.0,
+   "s9": 13.1,
+   "s10": 11.5,
+   "s2": 81.0,
+   "s7": 30.0
+  },
+  "max_star_to_art_distance": 81.0,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The person sits centrally in the armchair: the chair’s tall back and broad seat frame the figure, with armrests at either side. The person’s head is above the raised arms and open book; the book is the distinguishing feature, held in front of the torso, with the seated legs extending below it. The constellation uses the head, arms, book, and lower body as its main frame, with a few chair stars to show the sitting position.",
+  "points": [
+   {
+    "n": 0,
+    "name": "head",
+    "x": 510,
+    "y": 350
+   },
+   {
+    "n": 1,
+    "name": "left elbow",
+    "x": 400,
+    "y": 460
+   },
+   {
+    "n": 2,
+    "name": "left page",
+    "x": 430,
+    "y": 510
+   },
+   {
+    "n": 3,
+    "name": "right page",
+    "x": 570,
+    "y": 510
+   },
+   {
+    "n": 4,
+    "name": "right elbow",
+    "x": 605,
+    "y": 466
+   },
+   {
+    "n": 5,
+    "name": "lap",
+    "x": 500,
+    "y": 625
+   },
+   {
+    "n": 6,
+    "name": "left knee",
+    "x": 430,
+    "y": 730
+   },
+   {
+    "n": 7,
+    "name": "right knee",
+    "x": 590,
+    "y": 730
+   },
+   {
+    "n": 8,
+    "name": "chair back",
+    "x": 250,
+    "y": 400
+   },
+   {
+    "n": 9,
+    "name": "chair arm",
+    "x": 790,
+    "y": 575
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 2,
+    "part": "left arm and reach to book"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "part": "right arm and reach to book"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "open book"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "part": "left side of seated body"
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "part": "right side of seated body"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "left leg"
+   },
+   {
+    "a": 5,
+    "b": 7,
+    "part": "right leg"
+   },
+   {
+    "a": 6,
+    "b": 8,
+    "part": "chair back and left side of seat"
+   },
+   {
+    "a": 7,
+    "b": 9,
+    "part": "chair arm and right side of seat"
+   }
+  ],
+  "check": "The stars and lines alone suggest a seated reader with an open book; I kept the chair to two framing points and used the book and branching arms to make the action recognizable."
+ }
+}

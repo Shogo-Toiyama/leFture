@@ -1,0 +1,142 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261212_213756_live_kabuto_gpt-6-luna.json",
+ "latency_s": 7.29,
+ "tokens": {
+  "in": 2602,
+  "out": 992
+ },
+ "cost_usd": 0.000756,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 46,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 10,
+   "medium": 17,
+   "thin": 19
+  },
+  "art_dashed": 4,
+  "art_filled": 1,
+  "dots": 16,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 136,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 220.1,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 7,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.67,
+   0.59
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s1": 0.0,
+   "s2": 22.5,
+   "s3": 22.5,
+   "s4": 14.0,
+   "s5": 4.7,
+   "s6": 4.7
+  },
+  "max_star_to_art_distance": 22.5,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The kabuto has a centered crown rising to a narrow crest, a broad rounded bowl that spreads to both sides, and a layered neck guard that flares below it. The central face-guard detail sits beneath the bowl; the crown-to-bowl axis and the two descending sides form the helmet’s frame, with the broad bowl and hanging guard distinguishing its silhouette.",
+  "points": [
+   {
+    "n": 0,
+    "name": "crown center",
+    "x": 500,
+    "y": 224
+   },
+   {
+    "n": 1,
+    "name": "left bowl interior",
+    "x": 300,
+    "y": 390
+   },
+   {
+    "n": 2,
+    "name": "right bowl interior",
+    "x": 700,
+    "y": 390
+   },
+   {
+    "n": 3,
+    "name": "face-guard center",
+    "x": 500,
+    "y": 482
+   },
+   {
+    "n": 4,
+    "name": "left neck-guard panel",
+    "x": 300,
+    "y": 620
+   },
+   {
+    "n": 5,
+    "name": "right neck-guard panel",
+    "x": 700,
+    "y": 620
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "left side of the helmet bowl"
+   },
+   {
+    "a": 0,
+    "b": 2,
+    "part": "right side of the helmet bowl"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "part": "central crown-to-face axis"
+   },
+   {
+    "a": 1,
+    "b": 4,
+    "part": "left hanging neck guard"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "part": "right hanging neck guard"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "left face-guard connection"
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "part": "right face-guard connection"
+   }
+  ],
+  "check": "Alone, the stars and lines read as a centered helmet with a wide bowl, central face detail, and two descending side panels; I placed the lower stars on the neck guard to make its flared frame clear."
+ }
+}

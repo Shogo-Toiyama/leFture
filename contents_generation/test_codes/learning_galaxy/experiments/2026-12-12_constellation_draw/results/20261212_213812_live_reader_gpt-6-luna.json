@@ -1,0 +1,884 @@
+{
+ "model": "gpt-6-luna",
+ "reasoning": "low",
+ "latency_s": 13.61,
+ "tokens": {
+  "in": 1551,
+  "out": 2208
+ },
+ "cost_usd": 0.001527,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 47,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 14,
+   "medium": 15,
+   "thin": 18
+  },
+  "art_dashed": 3,
+  "art_filled": 1,
+  "dots": 6,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 124,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 59.6,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 9,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.92,
+   0.95
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 0.0,
+   "s2": 0.0,
+   "s7": 0.0,
+   "s10": 0.0,
+   "s9": 0.0,
+   "s8": 0.0,
+   "s6": 0.0,
+   "s5": 0.0,
+   "s3": 0.0,
+   "s4": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "A three-quarter view shows a deep armchair angled slightly toward the viewer, with a seated reader leaning forward over an open book. The high back, thick arms, bent legs, overlapping forearms, page folds, and upholstery seams give the pose depth and make the chair and reading action immediately recognizable.",
+  "art": [
+   {
+    "d": "M280,180 Q440,135 625,205 L680,245 L700,535 Q680,585 620,600",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,180 L245,235 L225,555 Q235,610 285,625",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M275,215 Q435,185 640,245",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,270 Q430,245 655,292",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,350 Q420,330 665,370",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,440 Q425,420 675,455",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M242,535 Q435,515 690,535",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M225,555 Q210,595 245,635 L300,658",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,600 Q700,620 770,650 L790,690 Q730,720 660,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M245,635 Q300,600 375,605 L465,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,700 Q610,735 550,738 L390,715",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,650 L285,830 Q370,875 470,850",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,715 L350,835 Q420,870 500,850",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M550,738 L590,850 Q665,880 720,850 L700,710",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,700 L690,835 Q710,850 720,850",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,658 Q360,685 390,715",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,640 Q515,675 550,738",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,715 Q470,748 550,738",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M425,610 Q400,555 410,475 Q415,425 450,390",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,640 Q500,590 520,530 Q535,485 515,445",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,475 Q435,430 475,420 Q525,410 560,445",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,445 Q550,470 555,515",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M450,390 Q465,365 495,365 Q525,370 535,395",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M450,390 Q435,360 447,322 L465,278 Q490,245 530,257 Q566,273 570,315 L560,360 Q550,390 535,395",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M463,285 Q495,260 535,275",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M447,322 Q465,315 477,322",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M477,322 Q490,326 500,320",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M532,320 Q544,325 553,320",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,355 Q500,370 535,355",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M475,420 Q500,450 515,475",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M560,445 Q590,430 620,445 L675,500",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,475 Q555,455 590,470 L650,520",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,470 Q620,445 675,500 L650,565 Q605,540 560,515 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M590,470 Q588,515 605,540",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M675,500 Q650,525 650,565",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,475 Q500,500 495,530 L520,546",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M520,546 Q540,552 560,535",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M550,515 Q570,520 590,535",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M425,610 Q455,620 480,615",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,640 Q450,675 430,694",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,590 Q540,610 565,612",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M330,630 Q355,645 380,647",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M610,630 Q640,645 670,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M285,830 Q310,840 350,835",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,850 Q645,865 700,850",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,180 Q300,165 325,164",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M700,535 Q725,565 735,610",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 463,
+    "y": 321,
+    "r": 3
+   },
+   {
+    "x": 544,
+    "y": 319,
+    "r": 3
+   },
+   {
+    "x": 340,
+    "y": 640,
+    "r": 3
+   },
+   {
+    "x": 635,
+    "y": 647,
+    "r": 3
+   },
+   {
+    "x": 620,
+    "y": 496,
+    "r": 3
+   },
+   {
+    "x": 520,
+    "y": 529,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 280,
+    "y": 180
+   },
+   {
+    "n": 1,
+    "x": 625,
+    "y": 205
+   },
+   {
+    "n": 2,
+    "x": 770,
+    "y": 650
+   },
+   {
+    "n": 3,
+    "x": 720,
+    "y": 850
+   },
+   {
+    "n": 4,
+    "x": 500,
+    "y": 850
+   },
+   {
+    "n": 5,
+    "x": 300,
+    "y": 658
+   },
+   {
+    "n": 6,
+    "x": 245,
+    "y": 635
+   },
+   {
+    "n": 7,
+    "x": 425,
+    "y": 610
+   },
+   {
+    "n": 8,
+    "x": 450,
+    "y": 390
+   },
+   {
+    "n": 9,
+    "x": 590,
+    "y": 470
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 6,
+    "b": 7
+   },
+   {
+    "a": 7,
+    "b": 8
+   },
+   {
+    "a": 8,
+    "b": 9
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A three-quarter view shows a deep armchair angled slightly toward the viewer, with a seated reader leaning forward over an open book. The high back, thick arms, bent legs, overlapping forearms, page folds, and upholstery seams give the pose depth and make the chair and reading action immediately recognizable.",
+  "art": [
+   {
+    "d": "M280,180 Q440,135 625,205 L680,245 L700,535 Q680,585 620,600",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,180 L245,235 L225,555 Q235,610 285,625",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M275,215 Q435,185 640,245",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,270 Q430,245 655,292",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,350 Q420,330 665,370",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,440 Q425,420 675,455",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M242,535 Q435,515 690,535",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M225,555 Q210,595 245,635 L300,658",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,600 Q700,620 770,650 L790,690 Q730,720 660,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M245,635 Q300,600 375,605 L465,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,700 Q610,735 550,738 L390,715",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,650 L285,830 Q370,875 470,850",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,715 L350,835 Q420,870 500,850",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M550,738 L590,850 Q665,880 720,850 L700,710",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,700 L690,835 Q710,850 720,850",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,658 Q360,685 390,715",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,640 Q515,675 550,738",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,715 Q470,748 550,738",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M425,610 Q400,555 410,475 Q415,425 450,390",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,640 Q500,590 520,530 Q535,485 515,445",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,475 Q435,430 475,420 Q525,410 560,445",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,445 Q550,470 555,515",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M450,390 Q465,365 495,365 Q525,370 535,395",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M450,390 Q435,360 447,322 L465,278 Q490,245 530,257 Q566,273 570,315 L560,360 Q550,390 535,395",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M463,285 Q495,260 535,275",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M447,322 Q465,315 477,322",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M477,322 Q490,326 500,320",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M532,320 Q544,325 553,320",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,355 Q500,370 535,355",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M475,420 Q500,450 515,475",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M560,445 Q590,430 620,445 L675,500",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,475 Q555,455 590,470 L650,520",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,470 Q620,445 675,500 L650,565 Q605,540 560,515 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M590,470 Q588,515 605,540",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M675,500 Q650,525 650,565",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,475 Q500,500 495,530 L520,546",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M520,546 Q540,552 560,535",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M550,515 Q570,520 590,535",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M425,610 Q455,620 480,615",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,640 Q450,675 430,694",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M515,590 Q540,610 565,612",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M330,630 Q355,645 380,647",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M610,630 Q640,645 670,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M285,830 Q310,840 350,835",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M590,850 Q645,865 700,850",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,180 Q300,165 325,164",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M700,535 Q725,565 735,610",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 463,
+    "y": 321,
+    "r": 3
+   },
+   {
+    "x": 544,
+    "y": 319,
+    "r": 3
+   },
+   {
+    "x": 340,
+    "y": 640,
+    "r": 3
+   },
+   {
+    "x": 635,
+    "y": 647,
+    "r": 3
+   },
+   {
+    "x": 620,
+    "y": 496,
+    "r": 3
+   },
+   {
+    "x": 520,
+    "y": 529,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "s1",
+    "x": 280,
+    "y": 180
+   },
+   {
+    "id": "s2",
+    "x": 625,
+    "y": 205
+   },
+   {
+    "id": "s7",
+    "x": 770,
+    "y": 650
+   },
+   {
+    "id": "s10",
+    "x": 720,
+    "y": 850
+   },
+   {
+    "id": "s9",
+    "x": 500,
+    "y": 850
+   },
+   {
+    "id": "s8",
+    "x": 300,
+    "y": 658
+   },
+   {
+    "id": "s6",
+    "x": 245,
+    "y": 635
+   },
+   {
+    "id": "s5",
+    "x": 425,
+    "y": 610
+   },
+   {
+    "id": "s3",
+    "x": 450,
+    "y": 390
+   },
+   {
+    "id": "s4",
+    "x": 590,
+    "y": 470
+   }
+  ],
+  "lines": [
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s10"
+   },
+   {
+    "a": "s10",
+    "b": "s9"
+   },
+   {
+    "a": "s9",
+    "b": "s8"
+   },
+   {
+    "a": "s8",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s4"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

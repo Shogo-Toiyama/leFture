@@ -1,0 +1,165 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "latency_s": 12.36,
+ "tokens": {
+  "in": 2372,
+  "out": 2459
+ },
+ "cost_usd": 0.001835,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "one_point_per_star": false,
+  "inside_square": true,
+  "min_point_distance": 0.344,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": false,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "outline_ok": true,
+  "core_on_defining_point": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output": {
+  "points": [
+   {
+    "id": "506594a5-f2b1-4805-917c-d4197663105e",
+    "x": 0,
+    "y": 0.85
+   },
+   {
+    "id": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "x": -0.88,
+    "y": 0.25
+   },
+   {
+    "id": "59d71b9c-8f5b-403f-829a-ff41ecae4f10",
+    "x": 0.88,
+    "y": 0.25
+   },
+   {
+    "id": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "x": -0.45,
+    "y": 0.5
+   },
+   {
+    "id": "626f811b-1670-4367-9864-ae2373120706",
+    "x": 0.45,
+    "y": 0.5
+   },
+   {
+    "id": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "x": 0,
+    "y": 0.05
+   },
+   {
+    "id": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "x": -0.6,
+    "y": 0.05
+   },
+   {
+    "id": "c4f05098-f260-4847-9e5a-96820d75535f",
+    "x": 0,
+    "y": -0.75
+   },
+   {
+    "id": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e-dummy",
+    "x": 0.6,
+    "y": 0.05
+   }
+  ],
+  "lines": [
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "626f811b-1670-4367-9864-ae2373120706"
+   },
+   {
+    "a": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "b": "63482bfa-09b9-4a9a-8683-43a42280ad9d"
+   },
+   {
+    "a": "626f811b-1670-4367-9864-ae2373120706",
+    "b": "59d71b9c-8f5b-403f-829a-ff41ecae4f10"
+   },
+   {
+    "a": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "b": "b1519f48-5a99-412c-a9fb-83c72f356e79"
+   },
+   {
+    "a": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "b": "b1519f48-5a99-412c-a9fb-83c72f356e79"
+   },
+   {
+    "a": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "b": "626f811b-1670-4367-9864-ae2373120706"
+   },
+   {
+    "a": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "b": "c4f05098-f260-4847-9e5a-96820d75535f"
+   }
+  ],
+  "outline": [
+   {
+    "points": [
+     {
+      "x": -0.88,
+      "y": 0.25
+     },
+     {
+      "x": -0.6,
+      "y": 0.55
+     },
+     {
+      "x": -0.3,
+      "y": 0.75
+     },
+     {
+      "x": 0,
+      "y": 0.85
+     },
+     {
+      "x": 0.3,
+      "y": 0.75
+     },
+     {
+      "x": 0.6,
+      "y": 0.55
+     },
+     {
+      "x": 0.88,
+      "y": 0.25
+     }
+    ]
+   },
+   {
+    "points": [
+     {
+      "x": 0,
+      "y": -0.75
+     },
+     {
+      "x": 0,
+      "y": -0.95
+     },
+     {
+      "x": -0.2,
+      "y": -1.0
+     },
+     {
+      "x": -0.3,
+      "y": -0.9
+     }
+    ]
+   }
+  ]
+ }
+}

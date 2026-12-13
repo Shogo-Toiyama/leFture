@@ -1,0 +1,818 @@
+{
+ "model": "gemini/gemini-4-hydrogen",
+ "reasoning": "low",
+ "latency_s": 18.44,
+ "tokens": {
+  "in": 2100,
+  "out": 4515
+ },
+ "cost_usd": 0.037012,
+ "cost_usd_billing_engine": 0.000551,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 43,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 15,
+   "medium": 10,
+   "thin": 18
+  },
+  "art_dashed": 1,
+  "art_filled": 1,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 120,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 114.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 9,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.87,
+   0.93
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 0.0,
+   "s2": 0.0,
+   "s3": 0.0,
+   "s5": 0.0,
+   "s4": 0.0,
+   "s6": 0.0,
+   "s8": 0.0,
+   "s10": 0.0,
+   "s7": 0.0,
+   "s9": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "A three-quarter view of a person curled comfortably in a high-backed armchair, leaning back with an open book held in front of them. The armchair has a tufted backrest, curved armrests, and wooden legs, while the person wears a textured sweater and trousers with natural folds. Fine details like book pages, glasses, upholstery seams, and wood grain bring the quiet reading scene to life.",
+  "art": [
+   {
+    "d": "M230,520 C210,360 220,210 310,160 C380,125 460,145 510,200 C540,235 550,330 545,430",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,520 C190,530 185,590 215,620 L235,730 L510,745 L535,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,520 C270,505 330,515 365,545 C390,565 395,620 375,650 L215,620",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375,650 L535,640 C565,635 595,615 610,590",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M545,430 C585,425 615,445 620,480 C622,505 610,535 595,555",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M245,730 L260,810 L285,810 L278,732",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M490,744 L485,825 L510,825 L515,744",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M585,635 L595,705 L615,705 L608,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M265,240 C300,260 330,260 365,245",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,340 C295,360 335,360 360,340",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M235,550 C275,540 325,545 355,568",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M385,255 C385,205 425,180 465,200 C495,215 505,255 490,295 C478,325 445,335 420,320",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M440,200 C465,195 495,215 500,245 C503,265 495,280 485,290",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M492,265 L505,278 L492,288",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M488,295 C485,308 475,318 462,322",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M455,255 C455,245 468,242 475,250 C480,256 475,268 465,268 C458,268 455,262 455,255 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M478,255 L495,252",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M415,245 C400,260 398,290 412,310",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,320 C390,325 365,335 355,365 C340,410 345,480 375,535",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,322 C480,340 495,375 505,415",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,340 C375,385 385,435 415,470 C435,492 465,495 495,485",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M415,380 C425,420 445,455 480,465",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,465 L565,455 L585,475 L460,480",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M565,455 C580,450 595,455 600,468",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M585,475 C605,480 620,490 630,500",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M385,390 C395,405 405,410 420,408",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375,440 C390,450 405,452 420,445",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M630,500 L590,405 L655,375 L720,390 L685,490 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M655,375 L630,500",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M605,415 L645,398",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M612,435 L642,422",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,455 L638,448",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M668,395 L708,405",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M662,418 L700,428",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M656,442 L692,450",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375,535 C440,545 530,540 605,555 C645,565 665,585 660,610",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,610 C675,660 695,740 720,820",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M605,605 C625,665 650,745 670,815",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,815 C685,825 705,830 720,820 C745,825 765,835 760,848 C740,855 695,850 665,835 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,565 C580,575 615,590 635,615",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M635,650 C650,665 665,670 675,668",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M268,750 L272,795",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M498,755 L496,805",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 300,
+    "y": 255,
+    "r": 4
+   },
+   {
+    "x": 365,
+    "y": 245,
+    "r": 4
+   },
+   {
+    "x": 295,
+    "y": 355,
+    "r": 4
+   },
+   {
+    "x": 465,
+    "y": 255,
+    "r": 2.5
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 310,
+    "y": 160
+   },
+   {
+    "n": 1,
+    "x": 440,
+    "y": 200
+   },
+   {
+    "n": 2,
+    "x": 360,
+    "y": 340
+   },
+   {
+    "n": 3,
+    "x": 460,
+    "y": 480
+   },
+   {
+    "n": 4,
+    "x": 720,
+    "y": 390
+   },
+   {
+    "n": 5,
+    "x": 630,
+    "y": 500
+   },
+   {
+    "n": 6,
+    "x": 660,
+    "y": 610
+   },
+   {
+    "n": 7,
+    "x": 720,
+    "y": 820
+   },
+   {
+    "n": 8,
+    "x": 230,
+    "y": 520
+   },
+   {
+    "n": 9,
+    "x": 260,
+    "y": 810
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 4
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 6,
+    "b": 7
+   },
+   {
+    "a": 0,
+    "b": 8
+   },
+   {
+    "a": 8,
+    "b": 9
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A three-quarter view of a person curled comfortably in a high-backed armchair, leaning back with an open book held in front of them. The armchair has a tufted backrest, curved armrests, and wooden legs, while the person wears a textured sweater and trousers with natural folds. Fine details like book pages, glasses, upholstery seams, and wood grain bring the quiet reading scene to life.",
+  "art": [
+   {
+    "d": "M230,520 C210,360 220,210 310,160 C380,125 460,145 510,200 C540,235 550,330 545,430",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,520 C190,530 185,590 215,620 L235,730 L510,745 L535,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,520 C270,505 330,515 365,545 C390,565 395,620 375,650 L215,620",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375,650 L535,640 C565,635 595,615 610,590",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M545,430 C585,425 615,445 620,480 C622,505 610,535 595,555",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M245,730 L260,810 L285,810 L278,732",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M490,744 L485,825 L510,825 L515,744",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M585,635 L595,705 L615,705 L608,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M265,240 C300,260 330,260 365,245",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,340 C295,360 335,360 360,340",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M235,550 C275,540 325,545 355,568",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M385,255 C385,205 425,180 465,200 C495,215 505,255 490,295 C478,325 445,335 420,320",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M440,200 C465,195 495,215 500,245 C503,265 495,280 485,290",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M492,265 L505,278 L492,288",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M488,295 C485,308 475,318 462,322",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M455,255 C455,245 468,242 475,250 C480,256 475,268 465,268 C458,268 455,262 455,255 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M478,255 L495,252",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M415,245 C400,260 398,290 412,310",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,320 C390,325 365,335 355,365 C340,410 345,480 375,535",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,322 C480,340 495,375 505,415",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,340 C375,385 385,435 415,470 C435,492 465,495 495,485",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M415,380 C425,420 445,455 480,465",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,465 L565,455 L585,475 L460,480",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M565,455 C580,450 595,455 600,468",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M585,475 C605,480 620,490 630,500",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M385,390 C395,405 405,410 420,408",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375,440 C390,450 405,452 420,445",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M630,500 L590,405 L655,375 L720,390 L685,490 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M655,375 L630,500",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M605,415 L645,398",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M612,435 L642,422",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,455 L638,448",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M668,395 L708,405",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M662,418 L700,428",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M656,442 L692,450",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375,535 C440,545 530,540 605,555 C645,565 665,585 660,610",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M660,610 C675,660 695,740 720,820",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M605,605 C625,665 650,745 670,815",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,815 C685,825 705,830 720,820 C745,825 765,835 760,848 C740,855 695,850 665,835 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,565 C580,575 615,590 635,615",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M635,650 C650,665 665,670 675,668",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M268,750 L272,795",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M498,755 L496,805",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 300,
+    "y": 255,
+    "r": 4
+   },
+   {
+    "x": 365,
+    "y": 245,
+    "r": 4
+   },
+   {
+    "x": 295,
+    "y": 355,
+    "r": 4
+   },
+   {
+    "x": 465,
+    "y": 255,
+    "r": 2.5
+   }
+  ],
+  "points": [
+   {
+    "id": "s1",
+    "x": 310,
+    "y": 160
+   },
+   {
+    "id": "s2",
+    "x": 440,
+    "y": 200
+   },
+   {
+    "id": "s3",
+    "x": 360,
+    "y": 340
+   },
+   {
+    "id": "s5",
+    "x": 460,
+    "y": 480
+   },
+   {
+    "id": "s4",
+    "x": 720,
+    "y": 390
+   },
+   {
+    "id": "s6",
+    "x": 630,
+    "y": 500
+   },
+   {
+    "id": "s8",
+    "x": 660,
+    "y": 610
+   },
+   {
+    "id": "s10",
+    "x": 720,
+    "y": 820
+   },
+   {
+    "id": "s7",
+    "x": 230,
+    "y": 520
+   },
+   {
+    "id": "s9",
+    "x": 260,
+    "y": 810
+   }
+  ],
+  "lines": [
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s4"
+   },
+   {
+    "a": "s6",
+    "b": "s8"
+   },
+   {
+    "a": "s8",
+    "b": "s10"
+   },
+   {
+    "a": "s1",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s9"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

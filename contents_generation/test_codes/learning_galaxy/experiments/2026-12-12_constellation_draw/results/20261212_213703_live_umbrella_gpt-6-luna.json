@@ -1,0 +1,772 @@
+{
+ "model": "gpt-6-luna",
+ "reasoning": "low",
+ "latency_s": 15.15,
+ "tokens": {
+  "in": 1545,
+  "out": 2387
+ },
+ "cost_usd": 0.001837,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 40,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 5,
+   "medium": 13,
+   "thin": 22
+  },
+  "art_dashed": 2,
+  "art_filled": 1,
+  "dots": 7,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 111,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 164.7,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 7,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.99,
+   0.89
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "63482bfa": 0.0,
+   "626f811b": 0.0,
+   "506594a5": 0.0,
+   "b1519f48": 0.0,
+   "59d71b9c": 0.0,
+   "9b9ad6a9": 0.0,
+   "f1252ec6": 1.3,
+   "c4f05098": 0.0
+  },
+  "max_star_to_art_distance": 1.3,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "Show the umbrella in a slightly elevated three-quarter view, with its broad domed canopy tilted toward the viewer and the shaft descending from the central hub. Layer a scalloped canopy rim, curved panel seams and ribs over the silhouette; finish with a slim shaft and a hooked handle, with small metal fittings at the hub and tips.",
+  "art": [
+   {
+    "d": "M500,165 Q423,190 337,239 Q246,290 162,374 Q137,399 150,421 Q170,446 198,430 Q220,457 251,448 Q278,476 310,460 Q339,482 371,468 Q403,490 435,473 Q467,491 500,474 Q533,491 565,473 Q597,490 629,468 Q661,482 690,460 Q722,476 749,448 Q780,457 802,430 Q830,446 850,421 Q863,399 838,374 Q754,290 663,239 Q577,190 500,165 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q390,223 150,421",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q435,258 198,430",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q465,300 310,460",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q493,320 435,473",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q507,320 565,473",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q535,300 690,460",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q565,258 802,430",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q610,223 850,421",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q500,180 500,197",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,197 Q496,220 498,245 L506,263 Q509,284 508,310",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M508,310 Q511,390 509,474 L511,610 Q513,740 518,824",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M493,193 Q500,185 507,193 L508,204 Q500,211 492,204 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M498,215 Q477,234 464,252",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M502,215 Q524,234 537,252",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M464,252 Q500,268 537,252",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M486,241 Q500,249 514,241",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M166,391 Q178,399 188,405",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M813,405 Q824,399 834,391",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M193,429 Q201,421 208,418",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M792,418 Q799,421 807,429",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M247,445 Q255,437 264,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M736,435 Q745,437 753,445",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M306,456 Q315,448 324,447",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M676,447 Q685,448 694,456",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M367,465 Q376,457 385,457",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M615,457 Q624,457 633,465",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M431,470 Q439,463 447,464",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M553,464 Q561,463 569,470",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M173,395 Q308,296 441,209",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M827,395 Q692,296 559,209",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M504,610 Q495,657 501,704",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M514,620 Q523,690 520,755",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M508,822 Q488,835 486,858 Q485,892 523,902 Q560,911 586,885 Q603,868 589,851 Q577,838 561,851",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M519,827 Q513,848 516,866 Q521,883 540,886 Q559,888 575,874",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M495,846 Q505,850 516,848",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M151,421 Q153,434 166,439",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M849,421 Q847,434 834,439",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M452,266 Q464,274 475,277",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M548,277 Q559,274 571,266",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 150,
+    "y": 421,
+    "r": 4
+   },
+   {
+    "x": 850,
+    "y": 421,
+    "r": 4
+   },
+   {
+    "x": 198,
+    "y": 430,
+    "r": 3
+   },
+   {
+    "x": 802,
+    "y": 430,
+    "r": 3
+   },
+   {
+    "x": 500,
+    "y": 197,
+    "r": 4
+   },
+   {
+    "x": 509,
+    "y": 310,
+    "r": 3
+   },
+   {
+    "x": 518,
+    "y": 824,
+    "r": 4
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 150,
+    "y": 421
+   },
+   {
+    "n": 1,
+    "x": 310,
+    "y": 460
+   },
+   {
+    "n": 2,
+    "x": 500,
+    "y": 165
+   },
+   {
+    "n": 3,
+    "x": 690,
+    "y": 460
+   },
+   {
+    "n": 4,
+    "x": 850,
+    "y": 421
+   },
+   {
+    "n": 5,
+    "x": 509,
+    "y": 474
+   },
+   {
+    "n": 6,
+    "x": 513,
+    "y": 650
+   },
+   {
+    "n": 7,
+    "x": 518,
+    "y": 824
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 2,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 6,
+    "b": 7
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "Show the umbrella in a slightly elevated three-quarter view, with its broad domed canopy tilted toward the viewer and the shaft descending from the central hub. Layer a scalloped canopy rim, curved panel seams and ribs over the silhouette; finish with a slim shaft and a hooked handle, with small metal fittings at the hub and tips.",
+  "art": [
+   {
+    "d": "M500,165 Q423,190 337,239 Q246,290 162,374 Q137,399 150,421 Q170,446 198,430 Q220,457 251,448 Q278,476 310,460 Q339,482 371,468 Q403,490 435,473 Q467,491 500,474 Q533,491 565,473 Q597,490 629,468 Q661,482 690,460 Q722,476 749,448 Q780,457 802,430 Q830,446 850,421 Q863,399 838,374 Q754,290 663,239 Q577,190 500,165 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q390,223 150,421",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q435,258 198,430",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q465,300 310,460",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q493,320 435,473",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q507,320 565,473",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q535,300 690,460",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q565,258 802,430",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q610,223 850,421",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,165 Q500,180 500,197",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,197 Q496,220 498,245 L506,263 Q509,284 508,310",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M508,310 Q511,390 509,474 L511,610 Q513,740 518,824",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M493,193 Q500,185 507,193 L508,204 Q500,211 492,204 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M498,215 Q477,234 464,252",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M502,215 Q524,234 537,252",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M464,252 Q500,268 537,252",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M486,241 Q500,249 514,241",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M166,391 Q178,399 188,405",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M813,405 Q824,399 834,391",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M193,429 Q201,421 208,418",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M792,418 Q799,421 807,429",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M247,445 Q255,437 264,435",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M736,435 Q745,437 753,445",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M306,456 Q315,448 324,447",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M676,447 Q685,448 694,456",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M367,465 Q376,457 385,457",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M615,457 Q624,457 633,465",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M431,470 Q439,463 447,464",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M553,464 Q561,463 569,470",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M173,395 Q308,296 441,209",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M827,395 Q692,296 559,209",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M504,610 Q495,657 501,704",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M514,620 Q523,690 520,755",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M508,822 Q488,835 486,858 Q485,892 523,902 Q560,911 586,885 Q603,868 589,851 Q577,838 561,851",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M519,827 Q513,848 516,866 Q521,883 540,886 Q559,888 575,874",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M495,846 Q505,850 516,848",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M151,421 Q153,434 166,439",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M849,421 Q847,434 834,439",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M452,266 Q464,274 475,277",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M548,277 Q559,274 571,266",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 150,
+    "y": 421,
+    "r": 4
+   },
+   {
+    "x": 850,
+    "y": 421,
+    "r": 4
+   },
+   {
+    "x": 198,
+    "y": 430,
+    "r": 3
+   },
+   {
+    "x": 802,
+    "y": 430,
+    "r": 3
+   },
+   {
+    "x": 500,
+    "y": 197,
+    "r": 4
+   },
+   {
+    "x": 509,
+    "y": 310,
+    "r": 3
+   },
+   {
+    "x": 518,
+    "y": 824,
+    "r": 4
+   }
+  ],
+  "points": [
+   {
+    "id": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "x": 150,
+    "y": 421
+   },
+   {
+    "id": "626f811b-1670-4367-9864-ae2373120706",
+    "x": 310,
+    "y": 460
+   },
+   {
+    "id": "506594a5-f2b1-4805-917c-d4197663105e",
+    "x": 500,
+    "y": 165
+   },
+   {
+    "id": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "x": 690,
+    "y": 460
+   },
+   {
+    "id": "59d71b9c-8f5b-403f-829a-ff41ecae4f10",
+    "x": 850,
+    "y": 421
+   },
+   {
+    "id": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "x": 509,
+    "y": 474
+   },
+   {
+    "id": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "x": 513,
+    "y": 650
+   },
+   {
+    "id": "c4f05098-f260-4847-9e5a-96820d75535f",
+    "x": 518,
+    "y": 824
+   }
+  ],
+  "lines": [
+   {
+    "a": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "b": "626f811b-1670-4367-9864-ae2373120706"
+   },
+   {
+    "a": "626f811b-1670-4367-9864-ae2373120706",
+    "b": "506594a5-f2b1-4805-917c-d4197663105e"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "b1519f48-5a99-412c-a9fb-83c72f356e79"
+   },
+   {
+    "a": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "b": "59d71b9c-8f5b-403f-829a-ff41ecae4f10"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e"
+   },
+   {
+    "a": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "b": "f1252ec6-4962-4283-af43-fbe45f06bbe6"
+   },
+   {
+    "a": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "b": "c4f05098-f260-4847-9e5a-96820d75535f"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

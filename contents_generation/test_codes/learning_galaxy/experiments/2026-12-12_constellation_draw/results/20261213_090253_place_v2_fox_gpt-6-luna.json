@@ -1,0 +1,143 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v2",
+ "reasoning": "low",
+ "art_from": "results/20261212_214945_live_fox_gpt-6.1-terra.json",
+ "latency_s": 10.95,
+ "tokens": {
+  "in": 2420,
+  "out": 1120
+ },
+ "cost_usd": 0.000802,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 39,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 11,
+   "thin": 19
+  },
+  "art_dashed": 0,
+  "art_filled": 2,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 156,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 116.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   1.0,
+   0.6
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s6": 12.7,
+   "s7": 0.0,
+   "s4": 0.0,
+   "s1": 0.0,
+   "s3": 6.3,
+   "s5": 0.0
+  },
+  "max_star_to_art_distance": 12.7,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The fox faces right, with a long bushy tail extending left, a low body, tall pointed ears, and a long muzzle ending at the nose. Its legs descend from the body, while the eye and nose define the face. The stars trace the tail, torso, head, ear, and muzzle—the features that make the fox recognizable.",
+  "points": [
+   {
+    "n": 0,
+    "name": "tail tip",
+    "x": 70,
+    "y": 390
+   },
+   {
+    "n": 1,
+    "name": "tail base",
+    "x": 250,
+    "y": 560
+   },
+   {
+    "n": 2,
+    "name": "hip",
+    "x": 405,
+    "y": 617
+   },
+   {
+    "n": 3,
+    "name": "shoulder",
+    "x": 680,
+    "y": 450
+   },
+   {
+    "n": 4,
+    "name": "ear tip",
+    "x": 750,
+    "y": 260
+   },
+   {
+    "n": 5,
+    "name": "eye",
+    "x": 807,
+    "y": 434
+   },
+   {
+    "n": 6,
+    "name": "nose tip",
+    "x": 920,
+    "y": 460
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "tail axis"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "tail-to-body connection"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "back and torso axis"
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "part": "head axis"
+   },
+   {
+    "a": 5,
+    "b": 4,
+    "part": "ear and forehead axis"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "muzzle axis"
+   }
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+You place the stars of a constellation on a finished drawing, the way the real constellations are made. The drawing is a line illustration on a square canvas of 1000 x 1000 (x goes right, y goes down, like SVG). You do not change the drawing.
+
+You receive:
+- MOTIF: what the drawing shows.
+- STAR COUNT: how many stars the constellation has.
+- ART: the strokes of the drawing, one per line: a stroke number, its width (bold = silhouette and big parts, medium = inner structure, thin = fine detail) and its SVG path data. Then DOTS: small details as x, y.
+
+## How real constellations work
+In the sky, the stars came first and the picture was drawn around them. So the stars do not sit on the outline of the figure. They sit at places inside the body that have a name: the heart of the lion, the armpit of the hunter, the eye of the bull, the tail of the swan. The picture is larger than its stars: limbs, ears and tails reach past the last star. The lines between the stars are a simple stick figure through the body, drawn so that the stars and lines alone, with no picture, still show the figure.
+
+Here the picture comes first, so do the same thing in reverse: find the places inside the drawing that a person would point at and name, put the stars there, and join them with a stick figure through the body.
+
+## Guidelines
+1. Read the drawing before placing anything. Work out from the path data which strokes form which part (head, body, tail, legs, wheel, frame, handle, arms, the book, the chair, ...), where each part lies on the canvas, and how the parts join. Find the subject: the figure the motif is about. Anything else (furniture, ground, background) is setting.
+
+2. Decide what makes the subject recognisable from its stars alone. Every motif has a few distinguishing features: a fox has a pointed head with tall ears and a long tail; a bicycle has two wheels joined by a frame; a person reading has a head, hands holding a book, and a seated body. The stars and lines must show these. Spend the stars on them first, then on the main body, and only then on the setting.
+
+3. Put each star at a named place. A star is where a person would point to name a part of the subject: the centre of a mass (the heart, the hip, the hub of a wheel, the middle of the book), a joint (the shoulder, the knee, the elbow, where two frame tubes meet), or an end (the tip of the ear, the nose, the tail tip, the paw, the hand, the end of the handlebar). A centre or a joint lies inside the part, not on its outline; an end lies at the tip of the part. Give every star a short name, and make sure the name is true for its coordinates: check against the strokes that the point lies in, or at the tip of, the part you named.
+
+4. Draw the lines as a stick figure. Each line stands for one part or axis of the subject: the spine, a leg, the neck, an arm, a frame tube, the tail, the edge of the book. Give every line the name of the part it stands for. A line runs through the inside of that part, so it may cross the inside of the body; it never crosses the empty background between two parts that do not touch in the drawing. A small closed shape is good for a part whose shape is its identity (a pointed head as a triangle, an open book as a quadrilateral, a wheel), but most of the figure is open chains: a main axis with limbs branching from it.
+
+5. Keep it simple and balanced. Fewer, well-chosen lines read better than many. Spread the stars over the subject so its full extent shows: from one end to the other, top to bottom.
+
+## Rules (always)
+- Exactly STAR COUNT stars, numbered n = 0 to STAR COUNT - 1.
+- Every star lies on the subject or the setting in the drawing (inside a part or at its tip), never in empty background.
+- Every two stars are at least 100 apart.
+- All stars are joined into one figure, with STAR COUNT - 1 to STAR COUNT + 4 lines.
+- No two lines cross, no line passes close to a third star, and two lines leaving the same star differ in direction by at least 30 degrees.
+
+## Output
+- reading: 2 to 4 sentences: the parts you found and where they are, the subject, and its distinguishing features.
+- points: the stars, each {n, name, x, y}.
+- lines: each {a, b, part}: the two star numbers and the part or axis the line stands for.

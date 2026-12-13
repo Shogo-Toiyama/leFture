@@ -1,0 +1,615 @@
+{
+ "model": "anthropic/claude-sonnet-5-5",
+ "reasoning": "low",
+ "latency_s": 12.51,
+ "tokens": {
+  "in": 2742,
+  "out": 1514
+ },
+ "cost_usd": 0.020624,
+ "cost_source": "tokens x web price (billing engine has no price for this model)",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 27,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 8,
+   "medium": 7,
+   "thin": 12
+  },
+  "art_dashed": 7,
+  "art_filled": 1,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 74,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 103.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 9,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.87,
+   0.44
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s5": 0.0,
+   "s6": 0.0,
+   "s2": 0.0,
+   "s3": 0.0,
+   "s1": 0.0,
+   "s8": 0.0,
+   "s9": 0.0,
+   "s7": 0.0,
+   "s4": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "A bicycle seen from the side in a slight three-quarter view, with two large wheels, a diamond frame, handlebar, saddle, crank with pedal and chain. Details are spokes, tire treads, fork, brake lever, chain and a small bell to make it read as a real bike.",
+  "art": [
+   {
+    "d": "M60,640 A210,210 0 1 0 480,640 A210,210 0 1 0 60,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,640 A210,210 0 1 0 960,640 A210,210 0 1 0 540,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M90,640 A180,180 0 1 0 450,640 A180,180 0 1 0 90,640 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M570,640 A180,180 0 1 0 930,640 A180,180 0 1 0 570,640 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L270,460 L750,640",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L270,430",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L120,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L420,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M750,640 L630,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M750,640 L870,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M750,640 L750,460",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L420,360 L670,360 L750,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L400,640 L550,460 L670,360",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,360 L400,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,360 L750,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,640 L550,460 L420,360",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,360 L640,290 L720,270",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,270 Q780,260 800,300",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,360 L480,360",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M370,345 Q420,320 490,345 L480,360 L360,360 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M420,360 L410,345",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,640 L370,690 L430,690",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L400,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,625 L400,615 M270,655 L400,665",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M385,640 m-35,0 a35,35 0 1 0 70,0 a35,35 0 1 0 -70,0",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M690,440 L750,640",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,285 L760,310",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 270,
+    "y": 640,
+    "r": 10
+   },
+   {
+    "x": 750,
+    "y": 640,
+    "r": 10
+   },
+   {
+    "x": 400,
+    "y": 640,
+    "r": 9
+   },
+   {
+    "x": 640,
+    "y": 290,
+    "r": 5
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 60,
+    "y": 640
+   },
+   {
+    "n": 1,
+    "x": 270,
+    "y": 640
+   },
+   {
+    "n": 2,
+    "x": 420,
+    "y": 360
+   },
+   {
+    "n": 3,
+    "x": 670,
+    "y": 360
+   },
+   {
+    "n": 4,
+    "x": 720,
+    "y": 270
+   },
+   {
+    "n": 5,
+    "x": 750,
+    "y": 640
+   },
+   {
+    "n": 6,
+    "x": 960,
+    "y": 640
+   },
+   {
+    "n": 7,
+    "x": 400,
+    "y": 640
+   },
+   {
+    "n": 8,
+    "x": 550,
+    "y": 460
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 3,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 1,
+    "b": 7
+   },
+   {
+    "a": 7,
+    "b": 8
+   },
+   {
+    "a": 8,
+    "b": 3
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A bicycle seen from the side in a slight three-quarter view, with two large wheels, a diamond frame, handlebar, saddle, crank with pedal and chain. Details are spokes, tire treads, fork, brake lever, chain and a small bell to make it read as a real bike.",
+  "art": [
+   {
+    "d": "M60,640 A210,210 0 1 0 480,640 A210,210 0 1 0 60,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,640 A210,210 0 1 0 960,640 A210,210 0 1 0 540,640 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M90,640 A180,180 0 1 0 450,640 A180,180 0 1 0 90,640 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M570,640 A180,180 0 1 0 930,640 A180,180 0 1 0 570,640 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L270,460 L750,640",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L270,430",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L120,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L420,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M750,640 L630,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M750,640 L870,520",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M750,640 L750,460",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L420,360 L670,360 L750,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L400,640 L550,460 L670,360",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,360 L400,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,360 L750,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,640 L550,460 L420,360",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,360 L640,290 L720,270",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,270 Q780,260 800,300",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M360,360 L480,360",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M370,345 Q420,320 490,345 L480,360 L360,360 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M420,360 L410,345",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,640 L370,690 L430,690",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,640 L400,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,625 L400,615 M270,655 L400,665",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M385,640 m-35,0 a35,35 0 1 0 70,0 a35,35 0 1 0 -70,0",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M690,440 L750,640",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,285 L760,310",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 270,
+    "y": 640,
+    "r": 10
+   },
+   {
+    "x": 750,
+    "y": 640,
+    "r": 10
+   },
+   {
+    "x": 400,
+    "y": 640,
+    "r": 9
+   },
+   {
+    "x": 640,
+    "y": 290,
+    "r": 5
+   }
+  ],
+  "points": [
+   {
+    "id": "s5",
+    "x": 60,
+    "y": 640
+   },
+   {
+    "id": "s6",
+    "x": 270,
+    "y": 640
+   },
+   {
+    "id": "s2",
+    "x": 420,
+    "y": 360
+   },
+   {
+    "id": "s3",
+    "x": 670,
+    "y": 360
+   },
+   {
+    "id": "s1",
+    "x": 720,
+    "y": 270
+   },
+   {
+    "id": "s8",
+    "x": 750,
+    "y": 640
+   },
+   {
+    "id": "s9",
+    "x": 960,
+    "y": 640
+   },
+   {
+    "id": "s7",
+    "x": 400,
+    "y": 640
+   },
+   {
+    "id": "s4",
+    "x": 550,
+    "y": 460
+   }
+  ],
+  "lines": [
+   {
+    "a": "s5",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s1"
+   },
+   {
+    "a": "s3",
+    "b": "s8"
+   },
+   {
+    "a": "s8",
+    "b": "s9"
+   },
+   {
+    "a": "s6",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s3"
+   }
+  ],
+  "numbering_ok": true
+ },
+ "cost_usd_billing_engine": 0.000374
+}

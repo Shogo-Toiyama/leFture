@@ -1,0 +1,173 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261212_214638_live_bicycle_gpt-6.1-terra.json",
+ "latency_s": 9.55,
+ "tokens": {
+  "in": 2563,
+  "out": 1132
+ },
+ "cost_usd": 0.000822,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 12,
+   "thin": 15
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 5,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 181,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 100.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 9,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 1,
+  "no_narrow_angles": false,
+  "star_cover_w_h": [
+   0.57,
+   0.66
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s7": 0.0,
+   "s5": 0.0,
+   "s8": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s9": 0.0,
+   "s6": 0.0,
+   "s2": 0.0,
+   "s1": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The two large spoked wheels sit left and right, joined by a triangular frame with the bottom bracket at (500,690), the seat cluster at (420,440), and the steering joint at (670,450). The subject is a bicycle; its frame, fork, saddle, and raised handlebar distinguish it from two wheels joined by a bar. I use each wheel’s hub and top rim point to suggest the wheels while keeping the frame as the main stick figure.",
+  "points": [
+   {
+    "n": 0,
+    "name": "rear wheel hub",
+    "x": 250,
+    "y": 690
+   },
+   {
+    "n": 1,
+    "name": "rear wheel top",
+    "x": 250,
+    "y": 510
+   },
+   {
+    "n": 2,
+    "name": "bottom bracket",
+    "x": 500,
+    "y": 690
+   },
+   {
+    "n": 3,
+    "name": "seat cluster",
+    "x": 420,
+    "y": 440
+   },
+   {
+    "n": 4,
+    "name": "steering joint",
+    "x": 670,
+    "y": 450
+   },
+   {
+    "n": 5,
+    "name": "front wheel hub",
+    "x": 750,
+    "y": 690
+   },
+   {
+    "n": 6,
+    "name": "front wheel top",
+    "x": 750,
+    "y": 510
+   },
+   {
+    "n": 7,
+    "name": "saddle tip",
+    "x": 321,
+    "y": 393
+   },
+   {
+    "n": 8,
+    "name": "handlebar end",
+    "x": 690,
+    "y": 307
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "rear wheel radius"
+   },
+   {
+    "a": 0,
+    "b": 2,
+    "part": "rear chainstay"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "seat tube"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "top tube"
+   },
+   {
+    "a": 4,
+    "b": 2,
+    "part": "down tube"
+   },
+   {
+    "a": 4,
+    "b": 5,
+    "part": "front fork"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "front wheel radius"
+   },
+   {
+    "a": 3,
+    "b": 7,
+    "part": "saddle"
+   },
+   {
+    "a": 4,
+    "b": 8,
+    "part": "handlebar stem"
+   }
+  ],
+  "check": "The stars and lines alone suggest a bicycle through its two wheel radii and triangular frame, with saddle and handlebar ends; I kept the wheel marks simple so the frame remains legible."
+ }
+}

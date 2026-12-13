@@ -1,0 +1,144 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261212_214945_live_fox_gpt-6.1-terra.json",
+ "latency_s": 8.57,
+ "tokens": {
+  "in": 2592,
+  "out": 1181
+ },
+ "cost_usd": 0.00085,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 39,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 11,
+   "thin": 19
+  },
+  "art_dashed": 0,
+  "art_filled": 2,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 156,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 147.6,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.88,
+   0.64
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s4": 4.4,
+   "s5": 49.6,
+   "s2": 0.0,
+   "s6": 7.6,
+   "s7": 10.1,
+   "s1": 3.6,
+   "s3": 0.0
+  },
+  "max_star_to_art_distance": 49.6,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The fox faces right, with a bushy tail extending left, a long torso, and four legs beneath it. Its frame runs from the tail through the body to the shoulder, with the legs descending from the body and the tall ears and pointed muzzle defining the head. The facial details and paws are fine strokes within those larger forms.",
+  "points": [
+   {
+    "n": 0,
+    "name": "tail center",
+    "x": 175,
+    "y": 490
+   },
+   {
+    "n": 1,
+    "name": "torso center",
+    "x": 490,
+    "y": 550
+   },
+   {
+    "n": 2,
+    "name": "shoulder",
+    "x": 680,
+    "y": 450
+   },
+   {
+    "n": 3,
+    "name": "hind leg",
+    "x": 380,
+    "y": 700
+   },
+   {
+    "n": 4,
+    "name": "foreleg",
+    "x": 675,
+    "y": 700
+   },
+   {
+    "n": 5,
+    "name": "ear",
+    "x": 750,
+    "y": 320
+   },
+   {
+    "n": 6,
+    "name": "muzzle tip",
+    "x": 920,
+    "y": 460
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "tail axis"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "body axis"
+   },
+   {
+    "a": 1,
+    "b": 3,
+    "part": "hind leg"
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "part": "foreleg"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "part": "neck and head"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "muzzle"
+   }
+  ],
+  "check": "The stars and lines alone suggest a bushy-tailed, four-legged animal with upright ears and a pointed muzzle; I kept the body axis and leg branches explicit so it reads as a fox rather than just a head."
+ }
+}

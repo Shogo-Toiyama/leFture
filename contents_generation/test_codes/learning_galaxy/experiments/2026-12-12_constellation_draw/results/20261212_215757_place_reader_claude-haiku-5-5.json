@@ -1,0 +1,236 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 3.16,
+ "tokens": {
+  "in": 3335,
+  "out": 589
+ },
+ "cost_usd": 0.000628,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 79.6,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": false,
+  "one_connected_figure": false,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.66,
+   0.58
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s5": 0.0,
+   "s6": 0.0,
+   "s7": 0.0,
+   "s9": 0.0,
+   "s10": 0.0,
+   "s1": 0.0,
+   "s8": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "landmarks": [
+   {
+    "name": "top of head",
+    "x": 510,
+    "y": 270
+   },
+   {
+    "name": "face front",
+    "x": 448,
+    "y": 320
+   },
+   {
+    "name": "chin",
+    "x": 510,
+    "y": 420
+   },
+   {
+    "name": "left shoulder",
+    "x": 400,
+    "y": 460
+   },
+   {
+    "name": "right shoulder",
+    "x": 605,
+    "y": 466
+   },
+   {
+    "name": "left hand on book",
+    "x": 357,
+    "y": 532
+   },
+   {
+    "name": "right hand on book",
+    "x": 630,
+    "y": 570
+   },
+   {
+    "name": "book bottom left",
+    "x": 426,
+    "y": 600
+   },
+   {
+    "name": "chair back top",
+    "x": 270,
+    "y": 230
+   },
+   {
+    "name": "chair back top right",
+    "x": 690,
+    "y": 270
+   },
+   {
+    "name": "chair seat front left",
+    "x": 320,
+    "y": 660
+   },
+   {
+    "name": "chair leg bottom left",
+    "x": 300,
+    "y": 778
+   },
+   {
+    "name": "chair leg bottom right",
+    "x": 750,
+    "y": 800
+   },
+   {
+    "name": "chair arm right",
+    "x": 820,
+    "y": 350
+   },
+   {
+    "name": "chair back bottom left",
+    "x": 180,
+    "y": 540
+   },
+   {
+    "name": "left knee",
+    "x": 440,
+    "y": 674
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 510,
+    "y": 270
+   },
+   {
+    "n": 1,
+    "x": 448,
+    "y": 320
+   },
+   {
+    "n": 2,
+    "x": 510,
+    "y": 420
+   },
+   {
+    "n": 3,
+    "x": 400,
+    "y": 460
+   },
+   {
+    "n": 4,
+    "x": 605,
+    "y": 466
+   },
+   {
+    "n": 5,
+    "x": 357,
+    "y": 532
+   },
+   {
+    "n": 6,
+    "x": 630,
+    "y": 570
+   },
+   {
+    "n": 7,
+    "x": 426,
+    "y": 600
+   },
+   {
+    "n": 8,
+    "x": 270,
+    "y": 230
+   },
+   {
+    "n": 9,
+    "x": 180,
+    "y": 540
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 6
+   },
+   {
+    "a": 3,
+    "b": 2
+   },
+   {
+    "a": 3,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 7
+   },
+   {
+    "a": 8,
+    "b": 9
+   }
+  ]
+ }
+}

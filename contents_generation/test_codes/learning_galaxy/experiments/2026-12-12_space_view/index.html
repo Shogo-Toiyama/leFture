@@ -122,6 +122,7 @@
 <div id="detail"></div>
 
 <script src="star_forge.js"></script>
+<script src="figures.js"></script>
 <script src="data_sample.js"></script>
 <script src="data_dev.js" onerror="this.remove()"></script>
 <script src="data_scale.js" onerror="this.remove()"></script>
@@ -233,17 +234,12 @@ const KIND_JA = { experience: "経験", trait: "性格・クセ", value: "価値
 const STRENGTH_SIZE = { weak: 0.75, medium: 1, strong: 1.35 };
 // Constellation figure = what the LLM returns (plan 7-4): one point per member star, the lines between points
 // (exactly the constellation lines; code never invents them), and an optional faint outline of the drawing.
-// Points are listed in importance order: the core star goes on points[0]. These two are hand-written stand-ins.
+// Two formats:
+// - LLM figure (figures.js, the drawing experiment's output): art strokes {d, w, dash, fill} and dots on a 1000 x 1000
+//   canvas (y down), points {n, x, y} and lines {a, b}. Stars sit where the placement model put them (often inside the
+//   drawing, like real constellations). The core star takes the topmost point (same rule as the experiment's renders).
+// - hand-written stand-in (cpu below): points [u, v] in -1..1 (y up) in importance order, lines [i, j], outline polylines.
 const FIGURES = {
-  umbrella: {
-    points: [[0, 0.9], [-0.95, 0.05], [0.95, 0.05], [0, 0.05], [-0.55, 0.55], [0.55, 0.55], [0, -0.7], [-0.28, -0.82]],
-    lines: [[0, 4], [4, 1], [0, 5], [5, 2], [1, 3], [3, 2], [0, 3], [3, 6], [6, 7]],
-    outline: [
-      [[-0.95, 0.05], [-0.8, 0.38], [-0.5, 0.62], [0, 0.75], [0.5, 0.62], [0.8, 0.38], [0.95, 0.05]],
-      [[-0.95, 0.05], [-0.72, 0.15], [-0.48, 0.05], [-0.24, 0.15], [0, 0.05], [0.24, 0.15], [0.48, 0.05], [0.72, 0.15], [0.95, 0.05]],
-      [[0, 0.75], [0, 0.92]], [[0, 0.05], [0, -0.72]], [[0, -0.72], [-0.04, -0.84], [-0.14, -0.9], [-0.26, -0.86], [-0.3, -0.76]],
-    ],
-  },
   cpu: {
     // a chip with three pins: top-mid, top corners, right-mid, bottom corners, bottom-mid, pin tips
     points: [[0, 0.6], [-0.6, 0.6], [0.6, 0.6], [0.6, 0], [0.6, -0.6], [0, -0.6], [-0.6, -0.6], [0, 0.95], [0.95, 0], [0, -0.95]],
@@ -255,7 +251,26 @@ const FIGURES = {
       return out;
     })(),
   },
+  ...(window.CONSTELLATION_FIGURES || {}),
 };
+// both formats -> { points: [[u, v]] (core first), lines: [[i, j]], outline?, art? }
+function normFigure(f) {
+  if (!f.art) return f;
+  const order = [...f.points].sort((p, q) => p.y - q.y || p.x - q.x);
+  const idx = new Map(order.map((p, i) => [p.n, i]));
+  const g = {
+    points: order.map(p => [(p.x - 500) / 500, (500 - p.y) / 500]),
+    lines: f.lines.filter(l => idx.has(l.a) && idx.has(l.b)).map(l => [idx.get(l.a), idx.get(l.b)]),
+    art: { bold: new Path2D(), medium: new Path2D(), thin: new Path2D(), dash: new Path2D(), fill: new Path2D() },
+    dots: f.dots || [],
+  };
+  for (const a of f.art) {
+    const p = new Path2D(a.d);
+    g.art[a.dash ? "dash" : (a.w in g.art ? a.w : "medium")].addPath(p);
+    if (a.fill) g.art.fill.addPath(p);
+  }
+  return g;
+}
 
 let world = null;
 function lookFor(star, membership, today) {
@@ -324,7 +339,7 @@ function buildWorld(data) {
     const f = v3.mul(n, -1);
     const right = v3.norm(v3.cross(f, Math.abs(f[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0])), up = v3.cross(right, f);
     g.normal = n; g.right = right; g.up = up; g.S = 13;
-    g.fig = g.figure || FIGURES[g.motif] || FIGURES.umbrella;
+    g.fig = normFigure(g.figure || FIGURES[g.motif] || FIGURES.cpu);
     const members = g.members.filter(id => byId.has(id));
     const ordered = [g.core, ...members.filter(id => id !== g.core)].filter(Boolean);
     g.layout = {}; const idAt = [];
@@ -355,7 +370,26 @@ function buildWorld(data) {
   const dust = (() => { const r = rngFor(9, 9); return Array.from({ length: 1600 }, () => ({ dir: v3.norm([gauss(r), gauss(r), gauss(r)]), a: 0.1 + r() * 0.45, s: 0.4 + r() * 0.9 })); })();
   return { data, stars, byId, groups, today, dust };
 }
-// how far a straight edge strays from the drawing (sampled), so star lines follow the figure
+// the LLM drawing on a constellation plane (canvas units 0..1000, y down; plane u = (x-500)/500, v = (500-y)/500)
+function drawArt(g, a) {
+  const O = project(g.planePoint(0, 0)), R = project(g.planePoint(1, 0)), U = project(g.planePoint(0, 1));
+  if (!O || !R || !U) return;
+  const ax = [R[0] - O[0], R[1] - O[1]], bx = [U[0] - O[0], U[1] - O[1]];
+  const px = Math.hypot(ax[0], ax[1]) / 500; // screen px per canvas unit
+  if (px * 1000 < 30) return;
+  ctx.save();
+  ctx.transform(ax[0] / 500, ax[1] / 500, -bx[0] / 500, -bx[1] / 500, O[0] - ax[0] + bx[0], O[1] - ax[1] + bx[1]);
+  const A = g.fig.art, w = v => v / px; // widths in screen px
+  ctx.fillStyle = `rgba(150,195,255,${(0.06 * a).toFixed(3)})`; ctx.fill(A.fill);
+  ctx.strokeStyle = `rgba(150,195,255,${(0.09 * a).toFixed(3)})`; ctx.lineWidth = w(6); ctx.stroke(A.bold);
+  ctx.strokeStyle = `rgba(185,215,255,${(0.42 * a).toFixed(3)})`; ctx.lineWidth = w(1.4); ctx.stroke(A.bold);
+  ctx.strokeStyle = `rgba(185,215,255,${(0.30 * a).toFixed(3)})`; ctx.lineWidth = w(1.0); ctx.stroke(A.medium);
+  ctx.strokeStyle = `rgba(185,215,255,${(0.18 * a).toFixed(3)})`; ctx.lineWidth = w(0.7); ctx.stroke(A.thin);
+  ctx.setLineDash([w(4), w(4)]); ctx.strokeStyle = `rgba(185,215,255,${(0.25 * a).toFixed(3)})`; ctx.lineWidth = w(0.9); ctx.stroke(A.dash); ctx.setLineDash([]);
+  ctx.fillStyle = `rgba(185,215,255,${(0.35 * a).toFixed(3)})`;
+  for (const d of g.fig.dots) { ctx.beginPath(); ctx.arc(d.x, d.y, Math.max(d.r || 2, w(1)), 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
 function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 
 // ------------------------------------------------------------------ space camera
@@ -477,6 +511,7 @@ function drawSpace(t, opt = {}) {
       const A = project(world.byId.get(p).pos), B = project(world.byId.get(q).pos); if (!A || !B) continue;
       edges.moveTo(A[0], A[1]); edges.lineTo(B[0], B[1]);
     }
+    if (g.fig.art) drawArt(g, a);
     ctx.strokeStyle = `rgba(150,195,255,${(0.10 * a).toFixed(3)})`; ctx.lineWidth = 7; ctx.stroke(fig);
     ctx.strokeStyle = `rgba(185,215,255,${(0.42 * a).toFixed(3)})`; ctx.lineWidth = 1.3; ctx.stroke(fig);
     ctx.strokeStyle = `rgba(150,195,255,${(0.16 * a).toFixed(3)})`; ctx.lineWidth = 9; ctx.stroke(edges);

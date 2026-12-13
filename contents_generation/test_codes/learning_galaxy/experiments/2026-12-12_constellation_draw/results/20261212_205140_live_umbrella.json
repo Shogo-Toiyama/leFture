@@ -1,0 +1,262 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "medium",
+ "latency_s": 40.67,
+ "tokens": {
+  "in": 5317,
+  "out": 8061
+ },
+ "cost_usd": 0.00578,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 19,
+  "art_stroke_count_ok": false,
+  "art_styles_used": [
+   "dashed",
+   "main",
+   "sub"
+  ],
+  "art_uses_3_styles": true,
+  "dots": 10,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "art_commands_total": 48,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 120.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 7,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 1,
+  "no_narrow_angles": false,
+  "star_to_art_distance": {
+   "506594a5": 0.0,
+   "63482bfa": 0.0,
+   "59d71b9c": 0.0,
+   "626f811b": 0.0,
+   "b1519f48": 0.0,
+   "9b9ad6a9": 0.0,
+   "f1252ec6": 0.0,
+   "c4f05098": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "core_on_defining_point": "human (look at the picture)",
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output": {
+  "drawing_plan": "An open umbrella seen from the front and slightly from below, so the canopy shows as a dome with a scalloped front rim, its ribs converge on the apex, and the shaft runs down to a J-hook handle. I draw the canopy outline and rim first, then the ribs, the shaft and ferrule, the handle hook, and finally the fabric seams, rib tips and finial.",
+  "art": [
+   {
+    "style": "main",
+    "d": "M130,330 C140,190 300,120 500,120 C700,120 860,190 870,330 Q810,395 750,340 Q690,395 630,340 Q565,400 500,345 Q435,400 370,340 Q310,395 250,340 Q190,395 130,330 Z"
+   },
+   {
+    "style": "main",
+    "d": "M500,120 L500,88"
+   },
+   {
+    "style": "sub",
+    "d": "M500,120 Q620,220 750,340"
+   },
+   {
+    "style": "sub",
+    "d": "M500,120 Q560,230 630,340"
+   },
+   {
+    "style": "sub",
+    "d": "M500,120 L500,345"
+   },
+   {
+    "style": "sub",
+    "d": "M500,120 Q440,230 370,340"
+   },
+   {
+    "style": "sub",
+    "d": "M500,120 Q380,220 250,340"
+   },
+   {
+    "style": "main",
+    "d": "M496,362 L496,620"
+   },
+   {
+    "style": "main",
+    "d": "M504,362 L504,620"
+   },
+   {
+    "style": "main",
+    "d": "M490,362 L510,362"
+   },
+   {
+    "style": "main",
+    "d": "M500,620 L500,690 A40,40 0 0 1 420,690 L420,672"
+   },
+   {
+    "style": "sub",
+    "d": "M490,560 L510,560"
+   },
+   {
+    "style": "dashed",
+    "d": "M500,690 A24,24 0 0 1 452,690"
+   },
+   {
+    "style": "dashed",
+    "d": "M200,260 Q230,170 330,140"
+   },
+   {
+    "style": "dashed",
+    "d": "M400,165 Q430,240 370,340"
+   },
+   {
+    "style": "dashed",
+    "d": "M620,150 Q590,250 630,340"
+   },
+   {
+    "style": "dashed",
+    "d": "M300,190 Q330,250 250,340"
+   },
+   {
+    "style": "dashed",
+    "d": "M700,180 Q760,240 750,340"
+   },
+   {
+    "style": "dashed",
+    "d": "M170,312 Q500,300 830,312"
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 84,
+    "r": 4
+   },
+   {
+    "x": 420,
+    "y": 672,
+    "r": 3.5
+   },
+   {
+    "x": 130,
+    "y": 330,
+    "r": 4
+   },
+   {
+    "x": 870,
+    "y": 330,
+    "r": 4
+   },
+   {
+    "x": 250,
+    "y": 340,
+    "r": 3
+   },
+   {
+    "x": 370,
+    "y": 340,
+    "r": 3
+   },
+   {
+    "x": 500,
+    "y": 345,
+    "r": 3
+   },
+   {
+    "x": 630,
+    "y": 340,
+    "r": 3
+   },
+   {
+    "x": 750,
+    "y": 340,
+    "r": 3
+   },
+   {
+    "x": 496,
+    "y": 362,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "506594a5-f2b1-4805-917c-d4197663105e",
+    "x": 500,
+    "y": 120
+   },
+   {
+    "id": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "x": 130,
+    "y": 330
+   },
+   {
+    "id": "59d71b9c-8f5b-403f-829a-ff41ecae4f10",
+    "x": 870,
+    "y": 330
+   },
+   {
+    "id": "626f811b-1670-4367-9864-ae2373120706",
+    "x": 370,
+    "y": 340
+   },
+   {
+    "id": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "x": 630,
+    "y": 340
+   },
+   {
+    "id": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "x": 420,
+    "y": 690
+   },
+   {
+    "id": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "x": 496,
+    "y": 500
+   },
+   {
+    "id": "c4f05098-f260-4847-9e5a-96820d75535f",
+    "x": 250,
+    "y": 340
+   }
+  ],
+  "lines": [
+   {
+    "a": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "b": "c4f05098-f260-4847-9e5a-96820d75535f"
+   },
+   {
+    "a": "c4f05098-f260-4847-9e5a-96820d75535f",
+    "b": "626f811b-1670-4367-9864-ae2373120706"
+   },
+   {
+    "a": "626f811b-1670-4367-9864-ae2373120706",
+    "b": "506594a5-f2b1-4805-917c-d4197663105e"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "b1519f48-5a99-412c-a9fb-83c72f356e79"
+   },
+   {
+    "a": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "b": "59d71b9c-8f5b-403f-829a-ff41ecae4f10"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "f1252ec6-4962-4283-af43-fbe45f06bbe6"
+   },
+   {
+    "a": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "b": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e"
+   }
+  ]
+ }
+}

@@ -1,0 +1,558 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "latency_s": 9.9,
+ "tokens": {
+  "in": 2748,
+  "out": 1712
+ },
+ "cost_usd": 0.001426,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 20,
+  "art_stroke_count_ok": false,
+  "art_widths_used": {
+   "bold": 7,
+   "medium": 5,
+   "thin": 8
+  },
+  "art_dashed": 3,
+  "art_filled": 1,
+  "dots": 5,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 87,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 128.5,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 10,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 1,
+  "no_narrow_angles": false,
+  "star_cover_w_h": [
+   0.69,
+   0.93
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 0.0,
+   "s2": 0.0,
+   "s3": 0.0,
+   "s5": 0.0,
+   "s7": 0.0,
+   "s8": 0.0,
+   "s6": 0.0,
+   "s4": 0.0,
+   "s9": 0.0,
+   "s10": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "Side three-quarter view of a person seated in a wingback armchair, head tilted down toward an open book held in both hands on the lap. Parts: head with hair bun, torso in a cardigan, arm bent to hold the book, legs crossed at the knee, armchair with rounded back, arms and cushion, a small side table with a cup. Details: book pages fanning, cardigan button, armchair buttons and wood feet, cup steam.",
+  "art": [
+   {
+    "d": "M430,220 C430,140 500,110 550,130 C600,150 620,210 605,270 C595,310 560,330 520,325 C480,320 430,290 430,220 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,220 C420,180 450,150 490,160 C470,190 480,215 510,225",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,120 C570,100 610,120 605,160",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,300 C470,360 455,420 450,470 L600,490 C610,430 600,360 580,320",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M450,470 C430,520 400,560 380,600 L470,625 C490,580 520,530 600,490",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M380,600 L470,625 L500,700 L405,690 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M470,625 C520,600 600,580 680,560 L700,640 C640,660 560,680 500,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M520,380 C560,370 600,380 630,400 L610,470 C580,455 545,448 510,440 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M525,380 L520,440 M610,400 L600,460",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,520 L500,470 L530,455",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M560,330 C600,340 630,380 640,430 L700,640",
+    "w": "medium",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M300,380 C300,300 340,250 420,240 L440,360 C420,420 380,470 370,600 L250,620 C260,520 290,440 300,380 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M330,600 L330,760 L300,760 M440,620 L450,760 L420,760 M700,640 L705,770",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,380 C320,400 350,410 380,400 L420,380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,620 L250,700 L740,700 L720,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,520 L790,520 L790,600 L720,600 Z M735,600 L735,640 M775,600 L775,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740,500 C750,470 770,465 785,490",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,800 L840,800 M700,720 L700,800 M840,720 L840,800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,580 C500,560 540,555 560,570",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M520,560 L560,520 L610,500",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 245,
+    "r": 4
+   },
+   {
+    "x": 540,
+    "y": 245,
+    "r": 4
+   },
+   {
+    "x": 470,
+    "y": 350,
+    "r": 3
+   },
+   {
+    "x": 565,
+    "y": 400,
+    "r": 3
+   },
+   {
+    "x": 785,
+    "y": 760,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 550,
+    "y": 130
+   },
+   {
+    "n": 1,
+    "x": 605,
+    "y": 270
+   },
+   {
+    "n": 2,
+    "x": 480,
+    "y": 300
+   },
+   {
+    "n": 3,
+    "x": 450,
+    "y": 470
+   },
+   {
+    "n": 4,
+    "x": 380,
+    "y": 600
+   },
+   {
+    "n": 5,
+    "x": 500,
+    "y": 700
+   },
+   {
+    "n": 6,
+    "x": 680,
+    "y": 560
+   },
+   {
+    "n": 7,
+    "x": 300,
+    "y": 380
+   },
+   {
+    "n": 8,
+    "x": 300,
+    "y": 760
+   },
+   {
+    "n": 9,
+    "x": 705,
+    "y": 770
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 6,
+    "b": 9
+   },
+   {
+    "a": 4,
+    "b": 7
+   },
+   {
+    "a": 7,
+    "b": 8
+   },
+   {
+    "a": 0,
+    "b": 7
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "Side three-quarter view of a person seated in a wingback armchair, head tilted down toward an open book held in both hands on the lap. Parts: head with hair bun, torso in a cardigan, arm bent to hold the book, legs crossed at the knee, armchair with rounded back, arms and cushion, a small side table with a cup. Details: book pages fanning, cardigan button, armchair buttons and wood feet, cup steam.",
+  "art": [
+   {
+    "d": "M430,220 C430,140 500,110 550,130 C600,150 620,210 605,270 C595,310 560,330 520,325 C480,320 430,290 430,220 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M430,220 C420,180 450,150 490,160 C470,190 480,215 510,225",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M540,120 C570,100 610,120 605,160",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,300 C470,360 455,420 450,470 L600,490 C610,430 600,360 580,320",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M450,470 C430,520 400,560 380,600 L470,625 C490,580 520,530 600,490",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M380,600 L470,625 L500,700 L405,690 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M470,625 C520,600 600,580 680,560 L700,640 C640,660 560,680 500,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M520,380 C560,370 600,380 630,400 L610,470 C580,455 545,448 510,440 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M525,380 L520,440 M610,400 L600,460",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,520 L500,470 L530,455",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M560,330 C600,340 630,380 640,430 L700,640",
+    "w": "medium",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M300,380 C300,300 340,250 420,240 L440,360 C420,420 380,470 370,600 L250,620 C260,520 290,440 300,380 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M330,600 L330,760 L300,760 M440,620 L450,760 L420,760 M700,640 L705,770",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,380 C320,400 350,410 380,400 L420,380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,620 L250,700 L740,700 L720,640",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M720,520 L790,520 L790,600 L720,600 Z M735,600 L735,640 M775,600 L775,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740,500 C750,470 770,465 785,490",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,800 L840,800 M700,720 L700,800 M840,720 L840,800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M480,580 C500,560 540,555 560,570",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M520,560 L560,520 L610,500",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 245,
+    "r": 4
+   },
+   {
+    "x": 540,
+    "y": 245,
+    "r": 4
+   },
+   {
+    "x": 470,
+    "y": 350,
+    "r": 3
+   },
+   {
+    "x": 565,
+    "y": 400,
+    "r": 3
+   },
+   {
+    "x": 785,
+    "y": 760,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "s1",
+    "x": 550,
+    "y": 130
+   },
+   {
+    "id": "s2",
+    "x": 605,
+    "y": 270
+   },
+   {
+    "id": "s3",
+    "x": 480,
+    "y": 300
+   },
+   {
+    "id": "s5",
+    "x": 450,
+    "y": 470
+   },
+   {
+    "id": "s7",
+    "x": 380,
+    "y": 600
+   },
+   {
+    "id": "s8",
+    "x": 500,
+    "y": 700
+   },
+   {
+    "id": "s6",
+    "x": 680,
+    "y": 560
+   },
+   {
+    "id": "s4",
+    "x": 300,
+    "y": 380
+   },
+   {
+    "id": "s9",
+    "x": 300,
+    "y": 760
+   },
+   {
+    "id": "s10",
+    "x": 705,
+    "y": 770
+   }
+  ],
+  "lines": [
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s8"
+   },
+   {
+    "a": "s8",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s10"
+   },
+   {
+    "a": "s7",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s9"
+   },
+   {
+    "a": "s1",
+    "b": "s4"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

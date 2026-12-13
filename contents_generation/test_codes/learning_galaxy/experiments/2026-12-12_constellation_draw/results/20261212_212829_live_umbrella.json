@@ -1,0 +1,399 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "latency_s": 13.99,
+ "tokens": {
+  "in": 2687,
+  "out": 2503
+ },
+ "cost_usd": 0.001931,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 12,
+  "art_stroke_count_ok": false,
+  "art_widths_used": {
+   "bold": 3,
+   "medium": 5,
+   "thin": 4
+  },
+  "art_dashed": 1,
+  "art_filled": 1,
+  "dots": 3,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 30,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 114.2,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 1,
+  "no_crossings": false,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_to_art_distance": {
+   "506594a5": 0.0,
+   "63482bfa": 0.0,
+   "59d71b9c": 0.0,
+   "626f811b": 0.0,
+   "b1519f48": 0.0,
+   "9b9ad6a9": 0.0,
+   "f1252ec6": 0.0,
+   "c4f05098": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "Seen from slightly below and to the side, the open canopy shows as a dome with a scalloped hem, its ribs fanning out from the top runner. The straight shaft runs down the middle, bending into a J-shaped crook handle, with a ferrule and a tip at the bottom. Fabric folds, a seam, and a highlight on the canopy give it texture.",
+  "art": [
+   {
+    "d": "M120,400 Q140,130 500,120 Q860,130 880,400 Q800,440 670,470 Q580,430 500,470 Q420,430 330,470 Q200,440 120,400 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M500,120 Q300,200 120,400",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q700,200 880,400",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q410,250 330,470",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q590,250 670,470",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q470,300 500,470",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M250,300 Q280,380 330,460",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 L500,800",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,800 Q430,790 395,845",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,800 L500,950",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M490,880 L510,880",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,380 Q230,300 300,220",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 112,
+    "r": 5
+   },
+   {
+    "x": 500,
+    "y": 955,
+    "r": 3
+   },
+   {
+    "x": 240,
+    "y": 330,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 500,
+    "y": 120
+   },
+   {
+    "n": 1,
+    "x": 120,
+    "y": 400
+   },
+   {
+    "n": 2,
+    "x": 880,
+    "y": 400
+   },
+   {
+    "n": 3,
+    "x": 330,
+    "y": 470
+   },
+   {
+    "n": 4,
+    "x": 670,
+    "y": 470
+   },
+   {
+    "n": 5,
+    "x": 500,
+    "y": 800
+   },
+   {
+    "n": 6,
+    "x": 395,
+    "y": 845
+   },
+   {
+    "n": 7,
+    "x": 500,
+    "y": 950
+   }
+  ],
+  "lines": [
+   {
+    "a": 1,
+    "b": 0
+   },
+   {
+    "a": 0,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 1
+   },
+   {
+    "a": 0,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 5,
+    "b": 7
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "Seen from slightly below and to the side, the open canopy shows as a dome with a scalloped hem, its ribs fanning out from the top runner. The straight shaft runs down the middle, bending into a J-shaped crook handle, with a ferrule and a tip at the bottom. Fabric folds, a seam, and a highlight on the canopy give it texture.",
+  "art": [
+   {
+    "d": "M120,400 Q140,130 500,120 Q860,130 880,400 Q800,440 670,470 Q580,430 500,470 Q420,430 330,470 Q200,440 120,400 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": true
+   },
+   {
+    "d": "M500,120 Q300,200 120,400",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q700,200 880,400",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q410,250 330,470",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q590,250 670,470",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 Q470,300 500,470",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M250,300 Q280,380 330,460",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,120 L500,800",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,800 Q430,790 395,845",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,800 L500,950",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M490,880 L510,880",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260,380 Q230,300 300,220",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 112,
+    "r": 5
+   },
+   {
+    "x": 500,
+    "y": 955,
+    "r": 3
+   },
+   {
+    "x": 240,
+    "y": 330,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "id": "506594a5-f2b1-4805-917c-d4197663105e",
+    "x": 500,
+    "y": 120
+   },
+   {
+    "id": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "x": 120,
+    "y": 400
+   },
+   {
+    "id": "59d71b9c-8f5b-403f-829a-ff41ecae4f10",
+    "x": 880,
+    "y": 400
+   },
+   {
+    "id": "626f811b-1670-4367-9864-ae2373120706",
+    "x": 330,
+    "y": 470
+   },
+   {
+    "id": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "x": 670,
+    "y": 470
+   },
+   {
+    "id": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "x": 500,
+    "y": 800
+   },
+   {
+    "id": "f1252ec6-4962-4283-af43-fbe45f06bbe6",
+    "x": 395,
+    "y": 845
+   },
+   {
+    "id": "c4f05098-f260-4847-9e5a-96820d75535f",
+    "x": 500,
+    "y": 950
+   }
+  ],
+  "lines": [
+   {
+    "a": "63482bfa-09b9-4a9a-8683-43a42280ad9d",
+    "b": "506594a5-f2b1-4805-917c-d4197663105e"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "59d71b9c-8f5b-403f-829a-ff41ecae4f10"
+   },
+   {
+    "a": "59d71b9c-8f5b-403f-829a-ff41ecae4f10",
+    "b": "b1519f48-5a99-412c-a9fb-83c72f356e79"
+   },
+   {
+    "a": "b1519f48-5a99-412c-a9fb-83c72f356e79",
+    "b": "626f811b-1670-4367-9864-ae2373120706"
+   },
+   {
+    "a": "626f811b-1670-4367-9864-ae2373120706",
+    "b": "63482bfa-09b9-4a9a-8683-43a42280ad9d"
+   },
+   {
+    "a": "506594a5-f2b1-4805-917c-d4197663105e",
+    "b": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e"
+   },
+   {
+    "a": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "b": "f1252ec6-4962-4283-af43-fbe45f06bbe6"
+   },
+   {
+    "a": "9b9ad6a9-ab2d-4ed9-bbda-e0731a35107e",
+    "b": "c4f05098-f260-4847-9e5a-96820d75535f"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

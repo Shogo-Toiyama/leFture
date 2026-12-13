@@ -1,0 +1,801 @@
+{
+ "model": "gpt-6-luna",
+ "reasoning": "low",
+ "latency_s": 12.52,
+ "tokens": {
+  "in": 1544,
+  "out": 2123
+ },
+ "cost_usd": 0.001451,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 40,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 8,
+   "medium": 12,
+   "thin": 20
+  },
+  "art_dashed": 2,
+  "art_filled": 0,
+  "dots": 8,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 126,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 151.3,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.53,
+   0.6
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s7": 0.0,
+   "s5": 0.0,
+   "s2": 0.0,
+   "s8": 0.0,
+   "s6": 0.0,
+   "s9": 0.0,
+   "s1": 0.0,
+   "s4": 0.0,
+   "s3": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "Draw a bicycle in a slightly elevated three-quarter side view, with the near-side wheel and frame dominant and the far-side parts subtly offset. Use two large spoked wheels to frame the diamond-shaped tubes, then add the fork, saddle, handlebars, chain, pedals, brakes and small metal details for a believable working bicycle.",
+  "art": [
+   {
+    "d": "M250,650 A175,175 0 1 1 250,649.9",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 A175,175 0 1 1 820,649.9",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 A155,155 0 1 1 250,649.9",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 A155,155 0 1 1 820,649.9",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L410,540 L520,650 L680,540 L410,540",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L390,390",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L720,340",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L820,650",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L250,650",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,390 Q410,370 450,385 Q465,392 467,403 Q430,395 390,405 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,353 Q720,337 745,344 L770,359 Q777,365 771,372 L744,361 L729,371",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M717,340 L704,324 L683,321 Q674,319 675,312 Q680,305 689,307 L711,310 L727,331",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M242,641 L258,641 L263,659 L246,663 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M812,641 L828,641 L833,659 L816,663 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,640 A15,15 0 1 1 510,660 A15,15 0 1 1 510,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,650 L552,678 L592,678",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,650 L475,620 L440,620",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L410,495 L520,650 L250,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L410,805 L520,650 L250,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L980,495 L820,650 L660,495 L820,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L980,805 L820,650 L660,805 L820,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L410,495",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L410,805",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L660,495",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L660,805",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L250,475",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L250,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L820,475",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L820,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M398,530 L422,525 L434,541",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M666,532 Q679,526 693,539",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,672 Q365,715 450,695",
+    "w": "medium",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M438,552 L466,580 L500,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M451,566 L475,543",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M610,560 L668,540",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M601,553 L611,568 L621,551",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,391 L408,386 M425,386 L448,394",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M718,341 Q735,353 746,360",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,640 L241,628 M259,670 L271,682 M800,640 L811,628 M829,670 L841,682",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M496,630 L510,650 L527,671",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 250,
+    "y": 650,
+    "r": 4
+   },
+   {
+    "x": 820,
+    "y": 650,
+    "r": 4
+   },
+   {
+    "x": 510,
+    "y": 650,
+    "r": 4
+   },
+   {
+    "x": 425,
+    "y": 389,
+    "r": 3
+   },
+   {
+    "x": 679,
+    "y": 312,
+    "r": 3
+   },
+   {
+    "x": 590,
+    "y": 678,
+    "r": 3
+   },
+   {
+    "x": 438,
+    "y": 620,
+    "r": 3
+   },
+   {
+    "x": 611,
+    "y": 560,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 250,
+    "y": 650
+   },
+   {
+    "n": 1,
+    "x": 410,
+    "y": 540
+   },
+   {
+    "n": 2,
+    "x": 390,
+    "y": 390
+   },
+   {
+    "n": 3,
+    "x": 520,
+    "y": 650
+   },
+   {
+    "n": 4,
+    "x": 680,
+    "y": 540
+   },
+   {
+    "n": 5,
+    "x": 820,
+    "y": 650
+   },
+   {
+    "n": 6,
+    "x": 720,
+    "y": 340
+   },
+   {
+    "n": 7,
+    "x": 820,
+    "y": 475
+   },
+   {
+    "n": 8,
+    "x": 250,
+    "y": 475
+   }
+  ],
+  "lines": [
+   {
+    "a": 8,
+    "b": 0
+   },
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 1,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 4,
+    "b": 6
+   },
+   {
+    "a": 5,
+    "b": 7
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "Draw a bicycle in a slightly elevated three-quarter side view, with the near-side wheel and frame dominant and the far-side parts subtly offset. Use two large spoked wheels to frame the diamond-shaped tubes, then add the fork, saddle, handlebars, chain, pedals, brakes and small metal details for a believable working bicycle.",
+  "art": [
+   {
+    "d": "M250,650 A175,175 0 1 1 250,649.9",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 A175,175 0 1 1 820,649.9",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 A155,155 0 1 1 250,649.9",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 A155,155 0 1 1 820,649.9",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L410,540 L520,650 L680,540 L410,540",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L390,390",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L720,340",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L820,650",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L250,650",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,390 Q410,370 450,385 Q465,392 467,403 Q430,395 390,405 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,353 Q720,337 745,344 L770,359 Q777,365 771,372 L744,361 L729,371",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M717,340 L704,324 L683,321 Q674,319 675,312 Q680,305 689,307 L711,310 L727,331",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M242,641 L258,641 L263,659 L246,663 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M812,641 L828,641 L833,659 L816,663 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,640 A15,15 0 1 1 510,660 A15,15 0 1 1 510,640",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,650 L552,678 L592,678",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M510,650 L475,620 L440,620",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L410,495 L520,650 L250,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L410,805 L520,650 L250,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L980,495 L820,650 L660,495 L820,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L980,805 L820,650 L660,805 L820,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L410,495",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M410,540 L410,805",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L660,495",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M680,540 L660,805",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L250,475",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,650 L250,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L820,475",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,650 L820,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M398,530 L422,525 L434,541",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M666,532 Q679,526 693,539",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M280,672 Q365,715 450,695",
+    "w": "medium",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M438,552 L466,580 L500,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M451,566 L475,543",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   },
+   {
+    "d": "M610,560 L668,540",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M601,553 L611,568 L621,551",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M390,391 L408,386 M425,386 L448,394",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M718,341 Q735,353 746,360",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M230,640 L241,628 M259,670 L271,682 M800,640 L811,628 M829,670 L841,682",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M496,630 L510,650 L527,671",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 250,
+    "y": 650,
+    "r": 4
+   },
+   {
+    "x": 820,
+    "y": 650,
+    "r": 4
+   },
+   {
+    "x": 510,
+    "y": 650,
+    "r": 4
+   },
+   {
+    "x": 425,
+    "y": 389,
+    "r": 3
+   },
+   {
+    "x": 679,
+    "y": 312,
+    "r": 3
+   },
+   {
+    "x": 590,
+    "y": 678,
+    "r": 3
+   },
+   {
+    "x": 438,
+    "y": 620,
+    "r": 3
+   },
+   {
+    "x": 611,
+    "y": 560,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "s7",
+    "x": 250,
+    "y": 650
+   },
+   {
+    "id": "s5",
+    "x": 410,
+    "y": 540
+   },
+   {
+    "id": "s2",
+    "x": 390,
+    "y": 390
+   },
+   {
+    "id": "s8",
+    "x": 520,
+    "y": 650
+   },
+   {
+    "id": "s6",
+    "x": 680,
+    "y": 540
+   },
+   {
+    "id": "s9",
+    "x": 820,
+    "y": 650
+   },
+   {
+    "id": "s1",
+    "x": 720,
+    "y": 340
+   },
+   {
+    "id": "s4",
+    "x": 820,
+    "y": 475
+   },
+   {
+    "id": "s3",
+    "x": 250,
+    "y": 475
+   }
+  ],
+  "lines": [
+   {
+    "a": "s3",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s2"
+   },
+   {
+    "a": "s5",
+    "b": "s8"
+   },
+   {
+    "a": "s8",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s9"
+   },
+   {
+    "a": "s6",
+    "b": "s1"
+   },
+   {
+    "a": "s9",
+    "b": "s4"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

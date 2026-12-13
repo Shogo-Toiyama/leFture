@@ -1,0 +1,741 @@
+{
+ "model": "gpt-6.1-terra",
+ "reasoning": "low",
+ "latency_s": 29.97,
+ "tokens": {
+  "in": 1544,
+  "out": 2102
+ },
+ "cost_usd": 0.012054,
+ "cost_source": "tokens x web price (billing engine has no price for this model)",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 12,
+   "thin": 15
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 5,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 181,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 80.6,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 10,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.57,
+   0.99
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s5": 0.0,
+   "s6": 0.0,
+   "s7": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s1": 0.0,
+   "s2": 0.0,
+   "s8": 0.0,
+   "s9": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "drawing_plan": "A bicycle stands in a slightly oblique side view, with its two wheels, triangular frame, fork, saddle and handlebars clearly visible. Thin spokes, tires, chain, pedals and small fittings give the machine its realistic construction.",
+  "art": [
+   {
+    "d": "M250,500 C355,500 435,585 435,690 C435,795 355,880 250,880 C145,880 65,795 65,690 C65,585 145,500 250,500 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,510 C349,510 425,590 425,690 C425,790 349,870 250,870 C151,870 75,790 75,690 C75,590 151,510 250,510 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,500 C855,500 935,585 935,690 C935,795 855,880 750,880 C645,880 565,795 565,690 C565,585 645,500 750,500 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,510 C849,510 925,590 925,690 C925,790 849,870 750,870 C651,870 575,790 575,690 C575,590 651,510 750,510 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,510 L250,870 M75,690 L425,690 M126,563 L374,817 M126,817 L374,563",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M158,534 L342,846 M158,846 L342,534 M90,621 L410,759 M90,759 L410,621",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,510 L750,870 M575,690 L925,690 M626,563 L874,817 M626,817 L874,563",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M658,534 L842,846 M658,846 L842,534 M590,621 L910,759 M590,759 L910,621",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,690 L420,440 L500,690 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,440 L670,450 L500,690",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M426,448 L657,457 M428,459 L496,671 M261,681 L420,450",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,690 L257,697 M509,683 L663,454",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,450 L750,690 M680,449 L758,686",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M663,432 L680,472 L690,468 L677,430 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,450 L630,300",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M630,300 C648,292 674,295 690,307 C704,318 703,338 691,344",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M682,307 C698,309 708,319 706,331",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M627,302 L606,305 M599,300 L617,298",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,440 L350,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M321,393 C336,386 359,388 375,393 L399,399 C403,402 399,408 392,409 L365,407 C348,407 335,405 323,403 C318,401 317,396 321,393 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M327,396 C344,393 360,395 374,399",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M408,433 L421,426 L429,442 L416,449 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,657 C518,657 533,672 533,690 C533,708 518,723 500,723 C482,723 467,708 467,690 C467,672 482,657 500,657 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,665 C514,665 525,676 525,690 C525,704 514,715 500,715 C486,715 475,704 475,690 C475,676 486,665 500,665 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,677 C257,677 263,683 263,690 C263,697 257,703 250,703 C243,703 237,697 237,690 C237,683 243,677 250,677 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,677 L500,657 M250,703 L500,723",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,690 L530,739 L553,739 M488,685 L462,647 L442,647",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M545,734 L570,734 L570,744 L545,744 Z M425,642 L450,642 L450,652 L425,652 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,680 C756,680 760,684 760,690 C760,696 756,700 750,700 C744,700 740,696 740,690 C740,684 744,680 750,680 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M618,309 C613,341 628,371 666,406",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M678,319 C671,350 673,378 681,431",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M647,431 L657,425 L663,438 M682,429 L692,433 L690,445",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M225,509 Q250,503 275,509 M725,509 Q750,503 775,509",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M113,606 L120,592 M885,768 L890,754",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M451,533 L465,574 M445,536 L459,577",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,574 Q476,580 480,570 L472,546 Q467,540 460,544 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 690,
+    "r": 5
+   },
+   {
+    "x": 250,
+    "y": 690,
+    "r": 4
+   },
+   {
+    "x": 750,
+    "y": 690,
+    "r": 4
+   },
+   {
+    "x": 420,
+    "y": 440,
+    "r": 3
+   },
+   {
+    "x": 670,
+    "y": 450,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 250,
+    "y": 690
+   },
+   {
+    "n": 1,
+    "x": 500,
+    "y": 690
+   },
+   {
+    "n": 2,
+    "x": 750,
+    "y": 690
+   },
+   {
+    "n": 3,
+    "x": 420,
+    "y": 440
+   },
+   {
+    "n": 4,
+    "x": 670,
+    "y": 450
+   },
+   {
+    "n": 5,
+    "x": 630,
+    "y": 300
+   },
+   {
+    "n": 6,
+    "x": 350,
+    "y": 400
+   },
+   {
+    "n": 7,
+    "x": 250,
+    "y": 880
+   },
+   {
+    "n": 8,
+    "x": 750,
+    "y": 880
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 0
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 1
+   },
+   {
+    "a": 4,
+    "b": 2
+   },
+   {
+    "a": 4,
+    "b": 5
+   },
+   {
+    "a": 3,
+    "b": 6
+   },
+   {
+    "a": 0,
+    "b": 7
+   },
+   {
+    "a": 2,
+    "b": 8
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A bicycle stands in a slightly oblique side view, with its two wheels, triangular frame, fork, saddle and handlebars clearly visible. Thin spokes, tires, chain, pedals and small fittings give the machine its realistic construction.",
+  "art": [
+   {
+    "d": "M250,500 C355,500 435,585 435,690 C435,795 355,880 250,880 C145,880 65,795 65,690 C65,585 145,500 250,500 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,510 C349,510 425,590 425,690 C425,790 349,870 250,870 C151,870 75,790 75,690 C75,590 151,510 250,510 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,500 C855,500 935,585 935,690 C935,795 855,880 750,880 C645,880 565,795 565,690 C565,585 645,500 750,500 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,510 C849,510 925,590 925,690 C925,790 849,870 750,870 C651,870 575,790 575,690 C575,590 651,510 750,510 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,510 L250,870 M75,690 L425,690 M126,563 L374,817 M126,817 L374,563",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M158,534 L342,846 M158,846 L342,534 M90,621 L410,759 M90,759 L410,621",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,510 L750,870 M575,690 L925,690 M626,563 L874,817 M626,817 L874,563",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M658,534 L842,846 M658,846 L842,534 M590,621 L910,759 M590,759 L910,621",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,690 L420,440 L500,690 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,440 L670,450 L500,690",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M426,448 L657,457 M428,459 L496,671 M261,681 L420,450",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,690 L257,697 M509,683 L663,454",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,450 L750,690 M680,449 L758,686",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M663,432 L680,472 L690,468 L677,430 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670,450 L630,300",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M630,300 C648,292 674,295 690,307 C704,318 703,338 691,344",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M682,307 C698,309 708,319 706,331",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M627,302 L606,305 M599,300 L617,298",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,440 L350,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M321,393 C336,386 359,388 375,393 L399,399 C403,402 399,408 392,409 L365,407 C348,407 335,405 323,403 C318,401 317,396 321,393 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M327,396 C344,393 360,395 374,399",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M408,433 L421,426 L429,442 L416,449 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,657 C518,657 533,672 533,690 C533,708 518,723 500,723 C482,723 467,708 467,690 C467,672 482,657 500,657 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,665 C514,665 525,676 525,690 C525,704 514,715 500,715 C486,715 475,704 475,690 C475,676 486,665 500,665 Z",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,677 C257,677 263,683 263,690 C263,697 257,703 250,703 C243,703 237,697 237,690 C237,683 243,677 250,677 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,677 L500,657 M250,703 L500,723",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,690 L530,739 L553,739 M488,685 L462,647 L442,647",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M545,734 L570,734 L570,744 L545,744 Z M425,642 L450,642 L450,652 L425,652 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M750,680 C756,680 760,684 760,690 C760,696 756,700 750,700 C744,700 740,696 740,690 C740,684 744,680 750,680 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M618,309 C613,341 628,371 666,406",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M678,319 C671,350 673,378 681,431",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M647,431 L657,425 L663,438 M682,429 L692,433 L690,445",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M225,509 Q250,503 275,509 M725,509 Q750,503 775,509",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M113,606 L120,592 M885,768 L890,754",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M451,533 L465,574 M445,536 L459,577",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M465,574 Q476,580 480,570 L472,546 Q467,540 460,544 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 500,
+    "y": 690,
+    "r": 5
+   },
+   {
+    "x": 250,
+    "y": 690,
+    "r": 4
+   },
+   {
+    "x": 750,
+    "y": 690,
+    "r": 4
+   },
+   {
+    "x": 420,
+    "y": 440,
+    "r": 3
+   },
+   {
+    "x": 670,
+    "y": 450,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "s5",
+    "x": 250,
+    "y": 690
+   },
+   {
+    "id": "s6",
+    "x": 500,
+    "y": 690
+   },
+   {
+    "id": "s7",
+    "x": 750,
+    "y": 690
+   },
+   {
+    "id": "s3",
+    "x": 420,
+    "y": 440
+   },
+   {
+    "id": "s4",
+    "x": 670,
+    "y": 450
+   },
+   {
+    "id": "s1",
+    "x": 630,
+    "y": 300
+   },
+   {
+    "id": "s2",
+    "x": 350,
+    "y": 400
+   },
+   {
+    "id": "s8",
+    "x": 250,
+    "y": 880
+   },
+   {
+    "id": "s9",
+    "x": 750,
+    "y": 880
+   }
+  ],
+  "lines": [
+   {
+    "a": "s5",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   },
+   {
+    "a": "s3",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s6"
+   },
+   {
+    "a": "s4",
+    "b": "s7"
+   },
+   {
+    "a": "s4",
+    "b": "s1"
+   },
+   {
+    "a": "s3",
+    "b": "s2"
+   },
+   {
+    "a": "s5",
+    "b": "s8"
+   },
+   {
+    "a": "s7",
+    "b": "s9"
+   }
+  ],
+  "numbering_ok": true
+ },
+ "cost_usd_billing_engine": 0.000895
+}

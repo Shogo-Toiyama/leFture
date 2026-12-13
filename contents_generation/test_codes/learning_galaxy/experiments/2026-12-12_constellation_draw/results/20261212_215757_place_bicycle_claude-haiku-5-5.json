@@ -1,0 +1,220 @@
+{
+ "model": "anthropic/claude-haiku-5-5",
+ "reasoning": "low",
+ "art_from": "results/20261212_214638_live_bicycle_gpt-6.1-terra.json",
+ "latency_s": 4.11,
+ "tokens": {
+  "in": 2987,
+  "out": 541
+ },
+ "cost_usd": 0.000569,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 12,
+   "thin": 15
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 5,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 181,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 80.6,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": false,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.57,
+   0.99
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s5": 0.0,
+   "s7": 0.0,
+   "s6": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s8": 0.0,
+   "s9": 0.0,
+   "s1": 0.0,
+   "s2": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "landmarks": [
+   {
+    "name": "rear wheel hub",
+    "x": 250,
+    "y": 690
+   },
+   {
+    "name": "front wheel hub",
+    "x": 750,
+    "y": 690
+   },
+   {
+    "name": "bottom bracket",
+    "x": 500,
+    "y": 690
+   },
+   {
+    "name": "rear wheel top",
+    "x": 250,
+    "y": 500
+   },
+   {
+    "name": "front wheel top",
+    "x": 750,
+    "y": 500
+   },
+   {
+    "name": "seat post top",
+    "x": 420,
+    "y": 440
+   },
+   {
+    "name": "handlebar top",
+    "x": 670,
+    "y": 450
+   },
+   {
+    "name": "front fork top",
+    "x": 750,
+    "y": 690
+   },
+   {
+    "name": "handlebar end",
+    "x": 663,
+    "y": 432
+   },
+   {
+    "name": "saddle front",
+    "x": 365,
+    "y": 400
+   },
+   {
+    "name": "front wheel bottom",
+    "x": 750,
+    "y": 880
+   },
+   {
+    "name": "rear wheel bottom",
+    "x": 250,
+    "y": 880
+   },
+   {
+    "name": "head tube top",
+    "x": 630,
+    "y": 300
+   },
+   {
+    "name": "crank arm end",
+    "x": 530,
+    "y": 739
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 250,
+    "y": 690
+   },
+   {
+    "n": 1,
+    "x": 750,
+    "y": 690
+   },
+   {
+    "n": 2,
+    "x": 500,
+    "y": 690
+   },
+   {
+    "n": 3,
+    "x": 420,
+    "y": 440
+   },
+   {
+    "n": 4,
+    "x": 670,
+    "y": 450
+   },
+   {
+    "n": 5,
+    "x": 250,
+    "y": 880
+   },
+   {
+    "n": 6,
+    "x": 750,
+    "y": 880
+   },
+   {
+    "n": 7,
+    "x": 630,
+    "y": 300
+   },
+   {
+    "n": 8,
+    "x": 350,
+    "y": 400
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 1
+   },
+   {
+    "a": 0,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 2
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 1
+   },
+   {
+    "a": 4,
+    "b": 7
+   },
+   {
+    "a": 3,
+    "b": 8
+   }
+  ]
+ }
+}
