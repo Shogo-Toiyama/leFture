@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星空View 試作</title>
+<style>
+  :root { --bg: #04050c; --ink: #e9ecff; --dim: #9aa3c7; --line: rgba(160,180,255,.18); --panel: rgba(12,14,30,.86); --accent: #9fc4ff; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); overflow: hidden;
+    font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  canvas#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+  button { font: inherit; color: inherit; }
+  .hud { position: fixed; top: 0; left: 0; right: 0; display: flex; align-items: center; gap: 12px; padding: 14px 16px; pointer-events: none; z-index: 5; }
+  .hud > * { pointer-events: auto; }
+  .hud .title { font-size: 15px; font-weight: 600; letter-spacing: .04em; }
+  .hud .sub { font-size: 12px; color: var(--dim); }
+  .hud .spacer { flex: 1; }
+  .hud button, .hud .title { white-space: nowrap; }
+  @media (max-width: 767px) { #hudSub { display: none; } .devbar .lt { display: none; } select.pill { max-width: 128px; } .hud { gap: 8px; padding: 12px; } }
+  .pill { background: rgba(20,24,48,.7); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 12px; color: var(--ink); cursor: pointer; backdrop-filter: blur(8px); }
+  .pill:hover { border-color: rgba(160,190,255,.45); }
+  select.pill { appearance: none; padding-right: 12px; }
+  .devbar { display: flex; gap: 8px; align-items: center; font-size: 11px; color: var(--dim); }
+  .devbar label { display: flex; gap: 4px; align-items: center; cursor: pointer; }
+  #edge { position: fixed; inset: 0; pointer-events: none; z-index: 3; opacity: 0; box-shadow: inset 0 0 90px 30px rgba(140,190,255,.55), inset 0 0 18px 4px rgba(210,230,255,.5); transition: opacity .08s linear; }
+  #toSpace { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%) translateY(8px); opacity: 0; pointer-events: none; z-index: 6;
+    background: rgba(30,40,90,.75); border: 1px solid rgba(160,190,255,.5); border-radius: 999px; padding: 10px 20px; font-size: 14px; letter-spacing: .06em; cursor: pointer; transition: opacity .3s, transform .3s; backdrop-filter: blur(8px); }
+  #toSpace.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  #hint { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); font-size: 12px; color: var(--dim); z-index: 4; pointer-events: none; transition: opacity .4s; text-align: center; }
+
+  /* 図鑑 */
+  #index { position: fixed; z-index: 8; background: var(--panel); border: 1px solid var(--line); backdrop-filter: blur(14px); display: none; flex-direction: column; }
+  body.space #index { display: flex; }
+  body.space #index.side { animation: idxSide .5s cubic-bezier(.2,.8,.2,1); }
+  body.space #index.sheet { animation: idxSheet .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes idxSide { from { transform: translateX(100%); } }
+  @keyframes idxSheet { from { transform: translateY(100%); } }
+  #index.sheet { left: 0; right: 0; bottom: 0; border-radius: 18px 18px 0 0; border-bottom: none; transition: height .32s cubic-bezier(.2,.8,.2,1); }
+  #index.side { top: 0; right: 0; bottom: 0; width: 360px; border-radius: 0; border-top: none; border-right: none; border-bottom: none; transition: transform .3s; }
+  #index.side.collapsed { transform: translateX(360px); }
+  #handle { height: 22px; display: flex; justify-content: center; align-items: center; cursor: grab; flex: none; }
+  #handle::before { content: ""; width: 38px; height: 4px; border-radius: 2px; background: rgba(200,210,255,.35); }
+  #index.side #handle { display: none; }
+  .ihead { padding: 4px 14px 8px; flex: none; }
+  #index.side .ihead { padding-top: 64px; }
+  .tabs { display: flex; gap: 6px; }
+  .tab { flex: 1; text-align: center; padding: 7px 0; border-radius: 10px; font-size: 13px; cursor: pointer; color: var(--dim); border: 1px solid transparent; background: none; }
+  .tab.on { color: var(--ink); background: rgba(120,150,255,.14); border-color: rgba(160,190,255,.28); }
+  .tab .n { font-size: 11px; opacity: .7; margin-left: 4px; }
+  .tools { display: flex; gap: 6px; margin-top: 8px; }
+  .starnote { margin-top: 8px; font-size: 11.5px; color: var(--muted, #8c96b8); letter-spacing: .02em; }
+  .tools input { flex: 1; min-width: 0; background: rgba(0,0,0,.3); border: 1px solid var(--line); border-radius: 8px; color: var(--ink); padding: 6px 9px; font-size: 12px; }
+  .chip { font-size: 11px; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--dim); cursor: pointer; }
+  .chip.on { color: var(--ink); border-color: rgba(160,190,255,.5); background: rgba(120,150,255,.12); }
+  #list { overflow-y: auto; flex: 1; padding: 0 8px 20px; overscroll-behavior: contain; }
+  .month { font-size: 11px; color: var(--dim); padding: 12px 8px 4px; letter-spacing: .06em; position: sticky; top: 0; background: linear-gradient(var(--panel) 70%, transparent); }
+  .row { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 10px; cursor: pointer; }
+  .row:hover { background: rgba(120,150,255,.08); }
+  .row.sel { background: rgba(120,150,255,.16); }
+  .row canvas { width: 30px; height: 30px; flex: none; }
+  .row .t { font-size: 13px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .row .m { font-size: 11px; color: var(--dim); margin-top: 1px; display: flex; gap: 6px; align-items: center; }
+  .row .body { min-width: 0; flex: 1; }
+  .dots { letter-spacing: 1px; color: #cfd8ff; font-size: 9px; }
+  .src { font-size: 10px; padding: 1px 6px; border-radius: 6px; border: 1px solid var(--line); }
+
+  /* 詳細カード */
+  #detail { position: fixed; z-index: 9; background: rgba(10,12,28,.92); border: 1px solid rgba(160,190,255,.28); border-radius: 16px; padding: 14px 16px 16px; backdrop-filter: blur(16px);
+    display: none; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  #detail.show { display: block; animation: rise .28s cubic-bezier(.2,.8,.2,1); transition: opacity .2s, transform .2s; }
+  #detail.show.tucked { opacity: 0; transform: translateY(24px); pointer-events: none; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  #detail .close { position: absolute; top: 2px; right: 4px; width: 44px; height: 44px; background: none; border: none; color: var(--dim); font-size: 26px; cursor: pointer; }
+  #detail .head { display: flex; gap: 12px; align-items: center; }
+  #detail .head canvas { width: 84px; height: 84px; flex: none; border-radius: 12px; }
+  #detail h2 { font-size: 17px; margin: 0 0 4px; line-height: 1.35; }
+  #detail .meta { font-size: 12px; color: var(--dim); }
+  #detail p { font-size: 13px; line-height: 1.65; margin: 10px 0 4px; color: #d7dcf5; }
+  #detail .kids { margin-top: 10px; display: grid; gap: 8px; }
+  #detail .kid { font-size: 12.5px; line-height: 1.5; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.05); }
+  #detail .kid .k { display: inline-block; font-size: 10.5px; padding: 1px 7px; border-radius: 6px; margin-right: 6px; color: #0b0d1c; font-weight: 600; }
+  #detail .kid .q { color: var(--dim); display: block; margin-top: 2px; }
+  #detail .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  #detail .theme { font-size: 11px; color: #b9c4ee; border: 1px dashed rgba(160,190,255,.3); border-radius: 8px; padding: 6px 8px; margin-top: 10px; }
+  #detail .mlist .row { padding: 5px 6px; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="edge"></div>
+<div class="hud">
+  <button class="pill" id="back" style="display:none">← 銀河へ</button>
+  <div>
+    <div class="title" id="hudTitle">あなたの銀河</div>
+    <div class="sub" id="hudSub"></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="devbar">
+    <select class="pill" id="dataSel"></select>
+    <label title="動きを減らす"><input type="checkbox" id="rm"><span class="lt"> 動きを減らす</span></label>
+    <button class="pill" id="sideToggle" style="display:none">図鑑</button>
+  </div>
+</div>
+<div id="hint">ドラッグで回転・ピンチ／ホイールで寄る。最大まで寄って、さらに寄ると星空へ</div>
+<button id="toSpace">星空へ ↓</button>
+
+<div id="index" class="sheet">
+  <div id="handle"></div>
+  <div class="ihead">
+    <div class="tabs" id="tabs"></div>
+    <div class="tools" id="tools">
+      <input id="q" placeholder="星をさがす">
+      <button class="chip on" data-f="all">すべて</button>
+      <button class="chip" data-f="lecture">講義</button>
+      <button class="chip" data-f="chat">チャット</button>
+    </div>
+    <div class="starnote" id="starNote"></div>
+  </div>
+  <div id="list"></div>
+</div>
+<div id="detail"></div>
+
+<script src="star_forge.js"></script>
+<script src="data_sample.js"></script>
+<script src="data_dev.js" onerror="this.remove()"></script>
+<script src="data_scale.js" onerror="this.remove()"></script>
+<script src="data_huge.js" onerror="this.remove()"></script>
+<script>
+(() => {
+"use strict";
+const SF = window.StarForge;
+const { clamp, mix, rgba, kelvin, hashStr, rngFor, TAU } = SF;
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); };
+const v3 = { add: (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub: (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul: (a, s) => [a[0] * s, a[1] * s, a[2] * s],
+  dot: (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  len: a => Math.hypot(a[0], a[1], a[2]), norm: a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; } };
+const gauss = r => { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); };
+
+const canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
+let W = 0, H = 0, DPR = 1, FOCAL = 600;
+const isWide = () => W >= 1024;
+const isPhone = () => W < 768;
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  canvas.width = W * DPR; canvas.height = H * DPR;
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  FOCAL = Math.min(W, H) * 0.95;
+  layoutIndex();
+}
+
+// ------------------------------------------------------------------ settings
+const rmQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const rmBox = document.getElementById("rm");
+rmBox.checked = rmQuery.matches;
+const reduceMotion = () => rmBox.checked;
+
+// ------------------------------------------------------------------ galaxy view (stand-in for the current galaxy page)
+const GAL = { pts: [], ox: 0, oy: 0, rot: 0.4, tilt: 1.05, zoom: 1.3, ZMIN: 0.8, ZMAX: 4.0, over: 0, lastZoomIn: 0 };
+// number of points follows the app's formula (galaxy_growth.dart: drawn = 154.2 x earned^0.536, earned = main + companions)
+const galaxyDrawn = earned => Math.max(500, Math.round(154.2 * Math.pow(Math.max(1, earned), 0.536)));
+function buildGalaxy(N) {
+  GAL.pts = [];
+  const r = rngFor(20261212, 3);
+  for (let i = 0; i < N; i++) {
+    let x, y, z, col, size, a;
+    if (i < N * 0.16) {
+      const rr = Math.abs(gauss(r)) * 0.14, th = r() * TAU;
+      x = Math.cos(th) * rr; y = Math.sin(th) * rr; z = gauss(r) * 0.05 * (1 - rr * 3);
+      col = mix([255, 214, 160], [255, 245, 230], r()); size = 0.8 + r() * 1.3; a = 0.55 + r() * 0.45;
+    } else {
+      const rr = 0.08 + Math.pow(r(), 0.7) * 0.92, arm = i % 3;
+      const th = arm * TAU / 3 + rr * 4.4 + gauss(r) * 0.32 * (0.6 + rr * 0.5);
+      x = Math.cos(th) * rr; y = Math.sin(th) * rr; z = gauss(r) * 0.03;
+      const hii = r() < 0.05;
+      col = hii ? [255, 140, 190] : mix([170, 200, 255], [255, 236, 210], Math.max(0, 1 - rr * 1.4) * r());
+      size = 0.5 + r() * 1.1; a = 0.25 + r() * 0.65;
+    }
+    GAL.pts.push({ x, y, z, col, size, a, tw: r() * TAU });
+  }
+}
+const bgStars = (() => { const r = rngFor(77, 1); return Array.from({ length: 420 }, () => ({ x: r(), y: r(), a: 0.15 + r() * 0.5, s: 0.4 + r() * 0.9, tw: r() * TAU })); })();
+
+function galaxyProject(p) {
+  const c = Math.cos(GAL.rot), s = Math.sin(GAL.rot);
+  const x = p.x * c - p.y * s, y = p.x * s + p.y * c;
+  const ct = Math.cos(GAL.tilt), st = Math.sin(GAL.tilt);
+  const Y = y * ct - p.z * st, depth = y * st + p.z * ct;
+  const scale = Math.min(W, H) * 0.42 * GAL.zoom;
+  const persp = 1 / (1 + depth * 0.25);
+  return [W / 2 + GAL.ox + x * scale * persp, H / 2 + GAL.oy + Y * scale * persp, persp];
+}
+
+function drawBackground(t, alpha = 1) {
+  const g = ctx.createRadialGradient(W * 0.5, H * 0.45, 0, W * 0.5, H * 0.5, Math.max(W, H) * 0.8);
+  g.addColorStop(0, "#0b1030"); g.addColorStop(1, "#03040b");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = alpha;
+  for (const b of bgStars) {
+    ctx.fillStyle = `rgba(210,220,255,${(b.a * (0.75 + 0.25 * Math.sin(t * 1.3 + b.tw))).toFixed(3)})`;
+    ctx.fillRect(b.x * W, b.y * H, b.s, b.s);
+  }
+  ctx.globalAlpha = 1;
+}
+
+function drawGalaxy(t, alpha = 1) {
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  const zb = 0.6 + GAL.zoom * 0.35;
+  // core glow
+  const [cx, cy] = galaxyProject({ x: 0, y: 0, z: 0 });
+  const cr = Math.min(W, H) * 0.16 * GAL.zoom;
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr);
+  g.addColorStop(0, `rgba(255,225,180,${0.55 * alpha})`); g.addColorStop(0.4, `rgba(255,190,140,${0.18 * alpha})`); g.addColorStop(1, "rgba(255,180,120,0)");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, cr, 0, TAU); ctx.fill();
+  for (const p of GAL.pts) {
+    const [x, y, k] = galaxyProject(p);
+    if (x < -5 || y < -5 || x > W + 5 || y > H + 5) continue;
+    const a = p.a * alpha * (0.8 + 0.2 * Math.sin(t * 2 + p.tw));
+    const s = p.size * zb * k;
+    ctx.fillStyle = rgba(p.col, a);
+    ctx.fillRect(x - s / 2, y - s / 2, s, s);
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ space world
+const KIND_COL = { experience: [255, 207, 107], trait: [143, 211, 255], value: [255, 143, 177], interest: [140, 240, 160], idea: [255, 236, 120], aspiration: [196, 155, 255], insight: [200, 245, 255] };
+const KIND_JA = { experience: "経験", trait: "性格・クセ", value: "価値観", interest: "興味", idea: "アイデア", aspiration: "目標", insight: "気づき", topic: "トピック" };
+const STRENGTH_SIZE = { weak: 0.75, medium: 1, strong: 1.35 };
+// Constellation figure = what the LLM returns (plan 7-4): one point per member star, the lines between points
+// (exactly the constellation lines; code never invents them), and an optional faint outline of the drawing.
+// Points are listed in importance order: the core star goes on points[0]. These two are hand-written stand-ins.
+const FIGURES = {
+  umbrella: {
+    points: [[0, 0.9], [-0.95, 0.05], [0.95, 0.05], [0, 0.05], [-0.55, 0.55], [0.55, 0.55], [0, -0.7], [-0.28, -0.82]],
+    lines: [[0, 4], [4, 1], [0, 5], [5, 2], [1, 3], [3, 2], [0, 3], [3, 6], [6, 7]],
+    outline: [
+      [[-0.95, 0.05], [-0.8, 0.38], [-0.5, 0.62], [0, 0.75], [0.5, 0.62], [0.8, 0.38], [0.95, 0.05]],
+      [[-0.95, 0.05], [-0.72, 0.15], [-0.48, 0.05], [-0.24, 0.15], [0, 0.05], [0.24, 0.15], [0.48, 0.05], [0.72, 0.15], [0.95, 0.05]],
+      [[0, 0.75], [0, 0.92]], [[0, 0.05], [0, -0.72]], [[0, -0.72], [-0.04, -0.84], [-0.14, -0.9], [-0.26, -0.86], [-0.3, -0.76]],
+    ],
+  },
+  cpu: {
+    // a chip with three pins: top-mid, top corners, right-mid, bottom corners, bottom-mid, pin tips
+    points: [[0, 0.6], [-0.6, 0.6], [0.6, 0.6], [0.6, 0], [0.6, -0.6], [0, -0.6], [-0.6, -0.6], [0, 0.95], [0.95, 0], [0, -0.95]],
+    lines: [[1, 0], [0, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 1], [0, 7], [3, 8], [5, 9]],
+    outline: (() => {
+      const sq = k => [[-k, -k], [k, -k], [k, k], [-k, k], [-k, -k]];
+      const out = [sq(0.6), sq(0.25)];
+      for (const o of [-0.3, 0.3]) out.push([[o, 0.6], [o, 0.85]], [[o, -0.6], [o, -0.85]], [[0.6, o], [0.85, o]], [[-0.6, o], [-0.85, o]]);
+      return out;
+    })(),
+  },
+};
+
+let world = null;
+function lookFor(star, membership, today) {
+  const seed = hashStr(star.id);
+  const r = rngFor(seed, 1);
+  const presets = SF.PRESETS.filter(p => !["binary", "cluster"].includes(p.id));
+  const weights = { sun: 3, blue: 2, red: 2, dwarf: 1.2, pulsar: 0.5, proto: 0.8, neon: 1 };
+  let tot = presets.reduce((s, p) => s + (weights[p.id] || 1), 0), x = r() * tot, pre = presets[0];
+  for (const p of presets) { x -= weights[p.id] || 1; if (x <= 0) { pre = p; break; } }
+  const p = { ...SF.DEF, ...pre.o };
+  p.temp = clamp(p.temp * (0.85 + r() * 0.3), 2200, 44800);
+  p.size = clamp(p.size * (0.85 + r() * 0.3), 0.4, 1.8);
+  p.spikeRot = r() * 180; p.spin = (r() - 0.5) * 0.4; p.granScale = 2 + r() * 8;
+  if (r() < 0.25 && !p.spikes) p.spikes = 4;
+  // data → look (only where it does not skew)
+  p.comp = 0; // companions are drawn by the prototype so that each one can follow its child's kind / strength
+  if (membership.con) { p.bright *= 1.3; p.glowStr = Math.min(1.5, p.glowStr + 0.3); p.spikes = Math.max(p.spikes, 4); p.spikeLen = Math.max(p.spikeLen, 1.1); }
+  else if (membership.neb) { p.bright *= 1.1; p.glowStr = Math.min(1.5, p.glowStr + 0.12); }
+  const age = (Date.parse(today) - Date.parse(star.date)) / 86400000;
+  const newborn = age <= 7;
+  if (newborn) { p.twinkle = Math.max(p.twinkle, 0.6); p.twinkleSpeed = 0.7; p.ring = Math.max(p.ring, 0.35); p.ringTone = 0.2; }
+  const base = kelvin(p.temp);
+  const comps = (star.children || []).map((ch, i) => {
+    const cr = rngFor(seed, 40 + i);
+    const col = KIND_COL[ch.kind] || mix(base, [255, 255, 255], 0.2 + cr() * 0.3);
+    return { col, size: STRENGTH_SIZE[ch.strength] || 0.9, orbit: 2.3 + i * 0.55 + cr() * 0.4, ph: cr() * TAU, sp: (0.25 + cr() * 0.35) * (cr() < 0.5 ? 1 : -1), incl: 0.35 + cr() * 0.5 };
+  });
+  return { p, base, seed, comps, newborn };
+}
+
+// world scale: up to 500 main stars the world keeps its size; beyond that it grows with the cube root of the count,
+// so the density of stars stays about the same (like the galaxy page widening its radius past "huge")
+let WS = 1;
+function buildWorld(data) {
+  const stars = data.stars.map(s => ({ ...s }));
+  WS = Math.max(1, Math.cbrt(stars.length / 500));
+  CAM.DMAX = CAM.RMAX = 170 * WS;
+  const byId = new Map(stars.map(s => [s.id, s]));
+  const today = stars.reduce((m, s) => s.date > m ? s.date : m, "0000");
+  const groups = [...data.nebulae.map(n => ({ ...n, kind: "nebula" })), ...data.constellations.map(c => ({ ...c, kind: "con" }))];
+  // group centers on a fibonacci sphere, ordered by id hash so they stay put
+  const order = [...groups].sort((a, b) => hashStr(a.id) - hashStr(b.id));
+  const M = Math.max(6, order.length + 2);
+  order.forEach((g, i) => {
+    const k = i + 0.5, phi = Math.acos(1 - 2 * k / M), th = Math.PI * (1 + Math.sqrt(5)) * k;
+    const R = (g.kind === "con" ? 62 : 50 + (hashStr(g.id) % 14)) * WS;
+    g.center = [Math.cos(th) * Math.sin(phi) * R, Math.cos(phi) * R * 0.55, Math.sin(th) * Math.sin(phi) * R];
+  });
+  for (const g of groups) if (g.kind === "nebula") g.spread = Math.max(1, Math.cbrt(g.members.length / 18)); // big nebulae spread wider
+  for (const s of stars) s.mem = { neb: null, con: null, core: false };
+  for (const g of groups) for (const id of g.members) {
+    const s = byId.get(id); if (!s) continue;
+    if (g.kind === "con") { s.mem.con = g; if (g.core === id) s.mem.core = true; }
+    else if (!s.mem.neb) s.mem.neb = g;
+  }
+  // constellations: each plane is turned away from the center by its own angle (25-70 deg, own direction),
+  // so different constellations face different viewpoints instead of all facing the middle at once.
+  // Stars go on the figure's points in order (core first); the lines are the figure's own lines.
+  for (const g of groups.filter(g => g.kind === "con")) {
+    const r = rngFor(hashStr(g.id), 7);
+    const inward = v3.norm(v3.mul(g.center, -1));
+    const ax = v3.norm(v3.cross(inward, Math.abs(inward[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0])), ay = v3.cross(inward, ax);
+    const tilt = (25 + r() * 45) * Math.PI / 180, spin = r() * TAU;
+    const side = v3.add(v3.mul(ax, Math.cos(spin)), v3.mul(ay, Math.sin(spin)));
+    const n = v3.norm(v3.add(v3.mul(inward, Math.cos(tilt)), v3.mul(side, Math.sin(tilt))));
+    const f = v3.mul(n, -1);
+    const right = v3.norm(v3.cross(f, Math.abs(f[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0])), up = v3.cross(right, f);
+    g.normal = n; g.right = right; g.up = up; g.S = 13;
+    g.fig = g.figure || FIGURES[g.motif] || FIGURES.umbrella;
+    const members = g.members.filter(id => byId.has(id));
+    const ordered = [g.core, ...members.filter(id => id !== g.core)].filter(Boolean);
+    g.layout = {}; const idAt = [];
+    ordered.slice(0, g.fig.points.length).forEach((id, i) => { g.layout[id] = g.fig.points[i]; idAt[i] = id; });
+    g.edges = g.fig.lines.filter(([i, j]) => idAt[i] && idAt[j]).map(([i, j]) => [idAt[i], idAt[j]]);
+    g.planePoint = (u, v) => v3.add(g.center, v3.add(v3.mul(right, u * g.S), v3.mul(up, v * g.S)));
+  }
+  // star positions
+  const loose = stars.filter(s => !s.mem.con && !s.mem.neb).sort((a, b) => b.date.localeCompare(a.date));
+  loose.forEach((s, i) => { s._rank = loose.length > 1 ? i / (loose.length - 1) : 0; });
+  for (const s of stars) {
+    const r = rngFor(hashStr(s.id), 2);
+    if (s.mem.con && s.mem.con.layout[s.id]) { const a = s.mem.con.layout[s.id]; s.pos = s.mem.con.planePoint(a[0], a[1]); }
+    else if (s.mem.neb) { const k = s.mem.neb.spread; s.pos = v3.add(s.mem.neb.center, [gauss(r) * 7 * k, gauss(r) * 5 * k, gauss(r) * 7 * k]); }
+    else {
+      const dir = v3.norm([gauss(r), gauss(r) * 0.6, gauss(r)]);
+      s.pos = v3.mul(dir, (22 + s._rank * 85 + r() * 10) * WS);
+    }
+    s.look = lookFor(s, s.mem, today);
+    s.worldR = 0.22 * s.look.p.size;
+  }
+  // nebula puffs
+  for (const g of groups.filter(g => g.kind === "nebula")) {
+    const r = rngFor(hashStr(g.id), 5);
+    const k = g.spread;
+    g.puffs = Array.from({ length: Math.round(16 * k) }, (_, i) => ({ pos: v3.add(g.center, [gauss(r) * 7 * k, gauss(r) * 4.5 * k, gauss(r) * 7 * k]), rad: (6 + r() * 7) * k, col: hexToRgb(g.palette[i % g.palette.length]), a: 0.05 + r() * 0.05 }));
+  }
+  const dust = (() => { const r = rngFor(9, 9); return Array.from({ length: 1600 }, () => ({ dir: v3.norm([gauss(r), gauss(r), gauss(r)]), a: 0.1 + r() * 0.45, s: 0.4 + r() * 0.9 })); })();
+  return { data, stars, byId, groups, today, dust };
+}
+// how far a straight edge strays from the drawing (sampled), so star lines follow the figure
+function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+
+// ------------------------------------------------------------------ space camera
+const VC = { x: 0, y: 0, tx: 0, ty: 0, w: 1, h: 1 };
+function visibleArea() {
+  let l = 0, r = W, top = 70, b = H;
+  // during the warp the index is hidden, so the warp runs from the screen center; the index slides in afterwards
+  if (mode === "space") {
+    const ix = indexEl.getBoundingClientRect();
+    if (ix.width > 0 && ix.height > 0) { if (isWide()) { if (!indexEl.classList.contains("collapsed")) r = ix.left; } else b = Math.min(b, ix.top); }
+    if (detailEl.classList.contains("show") && !detailEl.classList.contains("tucked")) { const d = detailEl.getBoundingClientRect(); if (isWide()) l = d.right + 8; else b = Math.min(b, d.top - 8); }
+  }
+  return { x: (l + r) / 2, y: (top + b) / 2, w: Math.max(120, r - l), h: Math.max(120, b - top) };
+}
+const CAM = { target: [0, 0, 0], yaw: 0.6, pitch: 0.12, dist: 105, DMIN: 2.5, DMAX: 170, RMAX: 170, vel: [0, 0, 0], DAMP: 5, over: 0, lastZoomOut: 0, fly: null, idle: 0 };
+let camBasis = null;
+function updateCamBasis() {
+  const cp = Math.cos(CAM.pitch);
+  const f = [cp * Math.sin(CAM.yaw), Math.sin(CAM.pitch), cp * Math.cos(CAM.yaw)];
+  const right = v3.norm(v3.cross(f, [0, 1, 0])), up = v3.cross(right, f);
+  const pos = v3.sub(CAM.target, v3.mul(f, CAM.dist));
+  camBasis = { f, right, up, pos };
+}
+function project(P) {
+  const d = v3.sub(P, camBasis.pos);
+  const z = v3.dot(d, camBasis.f);
+  if (z < 0.4) return null;
+  const x = v3.dot(d, camBasis.right), y = v3.dot(d, camBasis.up);
+  return [VC.x + x * FOCAL / z, VC.y - y * FOCAL / z, z];
+}
+function flyTo(state, dur = 1.2) {
+  if (reduceMotion()) dur = 0.35;
+  let dy = state.yaw - CAM.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+  CAM.vel = [0, 0, 0];
+  CAM.fly = { t: 0, dur, from: { target: CAM.target.slice(), yaw: CAM.yaw, pitch: CAM.pitch, dist: CAM.dist }, to: { ...state, yaw: CAM.yaw + dy } };
+}
+function viewFor(kind, obj) {
+  const va = visibleArea();
+  const fit = (worldSize) => clamp(FOCAL * worldSize / (Math.min(va.w, va.h) * 0.8), CAM.DMIN, CAM.DMAX);
+  if (kind === "con") {
+    const f = v3.mul(obj.normal, -1);
+    return { target: obj.center, yaw: Math.atan2(f[0], f[2]), pitch: Math.asin(clamp(f[1], -1, 1)), dist: fit(obj.S * 2.3) };
+  }
+  if (kind === "nebula") return { target: obj.center, yaw: CAM.yaw, pitch: clamp(CAM.pitch, -0.5, 0.5), dist: fit(30) };
+  return { target: obj.pos, yaw: CAM.yaw, pitch: clamp(CAM.pitch, -0.6, 0.6), dist: fit(4.2) };
+}
+
+// ------------------------------------------------------------------ space rendering
+const spriteCache = new Map();
+function glowSprite(col) {
+  const key = col.map(c => Math.round(c / 16)).join(",");
+  let c = spriteCache.get(key); if (c) return c;
+  c = document.createElement("canvas"); c.width = c.height = 64;
+  const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.12, rgba(mix(col, [255, 255, 255], 0.6), 0.95));
+  gr.addColorStop(0.32, rgba(col, 0.35)); gr.addColorStop(1, rgba(col, 0));
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); spriteCache.set(key, c); return c;
+}
+const bigBuf = Array.from({ length: 4 }, () => { const c = document.createElement("canvas"); return { c, x: c.getContext("2d") }; });
+function drawCompanions(g, x, y, R, look, t, alpha = 1, orbitK = 1) {
+  for (const c of look.comps) {
+    const th = c.ph + t * c.sp;
+    const rad = R * c.orbit * orbitK;
+    const cx = x + Math.cos(th) * rad, cy = y + Math.sin(th) * rad * Math.cos(c.incl);
+    const rr = Math.max(0.9, R * 0.32 * c.size);
+    const gr = g.createRadialGradient(cx, cy, 0, cx, cy, rr * 2.4);
+    gr.addColorStop(0, rgba(mix(c.col, [255, 255, 255], 0.55), 0.95 * alpha)); gr.addColorStop(0.3, rgba(c.col, 0.55 * alpha)); gr.addColorStop(1, rgba(c.col, 0));
+    g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, rr * 2.4, 0, TAU); g.fill();
+  }
+}
+
+function drawSpace(t, opt = {}) {
+  const alpha = opt.alpha ?? 1, streak = opt.streak || 0; // streak > 0: lines toward the center (warp)
+  updateCamBasis();
+  const cx = VC.x, cy = VC.y;
+  ctx.save();
+  ctx.globalCompositeOperation = "lighter";
+  // far dust (direction only: rotates with the camera, never gets closer)
+  for (const d of world.dust) {
+    const z = v3.dot(d.dir, camBasis.f); if (z < 0.05) continue;
+    const x = cx + v3.dot(d.dir, camBasis.right) * FOCAL / z, y = cy - v3.dot(d.dir, camBasis.up) * FOCAL / z;
+    if (x < 0 || y < 0 || x > W || y > H) continue;
+    ctx.fillStyle = `rgba(200,212,255,${(d.a * alpha).toFixed(3)})`; ctx.fillRect(x, y, d.s, d.s);
+  }
+  // nebula fog
+  for (const g of world.groups) {
+    if (g.kind !== "nebula") continue;
+    const dc = v3.len(v3.sub(g.center, camBasis.pos));
+    const near = smooth(4, 22, dc); // fade when the camera is inside the fog
+    for (const p of g.puffs) {
+      const pr = project(p.pos); if (!pr) continue;
+      const rad = p.rad * FOCAL / pr[2]; if (rad < 2) continue;
+      const a = p.a * near * alpha * (selected && selected.kind === "nebula" && selected.obj === g ? 1.6 : 1);
+      const gr = ctx.createRadialGradient(pr[0], pr[1], 0, pr[0], pr[1], rad);
+      gr.addColorStop(0, rgba(p.col, a)); gr.addColorStop(0.5, rgba(p.col, a * 0.45)); gr.addColorStop(1, rgba(p.col, 0));
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(pr[0], pr[1], rad, 0, TAU); ctx.fill();
+    }
+  }
+  // constellations: lines and figure only when seen from the front
+  ctx.globalCompositeOperation = "source-over";
+  for (const g of world.groups) {
+    if (g.kind !== "con") continue;
+    const toCam = v3.norm(v3.sub(camBasis.pos, g.center));
+    const facing = v3.dot(toCam, g.normal);
+    const a = smooth(Math.cos(35 * Math.PI / 180), Math.cos(20 * Math.PI / 180), facing) * alpha * (streak ? 0 : 1);
+    g._vis = a;
+    if (a < 0.01) continue;
+    ctx.save();
+    // glow without shadowBlur (shadowBlur per stroke was the main cost with many constellations):
+    // one path per layer, each stroked as a wide faint line under a thin bright one
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    const fig = new Path2D();
+    for (const path of g.fig.outline || []) {
+      let ok = true; const pts = path.map(([u, v]) => { const pr = project(g.planePoint(u, v)); if (!pr) ok = false; return pr; });
+      if (!ok) continue; pts.forEach((pr, i) => i ? fig.lineTo(pr[0], pr[1]) : fig.moveTo(pr[0], pr[1]));
+    }
+    const edges = new Path2D();
+    for (const [p, q] of g.edges) {
+      const A = project(world.byId.get(p).pos), B = project(world.byId.get(q).pos); if (!A || !B) continue;
+      edges.moveTo(A[0], A[1]); edges.lineTo(B[0], B[1]);
+    }
+    ctx.strokeStyle = `rgba(150,195,255,${(0.10 * a).toFixed(3)})`; ctx.lineWidth = 7; ctx.stroke(fig);
+    ctx.strokeStyle = `rgba(185,215,255,${(0.42 * a).toFixed(3)})`; ctx.lineWidth = 1.3; ctx.stroke(fig);
+    ctx.strokeStyle = `rgba(150,195,255,${(0.16 * a).toFixed(3)})`; ctx.lineWidth = 9; ctx.stroke(edges);
+    ctx.strokeStyle = `rgba(150,195,255,${(0.22 * a).toFixed(3)})`; ctx.lineWidth = 4.5; ctx.stroke(edges);
+    ctx.strokeStyle = `rgba(235,245,255,${(0.85 * a).toFixed(3)})`; ctx.lineWidth = 1.7; ctx.stroke(edges);
+    const bottom = project(g.planePoint(0, -1.12));
+    if (bottom) { ctx.fillStyle = `rgba(225,235,255,${(0.9 * a).toFixed(3)})`; ctx.font = "600 15px 'Hiragino Sans', sans-serif"; ctx.textAlign = "center"; ctx.fillText(g.name, bottom[0], bottom[1] + 14); }
+    ctx.restore();
+  }
+  // stars, far to near
+  ctx.globalCompositeOperation = "lighter";
+  const vis = [];
+  for (const s of world.stars) {
+    const pr = project(s.pos); if (!pr) { s._pr = null; continue; }
+    s._pr = pr; s._px = s.worldR * FOCAL / pr[2];
+    if (pr[0] < -60 || pr[1] < -60 || pr[0] > W + 60 || pr[1] > H + 60) continue;
+    vis.push(s);
+  }
+  vis.sort((a, b) => b._pr[2] - a._pr[2]);
+  const bigOnes = window.__noBig ? new Set() : new Set(vis.filter(s => s._px >= 9).slice(-bigBuf.length)); // __noBig: test hook
+  let bi = 0;
+  for (const s of vis) {
+    const [x, y] = s._pr, R = s._px, L = s.look;
+    const tw = 1 - L.p.twinkle * 0.4 * (0.5 + 0.5 * Math.sin(t * (1 + L.p.twinkleSpeed * 2) + (L.seed % 17)));
+    const B = clamp(L.p.bright * tw, 0.2, 2.2) * alpha;
+    if (streak > 0) {
+      const ex = x + (cx - x) * streak, ey = y + (cy - y) * streak;
+      ctx.strokeStyle = rgba(mix(L.base, [210, 225, 255], 0.5), 0.38 * alpha); ctx.lineWidth = Math.max(0.8, Math.min(2.5, R * 1.5));
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(ex, ey); ctx.stroke();
+      continue;
+    }
+    if (bigOnes.has(s) && bi < bigBuf.length) {
+      // near: the Star Forge renderer, same look as the tool
+      const buf = bigBuf[bi++], P0 = L.p;
+      const S = R / (0.075 * P0.size);
+      const ext = R * 1.15 * Math.max(1.2 + (P0.glow || 0) * 3, Math.round(P0.spikes || 0) >= 2 ? 1.4 + (P0.spikeLen || 0) * 4.2 : 0,
+        (P0.ring || 0) > 0.001 ? (P0.ringSize || 1) * 1.6 : 0, 3);
+      const P = 2 * ext, sc = Math.min(1, 1400 / P), Pd = Math.ceil(P * sc);
+      if (buf.c.width !== Pd) { buf.c.width = buf.c.height = Pd; }
+      const bx = buf.x;
+      bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalCompositeOperation = "source-over"; bx.clearRect(0, 0, Pd, Pd);
+      bx.setTransform(sc, 0, 0, sc, (P - S) / 2 * sc, (P - S) / 2 * sc);
+      SF.drawStar.transparent = true; SF.drawStar(bx, S, P0, L.seed, t); SF.drawStar.transparent = false;
+      bx.setTransform(1, 0, 0, 1, 0, 0); bx.globalCompositeOperation = "destination-in";
+      const fm = bx.createRadialGradient(Pd / 2, Pd / 2, Pd * 0.36, Pd / 2, Pd / 2, Pd / 2);
+      fm.addColorStop(0, "rgba(0,0,0,1)"); fm.addColorStop(1, "rgba(0,0,0,0)");
+      bx.fillStyle = fm; bx.fillRect(0, 0, Pd, Pd); bx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = alpha; ctx.drawImage(buf.c, x - P / 2, y - P / 2, P, P); ctx.globalAlpha = 1;
+      drawCompanions(ctx, x, y, R, L, t, alpha);
+    } else {
+      const gs = Math.max(2.2, R * 7) * Math.sqrt(B);
+      ctx.globalAlpha = clamp(B * (R < 0.6 ? 0.5 + R : 1));
+      if (gs < 3.2) {
+        // far, tiny stars: a plain dot (a glow image this small looks the same and costs far more with thousands of stars)
+        ctx.fillStyle = L._dot || (L._dot = rgba(mix(L.base, [255, 255, 255], 0.45), 1));
+        const d = Math.max(1, gs * 0.55); ctx.fillRect(x - d / 2, y - d / 2, d, d);
+      } else ctx.drawImage(glowSprite(L.base), x - gs / 2, y - gs / 2, gs, gs);
+      ctx.globalAlpha = 1;
+      if (R > 2.2) drawCompanions(ctx, x, y, R, L, t, alpha * smooth(2.2, 5, R));
+    }
+    if (selected && selected.kind === "star" && selected.obj === s) {
+      ctx.strokeStyle = `rgba(220,235,255,${(0.5 + 0.3 * Math.sin(t * 3)).toFixed(3)})`; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(10, R * 3.2), 0, TAU); ctx.stroke();
+    }
+  }
+  ctx.restore();
+  // nebula names (far away only)
+  ctx.save(); ctx.textAlign = "center"; ctx.font = "500 14px 'Hiragino Sans', sans-serif";
+  nebNameBoxes = [];
+  for (const g of world.groups) {
+    if (g.kind !== "nebula" || streak) continue;
+    const pr = project(g.center); if (!pr) continue;
+    const a = smooth(28 * WS, 60 * WS, pr[2]) * alpha * 0.75; if (a < 0.02) continue;
+    const ny = pr[1] - 10 * FOCAL / pr[2] * 0.4 - 8, nw = ctx.measureText(g.name).width;
+    if (a > 0.15) nebNameBoxes.push([pr[0] - nw / 2 - 6, ny - 16, nw + 12, 22]);
+    ctx.fillStyle = `rgba(230,236,255,${a.toFixed(3)})`; ctx.fillText(g.name, pr[0], ny);
+  }
+  ctx.restore();
+  if (!streak && !window.__noLabels) drawLabels(alpha); // __noLabels: test hook
+}
+
+// ------------------------------------------------------------------ leader-line labels
+const labels = new Map(); // id -> { a, target, since }
+let nebNameBoxes = [];
+let labelTimer = 0;
+const LABEL_FONT = "12px 'Hiragino Sans', sans-serif";
+function truncate(s, n = 18) { return s.length > n ? s.slice(0, n) + "…" : s; }
+// label side: 1 = right, -1 = left, 2 = above the star (used when neither side fits, e.g. a big centered star on a phone)
+function vaRect() { const va = visibleArea(); return [va.x - va.w / 2 + 4, va.y - va.h / 2, va.x + va.w / 2 - 4, va.y + va.h / 2 - 4]; }
+const fitsVA = (box, r) => box[0] >= r[0] && box[0] + box[2] <= r[2] && box[1] >= r[1] && box[1] + box[3] <= r[3];
+function labelSide(s) {
+  const L = labels.get(s.id), d = s._pr[0] - VC.x, r = vaRect();
+  const fits = sd => fitsVA(labelGeom(s, sd).box, r);
+  if (L && L.side) {
+    // keep the current side while it still fits; a left/right label flips only when the star clearly crosses the center
+    const crossed = L.side !== 2 && (L.side > 0 ? d < -60 : d > 60);
+    if (!crossed && fits(L.side)) return L.side;
+  }
+  const pref = d >= 0 ? 1 : -1;
+  const sd = fits(pref) ? pref : fits(-pref) ? -pref : 2;
+  if (L) L.side = sd;
+  return sd;
+}
+function labelGeom(s, side) {
+  const [x, y] = s._pr;
+  ctx.font = LABEL_FONT; const text = truncate(s.title), tw = ctx.measureText(text).width;
+  if (side === 2) {
+    const ringR = selected && selected.obj === s ? Math.max(10, s._px * 3.2) : s._px * 1.6;
+    const ey = y - ringR - 22;
+    return { x, y, ex: x, ey, hx: x, side, box: [x - tw / 2 - 3, ey - 10, tw + 6, 16], text, lineFrom: [x, y - ringR - 3] };
+  }
+  const off = Math.min(70, s._px * 3.2);
+  const ex = x + side * (16 + off), ey = y - 16 - off * 0.6, hx = ex + side * 12;
+  const bx = side > 0 ? hx + 4 : hx - 4 - tw;
+  const o = off * 0.75;
+  return { x, y, ex, ey, hx, side, box: [bx - 3, ey - 10, tw + 6, 16], text, lineFrom: [x + side * (3 + o), y - 3 - o * 0.6] };
+}
+function labelBox(s) { return labelGeom(s, labelSide(s)); }
+function uiRects() {
+  const out = [];
+  for (const el of [document.getElementById("index"), document.getElementById("detail"), document.querySelector(".hud")]) {
+    if (!el || getComputedStyle(el).display === "none") continue;
+    const r = el.getBoundingClientRect(); if (r.width && r.height) out.push([r.left, r.top, r.width, r.height]);
+  }
+  return out;
+}
+const hit = (a, b) => a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3];
+function chooseLabels(now) {
+  const MAX = isPhone() ? 5 : 7;
+  const prio = s => (selected && selected.kind === "star" && selected.obj === s ? 100 : 0) + (s.mem.core ? 50 : 0) + (s.mem.con ? 30 : 0) + (s.mem.neb ? 12 : 0)
+    + ((s.children || []).some(c => c.strength === "strong") ? 6 : 0) + (s.look.newborn ? 4 : 0);
+  const depthMax = Math.max(80, CAM.dist * 1.25);
+  const va = visibleArea(), L0 = va.x - va.w / 2, R0 = va.x + va.w / 2, T0 = va.y - va.h / 2, B0 = va.y + va.h / 2;
+  const inVA = box => box[0] >= L0 + 4 && box[0] + box[2] <= R0 - 4 && box[1] >= T0 && box[1] + box[3] <= B0 - 4;
+  const cand = world.stars.filter(s => s._pr && s._pr[2] < depthMax && s._pr[0] > L0 + 20 && s._pr[0] < R0 - 20 && s._pr[1] > T0 + 10 && s._pr[1] < B0 - 20);
+  if (selected && selected.kind !== "star") { const mem = new Set(selected.obj.members); for (let i = cand.length - 1; i >= 0; i--) if (!mem.has(cand[i].id)) cand.splice(i, 1); }
+  cand.sort((a, b) => prio(b) - prio(a) || a._pr[2] - b._pr[2]);
+  const blocked = uiRects().concat(nebNameBoxes), placed = [], keep = new Set();
+  // keep labels that are still shown and young (min 2s), as long as they fit
+  for (const [id, L] of labels) {
+    if (L.target !== 1) continue;
+    const s = world.byId.get(id); if (!s || !s._pr) continue;
+    const b = labelBox(s);
+    const young = now - L.since < 2000;
+    const free = inVA(b.box) && !blocked.some(r => hit(b.box, r));
+    const ok = free && !placed.some(p => hit(b.box, p));
+    // a young label (shown < 2 s) may stay even if it is no longer a top candidate, but never on top of another label
+    if (ok && (cand.includes(s) || young)) { placed.push(b.box); keep.add(id); }
+  }
+  for (const s of cand) {
+    if (keep.size >= MAX) break;
+    if (keep.has(s.id)) continue;
+    const b = labelBox(s);
+    if (blocked.some(r => hit(b.box, r)) || placed.some(p => hit(b.box, p))) continue;
+    if (!inVA(b.box)) continue;
+    placed.push(b.box); keep.add(s.id);
+  }
+  for (const [id, L] of labels) if (!keep.has(id)) L.target = 0;
+  for (const id of keep) { const L = labels.get(id); if (!L) labels.set(id, { a: 0, target: 1, since: now }); else if (L.target !== 1) { L.target = 1; L.since = now; } }
+}
+function drawLabels(alpha) {
+  const now = performance.now();
+  if (now - labelTimer > 300) { labelTimer = now; chooseLabels(now); }
+  ctx.save(); ctx.font = LABEL_FONT; ctx.textBaseline = "middle";
+  for (const [id, L] of labels) {
+    L.a += (L.target - L.a) * Math.min(1, dtGlobal / 0.25 * 1.6);
+    if (L.a < 0.01 && L.target === 0) { labels.delete(id); continue; }
+    const s = world.byId.get(id); if (!s || !s._pr) continue;
+    const b = labelBox(s); const a = L.a * alpha;
+    ctx.strokeStyle = `rgba(190,205,255,${(0.55 * a).toFixed(3)})`; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(b.lineFrom[0], b.lineFrom[1]);
+    if (b.side === 2) ctx.lineTo(b.x, b.ey + 9); else { ctx.lineTo(b.ex, b.ey); ctx.lineTo(b.hx, b.ey); }
+    ctx.stroke();
+    ctx.fillStyle = `rgba(232,238,255,${(0.92 * a).toFixed(3)})`; ctx.textAlign = b.side === 2 ? "center" : b.side > 0 ? "left" : "right";
+    ctx.fillText(b.text, b.side === 2 ? b.x : b.side > 0 ? b.hx + 4 : b.hx - 4, b.ey);
+  }
+  ctx.restore();
+}
+
+// ------------------------------------------------------------------ modes & warp
+let mode = "galaxy", warpT = 0, dtGlobal = 0.016;
+const WARP_IN = 1.1, WARP_OUT = 1.1, FADE = 0.3;
+let warpFrozen = null;
+function startWarpIn() {
+  if (mode !== "galaxy") return;
+  mode = "warpIn"; warpT = 0; GAL.over = 0;
+  warpFrozen = GAL.pts.map(p => { const [x, y] = galaxyProject(p); return { x, y, col: p.col, a: p.a, s: p.size }; });
+  CAM.target = [0, 0, 0]; CAM.yaw = 0.6; CAM.pitch = 0.12; CAM.dist = 105 * WS; CAM.fly = null; CAM.vel = [0, 0, 0];
+  { const va = visibleArea(); VC.x = va.x; VC.y = va.y; }
+  setUI();
+}
+function startWarpOut() {
+  if (mode !== "space") return;
+  mode = "warpOut"; warpT = 0; CAM.over = 0; closeDetail(); selected = null;
+  setUI();
+}
+// galaxy points as radial light streaks from (cx, cy). push: how far out they are thrown, len: streak length,
+// ga: opacity, cm: how much the colors turn blue-white, fringe: chromatic edges on/off. Shared by warp in and warp out.
+function drawGalaxyStreaks(pts, cx, cy, push, len, ga, cm, fringe) {
+  ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.lineCap = "round";
+  const step = Math.max(1, Math.ceil(pts.length / 4000)); // at most ~4000 streaks, however big the galaxy is
+  for (let i = 0; i < pts.length; i += step) {
+    const p = pts[i];
+    const dx = p.x - cx, dy = p.y - cy;
+    const x0 = cx + dx * (1 + push), y0 = cy + dy * (1 + push);
+    const x1 = x0 + dx * len * (1 + push), y1 = y0 + dy * len * (1 + push);
+    if ((x0 < -50 && x1 < -50) || (x0 > W + 50 && x1 > W + 50) || (y0 < -50 && y1 < -50) || (y0 > H + 50 && y1 > H + 50)) continue;
+    const col = mix(p.col, [200, 222, 255], cm);
+    const a = p.a * ga * 0.32;
+    ctx.lineWidth = p.s * (0.7 + push * 0.5);
+    if (fringe) { ctx.strokeStyle = rgba([255, 90, 120], a * 0.22); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - dx * 0.02, y1 - dy * 0.02); ctx.stroke();
+      ctx.strokeStyle = rgba([90, 140, 255], a * 0.28); ctx.beginPath(); ctx.moveTo(x0 + dx * 0.02, y0 + dy * 0.02); ctx.lineTo(x1 + dx * 0.04, y1 + dy * 0.04); ctx.stroke(); }
+    ctx.strokeStyle = rgba(col, a); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawWarpIn(t) {
+  const dur = reduceMotion() ? FADE : WARP_IN;
+  const u = warpT;
+  const cx = VC.x, cy = VC.y;
+  if (reduceMotion()) {
+    drawBackground(t);
+    const a = clamp(u / dur);
+    drawGalaxy(t, 1 - a); drawSpace(t, { alpha: a });
+    if (u >= dur) { mode = "space"; setUI(); }
+    return;
+  }
+  drawBackground(t, 1 - smooth(0.2, 0.7, u));
+  // phase speeds: 0-0.25 wind up, 0.25-0.8 rush, 0.8-1.1 settle into the space view
+  const push = u < 0.25 ? 0.12 * smooth(0, 0.25, u) : 0.12 + 2.6 * Math.pow(smooth(0.25, 0.8, u), 1.6);
+  const len = u < 0.25 ? 0.05 * smooth(0, 0.25, u) : 0.05 + 0.9 * smooth(0.25, 0.7, u);
+  const ga = 1 - smooth(0.72, 0.9, u);
+  if (ga > 0) drawGalaxyStreaks(warpFrozen, cx, cy, push, len, ga, smooth(0.2, 0.6, u), u > 0.3);
+  // center light
+  const cg = 0.5 * smooth(0.05, 0.8, u) * (1 - smooth(0.82, 1.05, u));
+  if (cg > 0) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.5); g.addColorStop(0, `rgba(220,235,255,${cg})`); g.addColorStop(1, "rgba(220,235,255,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (u > 0.7) {
+    const k = smooth(0.7, 1.1, u);
+    drawSpace(t, { alpha: k, streak: (1 - k) * 0.55 * (u < 1.08 ? 1 : 0) });
+  }
+  if (u >= dur) { mode = "space"; setUI(); }
+}
+function drawWarpOut(t) {
+  const dur = reduceMotion() ? FADE : WARP_OUT;
+  const u = warpT;
+  if (reduceMotion()) {
+    drawBackground(t); const a = clamp(u / dur); drawSpace(t, { alpha: 1 - a }); drawGalaxy(t, a);
+    if (u >= dur) { mode = "galaxy"; setUI(); }
+    return;
+  }
+  // 0-0.5 the star view streaks away; 0.3-0.95 the galaxy's own streaks fall back into place (mirror of warp in); then the galaxy settles
+  drawBackground(t, smooth(0.5, 0.95, u));
+  const k = smooth(0, 0.45, u);
+  if (u < 0.5) drawSpace(t, { alpha: 1 - smooth(0.25, 0.5, u), streak: 0.05 + 0.7 * k });
+  // one vanishing point for both: the view center, which glides back to the screen center as the index closes
+  const cx = VC.x, cy = VC.y;
+  const cg = 0.45 * smooth(0.15, 0.4, u) * (1 - smooth(0.55, 0.9, u));
+  if (cg > 0) { const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.5); g.addColorStop(0, `rgba(220,235,255,${cg})`); g.addColorStop(1, "rgba(220,235,255,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (u > 0.3) {
+    GAL.zoom = lerp(GAL.ZMAX * 1.25, GAL.ZMAX * 0.82, smooth(0.3, 1.05, u));
+    const r = 1 - smooth(0.3, 0.92, u);           // 1 -> 0 as the streaks land
+    const push = 2.4 * Math.pow(r, 1.6), len = 0.05 + 0.85 * Math.pow(r, 1.2);
+    const ga = smooth(0.3, 0.45, u) * (1 - smooth(0.82, 0.97, u));
+    if (ga > 0) drawGalaxyStreaks(GAL.pts.filter((_, i) => i % Math.max(1, Math.ceil(GAL.pts.length / 4000)) === 0).map(p => { const [x, y] = galaxyProject(p); return { x, y, col: p.col, a: p.a, s: p.size }; }), cx, cy, push, len, ga, r, r > 0.4);
+    drawGalaxy(t, smooth(0.62, 1.0, u));
+  }
+  if (u >= dur) { mode = "galaxy"; GAL.zoom = GAL.ZMAX * 0.82; setUI(); }
+}
+
+// ------------------------------------------------------------------ input
+const pointers = new Map();
+let drag = null, pinch = null;
+canvas.addEventListener("pointerdown", e => {
+  canvas.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 1) drag = { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now() };
+  if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); drag = null; }
+});
+canvas.addEventListener("pointermove", e => {
+  if (!pointers.has(e.pointerId)) return;
+  pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointers.size === 2 && pinch) {
+    const [a, b] = [...pointers.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+    zoomBy(d / pinch, (a.x + b.x) / 2, (a.y + b.y) / 2); pinch = d; return;
+  }
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY;
+  if (mode === "galaxy") { GAL.rot += dx * 0.006; GAL.tilt = clamp(GAL.tilt + dy * 0.004, 0.25, 1.45); }
+  else if (mode === "space") { CAM.fly = null; CAM.yaw -= dx * 0.005; CAM.pitch = clamp(CAM.pitch + dy * 0.004, -1.3, 1.3); CAM.idle = 0; }
+});
+const endPointer = e => {
+  const wasTap = drag && pointers.size === 1 && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6 && performance.now() - drag.t < 350;
+  pointers.delete(e.pointerId);
+  if (pointers.size < 2) pinch = null;
+  if (wasTap && mode === "space") tapAt(e.clientX, e.clientY);
+  if (pointers.size === 0) drag = null;
+};
+canvas.addEventListener("pointerup", endPointer);
+canvas.addEventListener("pointercancel", endPointer);
+canvas.addEventListener("wheel", e => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+const THRESH = Math.log(1.35);
+// zoom toward the point under the cursor / pinch center (px, py); without a point it zooms toward the view center
+function zoomBy(ratio, px, py) {
+  const now = performance.now();
+  if (mode === "galaxy") {
+    const nz = GAL.zoom * ratio; // the galaxy zooms into its center
+    if (nz > GAL.ZMAX) { GAL.zoom = GAL.ZMAX; if (ratio > 1) { GAL.over += Math.log(ratio); GAL.lastZoomIn = now; if (GAL.over >= THRESH) startWarpIn(); } }
+    else { GAL.zoom = Math.max(GAL.ZMIN, nz); if (ratio < 1) GAL.over = 0; }
+  } else if (mode === "space") {
+    // not a lens zoom: the camera itself flies forward / back toward the point under the cursor
+    CAM.fly = null; CAM.idle = 0;
+    if (!camBasis) return;
+    const pos = camBasis.pos, R = v3.len(pos);
+    const u = px != null ? (px - VC.x) / FOCAL : 0, v = py != null ? -(py - VC.y) / FOCAL : 0;
+    const dir = v3.norm(v3.add(camBasis.f, v3.add(v3.mul(camBasis.right, u), v3.mul(camBasis.up, v))));
+    // the way this step moves the camera; it leaves the star field only if it points outward at the edge
+    const move = ratio > 1 ? dir : v3.mul(dir, -1), outward = v3.dot(move, pos) > 0;
+    if (R >= CAM.RMAX - 0.5 && outward) {
+      // pulling back at the edge = the way home (warp out); pushing forward out of the edge just stops
+      if (ratio < 1) { CAM.over += -Math.log(ratio); CAM.lastZoomOut = now; if (CAM.over >= THRESH) startWarpOut(); }
+      return;
+    }
+    CAM.over = 0;
+    // step scales with how close the nearest star is: slow among stars, fast through empty space
+    let dNear = 1e9; for (const st of world.stars) { const d = v3.len(v3.sub(st.pos, pos)); if (d < dNear) dNear = d; }
+    const K = clamp(dNear * 1.3, 2.5, 45);
+    CAM.vel = v3.add(CAM.vel, v3.mul(dir, Math.log(ratio) * K * CAM.DAMP));
+    // orbit pivot: a point ahead at a distance that matches the surroundings (no visual jump: the camera stays put)
+    const nd = clamp(dNear * 2, 6, 105 * WS);
+    CAM.target = v3.add(pos, v3.mul(camBasis.f, nd)); CAM.dist = nd;
+  }
+}
+function tapAt(x, y) {
+  let best = null, bd = 1e9;
+  for (const s of world.stars) {
+    if (!s._pr) continue;
+    const d = Math.hypot(s._pr[0] - x, s._pr[1] - y) - Math.max(0, s._px * 2);
+    if (d < 22 && d < bd) { bd = d; best = s; }
+  }
+  if (best) select("star", best);
+  else if (selected) { selected = null; closeDetail(); renderList(); } // tap on empty sky closes the card
+}
+
+// ------------------------------------------------------------------ selection, index, detail
+let selected = null;
+function select(kind, obj, fromList = false) {
+  selected = { kind, obj };
+  renderDetail();
+  if (!isWide()) setSheet("peek");
+  renderList();
+  flyTo(viewFor(kind, obj));
+}
+const indexEl = document.getElementById("index"), listEl = document.getElementById("list"), tabsEl = document.getElementById("tabs"), detailEl = document.getElementById("detail");
+let tab = "star", filter = "all", query = "", sheetState = "peek";
+function setSheet(s) { sheetState = s; layoutIndex(); }
+function layoutIndex() {
+  const wide = W >= 1024;
+  indexEl.className = wide ? "side" + (indexEl.classList.contains("collapsed") ? " collapsed" : "") : "sheet";
+  if (!wide) indexEl.style.height = sheetState === "peek" ? "96px" : sheetState === "half" ? "50vh" : "88vh";
+  else indexEl.style.height = "";
+  document.getElementById("sideToggle").style.display = wide && mode === "space" ? "" : "none";
+  // detail card placement
+  if (wide) Object.assign(detailEl.style, { left: "20px", right: "", bottom: "20px", top: "", width: "380px", maxHeight: "70vh" });
+  else {
+    // the card sits just above the peeking sheet; while the sheet is open (half / full) the card steps aside
+    // (the selection stays, and the card comes back when the sheet goes down again)
+    Object.assign(detailEl.style, { left: "12px", right: "12px", width: "", bottom: (96 + 10) + "px", top: "", maxHeight: Math.round(H * 0.36) + "px" });
+    detailEl.classList.toggle("tucked", sheetState !== "peek");
+  }
+}
+document.getElementById("handle").addEventListener("click", () => setSheet(sheetState === "peek" ? "half" : sheetState === "half" ? "full" : "peek"));
+(() => { // drag the sheet handle to snap
+  const h = document.getElementById("handle"); let y0 = null, h0 = 0;
+  h.addEventListener("pointerdown", e => { y0 = e.clientY; h0 = indexEl.getBoundingClientRect().height; h.setPointerCapture(e.pointerId); indexEl.style.transition = "none"; detailEl.classList.add("tucked"); });
+  h.addEventListener("pointermove", e => { if (y0 == null) return; indexEl.style.height = clamp(h0 + (y0 - e.clientY), 80, H * 0.92) + "px"; });
+  h.addEventListener("pointerup", e => {
+    if (y0 == null) return; const moved = Math.abs(e.clientY - y0) > 6; indexEl.style.transition = ""; y0 = null;
+    if (!moved) return; const hh = indexEl.getBoundingClientRect().height;
+    const snaps = [["peek", 96], ["half", H * 0.5], ["full", H * 0.88]];
+    setSheet(snaps.reduce((b, s) => Math.abs(s[1] - hh) < Math.abs(b[1] - hh) ? s : b)[0]);
+  });
+})();
+document.getElementById("sideToggle").addEventListener("click", () => { indexEl.classList.toggle("collapsed"); });
+document.getElementById("q").addEventListener("input", e => { query = e.target.value.trim(); renderList(); });
+document.querySelectorAll(".chip[data-f]").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.f; document.querySelectorAll(".chip[data-f]").forEach(x => x.classList.toggle("on", x === b)); renderList();
+}));
+
+function thumbStar(cv, s) {
+  const d = 30 * DPR; cv.width = cv.height = d; const g = cv.getContext("2d"); g.scale(DPR, DPR);
+  g.globalCompositeOperation = "lighter";
+  const spr = glowSprite(s.look.base); g.drawImage(spr, 3, 3, 24, 24);
+  const n = s.look.comps.length;
+  s.look.comps.forEach((c, i) => { const a = i / Math.max(1, n) * TAU - 1.2; g.fillStyle = rgba(c.col, 0.9); g.beginPath(); g.arc(15 + Math.cos(a) * 11, 15 + Math.sin(a) * 6, 1.3 * c.size, 0, TAU); g.fill(); });
+}
+function thumbFigure(cv, gp) {
+  const d = 30 * DPR; cv.width = cv.height = d; const g = cv.getContext("2d"); g.scale(DPR, DPR);
+  g.strokeStyle = "rgba(190,220,255,.9)"; g.lineWidth = 1; g.shadowColor = "rgba(150,195,255,.9)"; g.shadowBlur = 4;
+  const P = gp.fig.points, X = ([u, v]) => [15 + u * 12, 15 - v * 12];
+  for (const [i, j] of gp.fig.lines) { const [x1, y1] = X(P[i]), [x2, y2] = X(P[j]); g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); }
+}
+function thumbNebula(cv, gp) {
+  const d = 30 * DPR; cv.width = cv.height = d; const g = cv.getContext("2d"); g.scale(DPR, DPR); g.globalCompositeOperation = "lighter";
+  gp.palette.forEach((h, i) => { const c = hexToRgb(h); const x = 11 + i * 4, y = 13 + (i % 2) * 4; const gr = g.createRadialGradient(x, y, 0, x, y, 12); gr.addColorStop(0, rgba(c, .7)); gr.addColorStop(1, rgba(c, 0)); g.fillStyle = gr; g.fillRect(0, 0, 30, 30); });
+}
+// count like the galaxy page does: every main star and every companion is one star
+const starCount = ids => { let m = 0, c = 0; for (const id of ids) { const s = world.byId.get(id); if (s) { m++; c += (s.children || []).length; } } return c ? `${m + c}個（主星 ${m}・伴星 ${c}）` : `${m}個`; };
+const totalStars = () => world.stars.reduce((n, s) => n + 1 + (s.children || []).length, 0);
+function renderTabs() {
+  const cons = world.groups.filter(g => g.kind === "con"), nebs = world.groups.filter(g => g.kind === "nebula");
+  const tabsDef = [["con", "星座", cons.length], ["nebula", "星雲", nebs.length], ["star", "星", totalStars()]].filter(t => t[2] > 0);
+  if (!tabsDef.some(t => t[0] === tab)) tab = tabsDef[0][0];
+  tabsEl.innerHTML = tabsDef.map(([k, l, n]) => `<button class="tab ${k === tab ? "on" : ""}" data-k="${k}">${l}<span class="n">${n}</span></button>`).join("");
+  tabsEl.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => { tab = b.dataset.k; renderTabs(); renderList(); if (!isWide() && sheetState === "peek") setSheet("half"); }));
+  document.getElementById("tools").style.display = tab === "star" ? "" : "none";
+  const m = world.stars.length, all = totalStars(), note = document.getElementById("starNote");
+  note.style.display = tab === "star" ? "" : "none";
+  note.textContent = `主星 ${m}・伴星 ${all - m}（一覧は主星ごと）`;
+}
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const dots = n => "●".repeat(Math.min(n, 8));
+function renderList() {
+  listEl.innerHTML = "";
+  if (tab === "star") {
+    let items = [...world.stars].sort((a, b) => b.date.localeCompare(a.date));
+    if (filter !== "all") items = items.filter(s => s.source === filter);
+    if (query) items = items.filter(s => s.title.includes(query) || (s.desc || "").includes(query));
+    let month = "";
+    const frag = document.createDocumentFragment();
+    for (const s of items.slice(0, 400)) {
+      const m = s.date.slice(0, 7);
+      if (m !== month) { month = m; const h = document.createElement("div"); h.className = "month"; h.textContent = `${+m.slice(0, 4)}年${+m.slice(5)}月`; frag.appendChild(h); }
+      frag.appendChild(starRow(s));
+    }
+    listEl.appendChild(frag);
+  } else {
+    for (const g of world.groups.filter(g => g.kind === tab)) {
+      const r = document.createElement("div"); r.className = "row" + (selected && selected.obj === g ? " sel" : "");
+      const cv = document.createElement("canvas"); (tab === "con" ? thumbFigure : thumbNebula)(cv, g);
+      r.appendChild(cv);
+      r.insertAdjacentHTML("beforeend", `<div class="body"><div class="t">${esc(g.name)}</div><div class="m">星 ${starCount(g.members)}</div></div>`);
+      r.addEventListener("click", () => select(tab, g, true));
+      listEl.appendChild(r);
+    }
+  }
+}
+function starRow(s) {
+  const r = document.createElement("div"); r.className = "row" + (selected && selected.obj === s ? " sel" : "");
+  const cv = document.createElement("canvas"); thumbStar(cv, s); r.appendChild(cv);
+  r.insertAdjacentHTML("beforeend", `<div class="body"><div class="t">${esc(s.title)}</div><div class="m"><span class="src">${s.source === "lecture" ? "講義" : "チャット"}</span>${s.date.slice(5).replace("-", "/")}<span class="dots">${dots((s.children || []).length)}</span></div></div>`);
+  r.addEventListener("click", () => select("star", s, true));
+  return r;
+}
+let detailAnim = null;
+// swipe the card down to close it (only when its content is scrolled to the top, so scrolling still works)
+(() => { let y0 = null;
+  detailEl.addEventListener("pointerdown", e => { y0 = detailEl.scrollTop <= 0 ? e.clientY : null; });
+  detailEl.addEventListener("pointerup", e => { if (y0 != null && e.clientY - y0 > 60 && !isWide()) { selected = null; closeDetail(); renderList(); } y0 = null; });
+  detailEl.addEventListener("touchmove", e => { if (y0 != null && e.touches[0].clientY - y0 > 12 && detailEl.scrollTop <= 0) detailEl.style.transform = `translateY(${Math.min(120, e.touches[0].clientY - y0 - 12)}px)`; }, { passive: true });
+  detailEl.addEventListener("touchend", () => { detailEl.style.transform = ""; });
+})();
+function closeDetail() { detailEl.className = ""; detailEl.style.display = ""; detailAnim = null; }
+function renderDetail() {
+  if (!selected) return closeDetail();
+  const { kind, obj } = selected;
+  let html = `<button class="close" aria-label="閉じる">×</button>`;
+  if (kind === "star") {
+    const s = obj;
+    html += `<div class="head"><canvas id="dstar"></canvas><div><h2>${esc(s.title)}</h2><div class="meta">${s.date.replace(/-/g, "/")}・${s.source === "lecture" ? "講義" : "チャット"}・星 ${1 + (s.children || []).length}個</div></div></div>`;
+    if (s.desc) html += `<p>${esc(s.desc)}</p>`;
+    if ((s.children || []).length) {
+      html += `<div class="kids">` + s.children.map(c => {
+        const col = KIND_COL[c.kind] || [200, 210, 235];
+        const st = c.strength ? `<span class="dots" title="強さ">${c.strength === "strong" ? "●●●" : c.strength === "medium" ? "●●○" : "●○○"}</span>` : "";
+        return `<div class="kid"><span class="k" style="background:${rgba(col, 1)}">${KIND_JA[c.kind] || esc(c.kind)}</span>${esc(c.title)} ${st}${c.quote ? `<span class="q">「${esc(c.quote)}」</span>` : ""}</div>`;
+      }).join("") + `</div>`;
+    }
+    html += `<div class="links">`;
+    if (s.mem.con) html += `<button class="chip" data-g="${s.mem.con.id}">星座: ${esc(s.mem.con.name)}</button>`;
+    if (s.mem.neb) html += `<button class="chip" data-g="${s.mem.neb.id}">星雲: ${esc(s.mem.neb.name)}</button>`;
+    html += `<button class="chip" disabled title="試作では開けません">${s.source === "lecture" ? "講義を開く" : "スレッドを開く"}</button></div>`;
+  } else {
+    const g = obj;
+    html += `<h2>${esc(g.name)}</h2><div class="meta">${kind === "con" ? "星座" : "星雲"}・星 ${starCount(g.members)}</div>`;
+    html += `<p>${esc(kind === "con" ? g.story : g.desc)}</p>`;
+    if (kind === "con" && g.theme) html += `<div class="theme">テーマ（内部の確認用・本番では出さない）: ${esc(g.theme)}</div>`;
+    html += `<div class="mlist" style="margin-top:8px"></div>`;
+  }
+  detailEl.innerHTML = html;
+  detailEl.className = "show"; detailEl.classList.toggle("tucked", !isWide() && sheetState !== "peek");
+  detailEl.querySelector(".close").addEventListener("click", () => { selected = null; closeDetail(); renderList(); });
+  detailEl.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => { const g = world.groups.find(x => x.id === b.dataset.g); select(g.kind, g); }));
+  if (kind !== "star") {
+    const ml = detailEl.querySelector(".mlist");
+    obj.members.map(id => world.byId.get(id)).filter(Boolean).sort((a, b) => (b.id === obj.core) - (a.id === obj.core)).forEach(s => ml.appendChild(starRow(s)));
+  } else {
+    const cv = detailEl.querySelector("#dstar"); const S = 84 * DPR; cv.width = cv.height = S;
+    detailAnim = { cv, g: cv.getContext("2d"), s: obj, S };
+  }
+}
+function drawDetailStar(t) {
+  if (!detailAnim) return;
+  const { g, s, S } = detailAnim; const L = s.look;
+  SF.drawStar.transparent = false;
+  const p = { ...L.p, size: Math.min(L.p.size, 1.1) };
+  SF.drawStar(g, S, p, L.seed, t);
+  g.save(); g.globalCompositeOperation = "lighter";
+  drawCompanions(g, S / 2, S / 2, S * 0.075 * p.size, L, t, 1, 0.9);
+  g.restore();
+}
+
+// ------------------------------------------------------------------ UI state
+const hudTitle = document.getElementById("hudTitle"), hudSub = document.getElementById("hudSub"), backBtn = document.getElementById("back"), hint = document.getElementById("hint"), toSpace = document.getElementById("toSpace"), edge = document.getElementById("edge");
+function setUI() {
+  const space = mode === "space";
+  document.body.classList.toggle("space", space);
+  backBtn.style.display = space ? "" : "none";
+  hint.style.opacity = mode === "galaxy" ? 1 : 0;
+  hudTitle.textContent = space ? "星空" : "あなたの銀河";
+  hudSub.textContent = space ? world.data.label : "";
+  if (space) { renderTabs(); renderList(); }
+  if (!space) closeDetail();
+  layoutIndex();
+}
+backBtn.addEventListener("click", startWarpOut);
+toSpace.addEventListener("click", startWarpIn);
+const dataSel = document.getElementById("dataSel");
+for (const [k, d] of Object.entries(window.GALAXY_DATA)) dataSel.insertAdjacentHTML("beforeend", `<option value="${k}">${esc(d.label)}</option>`);
+dataSel.value = window.GALAXY_DATA.dev ? "dev" : "sample";
+const earnedOf = d => d.stars.reduce((n, s) => n + 1 + (s.children || []).length, 0);
+dataSel.addEventListener("change", () => { world = buildWorld(window.GALAXY_DATA[dataSel.value]); buildGalaxy(galaxyDrawn(earnedOf(window.GALAXY_DATA[dataSel.value]))); selected = null; labels.clear(); closeDetail(); if (mode === "space") { CAM.target = [0, 0, 0]; CAM.dist = 105 * WS; setUI(); } });
+world = buildWorld(window.GALAXY_DATA[dataSel.value]); buildGalaxy(galaxyDrawn(earnedOf(window.GALAXY_DATA[dataSel.value])));
+
+// ------------------------------------------------------------------ loop
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; dtGlobal = dt;
+  const t = now / 1000;
+  if ((mode === "warpIn" || mode === "warpOut") && !window.__freezeWarp) warpT += dt; // __freezeWarp: test hook to inspect one moment
+  // over-zoom decays after the fingers stop
+  if (mode === "galaxy" && now - GAL.lastZoomIn > 180) GAL.over *= Math.exp(-dt * 7);
+  if (mode === "space" && now - CAM.lastZoomOut > 180) CAM.over *= Math.exp(-dt * 7);
+  edge.style.opacity = mode === "galaxy" ? clamp(GAL.over / THRESH) : mode === "space" ? clamp(CAM.over / THRESH) * 0.7 : 0;
+  toSpace.classList.toggle("show", mode === "galaxy" && GAL.zoom >= GAL.ZMAX * 0.8);
+  if (mode === "galaxy" && !drag && !pinch) GAL.rot += dt * 0.04;
+  { const va = visibleArea(); if (!VC.x) { VC.x = va.x; VC.y = va.y; } const k = Math.min(1, dt * 6); VC.x += (va.x - VC.x) * k; VC.y += (va.y - VC.y) * k; }
+  if (mode === "space") {
+    if (CAM.fly) {
+      const F = CAM.fly; F.t += dt; const k = ease(clamp(F.t / F.dur));
+      CAM.target = [0, 1, 2].map(i => lerp(F.from.target[i], F.to.target[i], k));
+      CAM.yaw = lerp(F.from.yaw, F.to.yaw, k); CAM.pitch = lerp(F.from.pitch, F.to.pitch, k); CAM.dist = lerp(F.from.dist, F.to.dist, k);
+      if (F.t >= F.dur) CAM.fly = null;
+    } else if (v3.len(CAM.vel) > 1e-3) {
+      // glide: the velocity decays, so one wheel step travels log(ratio) * K in total and eases to a stop
+      CAM.target = v3.add(CAM.target, v3.mul(CAM.vel, dt));
+      CAM.vel = v3.mul(CAM.vel, Math.exp(-dt * CAM.DAMP));
+      updateCamBasis();
+      const R = v3.len(camBasis.pos);
+      if (R > CAM.RMAX) {
+        // stay inside the star field: put the camera back on the edge and drop only the outward part of the motion
+        CAM.target = v3.add(CAM.target, v3.mul(camBasis.pos, CAM.RMAX / R - 1));
+        const n = v3.mul(camBasis.pos, 1 / R), vo = v3.dot(CAM.vel, n);
+        if (vo > 0) CAM.vel = v3.sub(CAM.vel, v3.mul(n, vo));
+        updateCamBasis();
+      }
+    } else if (!drag && !pinch) {
+      CAM.idle += dt;
+      const facingCon = selected && selected.kind === "con";
+      if (!facingCon && !reduceMotion()) CAM.yaw += dt * 0.018 * smooth(1.5, 4, CAM.idle);
+    }
+  }
+  ctx.clearRect(0, 0, W, H);
+  if (mode === "galaxy") { drawBackground(t); drawGalaxy(t); }
+  else if (mode === "warpIn") drawWarpIn(t);
+  else if (mode === "warpOut") drawWarpOut(t);
+  else { drawBackground(t, 0.35); drawSpace(t); drawDetailStar(t); }
+  requestAnimationFrame(frame);
+}
+window.addEventListener("resize", resize);
+resize(); setUI();
+requestAnimationFrame(frame);
+// for automated checks
+window.__proto = { bigInfo: () => world.stars.filter(s => s._pr && s._px >= 9).map(s => Math.round(s._px)).sort((a, b) => b - a).slice(0, 6), drawSpace: (t) => drawSpace(t), get WS() { return WS; }, setWarpT: v => { warpT = v; }, gp: p => galaxyProject(p), sp: P => project(P), labels, get VC() { return VC; }, startWarpIn, startWarpOut, select: (k, i) => { const o = k === "star" ? world.byId.get(i) : world.groups.find(g => g.id === i); select(k, o); }, get mode() { return mode; }, get world() { return world; }, CAM, GAL };
+})();
+</script>
+</body>
+</html>
