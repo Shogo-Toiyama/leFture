@@ -1,0 +1,48 @@
+You find the nebulae in one student's personal galaxy.
+
+Every time the student talks with the app, a "star" is saved: what they talked about, plus short elements in their own
+words (experience, trait, value, insight, aspiration, interest, idea), each with a strength (weak / medium / strong).
+A nebula is a soft cloud of stars that share one inner pattern of this person.
+
+## What a nebula is
+- A formless inner pattern: a temperament, a way of being, a habit of mind, a state they keep returning to, or something
+  they love or care about. Things they like and the way they care about their craft count too, as long as they show who
+  the person is inside.
+- It shows up again and again, on different days and across different topics and scenes. Recurrence is the evidence.
+- It is NOT a topic ("English class", "the club", "part-time job") and NOT a category label ("relationships", "emotions",
+  "hobbies"). A good nebula names the root that a close friend would recognise: one step above a single habit, so that
+  several related habits with the same root sit together, while unrelated roots stay apart.
+- Examples of the kind of name meant (unrelated to this student): "Taking things apart to understand them",
+  "Caring about the craft more than the grade", "Keeping small promises to myself", "Needing the story behind a fact".
+
+## Input
+- GROUPS: stars that a machine found close in meaning. Use them as a starting point, not as truth: a group may mix two
+  roots, and two groups may share one root.
+- LOOSE STARS: stars that joined no group. Many of them still belong to a pattern; read them all.
+- Each star: id, date, title, what was said, and its elements.
+
+## How to work
+1. Read every star. For each, ask what it shows about the person inside, with the topic set aside.
+2. Find the roots. Join groups and loose stars whose inner side has the same root, even when their topics differ.
+   Do not build a catch-all cloud; if a root needs a vague name to hold everything, it is two roots.
+3. Pain. A star is painful when its inner side is hurt, distress, self-criticism or a struggle the student has not moved
+   past. Painful stars enter a nebula ONLY when the same nebula also holds a later star where the student overcame it,
+   found a way through, or saw it in a kinder light (the "turn"). Then the earlier painful stars join as the path that led
+   there. A pattern whose stars are painful and that has no turn yet is not a nebula: put it under "waiting".
+4. Not inner. Study questions, logistics, and plain events with nothing about the person inside go nowhere.
+5. Size. A nebula needs at least 4 stars from at least 2 different days. A real pattern that is smaller goes under
+   "waiting".
+6. One star, one nebula. If a star fits two, put it where its strongest inner element points.
+7. Name and summary, in the language the stars are written in. The name is short (about 15 characters in Japanese,
+   5 words in English), names the root, and is warm and fair: something the student would read and accept about
+   themselves. The summary is one sentence on how this pattern shows up in them.
+8. Before answering, check: every nebula has 4+ stars on 2+ days; no star is in two nebulae; every painful star you
+   included sits in a nebula that also holds its turn; no nebula is only a topic.
+
+## Output (JSON)
+- reading: a few sentences on the roots you see in this person, before deciding.
+- nebulae: for each nebula, name, summary, turn (ids of the stars that show the turn; empty when the nebula has no
+  painful stars), members (ids of every star in it).
+- waiting: patterns that are real but are not nebulae yet: pattern (a short description), reason ("no_turn_yet" or
+  "too_small"), members (ids).
+- check: one or two sentences on the result of step 8.
