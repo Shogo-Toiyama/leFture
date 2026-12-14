@@ -21,7 +21,7 @@ from datetime import date, datetime
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 PRICES = {"gpt-6-luna": (0.10, 0.50), "anthropic/claude-haiku-5-5": (0.10, 0.50), "gpt-6.1-terra": (1.0, 5.0), "gemini/gemini-4-hydrogen": (1.50, 7.50)}  # $/M (see constellation results md)
-PROMPTS = {"v2": "nebula_step_prompt_v2.txt", "v3": "nebula_step_prompt_v3.txt", "v4": "nebula_step_prompt_v4.txt", "v5": "nebula_step_prompt_v5.txt"}
+PROMPTS = {"v2": "nebula_step_prompt_v2.txt", "v3": "nebula_step_prompt_v3.txt", "v4": "nebula_step_prompt_v4.txt", "v5": "nebula_step_prompt_v5.txt", "v6": "nebula_step_prompt_v6.txt", "v7": "nebula_step_prompt_v7.txt"}
 STEP_EVERY, SHOW, MIN_STARS, MIN_WEEKS, MAX_OUT = 10, 6, 8, 3, 4000
 MAX_BIRTHS = 1  # v3: at most one birth per call (0 = no limit)
 IDS = {"type": "array", "items": {"type": "string"}}
@@ -74,7 +74,7 @@ def apply(out, nebulae, waiting, new, by, log):
             log.append(f"birth rejected (max {MAX_BIRTHS} per call): {b['name']}")
         elif len(m) >= MIN_STARS and len(weeks) >= MIN_WEEKS:
             nid = f"N{len(nebulae) + 1}"
-            nebulae.append({"id": nid, "name": b["name"], "summary": b["summary"], "turn": b["turn"], "members": m, "born": max(by[i]["day"] for i in m)})
+            nebulae.append({"id": nid, "name": b["name"], "summary": b["summary"], "turn": b["turn"], "members": m, "born": max(by[i]["day"] for i in m), "born_step_end": new[-1]["day"]})
             ids[nid] = nebulae[-1]; placed |= set(m)
         else:
             log.append(f"birth rejected by gate ({len(m)} stars, {len(weeks)} weeks): {b['name']}")
@@ -88,12 +88,12 @@ def apply(out, nebulae, waiting, new, by, log):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--live", action="store_true"); ap.add_argument("--dry-run", action="store_true")
-    ap.add_argument("--model", default="gpt-6-luna"); ap.add_argument("--prompt", default="v5", choices=list(PROMPTS))
+    ap.add_argument("--model", default="gpt-6-luna"); ap.add_argument("--prompt", default="v7", choices=list(PROMPTS))
     ap.add_argument("--user", default="persona")
     ap.add_argument("--tag", default="", help="suffix for the result file name (e.g. run1)")
     a = ap.parse_args()
     global MAX_BIRTHS, SCHEMA
-    if a.prompt in ("v2", "v5"):  # v2/v5: no per-call birth limit, no candidates list (as first run)
+    if a.prompt in ("v2", "v5", "v6", "v7"):  # v2/v5: no per-call birth limit, no candidates list (as first run)
         MAX_BIRTHS = 0
         SCHEMA = {**SCHEMA, "required": [k for k in SCHEMA["required"] if k != "candidates"],
                   "properties": {k: v for k, v in SCHEMA["properties"].items() if k != "candidates"}}
