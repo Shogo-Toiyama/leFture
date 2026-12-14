@@ -21770,6 +21770,35 @@ button.ai-forget-btn { align-self: flex-start; background: rgba(229, 57, 53, 0.1
   transform: translateX(360px);
 }
 
+.space-side-toggle {
+  position: absolute;
+  top: 14px;
+  left: -40px;
+  width: 40px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(160, 180, 255, 0.18);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  background: rgba(12, 14, 30, 0.86);
+  backdrop-filter: blur(14px);
+  color: #c9d1f5;
+  cursor: pointer;
+}
+
+.space-index .space-side-toggle svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+
+.space-side-toggle:hover {
+  color: #fff;
+  background: rgba(30, 36, 70, 0.9);
+}
+
 .space-index.is-side .space-index-head {
   padding-top: 1.1rem;
 }
@@ -22099,6 +22128,76 @@ button.ai-forget-btn { align-self: flex-start; background: rgba(229, 57, 53, 0.1
   flex-wrap: wrap;
   gap: 6px;
   margin-top: 0.75rem;
+}
+
+/* 星雲・星座(設計 07 の 4-3) */
+.space-row canvas.space-con-thumb,
+.space-detail-head canvas.space-con-thumb {
+  border-radius: 10px;
+  background: rgba(20, 28, 70, 0.55);
+}
+
+.space-nebula-swatch {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.space-nebula-swatch.is-large {
+  width: 84px;
+  height: 84px;
+  filter: blur(2px);
+}
+
+.space-detail-summary {
+  margin: 0.4rem 0 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 10px;
+  border: 1px dashed rgba(160, 190, 255, 0.3);
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: #b9c4ee;
+}
+
+.space-group-stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 0.75rem;
+}
+
+.space-group-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(160, 180, 255, 0.18);
+  background: rgba(255, 255, 255, 0.03);
+  color: #d7dcf5;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.space-group-star:hover {
+  border-color: rgba(190, 210, 255, 0.45);
+}
+
+.space-role {
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  background: rgba(255, 214, 120, 0.9);
+  color: #14162b;
+  font-size: 0.66rem;
+  font-weight: 600;
+}
+
+.space-chip-group {
+  color: #c9d4ff;
+  border-color: rgba(160, 190, 255, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {

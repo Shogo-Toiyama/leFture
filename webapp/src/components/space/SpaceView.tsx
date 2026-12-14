@@ -2,14 +2,15 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, PanelRightClose, PanelRightOpen, X } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { SpaceEngine, drawThumb, type Rect, type WarpPoint } from '../../lib/space/spaceEngine';
+import { SpaceEngine, drawConstellationThumb, drawThumb, type Rect, type WarpPoint } from '../../lib/space/spaceEngine';
+import { fetchGalaxyGroups, visibleGroups, type GalaxyGroup } from '../../lib/space/galaxyGroups';
 import { fetchGalaxyStarList } from '../../lib/space/galaxyStarList';
 import { KIND_COLOR, type GalaxyStar } from '../../lib/space/starLook';
 import { rgba } from '../../lib/space/starForgeCore';
 
 /**
  * 星空View(計画 06 の 4)。銀河ページでズームの上限を越えて広げる/「星空へ」でワープして入る。
- * 今は星だけ(星雲・星座のタブは、本番に仕組みができてから出す)。
+ * 図鑑のタブ: 星座・星雲・星(0個のタブは出さない)。星雲・星座は galaxy_groups から(設計 07)。
  * - 図鑑: スマホ = ボトムシート(最小/半分/全体)、PC(幅1024px以上)= 右サイドバー 360px
  * - 詳細カード: 星の名前・説明・日付・子(伴星)の一覧・出どころへのリンク
  * - 戻る: 左上のボタン / 星空の端でさらに引く → 逆ワープで銀河へ
@@ -18,6 +19,7 @@ import { rgba } from '../../lib/space/starForgeCore';
 type Sheet = 'peek' | 'half' | 'full';
 const SHEET_HEIGHT: Record<Sheet, string> = { peek: '96px', half: '50%', full: '88%' };
 type Filter = 'all' | 'lecture' | 'chat';
+type Tab = 'constellation' | 'nebula' | 'star';
 
 interface SpaceViewProps {
   userId: string;
@@ -27,7 +29,7 @@ interface SpaceViewProps {
   onExited: () => void;
 }
 
-let cache: { userId: string; stars: GalaxyStar[] } | null = null;
+let cache: { userId: string; stars: GalaxyStar[]; groups: GalaxyGroup[] } | null = null;
 
 const KIND_KEYS: Record<string, string> = {
   experience: 'spaceKindExperience',
@@ -57,7 +59,10 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
   const [loadError, setLoadError] = useState(false);
   const [entered, setEntered] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [groups, setGroups] = useState<GalaxyGroup[]>(cache && cache.userId === userId ? cache.groups : []);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [selectedGroupId, setSelectedGroupId] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>('star');
   const [sheet, setSheet] = useState<Sheet>('peek');
   const [collapsed, setCollapsed] = useState(false);
   const [filter, setFilter] = useState<Filter>('all');
@@ -72,11 +77,13 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
   // 星を読む(前に読んだ星があれば先に出し、裏で読み直す)
   useEffect(() => {
     let alive = true;
-    fetchGalaxyStarList(userId)
-      .then((list) => {
+    // 星雲・星座が読めなくても、星だけで開く
+    Promise.all([fetchGalaxyStarList(userId), fetchGalaxyGroups(userId).catch(() => [] as GalaxyGroup[])])
+      .then(([list, gs]) => {
         if (!alive) return;
-        cache = { userId, stars: list };
+        cache = { userId, stars: list, groups: gs };
         setStars(list);
+        setGroups(gs);
       })
       .catch(() => {
         if (alive) setLoadError(true);
@@ -101,10 +108,16 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
     const root = rootRef.current;
     if (!canvas || !root) return;
     const engine = new SpaceEngine(canvas, {
-      onSelect: (id) => setSelectedId(id),
+      onSelect: (id) => {
+        // 星をタップ / 空をタップ: どちらも星雲・星座の選択はやめる
+        setSelectedId(id);
+        setSelectedGroupId(null);
+        engine.selectGroup(null, false);
+      },
       onRequestExit: () => {
         setLeaving(true);
         setSelectedId(null);
+        setSelectedGroupId(null);
         engine.warpOut();
       },
       onExited: () => onExitedRef.current(),
@@ -149,9 +162,20 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rectOf]);
 
+  // 見せる星雲・星座(見えない星を含む星座は出さない。設計 07 の 2-3)
+  const shown = useMemo(() => visibleGroups(groups, new Set((stars ?? []).map((s) => s.id))), [groups, stars]);
+  const cons = useMemo(() => shown.filter((g) => g.kind === 'constellation').sort((a, b) => b.bornAt.localeCompare(a.bornAt)), [shown]);
+  const nebs = useMemo(() => shown.filter((g) => g.kind === 'nebula').sort((a, b) => b.bornAt.localeCompare(a.bornAt)), [shown]);
+  const groupById = useMemo(() => new Map(shown.map((g) => [g.id, g])), [shown]);
+  const groupsOfStar = useMemo(() => {
+    const m = new Map<string, GalaxyGroup[]>();
+    for (const g of shown) for (const x of g.members) m.set(x.starId, [...(m.get(x.starId) ?? []), g]);
+    return m;
+  }, [shown]);
+
   useEffect(() => {
-    if (stars) engineRef.current?.setStars(stars);
-  }, [stars]);
+    if (stars) engineRef.current?.setStars(stars, shown);
+  }, [stars, shown]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -163,10 +187,19 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
 
   const byId = useMemo(() => new Map((stars ?? []).map((s) => [s.id, s])), [stars]);
   const selected = selectedId ? byId.get(selectedId) ?? null : null;
+  const selectedGroup = selectedGroupId ? groupById.get(selectedGroupId) ?? null : null;
 
   const select = useCallback((id: string | null, fly = true) => {
     setSelectedId(id);
+    if (id) setSelectedGroupId(null);
     engineRef.current?.select(id, fly);
+    if (id && !wideRef.current) setSheet('peek');
+  }, []);
+
+  const selectGroup = useCallback((id: string | null, fly = true) => {
+    setSelectedGroupId(id);
+    if (id) setSelectedId(null);
+    engineRef.current?.selectGroup(id, fly);
     if (id && !wideRef.current) setSheet('peek');
   }, []);
 
@@ -183,6 +216,7 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
     if (leaving) return;
     setLeaving(true);
     setSelectedId(null);
+    setSelectedGroupId(null);
     engineRef.current?.warpOut();
   };
 
@@ -190,6 +224,7 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       if (selectedId) setSelectedId(null);
+      else if (selectedGroupId) selectGroup(null, false);
       else if (entered) leave();
     };
     window.addEventListener('keydown', onKey);
@@ -226,17 +261,6 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
           <h1>{t('spaceTitle')}</h1>
           {stars && <p>{t('spaceStarCount', { n: formatNumber(totals.all) })}</p>}
         </div>
-        {wide && (
-          <button
-            type="button"
-            className="galaxy-circle-btn"
-            onClick={() => setCollapsed((v) => !v)}
-            aria-label={t('spaceIndexToggle')}
-            title={t('spaceIndexToggle')}
-          >
-            {collapsed ? <PanelRightOpen size={18} /> : <PanelRightClose size={18} />}
-          </button>
-        )}
       </div>
 
       {showUI && (
@@ -247,13 +271,47 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
           aria-label={t('spaceIndexTitle')}
         >
           {!wide && <SheetHandle sheet={sheet} setSheet={setSheet} indexRef={indexRef} label={t('spaceIndexTitle')} />}
+          {wide && (
+            // パネルの左端に付いたつまみ。閉じるとパネルごと右へ引っ込み、つまみだけが画面の右端に残る
+            <button
+              type="button"
+              className="space-side-toggle"
+              onClick={() => setCollapsed((v) => !v)}
+              aria-label={t('spaceIndexToggle')}
+              aria-expanded={!collapsed}
+              title={t('spaceIndexToggle')}
+            >
+              {collapsed ? <PanelRightOpen size={22} /> : <PanelRightClose size={22} />}
+            </button>
+          )}
           <div className="space-index-head">
             <div className="space-tabs" role="tablist">
-              <button type="button" role="tab" aria-selected="true" className="space-tab is-on" onClick={() => !wide && sheet === 'peek' && setSheet('half')}>
-                {t('spaceTabStars')}
-                <span className="space-tab-n">{formatNumber(totals.all)}</span>
-              </button>
+              {(
+                [
+                  ['constellation', t('spaceTabConstellations'), cons.length],
+                  ['nebula', t('spaceTabNebulae'), nebs.length],
+                  ['star', t('spaceTabStars'), totals.all],
+                ] as [Tab, string, number][]
+              )
+                .filter(([k, , n]) => k === 'star' || n > 0)
+                .map(([k, label, n]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    role="tab"
+                    aria-selected={tab === k}
+                    className={`space-tab${tab === k ? ' is-on' : ''}`}
+                    onClick={() => {
+                      setTab(k);
+                      if (!wide && sheet === 'peek') setSheet('half');
+                    }}
+                  >
+                    {label}
+                    <span className="space-tab-n">{formatNumber(n)}</span>
+                  </button>
+                ))}
             </div>
+            {tab === 'star' && (<>
             <div className="space-tools">
               <input
                 type="search"
@@ -270,8 +328,23 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
               ))}
             </div>
             {stars && <div className="space-note">{t('spaceStarNote', { main: formatNumber(totals.main), comp: formatNumber(totals.comp) })}</div>}
+            </>)}
           </div>
-          <div className="space-list">
+          {tab !== 'star' && (
+            <div className="space-list">
+              {(tab === 'constellation' ? cons : nebs).map((g) => (
+                <GroupRow
+                  key={g.id}
+                  group={g}
+                  engineRef={engineRef}
+                  selected={g.id === selectedGroupId}
+                  meta={t('spaceGroupMeta', { date: formatDate(g.bornAt, { year: 'numeric', month: 'short', day: 'numeric' }), n: formatNumber(g.members.length) })}
+                  onClick={() => selectGroup(g.id)}
+                />
+              ))}
+            </div>
+          )}
+          {tab === 'star' && <div className="space-list">
             {!stars && !loadError && <p className="space-empty">{t('spaceLoading')}</p>}
             {loadError && !stars && <p className="space-empty">{t('spaceLoadError')}</p>}
             {stars && stars.length === 0 && <p className="space-empty">{t('spaceEmpty')}</p>}
@@ -283,7 +356,7 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
                 ))}
               </React.Fragment>
             ))}
-          </div>
+          </div>}
         </aside>
       )}
 
@@ -311,6 +384,15 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
             </div>
           </div>
           {selected.description && <p className="space-detail-desc">{selected.description}</p>}
+          {(groupsOfStar.get(selected.id) ?? []).length > 0 && (
+            <div className="space-detail-links">
+              {(groupsOfStar.get(selected.id) ?? []).map((g) => (
+                <button key={g.id} type="button" className="space-chip space-chip-group" onClick={() => { setTab(g.kind); selectGroup(g.id); }}>
+                  {t(g.kind === 'constellation' ? 'spaceInConstellation' : 'spaceInNebula', { name: g.name })}
+                </button>
+              ))}
+            </div>
+          )}
           {selected.children.length > 0 && (
             <div className="space-kids">
               {selected.children.map((c, i) => {
@@ -345,9 +427,94 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
           )}
         </div>
       )}
+
+      {showUI && selectedGroup && !selected && (
+        <div
+          ref={detailRef}
+          className={`space-detail${wide ? ' is-wide' : ''}${!wide && sheet !== 'peek' ? ' is-tucked' : ''}`}
+          role="dialog"
+          aria-label={selectedGroup.name}
+        >
+          <button type="button" className="space-detail-close" onClick={() => selectGroup(null, false)} aria-label={t('spaceClose')}>
+            <X size={20} />
+          </button>
+          <div className="space-detail-head">
+            {selectedGroup.kind === 'constellation' ? (
+              <ConstellationThumb group={selectedGroup} size={84} />
+            ) : (
+              <span className="space-nebula-swatch is-large" style={{ background: nebulaSwatch(selectedGroup, engineRef.current) }} aria-hidden="true" />
+            )}
+            <div>
+              <h2>{selectedGroup.name}</h2>
+              <div className="space-detail-meta">
+                {t(selectedGroup.kind === 'constellation' ? 'spaceConstellationMeta' : 'spaceNebulaMeta', {
+                  date: formatDate(selectedGroup.bornAt, { year: 'numeric', month: 'short', day: 'numeric' }),
+                  n: formatNumber(selectedGroup.members.length),
+                })}
+              </div>
+            </div>
+          </div>
+          {selectedGroup.story && <p className="space-detail-desc">{selectedGroup.story}</p>}
+          {selectedGroup.summary && <p className="space-detail-summary">{selectedGroup.summary}</p>}
+          <div className="space-group-stars">
+            {[...selectedGroup.members]
+              .sort((a, b) => (a.role === 'core' ? -1 : b.role === 'core' ? 1 : 0))
+              .map((m) => {
+                const st = byId.get(m.starId);
+                if (!st) return null;
+                return (
+                  <button key={m.starId} type="button" className="space-group-star" onClick={() => { setTab('star'); select(m.starId); }}>
+                    {m.role === 'core' && <span className="space-role">{t('spaceCoreStar')}</span>}
+                    {m.role === 'turn' && <span className="space-role">{t('spaceTurnStar')}</span>}
+                    {st.title}
+                  </button>
+                );
+              })}
+          </div>
+        </div>
+      )}
     </div>
   );
 };
+
+/** 星雲の色見本: メンバーの星の色を混ぜたぼかし */
+function nebulaSwatch(g: GalaxyGroup, engine: SpaceEngine | null): string {
+  const cols = g.members
+    .slice(0, 3)
+    .map((m) => engine?.lookOf(m.starId)?.base)
+    .filter((c): c is [number, number, number] => !!c);
+  const c = cols.length ? cols : [[150, 170, 255] as [number, number, number]];
+  const stops = c.map((x, i) => `${rgba(x, 0.75)} ${Math.round((i / Math.max(1, c.length - 1)) * 60)}%`).join(', ');
+  return `radial-gradient(circle at 40% 40%, ${stops}, rgba(20,24,60,0) 75%)`;
+}
+
+const ConstellationThumb: React.FC<{ group: GalaxyGroup; size: number }> = ({ group, size }) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    if (ref.current) drawConstellationThumb(ref.current, group, size);
+  }, [group, size]);
+  return <canvas ref={ref} className="space-con-thumb" style={{ width: size, height: size }} aria-hidden="true" />;
+};
+
+const GroupRow: React.FC<{
+  group: GalaxyGroup;
+  engineRef: React.MutableRefObject<SpaceEngine | null>;
+  selected: boolean;
+  meta: string;
+  onClick: () => void;
+}> = ({ group, engineRef, selected, meta, onClick }) => (
+  <button type="button" className={`space-row${selected ? ' is-selected' : ''}`} onClick={onClick}>
+    {group.kind === 'constellation' ? (
+      <ConstellationThumb group={group} size={44} />
+    ) : (
+      <span className="space-nebula-swatch" style={{ background: nebulaSwatch(group, engineRef.current) }} aria-hidden="true" />
+    )}
+    <span className="space-row-body">
+      <span className="space-row-title">{group.name}</span>
+      <span className="space-row-meta">{meta}</span>
+    </span>
+  </button>
+);
 
 function groupByMonth(list: GalaxyStar[]): [string, GalaxyStar[]][] {
   const out: [string, GalaxyStar[]][] = [];

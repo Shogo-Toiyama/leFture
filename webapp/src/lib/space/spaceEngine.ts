@@ -1,9 +1,11 @@
 import { clamp, drawStar, hashStr, mix, rgba, rngFor, TAU, type RGB } from './starForgeCore';
 import { lookFor, sizeRanks, type GalaxyStar, type StarLook } from './starLook';
+import type { GalaxyGroup } from './galaxyGroups';
 
 /**
  * 星空View の描画と操作(計画 06 の 4。試作 experiments/2026-12-12_space_view/index.html を移したもの)。
- * 今は星だけ(星雲・星座はまだ本番にないので出さない)。React からは canvas と、画面の空いている所・UI の四角を渡す。
+ * 星・星雲(モヤ)・星座(正面からだけ絵と線)。React からは canvas と、画面の空いている所・UI の四角を渡す。
+ *  - 星雲・星座の場所: 生まれた順の番号(slot)から、64点のフィボナッチ球の点を使う(設計 07 の 4-1。後から増えても前のものは動かない)
  *  - ワープ: 銀河ページの星(投影した位置)を受け取り、放射状の線にして流す(1.1秒。動きを減らす設定では0.3秒のフェード)
  *  - カメラ: ドラッグでいま見ている所を中心に回る、ホイール・ピンチでカーソルの方へ進む/戻る、何もしないとゆっくり漂う
  *  - 星: 近い数個だけ工房の描き方(drawStar)、ほかは光の画像、画面で小さすぎる星は点
@@ -52,6 +54,53 @@ interface SpaceStar {
   pr: [number, number, number] | null;
   px: number;
   strong: boolean;
+  neb: SpaceGroup | null;
+  con: SpaceGroup | null;
+}
+
+interface SpaceGroup {
+  g: GalaxyGroup;
+  center: V3;
+  /** 星雲: 広がり / 星座: 板の大きさ */
+  spread: number;
+  puffs: { pos: V3; rad: number; col: RGB; a: number }[];
+  normal: V3;
+  right: V3;
+  up: V3;
+  S: number;
+  /** 星座: 板の上の位置(-1..1、y 上向き) */
+  uv: Map<string, [number, number]>;
+  edges: [string, string][];
+  art: { bold: Path2D; medium: Path2D; thin: Path2D; dash: Path2D; fill: Path2D; dots: { x: number; y: number; r?: number }[] } | null;
+  vis: number;
+}
+
+const GROUP_POINTS = 64;
+/** 星雲・星座の中心: 種類ごとの slot を、64点のフィボナッチ球の点に(星雲は偶数番、星座は奇数番) */
+function groupCenter(kind: GalaxyGroup['kind'], slot: number, id: string, WS: number): V3 {
+  const i = (slot * 2 + (kind === 'constellation' ? 1 : 0)) % GROUP_POINTS;
+  const k = i + 0.5;
+  const phi = Math.acos(1 - (2 * k) / GROUP_POINTS);
+  const th = Math.PI * (1 + Math.sqrt(5)) * k;
+  const R = (kind === 'constellation' ? 62 : 50 + (hashStr(id) % 14)) * WS;
+  return [Math.cos(th) * Math.sin(phi) * R, Math.cos(phi) * R * 0.55, Math.sin(th) * Math.sin(phi) * R];
+}
+
+function artPaths(art: GalaxyGroup['art']): SpaceGroup['art'] {
+  if (!art || !Array.isArray(art.art)) return null;
+  const out = { bold: new Path2D(), medium: new Path2D(), thin: new Path2D(), dash: new Path2D(), fill: new Path2D(), dots: art.dots || [] };
+  for (const a of art.art) {
+    let path: Path2D;
+    try {
+      path = new Path2D(a.d);
+    } catch {
+      continue;
+    }
+    const w = a.w === 'bold' || a.w === 'thin' ? a.w : 'medium';
+    out[a.dash ? 'dash' : w].addPath(path);
+    if (a.fill) out.fill.addPath(path);
+  }
+  return out;
 }
 
 type V3 = [number, number, number];
@@ -88,6 +137,72 @@ const WARP_OUT = 1.1;
 const FADE = 0.3;
 const OVER_THRESHOLD = Math.log(1.35);
 const LABEL_FONT = "12px 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif";
+const GROUP_FONT = "600 15px 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif";
+
+/** 星座の絵を描く(太さごとに淡く)。w: 画面の px を絵の単位に直す */
+function paintArt(ctx: CanvasRenderingContext2D, A: NonNullable<SpaceGroup['art']>, a: number, w: (v: number) => number) {
+  ctx.fillStyle = `rgba(150,195,255,${(0.06 * a).toFixed(3)})`;
+  ctx.fill(A.fill);
+  ctx.strokeStyle = `rgba(150,195,255,${(0.09 * a).toFixed(3)})`;
+  ctx.lineWidth = w(6);
+  ctx.stroke(A.bold);
+  ctx.strokeStyle = `rgba(185,215,255,${(0.42 * a).toFixed(3)})`;
+  ctx.lineWidth = w(1.4);
+  ctx.stroke(A.bold);
+  ctx.strokeStyle = `rgba(185,215,255,${(0.3 * a).toFixed(3)})`;
+  ctx.lineWidth = w(1.0);
+  ctx.stroke(A.medium);
+  ctx.strokeStyle = `rgba(185,215,255,${(0.18 * a).toFixed(3)})`;
+  ctx.lineWidth = w(0.7);
+  ctx.stroke(A.thin);
+  ctx.setLineDash([w(4), w(4)]);
+  ctx.strokeStyle = `rgba(185,215,255,${(0.25 * a).toFixed(3)})`;
+  ctx.lineWidth = w(0.9);
+  ctx.stroke(A.dash);
+  ctx.setLineDash([]);
+  ctx.fillStyle = `rgba(185,215,255,${(0.35 * a).toFixed(3)})`;
+  for (const d of A.dots) {
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, Math.max(d.r || 2, w(1)), 0, TAU);
+    ctx.fill();
+  }
+}
+
+/** 図鑑・詳細カード用: 星座の絵と星と線を小さな canvas に描く(css の大きさ size px) */
+export function drawConstellationThumb(cv: HTMLCanvasElement, g: GalaxyGroup, size: number) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const S = Math.round(size * dpr);
+  if (cv.width !== S) cv.width = cv.height = S;
+  const ctx = cv.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, S, S);
+  const k = S / 1000;
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  const art = artPaths(g.art);
+  if (art) paintArt(ctx, art, 1.6, (v) => v / k);
+  const pts = new Map((g.layout?.points ?? []).map((p) => [p.star_id, p]));
+  ctx.lineCap = 'round';
+  ctx.strokeStyle = 'rgba(235,245,255,0.85)';
+  ctx.lineWidth = 1.6 / k;
+  ctx.beginPath();
+  for (const l of g.layout?.lines ?? []) {
+    const A = pts.get(l.a);
+    const B = pts.get(l.b);
+    if (!A || !B) continue;
+    ctx.moveTo(A.x, A.y);
+    ctx.lineTo(B.x, B.y);
+  }
+  ctx.stroke();
+  const core = g.members.find((m) => m.role === 'core')?.starId;
+  for (const p of pts.values()) {
+    const big = p.star_id === core;
+    ctx.fillStyle = big ? 'rgba(255,214,120,1)' : 'rgba(255,255,255,0.95)';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, (big ? 4 : 3) / k, 0, TAU);
+    ctx.fill();
+  }
+}
 
 const spriteCache = new Map<string, HTMLCanvasElement>();
 export function glowSprite(col: RGB): HTMLCanvasElement {
@@ -165,6 +280,9 @@ export class SpaceEngine {
   private reduced: boolean;
   private stars: SpaceStar[] = [];
   private byId = new Map<string, SpaceStar>();
+  private groups: SpaceGroup[] = [];
+  private groupById = new Map<string, SpaceGroup>();
+  private selectedGroup: SpaceGroup | null = null;
   private WS = 1;
   private dust: { dir: V3; a: number; s: number }[] = [];
   private bg: { x: number; y: number; a: number; s: number; tw: number }[] = [];
@@ -222,26 +340,104 @@ export class SpaceEngine {
     return this.mode === 'space';
   }
 
-  setStars(list: GalaxyStar[]) {
+  /** 星と、見せる星雲・星座(visibleGroups を通したもの)を渡す */
+  setStars(list: GalaxyStar[], groupList: GalaxyGroup[] = []) {
     const now = this.opts.now ? this.opts.now() : Date.now();
     const ranks = sizeRanks(list);
     this.WS = Math.max(1, Math.cbrt(list.length / 500));
     this.CAM.DMAX = this.CAM.RMAX = 170 * this.WS;
+    const WS = this.WS;
+
+    // まとまり: 中心・板の向き・絵
+    const groups: SpaceGroup[] = groupList.map((g) => {
+      const center = groupCenter(g.kind, g.slot, g.id, WS);
+      const sg: SpaceGroup = {
+        g, center, spread: Math.max(1, Math.cbrt(g.members.length / 18)), puffs: [],
+        normal: [0, 0, 1], right: [1, 0, 0], up: [0, 1, 0], S: 13, uv: new Map(), edges: [], art: null, vis: 0,
+      };
+      if (g.kind === 'constellation' && g.layout) {
+        // 板は中心を向く向きから 25〜70°、星座ごとに別の方向へ傾ける(計画 06 の 7-4)
+        const r = rngFor(hashStr(g.id), 7);
+        const inward = v3.norm(v3.mul(center, -1));
+        const ax = v3.norm(v3.cross(inward, Math.abs(inward[1]) > 0.9 ? [1, 0, 0] : [0, 1, 0]));
+        const ay = v3.cross(inward, ax);
+        const tilt = ((25 + r() * 45) * Math.PI) / 180;
+        const spin = r() * TAU;
+        const side = v3.add(v3.mul(ax, Math.cos(spin)), v3.mul(ay, Math.sin(spin)));
+        const n = v3.norm(v3.add(v3.mul(inward, Math.cos(tilt)), v3.mul(side, Math.sin(tilt))));
+        const f = v3.mul(n, -1);
+        const right = v3.norm(v3.cross(f, Math.abs(f[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0]));
+        sg.normal = n;
+        sg.right = right;
+        sg.up = v3.cross(right, f);
+        for (const p of g.layout.points) sg.uv.set(p.star_id, [(p.x - 500) / 500, (500 - p.y) / 500]);
+        sg.edges = g.layout.lines.filter((l) => sg.uv.has(l.a) && sg.uv.has(l.b)).map((l) => [l.a, l.b]);
+        sg.art = artPaths(g.art);
+      }
+      return sg;
+    });
+    const memNeb = new Map<string, SpaceGroup>();
+    const memCon = new Map<string, SpaceGroup>();
+    for (const sg of groups) for (const m of sg.g.members) (sg.g.kind === 'nebula' ? memNeb : memCon).set(m.starId, sg);
+
     // 星雲・星座に入っていない星: 空間全体に薄く散らす。新しい星ほどカメラに近い側
-    const order = [...list].sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
-    const rankOf = new Map(order.map((s, i) => [s.id, order.length > 1 ? i / (order.length - 1) : 0]));
+    const loose = list.filter((s) => !memNeb.has(s.id) && !memCon.has(s.id)).sort((a, b) => b.occurredAt.localeCompare(a.occurredAt));
+    const rankOf = new Map(loose.map((s, i) => [s.id, loose.length > 1 ? i / (loose.length - 1) : 0]));
     this.stars = list.map((s) => {
       const r = rngFor(hashStr(s.id), 2);
-      const dir = v3.norm([gauss(r), gauss(r) * 0.6, gauss(r)]);
-      const pos = v3.mul(dir, (22 + (rankOf.get(s.id) ?? 0) * 85 + r() * 10) * this.WS);
+      const neb = memNeb.get(s.id) ?? null;
+      const con = memCon.get(s.id) ?? null;
+      let pos: V3;
+      const uv = con?.uv.get(s.id);
+      if (con && uv) pos = this.planePoint(con, uv[0], uv[1]);
+      else if (neb) {
+        const k = neb.spread;
+        pos = v3.add(neb.center, [gauss(r) * 7 * k, gauss(r) * 5 * k, gauss(r) * 7 * k]);
+      } else {
+        const dir = v3.norm([gauss(r), gauss(r) * 0.6, gauss(r)]);
+        pos = v3.mul(dir, (22 + (rankOf.get(s.id) ?? 0) * 85 + r() * 10) * WS);
+      }
       const look = lookFor(s, ranks.get(s.id) ?? 0.5, now);
+      // まとまりの星は少し明るく(試作と同じ。星座は光条を最低4本)
+      const p = look.p;
+      if (con) {
+        p.bright *= 1.3;
+        p.glowStr = Math.min(1.5, (p.glowStr || 0) + 0.3);
+        p.spikes = Math.max(p.spikes || 0, 4);
+        p.spikeLen = Math.max(p.spikeLen || 0, 1.1);
+      } else if (neb) {
+        p.bright *= 1.1;
+        p.glowStr = Math.min(1.5, (p.glowStr || 0) + 0.12);
+      }
       return {
         id: s.id, title: s.title, star: s, pos, look, worldR: 0.22 * look.p.size, pr: null, px: 0,
-        strong: s.children.some((c) => c.attributes?.strength === 'strong'),
+        strong: s.children.some((c) => c.attributes?.strength === 'strong'), neb, con,
       };
     });
     this.byId = new Map(this.stars.map((s) => [s.id, s]));
+
+    // 星雲のモヤ: 色はメンバーの星の色から
+    for (const sg of groups) {
+      if (sg.g.kind !== 'nebula') continue;
+      const r = rngFor(hashStr(sg.g.id), 5);
+      const k = sg.spread;
+      const cols = sg.g.members.map((m) => this.byId.get(m.starId)?.look.base).filter((c): c is RGB => !!c);
+      const palette = cols.length ? cols.map((c) => mix(c, [150, 170, 255], 0.35)) : [[150, 170, 255] as RGB];
+      sg.puffs = Array.from({ length: Math.round(16 * k) }, (_, i) => ({
+        pos: v3.add(sg.center, [gauss(r) * 7 * k, gauss(r) * 4.5 * k, gauss(r) * 7 * k]),
+        rad: (6 + r() * 7) * k,
+        col: palette[i % palette.length],
+        a: 0.05 + r() * 0.05,
+      }));
+    }
+    this.groups = groups;
+    this.groupById = new Map(groups.map((g) => [g.g.id, g]));
+    this.selectedGroup = null;
     this.labels.clear();
+  }
+
+  private planePoint(g: SpaceGroup, u: number, v: number): V3 {
+    return v3.add(g.center, v3.add(v3.mul(g.right, u * g.S), v3.mul(g.up, v * g.S)));
   }
 
   lookOf(id: string): StarLook | null {
@@ -276,12 +472,27 @@ export class SpaceEngine {
   /** 図鑑や詳細カードから選んだとき(fly: その星へ1.2秒で飛ぶ) */
   select(id: string | null, fly = true) {
     this.selectedId = id;
+    if (id) this.selectedGroup = null;
     if (!id || !fly) return;
     const s = this.byId.get(id);
     if (!s) return;
     const va = this.viewArea();
     const dist = clamp((this.FOCAL * 4.2) / (Math.min(va.w, va.h) * 0.8), this.CAM.DMIN, this.CAM.DMAX);
     this.flyTo({ target: s.pos, yaw: this.CAM.yaw, pitch: clamp(this.CAM.pitch, -0.6, 0.6), dist });
+  }
+
+  /** 図鑑から星雲・星座を選んだとき(fly: そのまとまりが収まる所へ飛ぶ。星座は正面から) */
+  selectGroup(id: string | null, fly = true) {
+    const g = id ? this.groupById.get(id) ?? null : null;
+    this.selectedGroup = g;
+    if (g) this.selectedId = null;
+    if (!g || !fly) return;
+    const va = this.viewArea();
+    const fit = (size: number) => clamp((this.FOCAL * size) / (Math.min(va.w, va.h) * 0.8), this.CAM.DMIN, this.CAM.DMAX);
+    if (g.g.kind === 'constellation') {
+      const f = v3.mul(g.normal, -1);
+      this.flyTo({ target: g.center, yaw: Math.atan2(f[0], f[2]), pitch: Math.asin(clamp(f[1], -1, 1)), dist: fit(g.S * 2.3) });
+    } else this.flyTo({ target: g.center, yaw: this.CAM.yaw, pitch: clamp(this.CAM.pitch, -0.5, 0.5), dist: fit(30 * g.spread) });
   }
 
   setDetailCanvas(cv: HTMLCanvasElement | null, id: string | null) {
@@ -458,6 +669,8 @@ export class SpaceEngine {
         best = s;
       }
     }
+    // 星をタップしたら、その星へ飛ぶ(空をタップしたら選択を外すだけ)
+    if (best) this.select(best.id, true);
     this.opts.onSelect(best ? best.id : null);
   }
 
@@ -500,7 +713,8 @@ export class SpaceEngine {
         }
       } else if (!this.drag && !this.pinch) {
         C.idle += dt;
-        if (!this.reduced) C.yaw += dt * 0.018 * smooth(1.5, 4, C.idle);
+        const facingCon = this.selectedGroup?.g.kind === 'constellation';
+        if (!this.reduced && !facingCon) C.yaw += dt * 0.018 * smooth(1.5, 4, C.idle);
       }
     }
     const ctx = this.ctx;
@@ -549,6 +763,8 @@ export class SpaceEngine {
       ctx.fillStyle = `rgba(200,212,255,${(d.a * alpha).toFixed(3)})`;
       ctx.fillRect(x, y, d.s, d.s);
     }
+    if (!streak) this.drawGroups(alpha);
+    ctx.globalCompositeOperation = 'lighter';
     // 星(遠い順)
     const vis: SpaceStar[] = [];
     for (const s of this.stars) {
@@ -625,16 +841,108 @@ export class SpaceEngine {
         ctx.globalAlpha = 1;
         if (R > 2.2) drawCompanions(ctx, x, y, R, L, t, alpha * smooth(2.2, 5, R));
       }
-      if (this.selectedId === s.id) {
-        ctx.strokeStyle = `rgba(220,235,255,${(0.5 + 0.3 * Math.sin(t * 3)) * alpha})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.arc(x, y, Math.max(10, R * 3.2), 0, TAU);
-        ctx.stroke();
-      }
     }
     ctx.restore();
     if (!streak) this.drawLabels(alpha);
+  }
+
+  // ------------------------------------------------------------ nebulae / constellations
+  private drawGroups(alpha: number) {
+    const ctx = this.ctx;
+    const cam = this.cam!;
+    // 星雲のモヤ(カメラが中に入ると薄くなる)
+    ctx.globalCompositeOperation = 'lighter';
+    for (const g of this.groups) {
+      if (g.g.kind !== 'nebula') continue;
+      const near = smooth(4, 22, v3.len(v3.sub(g.center, cam.pos)));
+      const boost = this.selectedGroup === g ? 1.6 : 1;
+      for (const p of g.puffs) {
+        const pr = this.project(p.pos);
+        if (!pr) continue;
+        const rad = (p.rad * this.FOCAL) / pr[2];
+        if (rad < 2) continue;
+        const a = p.a * near * alpha * boost;
+        const gr = ctx.createRadialGradient(pr[0], pr[1], 0, pr[0], pr[1], rad);
+        gr.addColorStop(0, rgba(p.col, a));
+        gr.addColorStop(0.5, rgba(p.col, a * 0.45));
+        gr.addColorStop(1, rgba(p.col, 0));
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.arc(pr[0], pr[1], rad, 0, TAU);
+        ctx.fill();
+      }
+    }
+    // 星座: 正面から見たときだけ、絵と線
+    ctx.globalCompositeOperation = 'source-over';
+    for (const g of this.groups) {
+      if (g.g.kind !== 'constellation') continue;
+      const toCam = v3.norm(v3.sub(cam.pos, g.center));
+      const a = smooth(Math.cos((35 * Math.PI) / 180), Math.cos((20 * Math.PI) / 180), v3.dot(toCam, g.normal)) * alpha;
+      g.vis = a;
+      if (a < 0.01) continue;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      if (g.art) this.drawArt(g, a);
+      const edges = new Path2D();
+      for (const [p, q] of g.edges) {
+        const A = this.byId.get(p);
+        const B = this.byId.get(q);
+        const pa = A && this.project(A.pos);
+        const pb = B && this.project(B.pos);
+        if (!pa || !pb) continue;
+        edges.moveTo(pa[0], pa[1]);
+        edges.lineTo(pb[0], pb[1]);
+      }
+      ctx.strokeStyle = `rgba(150,195,255,${(0.16 * a).toFixed(3)})`;
+      ctx.lineWidth = 9;
+      ctx.stroke(edges);
+      ctx.strokeStyle = `rgba(150,195,255,${(0.22 * a).toFixed(3)})`;
+      ctx.lineWidth = 4.5;
+      ctx.stroke(edges);
+      ctx.strokeStyle = `rgba(235,245,255,${(0.85 * a).toFixed(3)})`;
+      ctx.lineWidth = 1.7;
+      ctx.stroke(edges);
+      const bottom = this.project(this.planePoint(g, 0, -1.12));
+      if (bottom) {
+        ctx.fillStyle = `rgba(225,235,255,${(0.9 * a).toFixed(3)})`;
+        ctx.font = GROUP_FONT;
+        ctx.textAlign = 'center';
+        ctx.fillText(g.g.name, bottom[0], bottom[1] + 14);
+      }
+      ctx.restore();
+    }
+    // 星雲の名前: 中心に淡く(近すぎず遠すぎないときだけ)
+    ctx.save();
+    ctx.font = GROUP_FONT;
+    ctx.textAlign = 'center';
+    for (const g of this.groups) {
+      if (g.g.kind !== 'nebula') continue;
+      const pr = this.project(g.center);
+      if (!pr) continue;
+      const a = smooth(12, 30, pr[2]) * (1 - smooth(140 * this.WS, 200 * this.WS, pr[2])) * alpha * (this.selectedGroup === g ? 1 : 0.7);
+      if (a < 0.02) continue;
+      ctx.fillStyle = `rgba(225,232,255,${(0.75 * a).toFixed(3)})`;
+      ctx.fillText(g.g.name, pr[0], pr[1]);
+    }
+    ctx.restore();
+  }
+
+  /** 星座の絵(1000×1000、y 下向き)を板に貼る。板の u = (x-500)/500, v = (500-y)/500 */
+  private drawArt(g: SpaceGroup, a: number) {
+    const O = this.project(this.planePoint(g, 0, 0));
+    const R = this.project(this.planePoint(g, 1, 0));
+    const U = this.project(this.planePoint(g, 0, 1));
+    if (!O || !R || !U || !g.art) return;
+    const ax = [R[0] - O[0], R[1] - O[1]];
+    const bx = [U[0] - O[0], U[1] - O[1]];
+    const px = Math.hypot(ax[0], ax[1]) / 500;
+    if (px * 1000 < 30) return;
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.transform(ax[0] / 500, ax[1] / 500, -bx[0] / 500, -bx[1] / 500, O[0] - ax[0] + bx[0], O[1] - ax[1] + bx[1]);
+    paintArt(ctx, g.art, a, (v) => v / px);
+    ctx.restore();
   }
 
   // ------------------------------------------------------------ labels
@@ -649,7 +957,7 @@ export class SpaceEngine {
     const text = truncate(s.title);
     const tw = this.ctx.measureText(text).width;
     if (side === 2) {
-      const ringR = this.selectedId === s.id ? Math.max(10, s.px * 3.2) : s.px * 1.6;
+      const ringR = s.px * 1.6;
       const ey = y - ringR - 22;
       return { x, y, ex: x, ey, hx: x, side, box: [x - tw / 2 - 3, ey - 10, tw + 6, 16], text, lineFrom: [x, y - ringR - 3] };
     }

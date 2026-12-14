@@ -806,7 +806,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
           const out: WarpPoint[] = [];
           const cols = STAR_PALETTE.map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] as [number, number, number]);
           for (let k = 0; k < lastProjCount; k++) {
-            out.push({ x: projX[k], y: projY[k], col: cols[projT[k]] ?? cols[0], a: projA[k], s: Math.max(0.6, Math.min(3, projD[k] * 0.6)) });
+            out.push({ x: projX[k], y: projY[k], col: cols[projT[k]] ?? cols[0], a: projA[k], s: Math.max(0.4, Math.min(1.6, projD[k] * 0.3)) });
           }
           return out;
         },
