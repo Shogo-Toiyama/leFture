@@ -1,0 +1,32 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v2",
+ "find": "20261213_211947_find_v2_persona_gpt-6-luna.json",
+ "cost_usd": 0.000673,
+ "cases": [
+  {
+   "case": "K2_used",
+   "used": [
+    "ハンモック",
+    "足場"
+   ],
+   "latency_s": 5.31,
+   "tokens": {
+    "in": 1603,
+    "out": 637
+   },
+   "cost_usd": 0.0006734168400044553,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "提案の「足場」はすでに使われているため選べません。踏み石なら、不安のある場面を小さな一歩に分け、先へ進む支えを作るという動きを表せます。",
+    "kept": false,
+    "shape": "踏み石",
+    "distance": 2,
+    "name": "踏み石座",
+    "story": "踏み石は、ひとつずつ足を置く場所を作り、向こう側まで進めるようにします。あなたは病院に電話する前に話すことを書き出し、英語の発表では予想した質問のカードを作って、落ち着いて答える支えを用意しました。",
+    "motif_en": "Draw a short path of three or four large, distinct stepping stones in a gentle diagonal, seen from a slightly raised angle. Keep each stone as a clear, rounded silhouette with visible gaps between them so stars can sit on the stones."
+   }
+  }
+ ]
+}

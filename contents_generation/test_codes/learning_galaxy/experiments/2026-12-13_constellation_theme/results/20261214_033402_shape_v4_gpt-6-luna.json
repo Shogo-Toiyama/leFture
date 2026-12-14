@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v4",
+ "find": "20261213_211947_find_v2_persona_gpt-6-luna.json",
+ "cost_usd": 0.002002,
+ "cases": [
+  {
+   "case": "K1",
+   "used": [],
+   "latency_s": 6.57,
+   "tokens": {
+    "in": 1784,
+    "out": 630
+   },
+   "cost_usd": 0.0007312691275008955,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "ハンモックは、張りつめたときに体を預けて休み、持ち直すという動きを表しています。歩く、眺める、寝転ぶといった場面に共通する「外で力を抜いて整える」姿も伝わるため、この形を残します。",
+    "kept": true,
+    "shape": "ハンモック",
+    "distance": 2,
+    "name": "ハンモック座",
+    "story": "ハンモックは体をやわらかく受け止め、力を抜いて休める場所をつくります。疲れた日に川沿いを歩くと水の音で頭が静かになり、しんどい週に公園で寝転ぶと持ち直し、山では誰にも話しかけられず一人で自然の中にいられる時間を選んでいます。落ち込みや課題が重なると気持ちが詰まりやすいとき、外の静けさに身を置いて歩いたり、何も考えずに眺めたり、横になったりすることで、あなたは頭を静めて整い直しています。",
+    "motif_en": "Draw a simple hammock hanging in a shallow curve between two supports, viewed from the side. Make the suspended fabric and its hanging ropes clear in silhouette so the stars can trace the curve and supports."
+   }
+  },
+  {
+   "case": "K2",
+   "used": [
+    "ハンモック"
+   ],
+   "latency_s": 6.92,
+   "tokens": {
+    "in": 1806,
+    "out": 703
+   },
+   "cost_usd": 0.0006507908574808948,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "足場は、不安や緊張があるときに準備を支えにして次へ進むという動きを表しています。星の中にも、話す内容を書き出すことや質問を予想することなど、足場を組むように動ける支えを作る場面が繰り返しあります。",
+    "kept": true,
+    "shape": "足場",
+    "distance": 2,
+    "name": "足場座",
+    "story": "足場は、いくつもの支えを組み合わせて、上で次の作業へ進める場所を作ります。病院へ電話する前には、怖さで迷いながらも話すことを紙に書いてからかけましたし、面接で頭が真っ白になった経験のあとには、発表で来そうな質問をカードにして備えました。本番では最初の音が震えても、練習を重ねたことで指が動き、最後まで吹けました。不安や緊張が先にあっても、あなたは小さく準備を重ねて、落ち着きや「最後までできる」という手応えへつなげていく人です。",
+    "motif_en": "Draw a simple construction scaffold in a three-quarter view, with two upright frames, cross-braces, and a narrow platform. Keep the outline clear and recognizable so the stars can sit along its supports."
+   }
+  },
+  {
+   "case": "K2_used",
+   "used": [
+    "ハンモック",
+    "足場"
+   ],
+   "latency_s": 6.22,
+   "tokens": {
+    "in": 1809,
+    "out": 682
+   },
+   "cost_usd": 0.0006199146087524108,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "提案の「足場」はUSED SHAPESにすでにあるため使えません。代わりに、次の一歩を小さく分けて進める「階段」は、準備を形にして動ける支えを作るあなたの動きを表します。",
+    "kept": false,
+    "shape": "階段",
+    "distance": 2,
+    "name": "階段座",
+    "story": "階段は、一段ずつ足を置ける場所を作り、先へ進む道を形にします。病院へ電話をかける前には話すことを紙に書き、ソロの練習では録音を聴き直して、練習の積み重ねを自信にしていました。本番では最初の音が震えても、練習した分だけ指が動いて最後まで吹けましたし、発表では質問を予想したカードが落ち着きにつながりました。不安や緊張が先にあっても、あなたは先のことを小さく形にし、動ける安心へと変えていく人です。",
+    "motif_en": "Draw a simple staircase in three-quarter view, with a clear run of broad steps and a visible side profile. Place the stars along the steps so the silhouette reads immediately as a staircase."
+   }
+  }
+ ]
+}

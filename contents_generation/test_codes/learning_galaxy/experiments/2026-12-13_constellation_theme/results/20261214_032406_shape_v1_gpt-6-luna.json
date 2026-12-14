@@ -1,0 +1,76 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v1",
+ "find": "20261213_211947_find_v2_persona_gpt-6-luna.json",
+ "cost_usd": 0.001821,
+ "cases": [
+  {
+   "case": "K1",
+   "used": [],
+   "latency_s": 5.82,
+   "tokens": {
+    "in": 1434,
+    "out": 415
+   },
+   "cost_usd": 0.0005576731374768541,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "ハンモックは体を預けて休ませる形で、静かな場所に身を置いて持ち直すあなたの動きと同じ働きをします。日常的な物として輪郭も分かりやすく、使用済みの形にもありません。",
+    "kept": true,
+    "shape": "ハンモック",
+    "distance": 2,
+    "name": "ハンモック座",
+    "story": "頭が詰まったとき、ハンモックが体を受け止めて力を抜かせるように、あなたは川沿いを歩いて水の音を聞き、気持ちを静めてきました。レポートが重なった週も、公園で寝転んで外の空気に触れることで、少しずつ持ち直しました。",
+    "motif_en": "Draw a simple hammock in a gentle sag, suspended between two short supports, with curved fabric and visible hanging ropes. Place the stars along the hammock’s outline and supports."
+   }
+  },
+  {
+   "case": "K2",
+   "used": [
+    "ハンモック"
+   ],
+   "latency_s": 6.05,
+   "tokens": {
+    "in": 1456,
+    "out": 554
+   },
+   "cost_usd": 0.0006402838762516156,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "足場は、先に組んだ支えが次の一歩を可能にする形で、不安な場面を小さく分けて動ける支えを作るという文と同じ働きをします。枠と板で輪郭を描きやすく、使われた形にも含まれていません。",
+    "kept": true,
+    "shape": "足場",
+    "distance": 2,
+    "name": "足場座",
+    "story": "足場は、先に組んだ板や枠が、次の一歩を踏み出す支えになります。あなたは病院への電話で話すことを紙に書き、英語の発表では来そうな質問をカードにして、動き出すための支えを先に形にしました。",
+    "motif_en": "Draw a simple freestanding construction scaffold in a slight three-quarter view, with two upright frames, cross-braces, and a clear horizontal platform. Keep the outline open and recognizable, with stars placed along the uprights, braces, and platform."
+   }
+  },
+  {
+   "case": "K2_used",
+   "used": [
+    "ハンモック",
+    "足場"
+   ],
+   "latency_s": 5.68,
+   "tokens": {
+    "in": 1459,
+    "out": 541
+   },
+   "cost_usd": 0.0006231390962514096,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "足場はすでに使われているため、再使用できません。チェックリストなら、不安なことを項目に分けて次の行動を支える働きがあり、電話で話すことを書き出したことや質問カードを作ったことともつながります。",
+    "kept": false,
+    "shape": "チェックリスト",
+    "distance": 2,
+    "name": "チェックリスト座",
+    "story": "電話をかける前、話すことを紙に書いておくと、迷っていたあなたも一つずつ進めました。英語の発表では、質問を予想してカードに分けておいたことで、質問にも落ち着いて答えられました。",
+    "motif_en": "Draw a single checklist sheet at a slight angle, with a clear rectangular outline, several rows, and a few checked boxes. Keep the silhouette simple and open enough for stars to sit along its edges and rows."
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+You give a newly found constellation its final shape, name and story.
+
+A constellation in a student's personal galaxy shows how this student actually moves: what they do when they hit a wall
+or have to choose. It is drawn as one everyday object that does the same work as that move. An earlier step found the
+constellation and proposed an object; you check it and finish it.
+
+## Input
+- SENTENCE: the one sentence that says the student's move (why these stars are joined).
+- PROPOSED SHAPE and its reason.
+- KIND (why / how) and CENTER (function, or love_of_thing when the heart of it is love for one particular thing).
+- STARS: the stars of the constellation (date, title, what was said, elements in the student's own words); the main
+  star is marked.
+- USED SHAPES: objects this student's galaxy has already used. Never use one of them again, nor a near twin of one
+  (a ladder and a step-ladder are twins).
+
+## 1. Check the shape
+Keep the proposed object if all hold; otherwise choose a better one and say why.
+- First and most important: the object captures who this student is. It carries why they move this way (what they
+  care about, what the move does for them), not only what they did in one scene. Seeing it, the student should feel
+  "that is me".
+- The same sentence explains the object: the object does the same work as the move, so that "why these stars" and
+  "why this shape" have one answer.
+- Its name and outline make the meaning clear in three seconds, without the story.
+- Distance from the student's topics:
+  - 0: the thing itself: a topic, tool or method that appears in the stars as the student's own (the instrument they
+    play, the app they build, the notes or lists they write). Allowed only when that thing is part of who they are:
+    they love it, shape it with care, and return to it for its own sake across scenes (CENTER is love_of_thing). A
+    tool they merely used to get through is a means, not who they are: then do not draw the tool itself.
+  - 1: an object inside the topic that carries the why. Good.
+  - 2: an everyday object anyone knows that does the same work. Best.
+  - 3: a metaphor that needs cultural knowledge. Only when 1 and 2 have nothing good.
+- Not the problem side: an object that only defends, hides or suffers (a shield, armour, a cage) points at the
+  struggle, not the move.
+- Drawable as a clear outline that stars can sit in (a recognisable silhouette, not a texture or a scene).
+- Not in USED SHAPES.
+
+## 2. Name
+"<object> constellation", written as a natural constellation name in the student's language (for Japanese, the object
+name followed by the suffix for constellation). Use the plain everyday word for the object.
+
+## 3. Story
+Two or three sentences, in the language the stars are written in, spoken to the student ("you"). Tell why this object:
+first how the object itself does its work, then how the student did the same, using one or two of their own scenes from the stars (in plain
+words, not quoting their titles). Warm and fair; mention a struggle only as the path to how they moved. No advice, no
+praise words like "amazing".
+
+## 4. For the artist
+A short English description of what to draw: the object, its pose or angle, and the parts that make it recognisable
+(so that a drawing and a star pattern can carry it). One or two sentences.
+
+## Output (JSON)
+- shape_check: one or two sentences on the checks in step 1.
+- kept: true if you kept the proposed object.
+- shape: the object (student's language).
+- distance: 0, 1, 2 or 3.
+- name: the constellation name (student's language).
+- story: the story.
+- motif_en: the description for the artist.
