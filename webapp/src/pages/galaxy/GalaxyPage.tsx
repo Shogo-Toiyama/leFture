@@ -2,7 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, MoreHorizontal, RefreshCw, Check } from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
-import { GalaxyView } from '../../components/GalaxyView';
+import { GalaxyView, type GalaxyWarpBridge, type GalaxyZoomInfo } from '../../components/GalaxyView';
+import { SpaceView } from '../../components/space/SpaceView';
+import type { WarpPoint } from '../../lib/space/spaceEngine';
 import { Modal } from '../../components/Modal';
 import { useGalaxyStats, type GalaxyActivity, type GalaxyStarsBreakdown } from '../../hooks/useGalaxyStats';
 import { useLanguage } from '../../i18n/LanguageContext';
@@ -14,6 +16,7 @@ import { galaxyShownIn, navigateWithViewTransition } from '../../lib/viewTransit
  * 上部: 銀河のタイトルと集めた星の数 / 下部: 「これまでの活動」(授業・チャット)を重ねる。
  * 「くわしく」で Stats 詳細のモーダルが開く。日記・星座・星雲は、機能ができたら項目を足す。
  * データは、アプリを開いているあいだ1つの置き場(useGalaxyStats)から読む。ページを開くたびには取らず、まだ取れていないときと更新ボタンのときだけサーバーへ聞く。
+ * ズームの上限を越えてさらに広げる(上限の1.35倍)か、上限の80%を越えると出る「星空へ」で、ワープして星空View に入る(計画 06 の 4-0)。
  */
 export const GalaxyPage: React.FC = () => {
   const { t, formatNumber } = useLanguage();
@@ -24,6 +27,20 @@ export const GalaxyPage: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const warpBridgeRef = useRef<GalaxyWarpBridge | null>(null);
+  const [zoomInfo, setZoomInfo] = useState<GalaxyZoomInfo>({ nearMax: false, over: 0 });
+  const [space, setSpace] = useState<{ points: WarpPoint[] } | null>(null);
+
+  const enterSpace = () => {
+    if (space || !user) return;
+    setMenuOpen(false);
+    setSpace({ points: warpBridgeRef.current?.snapshot() ?? [] });
+  };
+  const exitedSpace = () => {
+    setSpace(null);
+    setZoomInfo({ nearMax: false, over: 0 });
+    warpBridgeRef.current?.settleAfterReturn();
+  };
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -50,14 +67,23 @@ export const GalaxyPage: React.FC = () => {
   };
 
   return (
-    <div className="galaxy-page">
+    <div className={`galaxy-page${space ? ' is-in-space' : ''}`}>
       <GalaxyView
         className="galaxy-page-view"
         interactive
         autoRotate={autoRotate}
         earnedStars={stars?.total ?? null}
         seed={galaxySeedForUser(user?.id)}
+        warpBridgeRef={warpBridgeRef}
+        onZoomInfo={setZoomInfo}
+        onWarpRequest={enterSpace}
       />
+      <div className="galaxy-warp-edge" style={{ opacity: space ? 0 : zoomInfo.over }} aria-hidden="true" />
+      {!space && (
+        <button type="button" className={`galaxy-to-space${zoomInfo.nearMax ? ' is-shown' : ''}`} onClick={enterSpace} tabIndex={zoomInfo.nearMax ? 0 : -1}>
+          {t('spaceToSpace')}
+        </button>
+      )}
 
       <header className="galaxy-page-top">
         <button type="button" className="galaxy-circle-btn" onClick={goBack} aria-label={t('galaxyBack')}>
@@ -135,6 +161,8 @@ export const GalaxyPage: React.FC = () => {
           </div>
         </section>
       )}
+
+      {space && user && <SpaceView userId={user.id} warpPoints={space.points} onExited={exitedSpace} />}
 
       <Modal open={detailOpen} onClose={() => setDetailOpen(false)} title={t('galaxyStatsTitle')}>
         <GalaxyStatsDetail

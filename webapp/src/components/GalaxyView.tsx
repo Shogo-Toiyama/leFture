@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import type { WarpPoint } from '../lib/space/spaceEngine';
 import { galaxyLookForEarnedStars, galaxyZoomForRadius, galaxyZoomRangeForRadius } from '../lib/galaxyGrowth';
 import { GalaxyStarCoverage } from '../lib/galaxyCoverage';
 
@@ -346,8 +347,31 @@ function lookFor(earned: number, seed: number): Look {
   };
 }
 
+/** 銀河ページから星空View へワープするときに使う(計画 06 の 4-0)。 */
+export interface GalaxyWarpBridge {
+  /** いま画面に描いている銀河の星(投影した位置・色・明るさ・大きさ) */
+  snapshot: () => WarpPoint[];
+  /** 星空から戻ったとき: ズームを上限の手前(82%)に戻し、貯めた量を消す */
+  settleAfterReturn: () => void;
+}
+
+/** ズームの上限に対する様子。nearMax = 上限の80%以上(「星空へ」ボタンを出す)、over = 上限を越えて貯めた量(0〜1) */
+export interface GalaxyZoomInfo {
+  nearMax: boolean;
+  over: number;
+}
+
+// 上限の 1.35 倍ぶん広げたら星空へ(計画 06 の 4-0)
+const WARP_OVER_THRESHOLD = Math.log(1.35);
+
 interface GalaxyViewProps {
   className?: string;
+  /** 星空View へのワープに使う(銀河ページだけ) */
+  warpBridgeRef?: React.MutableRefObject<GalaxyWarpBridge | null>;
+  /** ズームの様子が変わったとき(銀河ページだけ) */
+  onZoomInfo?: (info: GalaxyZoomInfo) => void;
+  /** 上限を越えて十分に広げた(ワープを始める) */
+  onWarpRequest?: () => void;
   earnedStars?: number | null;
   seed?: number;
   /** 銀河ページ用: ドラッグで回転(トラックボール・慣性あり)、ホイールとピンチでズーム。 */
@@ -362,7 +386,14 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
   seed = 42,
   interactive = false,
   autoRotate = true,
+  warpBridgeRef,
+  onZoomInfo,
+  onWarpRequest,
 }) => {
+  const onZoomInfoRef = useRef(onZoomInfo);
+  onZoomInfoRef.current = onZoomInfo;
+  const onWarpRequestRef = useRef(onWarpRequest);
+  onWarpRequestRef.current = onWarpRequest;
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const updateGrowthRef = useRef<((earned: number | null, seed: number) => void) | null>(null);
@@ -419,6 +450,32 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     function clampZoom(v: number) {
       return look ? clamp(v, look.minZoom, look.maxZoom) : v;
     }
+    // 上限を越えて広げた量(log)。指を止めると少しずつ戻る
+    let over = 0;
+    let lastOverAt = 0;
+    let lastInfo = { nearMax: false, over: 0 };
+    function zoomTo(next: number) {
+      if (look && next > look.maxZoom && zoom >= look.maxZoom - 1e-6) {
+        over += Math.log(next / look.maxZoom);
+        lastOverAt = performance.now();
+        if (over >= WARP_OVER_THRESHOLD) {
+          over = 0;
+          onWarpRequestRef.current?.();
+        }
+      } else if (next < zoom) {
+        over = 0;
+      }
+      zoom = clampZoom(next);
+      reportZoom();
+    }
+    function reportZoom() {
+      if (!look || !onZoomInfoRef.current) return;
+      const info = { nearMax: zoom >= look.maxZoom * 0.8, over: clamp(over / WARP_OVER_THRESHOLD, 0, 1) };
+      if (info.nearMax !== lastInfo.nearMax || Math.abs(info.over - lastInfo.over) > 0.02) {
+        lastInfo = info;
+        onZoomInfoRef.current(info);
+      }
+    }
     function localPoint(e: PointerEvent) {
       const rect = container!.getBoundingClientRect();
       return { x: e.clientX - rect.left, y: e.clientY - rect.top };
@@ -463,7 +520,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
         }
       } else if (pointers.size === 2) {
         const span = pinchSpan();
-        if (pinchDistance > 0) zoom = clampZoom(zoom * (span / pinchDistance));
+        if (pinchDistance > 0) zoomTo(zoom * (span / pinchDistance));
         pinchDistance = span;
       }
       if (reduced) render(0);
@@ -475,7 +532,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     }
     function onWheel(e: WheelEvent) {
       e.preventDefault();
-      zoom = clampZoom(zoom * Math.exp(-e.deltaY * 0.0012));
+      zoomTo(zoom * Math.exp(-e.deltaY * 0.0012));
       if (reduced) render(0);
     }
     if (interactive) {
@@ -509,6 +566,11 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
 
     /** カメラを進める(Flutter の _onTick。dt 秒ぶん) */
     function step(dt: number) {
+      if (over > 0 && performance.now() - lastOverAt > 180) {
+        over *= Math.exp(-dt * 7);
+        if (over < 1e-3) over = 0;
+        reportZoom();
+      }
       if (reduced || interacting) return;
       const frames = dt * 30;
       const spinLenSq = spin[0] * spin[0] + spin[1] * spin[1] + spin[2] * spin[2];
@@ -532,6 +594,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     let projD = new Float32Array(0);
     let projA = new Float32Array(0);
     let projT = new Uint8Array(0);
+    let lastProjCount = 0;
 
     /** Flutter の _GalaxyPainter.paint と同じ順番・同じ式で描く。 */
     function render(dt: number) {
@@ -610,6 +673,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
         projCount++;
       }
       coverage.finish();
+      lastProjCount = projCount;
 
       // --- 1. 背景の星(普通に重ねる) ---
       const avoidR = screenMin * 0.14;
@@ -736,6 +800,25 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
     }
     document.addEventListener('visibilitychange', onVisibilityChange);
 
+    if (warpBridgeRef) {
+      warpBridgeRef.current = {
+        snapshot: () => {
+          const out: WarpPoint[] = [];
+          const cols = STAR_PALETTE.map((h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)] as [number, number, number]);
+          for (let k = 0; k < lastProjCount; k++) {
+            out.push({ x: projX[k], y: projY[k], col: cols[projT[k]] ?? cols[0], a: projA[k], s: Math.max(0.6, Math.min(3, projD[k] * 0.6)) });
+          }
+          return out;
+        },
+        settleAfterReturn: () => {
+          over = 0;
+          if (look) zoom = look.maxZoom * 0.82;
+          reportZoom();
+          render(0);
+        },
+      };
+    }
+
     let lastRadius: number | null = null;
     let firstUpdate = true;
     updateGrowthRef.current = (earned, userSeed) => {
@@ -768,6 +851,7 @@ export const GalaxyView: React.FC<GalaxyViewProps> = ({
 
     return () => {
       updateGrowthRef.current = null;
+      if (warpBridgeRef) warpBridgeRef.current = null;
       cancelAnimationFrame(rafId);
       cancelAnimationFrame(resizeRaf);
       resizeObserver.disconnect();
