@@ -100,6 +100,21 @@ void main() {
     test('出典が無ければ印だけ消える', () {
       expect(linkifyCitations('A⟦3⟧', {}), 'A');
     });
+
+    test('区切り記号 › やバッククォート ` に崩れた引用を修復してリンク化する', () {
+      const broken =
+          '`server.c` の重複だったんだって⟦1.20›`。バグになるよね⟦1.21›`。\n'
+          '役割を分けるのが大事！⟦1.24›`\n'
+          'ベスト！⟦1.27-28›`';
+      expect(
+        linkifyCitations(broken, {'1'}),
+        '`server.c` の重複だったんだって[1](#cite-1~20)。バグになるよね[1](#cite-1~21)。\n'
+        '役割を分けるのが大事！[1](#cite-1~24)\n'
+        'ベスト！[1](#cite-1~27-28)',
+      );
+      expect(linkifyCitations('`⟦1.20›`', {'1'}), '`⟦1.20›`');
+      expect(linkifyCitations('```\n⟦1.20›`\n```', {'1'}), '```\n⟦1.20›`\n```');
+    });
   });
 
   group('parseCitationHref', () {

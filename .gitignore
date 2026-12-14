@@ -60,6 +60,7 @@ contents_generation/test_codes/chat_inspection_duck_typing/
 # Results that hold content of people outside tools/experiment_privacy/allowlist.json
 # go to the private repo and are listed here instead. See AGENTS.md.
 contents_generation/test_codes/haiku_migration_tone/inputs/
+contents_generation/test_codes/gemini4_hydrogen_swap/inputs/
 
 # router_language_eval: cases/ are raw production chats (inputs). Results are committed after the privacy check.
 contents_generation/test_codes/router_language_eval/cases/
@@ -84,3 +85,16 @@ contents_generation/test_codes/learning_galaxy/experiments/2026-11-24_lecture_st
 contents_generation/test_codes/learning_galaxy/experiments/2026-11-29_chat_star_maker/inputs/
 # gemini4_hydrogen_swap: raw inputs (production data)
 contents_generation/test_codes/gemini4_hydrogen_swap/inputs/
+# qwen_audio_3_1_tts_flash: isolated experiment venv and generated audio outputs
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/.venv/
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/inputs/
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.opus
+contents_generation/test_codes/qwen_audio_3_1_tts_flash/results/*.pcm
+# audio_script_llm: raw Supabase lecture inputs and generated audio outputs
+contents_generation/test_codes/audio_script_llm/inputs/
+contents_generation/test_codes/audio_script_llm/results/*.opus
+contents_generation/test_codes/audio_script_llm/results/*.pcm
+# deepnote_intuition: raw inputs (production transcript and notes)
+contents_generation/test_codes/deepnote_intuition/inputs/
+# reviewcards_essence: raw inputs (production transcript and cards)
+contents_generation/test_codes/reviewcards_essence/inputs/

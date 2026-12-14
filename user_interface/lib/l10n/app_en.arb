@@ -412,7 +412,7 @@
   "@aiChatConsentDialogTitle": {
     "description": "Title of the consent dialog shown once before the AI chat is first opened."
   },
-  "aiChatConsentDialogMessage": "What you type in the chat, files you attach, and the parts of your lecture notes that relate to your question are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your name and email address are not sent (unless they are in what you type or attach).",
+  "aiChatConsentDialogMessage": "What you type in the chat, files you attach, the parts of your lecture notes that relate to your question, and some of your profile (such as your username) are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your full name and email address are not sent (unless they are in what you type or attach).",
   "@aiChatConsentDialogMessage": {
     "description": "Short body of the AI chat consent dialog."
   },
@@ -1213,6 +1213,22 @@
   "processingViewFailedTitle": "Analysis Failed",
   "@processingViewFailedTitle": {
     "description": "Headline shown on the processing screen when the lecture's analysis job has failed."
+  },
+  "taskFailureNoSpeechTitle": "No speech detected",
+  "@taskFailureNoSpeechTitle": {
+    "description": "Headline on the processing screen when analysis stopped because the recording contains no speech."
+  },
+  "taskFailureNoSpeechMessage": "We couldn't hear anyone speaking in this recording, so there's nothing to analyze. Check that the microphone picked up the lecture.",
+  "@taskFailureNoSpeechMessage": {
+    "description": "Explanation shown when analysis stopped because transcription found no speech. Retrying would give the same result, so no retry button is shown."
+  },
+  "taskFailureAudioNotUploadedTitle": "Audio not uploaded",
+  "@taskFailureAudioNotUploadedTitle": {
+    "description": "Headline on the processing screen when analysis stopped because the lecture's audio file never reached the server."
+  },
+  "taskFailureAudioNotUploadedMessage": "This lecture's audio hasn't reached the server yet. Keep the app open until the upload finishes, then try again.",
+  "@taskFailureAudioNotUploadedMessage": {
+    "description": "Shown when analysis cannot start or stopped because the lecture's audio file has not been uploaded to the server."
   },
   "processingViewAnalyzingTitle": "Analyzing Lecture...",
   "@processingViewAnalyzingTitle": {
@@ -2317,6 +2333,38 @@
   "plansRestorePurchasesErrorMessage": "Couldn't restore purchases. Please try again.",
   "@plansRestorePurchasesErrorMessage": {
     "description": "Dialog message shown if restoring purchases fails with an unexpected error."
+  },
+  "plansRedeemCodeButton": "Redeem Code",
+  "@plansRedeemCodeButton": {
+    "description": "iOS-only text link on the Plans page footer (next to Restore Purchases) that opens Apple's offer code redemption sheet, so a user can enter a promotional subscription code."
+  },
+  "plansRedeemCodeTitle": "Redeem Code",
+  "@plansRedeemCodeTitle": {
+    "description": "Title of dialogs shown after the user closes Apple's offer code redemption sheet."
+  },
+  "plansRedeemCodePendingMessage": "Your code was redeemed. It may take a few minutes for your plan to update.",
+  "@plansRedeemCodePendingMessage": {
+    "description": "Dialog message shown when the App Store accepted the offer code but the new plan is not reflected on the account yet."
+  },
+  "plansRedeemCodeCheckingMessage": "Checking your code…",
+  "@plansRedeemCodeCheckingMessage": {
+    "description": "Progress dialog message shown after the user closes Apple's offer code sheet, while the app waits to see whether a code was redeemed."
+  },
+  "plansRedeemCodeApplyingMessage": "Code accepted. Updating your plan…",
+  "@plansRedeemCodeApplyingMessage": {
+    "description": "Progress dialog message shown once the redeemed code is detected, while the new plan is being applied to the account."
+  },
+  "plansRedeemCodeNotDetectedMessage": "We couldn't confirm a redeemed code. If you closed the code screen without redeeming, there's nothing to do. If you did redeem a code, tap Restore Purchases.",
+  "@plansRedeemCodeNotDetectedMessage": {
+    "description": "Dialog message shown when the code redemption progress dialog finishes without detecting a new subscription (the user may have cancelled, or the purchase may need to be restored)."
+  },
+  "plansRedeemCodeCloseButton": "Close",
+  "@plansRedeemCodeCloseButton": {
+    "description": "Button in the code redemption progress dialog that dismisses it and stops waiting."
+  },
+  "plansRedeemCodeErrorMessage": "Couldn't open code redemption. Please try again.",
+  "@plansRedeemCodeErrorMessage": {
+    "description": "Dialog message shown if opening Apple's offer code redemption sheet or checking its result fails with an unexpected error."
   },
   "plansLoadError": "Couldn't load plans. Please try again.",
   "@plansLoadError": {
@@ -4568,6 +4616,8 @@
       }
     }
   },
+  "codeBlockCopy": "Copy code",
+  "codeBlockCopied": "Code copied",
   "aiChatActionCopy": "Copy",
   "@aiChatActionCopy": {
     "description": "AI chat. Ported from the web app string \"chatActionCopy\"."

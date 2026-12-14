@@ -1,0 +1,299 @@
+{
+ "meta": {
+  "mode": "run",
+  "prompt_version": "v2",
+  "model": "anthropic/claude-haiku-5-5",
+  "lecture_id": "3b78cbfb-0c0f-59fc-8b64-ca68d2cc5715",
+  "topic": {
+   "idx": 1,
+   "title": "ジェネレーター、イテレーター、関数による反復処理",
+   "start_sid": "s000026",
+   "end_sid": "s000248"
+  },
+  "max_tokens_guard": 12000,
+  "wall_seconds": 12.8,
+  "token_cost_usd": 0.002974
+ },
+ "calls": [
+  {
+   "model": "anthropic/claude-haiku-5-5",
+   "request_kwargs": {
+    "model": "anthropic/claude-haiku-5-5",
+    "temperature": 0.2,
+    "num_retries": 3,
+    "max_tokens": 12000,
+    "reasoning_effort": "low",
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    }
+   },
+   "system_chars": 21471,
+   "user_chars": 21786,
+   "elapsed_seconds": 11.8,
+   "input_tokens": 16808,
+   "output_tokens": 2125,
+   "finish_reason": "stop",
+   "json_parse_error": null,
+   "cost_usd": 0.002974,
+   "output_json": {
+    "topic_evaluation": {
+     "micro_topics": [
+      {
+       "idx": 1,
+       "title": "ジェネレーターの基本と一方向性",
+       "summary": "ジェネレーターは値を順に生み出す関数で、次の値を一つずつ取り出す一方向の仕組みである。",
+       "start_sid": "s000027",
+       "end_sid": "s000059"
+      },
+      {
+       "idx": 2,
+       "title": "Kotlinの無限シーケンス",
+       "summary": "Kotlinではジェネレーターをシーケンスと呼び、イテラブルからイテレーターを取り出して使う。",
+       "start_sid": "s000061",
+       "end_sid": "s000095"
+      },
+      {
+       "idx": 3,
+       "title": "ジェネレーターとイテレーターの違い",
+       "summary": "イテレーターは一方向だけ進み、ジェネレーターも一方向なので用途が限られる。",
+       "start_sid": "s000096",
+       "end_sid": "s000116"
+      },
+      {
+       "idx": 4,
+       "title": "関数渡しによる反復処理",
+       "summary": "for eachはコンテナ自身が要素を回し、渡された関数を各要素に適用する。",
+       "start_sid": "s000117",
+       "end_sid": "s000172"
+      },
+      {
+       "idx": 5,
+       "title": "反復中の変更と入れ子ループ",
+       "summary": "反復中の要素の削除や、一つの位置だけを持つイテレーターでは入れ子ループが難しい。",
+       "start_sid": "s000173",
+       "end_sid": "s000241"
+      }
+     ],
+     "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ生み出す一方向の仕組みで、イテラブルとイテレーターの両方の役割を持つことがある。(2) 関数を渡す反復では、コンテナ自身が回ってくれるため、反復中の変更や入れ子ループで一つの位置しか持たないイテレーターが壊れやすい。Hook: 順番待ちの列のたとえ。Core Why: key point 1。Gotcha: key point 2の入れ子ループと反復中の変更。Left out: Kotlinの各言語の細かい文法、Python内包表記の実装、C++の双方向イテレーターの詳細。",
+     "core_concept_identified": "値を一つずつ取り出す反復の仕組み"
+    },
+    "review_cards": [
+     {
+      "card_type": "hook",
+      "hero_emoji": "🎟️",
+      "title": "順番待ちの列を思い出そう",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "前回は、継承やサブタイプ多相性など、オブジェクトの設計の話をしましたね。今日はその延長で、データを順番に扱う仕組みを見ていきます！"
+       },
+       {
+        "type": "quote",
+        "text": "ジェネレーターは、注文を一つずつ呼び出してくれる整理券のような存在です。呼ばれるまで次の番号は作られない、そんな魔法の列なんです！"
+       }
+      ]
+     },
+     {
+      "card_type": "core_why",
+      "hero_emoji": "🔁",
+      "title": "値を一つずつ生み出す魔法の関数",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "ジェネレーター(generator)は、値を一気に全部作らず、必要になったときに一つずつ生み出す関数です。ここがポイントで、全部の値を先に用意しないので、無限に続く列さえ扱えるんですよ！ ⟦s000027-s000029⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "JavaScriptでは関数に星印を付けてジェネレーターにし、yieldで値を一つずつ返します。ジェネレーターを呼んでも関数はすぐには走らず、準備された状態ができるだけなんです。 ⟦s000032-s000036⟧"
+       },
+       {
+        "type": "code",
+        "code_string": "for (word of gen(3)) {\n  console.log(word);\n}",
+        "language": "javascript",
+        "explanation": "ループは次の値を自動で取り出し続けるので、普通の範囲をたどるのと同じ感覚で書けます。 ⟦s000057-s000059⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "次の値が欲しいたびに next が呼ばれ、ジェネレーターはyieldに当たるまで走ります。ちょっと面白いのは、JavaScriptのジェネレーターは、イテラブルとイテレーターの両方の顔を持っていることなんです！ ⟦s000040⟧⟦s000054⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "gotcha",
+      "hero_emoji": "🚧",
+      "title": "入れ子ループは一つの位置では無理!",
+      "content_blocks": [
+       {
+        "type": "callout",
+        "alert_type": "warning",
+        "text": "ここが一番のひっかけです。コンテナ自身がイテレーターも兼ねると、位置を指す場所が一つしかなく、入れ子ループ(nested loop)が正しく動きません！ ⟦s000218-s000237⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "たとえば外側ループと内側ループの両方が同じ一つの位置を使うと、内側ループを始めるたびに位置がリセットされてしまいます。外のループの位置まで消えてしまうので、二つの要素を比べることができなくなるんです。 ⟦s000231-s000235⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "一方で、イテレーターを二つ別々に用意すれば、iとjで好きな要素を指せます。また、反復中に要素を削除すると、イテレーターが無効になって大きな問題が起きるので注意してくださいね。 ⟦s000196-s000199⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "next_action",
+      "hero_emoji": "🚀",
+      "title": "地図を持って次へ進もう",
+      "content_blocks": [
+       {
+        "type": "list",
+        "items": [
+         "ジェネレーターは値を一つずつ生み出す一方向の仕組みです。",
+         "関数を渡す反復は便利ですが、入れ子ループや反復中の変更には注意が必要です。"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "ここまで見てきた、順番に値を取り出す考え方は、複数の処理を同時に進める話へとつながっていきます。次は並行処理や非同期ランタイムで、処理がどう待ち、どう切り替わるのかを見ていきましょう！"
+       },
+       {
+        "type": "paragraph",
+        "text": "この カードは要点だけをまとめたものなので、詳しい内容はDeep Notesで確認してくださいね。"
+       }
+      ]
+     }
+    ]
+   },
+   "output_text": null
+  }
+ ],
+ "result": [
+  {
+   "topic_evaluation": {
+    "micro_topics": [
+     {
+      "idx": 1,
+      "title": "ジェネレーターの基本と一方向性",
+      "summary": "ジェネレーターは値を順に生み出す関数で、次の値を一つずつ取り出す一方向の仕組みである。",
+      "start_sid": "s000027",
+      "end_sid": "s000059"
+     },
+     {
+      "idx": 2,
+      "title": "Kotlinの無限シーケンス",
+      "summary": "Kotlinではジェネレーターをシーケンスと呼び、イテラブルからイテレーターを取り出して使う。",
+      "start_sid": "s000061",
+      "end_sid": "s000095"
+     },
+     {
+      "idx": 3,
+      "title": "ジェネレーターとイテレーターの違い",
+      "summary": "イテレーターは一方向だけ進み、ジェネレーターも一方向なので用途が限られる。",
+      "start_sid": "s000096",
+      "end_sid": "s000116"
+     },
+     {
+      "idx": 4,
+      "title": "関数渡しによる反復処理",
+      "summary": "for eachはコンテナ自身が要素を回し、渡された関数を各要素に適用する。",
+      "start_sid": "s000117",
+      "end_sid": "s000172"
+     },
+     {
+      "idx": 5,
+      "title": "反復中の変更と入れ子ループ",
+      "summary": "反復中の要素の削除や、一つの位置だけを持つイテレーターでは入れ子ループが難しい。",
+      "start_sid": "s000173",
+      "end_sid": "s000241"
+     }
+    ],
+    "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ生み出す一方向の仕組みで、イテラブルとイテレーターの両方の役割を持つことがある。(2) 関数を渡す反復では、コンテナ自身が回ってくれるため、反復中の変更や入れ子ループで一つの位置しか持たないイテレーターが壊れやすい。Hook: 順番待ちの列のたとえ。Core Why: key point 1。Gotcha: key point 2の入れ子ループと反復中の変更。Left out: Kotlinの各言語の細かい文法、Python内包表記の実装、C++の双方向イテレーターの詳細。",
+    "core_concept_identified": "値を一つずつ取り出す反復の仕組み"
+   },
+   "review_cards": [
+    {
+     "card_type": "hook",
+     "hero_emoji": "🎟️",
+     "title": "順番待ちの列を思い出そう",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "前回は、継承やサブタイプ多相性など、オブジェクトの設計の話をしましたね。今日はその延長で、データを順番に扱う仕組みを見ていきます！"
+      },
+      {
+       "type": "quote",
+       "text": "ジェネレーターは、注文を一つずつ呼び出してくれる整理券のような存在です。呼ばれるまで次の番号は作られない、そんな魔法の列なんです！"
+      }
+     ]
+    },
+    {
+     "card_type": "core_why",
+     "hero_emoji": "🔁",
+     "title": "値を一つずつ生み出す魔法の関数",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "ジェネレーター(generator)は、値を一気に全部作らず、必要になったときに一つずつ生み出す関数です。ここがポイントで、全部の値を先に用意しないので、無限に続く列さえ扱えるんですよ！ ⟦s000027-s000029⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "JavaScriptでは関数に星印を付けてジェネレーターにし、yieldで値を一つずつ返します。ジェネレーターを呼んでも関数はすぐには走らず、準備された状態ができるだけなんです。 ⟦s000032-s000036⟧"
+      },
+      {
+       "type": "code",
+       "code_string": "for (word of gen(3)) {\n  console.log(word);\n}",
+       "language": "javascript",
+       "explanation": "ループは次の値を自動で取り出し続けるので、普通の範囲をたどるのと同じ感覚で書けます。 ⟦s000057-s000059⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "次の値が欲しいたびに next が呼ばれ、ジェネレーターはyieldに当たるまで走ります。ちょっと面白いのは、JavaScriptのジェネレーターは、イテラブルとイテレーターの両方の顔を持っていることなんです！ ⟦s000040⟧⟦s000054⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "gotcha",
+     "hero_emoji": "🚧",
+     "title": "入れ子ループは一つの位置では無理!",
+     "content_blocks": [
+      {
+       "type": "callout",
+       "alert_type": "warning",
+       "text": "ここが一番のひっかけです。コンテナ自身がイテレーターも兼ねると、位置を指す場所が一つしかなく、入れ子ループ(nested loop)が正しく動きません！ ⟦s000218-s000237⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "たとえば外側ループと内側ループの両方が同じ一つの位置を使うと、内側ループを始めるたびに位置がリセットされてしまいます。外のループの位置まで消えてしまうので、二つの要素を比べることができなくなるんです。 ⟦s000231-s000235⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "一方で、イテレーターを二つ別々に用意すれば、iとjで好きな要素を指せます。また、反復中に要素を削除すると、イテレーターが無効になって大きな問題が起きるので注意してくださいね。 ⟦s000196-s000199⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "next_action",
+     "hero_emoji": "🚀",
+     "title": "地図を持って次へ進もう",
+     "content_blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ジェネレーターは値を一つずつ生み出す一方向の仕組みです。",
+        "関数を渡す反復は便利ですが、入れ子ループや反復中の変更には注意が必要です。"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "ここまで見てきた、順番に値を取り出す考え方は、複数の処理を同時に進める話へとつながっていきます。次は並行処理や非同期ランタイムで、処理がどう待ち、どう切り替わるのかを見ていきましょう！"
+      },
+      {
+       "type": "paragraph",
+       "text": "この カードは要点だけをまとめたものなので、詳しい内容はDeep Notesで確認してくださいね。"
+      }
+     ]
+    }
+   ],
+   "topic_idx": 1
+  }
+ ]
+}

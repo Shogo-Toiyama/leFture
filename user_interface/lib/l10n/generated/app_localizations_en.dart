@@ -330,7 +330,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiChatConsentDialogMessage =>
-      'What you type in the chat, files you attach, and the parts of your lecture notes that relate to your question are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your name and email address are not sent (unless they are in what you type or attach).';
+      'What you type in the chat, files you attach, the parts of your lecture notes that relate to your question, and some of your profile (such as your username) are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your full name and email address are not sent (unless they are in what you type or attach).';
 
   @override
   String get recordingDiscardButtonLabel => 'Discard Recording';
@@ -960,6 +960,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get processingViewFailedTitle => 'Analysis Failed';
+
+  @override
+  String get taskFailureNoSpeechTitle => 'No speech detected';
+
+  @override
+  String get taskFailureNoSpeechMessage =>
+      'We couldn\'t hear anyone speaking in this recording, so there\'s nothing to analyze. Check that the microphone picked up the lecture.';
+
+  @override
+  String get taskFailureAudioNotUploadedTitle => 'Audio not uploaded';
+
+  @override
+  String get taskFailureAudioNotUploadedMessage =>
+      'This lecture\'s audio hasn\'t reached the server yet. Keep the app open until the upload finishes, then try again.';
 
   @override
   String get processingViewAnalyzingTitle => 'Analyzing Lecture...';
@@ -1775,6 +1789,34 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get plansRestorePurchasesErrorMessage =>
       'Couldn\'t restore purchases. Please try again.';
+
+  @override
+  String get plansRedeemCodeButton => 'Redeem Code';
+
+  @override
+  String get plansRedeemCodeTitle => 'Redeem Code';
+
+  @override
+  String get plansRedeemCodePendingMessage =>
+      'Your code was redeemed. It may take a few minutes for your plan to update.';
+
+  @override
+  String get plansRedeemCodeCheckingMessage => 'Checking your code…';
+
+  @override
+  String get plansRedeemCodeApplyingMessage =>
+      'Code accepted. Updating your plan…';
+
+  @override
+  String get plansRedeemCodeNotDetectedMessage =>
+      'We couldn\'t confirm a redeemed code. If you closed the code screen without redeeming, there\'s nothing to do. If you did redeem a code, tap Restore Purchases.';
+
+  @override
+  String get plansRedeemCodeCloseButton => 'Close';
+
+  @override
+  String get plansRedeemCodeErrorMessage =>
+      'Couldn\'t open code redemption. Please try again.';
 
   @override
   String get plansLoadError => 'Couldn\'t load plans. Please try again.';
@@ -3498,6 +3540,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String aiChatCreditsUsed(String credits) {
     return '$credits credits';
   }
+
+  @override
+  String get codeBlockCopy => 'Copy code';
+
+  @override
+  String get codeBlockCopied => 'Code copied';
 
   @override
   String get aiChatActionCopy => 'Copy';

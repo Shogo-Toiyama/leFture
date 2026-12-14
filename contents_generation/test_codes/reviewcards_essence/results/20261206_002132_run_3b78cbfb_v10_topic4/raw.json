@@ -1,0 +1,276 @@
+{
+ "meta": {
+  "mode": "run",
+  "prompt_version": "v10",
+  "model": "anthropic/claude-haiku-5-5",
+  "lecture_id": "3b78cbfb-0c0f-59fc-8b64-ca68d2cc5715",
+  "topic": {
+   "idx": 4,
+   "title": "タスクのスケジュール起動、待機、協調",
+   "start_sid": "s000626",
+   "end_sid": "s000798"
+  },
+  "max_tokens_guard": 12000,
+  "reasoning_effort": "low",
+  "wall_seconds": 10.2,
+  "token_cost_usd": 0.002846
+ },
+ "calls": [
+  {
+   "model": "anthropic/claude-haiku-5-5",
+   "request_kwargs": {
+    "model": "anthropic/claude-haiku-5-5",
+    "temperature": 0.2,
+    "num_retries": 3,
+    "max_tokens": 12000,
+    "reasoning_effort": "low",
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    }
+   },
+   "system_chars": 26231,
+   "user_chars": 17285,
+   "elapsed_seconds": 9.57,
+   "input_tokens": 16215,
+   "output_tokens": 1913,
+   "finish_reason": "stop",
+   "json_parse_error": null,
+   "cost_usd": 0.002846,
+   "output_json": {
+    "topic_evaluation": {
+     "micro_topics": [
+      {
+       "idx": 1,
+       "title": "スケジュール起動の仕組み",
+       "summary": "spawn scheduled は操作をすぐ実行せず、準備待ちキューの末尾に入れてハンドルを返す。",
+       "start_sid": "s000626",
+       "end_sid": "s000652"
+      },
+      {
+       "idx": 2,
+       "title": "質疑での使い分け",
+       "summary": "インライン起動とスケジュール起動の違いを、待ち時間のある操作の例で説明する。",
+       "start_sid": "s000653",
+       "end_sid": "s000677"
+      },
+      {
+       "idx": 3,
+       "title": "await による完了待ち",
+       "summary": "await は完了済みなら結果を返し、未完了なら操作を中断してキューに戻し、完了後に再開させる。",
+       "start_sid": "s000678",
+       "end_sid": "s000740"
+      },
+      {
+       "idx": 4,
+       "title": "バーガー調理の例",
+       "summary": "複数の子操作を起動して待機し、ラウンドロビンで少しずつ進める様子を示す。",
+       "start_sid": "s000741",
+       "end_sid": "s000798"
+      }
+     ],
+     "card_mapping_strategy": "Key points: (1) spawn scheduled は操作を今すぐ動かさず、準備待ちキューに入れてハンドルを返す。(2) await は結果がまだなら、今の操作を中断して完了後に再開させ、その間に他の操作を回す。Shape: 並列の仕組みを順に説明する流れ（起動の仕組みと待機の仕組み）。Hook: 料理をしながら後で作業を任せる例。Core Why: key point 1。Gotcha: key point 2。Emphasis: none。Left out: Python 構文の詳細、バーガー例の細かいキュー遷移、質疑の細部。",
+     "core_concept_identified": "起動は後回し、待機中は他に譲る協調"
+    },
+    "review_cards": [
+     {
+      "card_type": "hook",
+      "hero_emoji": "🍳",
+      "title": "料理の途中で仕込みを頼む",
+      "content_blocks": [
+       {
+        "type": "quote",
+        "text": "料理中に「サラダも作っておこう、でも今すぐじゃなくていい！」と思う瞬間ってありますよね。CPUにも、まさにそんな働き方をさせる仕組みがあるんです！"
+       },
+       {
+        "type": "paragraph",
+        "text": "ポイントは、**仕事を頼んでも、すぐ始めるとは限らない**ことです。頼んだ側はそのまま料理を続けられるのが、この話の面白いところですよ。"
+       }
+      ]
+     },
+     {
+      "card_type": "core_why",
+      "hero_emoji": "📋",
+      "title": "スケジュール起動は『後で頼む』",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "「サラダを作る」という操作を起動するとき、**スケジュール起動（Scheduled spawn）**を使うと、その操作はすぐには走りません。まず操作オブジェクトを作り、準備待ちキュー（ready queue）の**末尾に並ぶ**だけなんです。⟦s000636⟧⟦s000638⟧⟦s000639⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "ここで大事なのは、呼び出し側は止まらないことです。起動した側には操作の**ハンドル（handle）**が返され、料理はそのまま次の行へ進みます。⟦s000643⟧⟦s000644⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "info",
+        "text": "ハンドルの状態を聞くと「まだ待機中（pending）」と返ってくる。つまり、ハンドルは『まだ一度も動いていない操作』を指しているんです。⟦s000647⟧⟦s000648⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "gotcha",
+      "hero_emoji": "⏳",
+      "title": "await は『待つ』けど、ずっと居座らない",
+      "content_blocks": [
+       {
+        "type": "callout",
+        "alert_type": "warning",
+        "text": "最大の落とし穴は、**await は結果がまだでも、そこで固まって待つわけではない**ことです。⟦s000681⟧⟦s000712⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "完了済みなら、結果をすぐ受け取って先へ進みます。まだなら、今の操作を**中断（suspend）**して待機リストに入れ、「対象の操作が終わったら再開してね」という条件を付けます。⟦s000687⟧⟦s000713⟧⟦s000719⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "中断された操作は、完了後にまた準備待ちキューへ戻され、続きから動き出します。だから実行は一気に終わるのではなく、**少しずつ交互に進む**ように見えるんです。⟦s000731⟧⟦s000734⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "next_action",
+      "hero_emoji": "🚀",
+      "title": "CPUの『後回し』と『譲り合い』を覚えよう",
+      "content_blocks": [
+       {
+        "type": "list",
+        "items": [
+         "スケジュール起動は、操作をキューの末尾に入れてハンドルを返すだけで、すぐには実行しない。",
+         "await は結果がまだなら、今の操作を中断して完了後に再開させ、その間に他の操作を進める。"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "次は、**非同期関数（Async function）**と**言語固有の非同期プリミティブ（Language-specific async primitives）**を使って、実際の実行順序をたどっていきます。ここで、yieldしない無限ループがなぜ問題になるのかも見えてきますよ！"
+       },
+       {
+        "type": "paragraph",
+        "text": "この カードは要点だけをまとめたものです。より詳しい全体像は、詳細ノート（Deep Notes）で確認してください。"
+       }
+      ]
+     }
+    ]
+   },
+   "output_text": null
+  }
+ ],
+ "result": [
+  {
+   "topic_evaluation": {
+    "micro_topics": [
+     {
+      "idx": 1,
+      "title": "スケジュール起動の仕組み",
+      "summary": "spawn scheduled は操作をすぐ実行せず、準備待ちキューの末尾に入れてハンドルを返す。",
+      "start_sid": "s000626",
+      "end_sid": "s000652"
+     },
+     {
+      "idx": 2,
+      "title": "質疑での使い分け",
+      "summary": "インライン起動とスケジュール起動の違いを、待ち時間のある操作の例で説明する。",
+      "start_sid": "s000653",
+      "end_sid": "s000677"
+     },
+     {
+      "idx": 3,
+      "title": "await による完了待ち",
+      "summary": "await は完了済みなら結果を返し、未完了なら操作を中断してキューに戻し、完了後に再開させる。",
+      "start_sid": "s000678",
+      "end_sid": "s000740"
+     },
+     {
+      "idx": 4,
+      "title": "バーガー調理の例",
+      "summary": "複数の子操作を起動して待機し、ラウンドロビンで少しずつ進める様子を示す。",
+      "start_sid": "s000741",
+      "end_sid": "s000798"
+     }
+    ],
+    "card_mapping_strategy": "Key points: (1) spawn scheduled は操作を今すぐ動かさず、準備待ちキューに入れてハンドルを返す。(2) await は結果がまだなら、今の操作を中断して完了後に再開させ、その間に他の操作を回す。Shape: 並列の仕組みを順に説明する流れ（起動の仕組みと待機の仕組み）。Hook: 料理をしながら後で作業を任せる例。Core Why: key point 1。Gotcha: key point 2。Emphasis: none。Left out: Python 構文の詳細、バーガー例の細かいキュー遷移、質疑の細部。",
+    "core_concept_identified": "起動は後回し、待機中は他に譲る協調"
+   },
+   "review_cards": [
+    {
+     "card_type": "hook",
+     "hero_emoji": "🍳",
+     "title": "料理の途中で仕込みを頼む",
+     "content_blocks": [
+      {
+       "type": "quote",
+       "text": "料理中に「サラダも作っておこう、でも今すぐじゃなくていい！」と思う瞬間ってありますよね。CPUにも、まさにそんな働き方をさせる仕組みがあるんです！"
+      },
+      {
+       "type": "paragraph",
+       "text": "ポイントは、**仕事を頼んでも、すぐ始めるとは限らない**ことです。頼んだ側はそのまま料理を続けられるのが、この話の面白いところですよ。"
+      }
+     ]
+    },
+    {
+     "card_type": "core_why",
+     "hero_emoji": "📋",
+     "title": "スケジュール起動は『後で頼む』",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "「サラダを作る」という操作を起動するとき、**スケジュール起動（Scheduled spawn）**を使うと、その操作はすぐには走りません。まず操作オブジェクトを作り、準備待ちキュー（ready queue）の**末尾に並ぶ**だけなんです。⟦s000636⟧⟦s000638⟧⟦s000639⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "ここで大事なのは、呼び出し側は止まらないことです。起動した側には操作の**ハンドル（handle）**が返され、料理はそのまま次の行へ進みます。⟦s000643⟧⟦s000644⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "info",
+       "text": "ハンドルの状態を聞くと「まだ待機中（pending）」と返ってくる。つまり、ハンドルは『まだ一度も動いていない操作』を指しているんです。⟦s000647⟧⟦s000648⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "gotcha",
+     "hero_emoji": "⏳",
+     "title": "await は『待つ』けど、ずっと居座らない",
+     "content_blocks": [
+      {
+       "type": "callout",
+       "alert_type": "warning",
+       "text": "最大の落とし穴は、**await は結果がまだでも、そこで固まって待つわけではない**ことです。⟦s000681⟧⟦s000712⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "完了済みなら、結果をすぐ受け取って先へ進みます。まだなら、今の操作を**中断（suspend）**して待機リストに入れ、「対象の操作が終わったら再開してね」という条件を付けます。⟦s000687⟧⟦s000713⟧⟦s000719⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "中断された操作は、完了後にまた準備待ちキューへ戻され、続きから動き出します。だから実行は一気に終わるのではなく、**少しずつ交互に進む**ように見えるんです。⟦s000731⟧⟦s000734⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "next_action",
+     "hero_emoji": "🚀",
+     "title": "CPUの『後回し』と『譲り合い』を覚えよう",
+     "content_blocks": [
+      {
+       "type": "list",
+       "items": [
+        "スケジュール起動は、操作をキューの末尾に入れてハンドルを返すだけで、すぐには実行しない。",
+        "await は結果がまだなら、今の操作を中断して完了後に再開させ、その間に他の操作を進める。"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "次は、**非同期関数（Async function）**と**言語固有の非同期プリミティブ（Language-specific async primitives）**を使って、実際の実行順序をたどっていきます。ここで、yieldしない無限ループがなぜ問題になるのかも見えてきますよ！"
+      },
+      {
+       "type": "paragraph",
+       "text": "この カードは要点だけをまとめたものです。より詳しい全体像は、詳細ノート（Deep Notes）で確認してください。"
+      }
+     ]
+    }
+   ],
+   "topic_idx": 4
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useProfile } from '../../hooks/useProfile';
+import { notifyProfileUpdate } from '../../hooks/useProfile';
 import { markOnboardingCompleted } from '../../lib/profile';
 import { seedTutorial } from '../../lib/tutorial';
 import { isLanguage } from '../../i18n/translations';
@@ -26,28 +26,43 @@ const STEP_GRADIENT: Partial<Record<Step, string>> = {
 
 export const OnboardingWizard: React.FC = () => {
   const navigate = useNavigate();
-  const { profile } = useProfile();
   const [step, setStep] = useState<Step>('intro');
+  const [saveFailed, setSaveFailed] = useState(false);
+  const completion = useRef<Promise<boolean> | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [step]);
 
-  // onboarding_page.dart同様、Doneステップに到達した瞬間に完了扱いにする
-  // (最後のボタンを押さずタブを閉じても、次回オンボーディングに戻されないため)。
-  useEffect(() => {
-    if (step === 'done') {
-      markOnboardingCompleted(profile?.metadata ?? null);
-      const displayLanguage = profile?.metadata?.display_language;
-      seedTutorial(isLanguage(displayLanguage) ? displayLanguage : 'ja').catch((e) => {
-        console.error('Failed to seed tutorial lecture', e);
-      });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step]);
+  const saveCompletion = useCallback(() => {
+    if (completion.current) return completion.current;
 
-  const finish = () => {
-    navigate('/', { replace: true });
+    setSaveFailed(false);
+    completion.current = markOnboardingCompleted()
+      .then((updatedProfile) => {
+        notifyProfileUpdate(updatedProfile);
+        const displayLanguage = updatedProfile.metadata?.display_language;
+        seedTutorial(isLanguage(displayLanguage) ? displayLanguage : 'ja').catch((error) => {
+          console.error('Failed to seed tutorial lecture', error);
+        });
+        return true;
+      })
+      .catch((error) => {
+        console.error('Failed to save onboarding completion', error);
+        completion.current = null;
+        setSaveFailed(true);
+        return false;
+      });
+    return completion.current;
+  }, []);
+
+  // Start saving when Done appears so closing the tab after the save also keeps onboarding complete.
+  useEffect(() => {
+    if (step === 'done') void saveCompletion();
+  }, [step, saveCompletion]);
+
+  const finish = async () => {
+    if (await saveCompletion()) navigate('/', { replace: true });
   };
 
   const goTo = (s: Step) => setStep(s);
@@ -93,7 +108,7 @@ export const OnboardingWizard: React.FC = () => {
         {step === 'language' && <OnboardingLanguageStep onNext={next} />}
         {step === 'profile' && <OnboardingProfileStep onNext={next} />}
         {step === 'plan' && <OnboardingPlanStep onNext={next} />}
-        {step === 'done' && <OnboardingDoneStep onFinish={finish} />}
+        {step === 'done' && <OnboardingDoneStep onFinish={finish} saveFailed={saveFailed} />}
       </div>
     </div>
   );

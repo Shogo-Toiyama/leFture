@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Code block preview</title>
+<style>.code-block {
+  --code-background: #f8f5ef;
+  --code-border: #e2d9cd;
+  --code-fg: #342c27;
+  --code-muted: #6f655d;
+  --code-keyword: #7938a8;
+  --code-string: #146d4a;
+  --code-number: #a34a1d;
+  --code-name: #205f9d;
+  --code-comment: #953f66;
+  --code-done: #146d4a;
+  min-width: 0;
+  margin-block: 0.75em;
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  background: var(--code-background);
+  color: var(--code-fg);
+}
+
+.code-block[data-theme='dark'] {
+  --code-background: #181d28;
+  --code-border: #343d4e;
+  --code-fg: #e3e7ef;
+  --code-muted: #a0aabd;
+  --code-keyword: #dbaaff;
+  --code-string: #8ce1ad;
+  --code-number: #ffb880;
+  --code-name: #98caff;
+  --code-comment: #f0a5c9;
+  --code-done: #8ce1ad;
+}
+
+.code-block__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 12px 3px;
+  min-height: 36px;
+  user-select: none;
+}
+
+.code-block__language {
+  color: var(--code-muted);
+  font: 500 11px/1.4 ui-monospace, Menlo, monospace;
+}
+
+.code-block__language::before {
+  content: attr(data-language);
+}
+
+.code-block__copy {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--code-muted);
+  cursor: pointer;
+}
+
+.code-block__copy:hover,
+.code-block__copy:focus-visible {
+  color: var(--code-fg);
+}
+
+.code-block__copy[data-copied='true'] { color: var(--code-done); }
+
+.code-block > pre.code-block__body {
+  margin: 0;
+  padding: 0 12px 12px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--code-fg);
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  tab-size: 4;
+}
+
+.code-block__body .hljs-keyword,
+.code-block__body .hljs-meta { color: var(--code-keyword); }
+.code-block__body .hljs-string,
+.code-block__body .hljs-regexp { color: var(--code-string); }
+.code-block__body .hljs-number,
+.code-block__body .hljs-literal { color: var(--code-number); }
+.code-block__body .hljs-title,
+.code-block__body .hljs-type,
+.code-block__body .hljs-built_in,
+.code-block__body .hljs-attr,
+.code-block__body .hljs-variable { color: var(--code-name); }
+.code-block__body .hljs-comment { color: var(--code-comment); }
+
+*{box-sizing:border-box}body{margin:0;font:14px system-ui;color:#342c27;background:#e8e2d8}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px}
+section{padding:22px;background:#fffaf3}section:nth-child(2){background:#11151e;color:#e3e7ef}h1{font-size:14px;font-weight:600;margin:0 0 12px}
+@media(max-width:600px){main{grid-template-columns:minmax(0,1fr)}}
+</style><main><section><h1>Paper</h1><div class="code-block" data-theme="paper"><div class="code-block__header">
+      <span class="code-block__language" data-language="Python"></span>
+      <button type="button" class="code-block__copy" data-example="0" aria-label="Copy code"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><pre class="code-block__body"><code><span class="hljs-comment"># Project onto a unit vector to get the signed distance.</span>
+<span class="hljs-comment"># Keep the sign to distinguish direction.</span>
+<span class="hljs-keyword">def</span>&#32;<span class="hljs-title function_">project</span>(<span class="hljs-params">vector, direction</span>):
+&#32;&#32;&#32;&#32;<span class="hljs-keyword">return</span>&#32;<span class="hljs-built_in">sum</span>(a * b&#32;<span class="hljs-keyword">for</span> a, b&#32;<span class="hljs-keyword">in</span>&#32;<span class="hljs-built_in">zip</span>(vector, direction))
+
+label =&#32;<span class="hljs-string">"projection"</span>
+</code></pre></div><div class="code-block" data-theme="paper"><div class="code-block__header">
+      <span class="code-block__language" data-language="Java"></span>
+      <button type="button" class="code-block__copy" data-example="1" aria-label="Copy code"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><pre class="code-block__body"><code><span class="hljs-comment">// Missing labels count as zero.</span>
+<span class="hljs-keyword">static</span>&#32;<span class="hljs-type">int</span>&#32;<span class="hljs-title function_">count</span><span class="hljs-params">(List&lt;String&gt; labels)</span> {
+&#32;&#32;&#32;&#32;<span class="hljs-keyword">return</span> labels ==&#32;<span class="hljs-literal">null</span> ?&#32;<span class="hljs-number">0</span> : labels.size();
+}
+</code></pre></div><div class="code-block" data-theme="paper"><div class="code-block__header">
+      <span class="code-block__language" data-language=""></span>
+      <button type="button" class="code-block__copy" data-example="2" aria-label="Copy code"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><pre class="code-block__body"><code>	step 1: compare [2] with ⟦3⟧ and $x&#32;&#32;
+
+	step 2: keep &lt;tag&gt; &amp; whitespace exactly
+</code></pre></div></section><section><h1>Dark</h1><div class="code-block" data-theme="dark"><div class="code-block__header">
+      <span class="code-block__language" data-language="Python"></span>
+      <button type="button" class="code-block__copy" data-example="0" aria-label="Copy code"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><pre class="code-block__body"><code><span class="hljs-comment"># Project onto a unit vector to get the signed distance.</span>
+<span class="hljs-comment"># Keep the sign to distinguish direction.</span>
+<span class="hljs-keyword">def</span>&#32;<span class="hljs-title function_">project</span>(<span class="hljs-params">vector, direction</span>):
+&#32;&#32;&#32;&#32;<span class="hljs-keyword">return</span>&#32;<span class="hljs-built_in">sum</span>(a * b&#32;<span class="hljs-keyword">for</span> a, b&#32;<span class="hljs-keyword">in</span>&#32;<span class="hljs-built_in">zip</span>(vector, direction))
+
+label =&#32;<span class="hljs-string">"projection"</span>
+</code></pre></div><div class="code-block" data-theme="dark"><div class="code-block__header">
+      <span class="code-block__language" data-language="Java"></span>
+      <button type="button" class="code-block__copy" data-example="1" aria-label="Copy code"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><pre class="code-block__body"><code><span class="hljs-comment">// Missing labels count as zero.</span>
+<span class="hljs-keyword">static</span>&#32;<span class="hljs-type">int</span>&#32;<span class="hljs-title function_">count</span><span class="hljs-params">(List&lt;String&gt; labels)</span> {
+&#32;&#32;&#32;&#32;<span class="hljs-keyword">return</span> labels ==&#32;<span class="hljs-literal">null</span> ?&#32;<span class="hljs-number">0</span> : labels.size();
+}
+</code></pre></div><div class="code-block" data-theme="dark"><div class="code-block__header">
+      <span class="code-block__language" data-language=""></span>
+      <button type="button" class="code-block__copy" data-example="2" aria-label="Copy code"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><pre class="code-block__body"><code>	step 1: compare [2] with ⟦3⟧ and $x&#32;&#32;
+
+	step 2: keep &lt;tag&gt; &amp; whitespace exactly
+</code></pre></div></section></main>
+<script>
+const sources = ["# Project onto a unit vector to get the signed distance.\n# Keep the sign to distinguish direction.\ndef project(vector, direction):\n    return sum(a * b for a, b in zip(vector, direction))\n\nlabel = \"projection\"\n","// Missing labels count as zero.\nstatic int count(List\u003cString> labels) {\n    return labels == null ? 0 : labels.size();\n}\n","\tstep 1: compare [2] with ⟦3⟧ and $x  \n\n\tstep 2: keep \u003ctag> & whitespace exactly\n"];
+document.addEventListener('click', async ({target}) => {
+  const button = target.closest('button[data-example]');
+  if (!button) return;
+  await navigator.clipboard.writeText(sources[Number(button.dataset.example)]);
+  button.dataset.copied = 'true';
+  button.setAttribute('aria-label', 'Copied');
+  button.innerHTML = "<svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m5 12 4 4L19 6\"/></svg>";
+});
+</script>

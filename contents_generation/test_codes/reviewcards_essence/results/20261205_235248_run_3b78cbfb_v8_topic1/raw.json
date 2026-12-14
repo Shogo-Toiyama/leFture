@@ -1,0 +1,302 @@
+{
+ "meta": {
+  "mode": "run",
+  "prompt_version": "v8",
+  "model": "anthropic/claude-haiku-5-5",
+  "lecture_id": "3b78cbfb-0c0f-59fc-8b64-ca68d2cc5715",
+  "topic": {
+   "idx": 1,
+   "title": "ジェネレーター、イテレーター、関数による反復処理",
+   "start_sid": "s000026",
+   "end_sid": "s000248"
+  },
+  "max_tokens_guard": 12000,
+  "reasoning_effort": "low",
+  "wall_seconds": 12.8,
+  "token_cost_usd": 0.003174
+ },
+ "calls": [
+  {
+   "model": "anthropic/claude-haiku-5-5",
+   "request_kwargs": {
+    "model": "anthropic/claude-haiku-5-5",
+    "temperature": 0.2,
+    "num_retries": 3,
+    "max_tokens": 12000,
+    "reasoning_effort": "low",
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    }
+   },
+   "system_chars": 25881,
+   "user_chars": 21591,
+   "elapsed_seconds": 12.04,
+   "input_tokens": 18070,
+   "output_tokens": 2204,
+   "finish_reason": "stop",
+   "json_parse_error": null,
+   "cost_usd": 0.003174,
+   "output_json": {
+    "topic_evaluation": {
+     "micro_topics": [
+      {
+       "idx": 1,
+       "title": "ジェネレーターの基本と言語比較",
+       "summary": "JavaScriptとKotlinの例で、ジェネレーターが値を一つずつ返す仕組みを確認する。",
+       "start_sid": "s000027",
+       "end_sid": "s000091"
+      },
+      {
+       "idx": 2,
+       "title": "一方向の反復とリスト内包表記",
+       "summary": "ジェネレーターは一方向にしか進めず、Pythonの内包表記もジェネレーター風に実装されている。",
+       "start_sid": "s000096",
+       "end_sid": "s000120"
+      },
+      {
+       "idx": 3,
+       "title": "関数を渡す反復処理",
+       "summary": "forEachにラムダ関数を渡し、コレクション自身が反復を担当する仕組みを見る。",
+       "start_sid": "s000121",
+       "end_sid": "s000172"
+      },
+      {
+       "idx": 4,
+       "title": "反復中の変更と二重ループの限界",
+       "summary": "反復中の削除は反復子を壊す危険があり、一つの反復子は二重ループに向かないことを確認する。",
+       "start_sid": "s000173",
+       "end_sid": "s000241"
+      }
+     ],
+     "card_mapping_strategy": "Shape: a set of parallel approaches compared by their strengths and limits (ジェネレーター/イテレーター, 関数を渡すforEach). Key points: (1) the generator is a function that hands out values one at a time and resumes when asked, and it only goes one way; (2) forEach lets the collection drive the loop by taking a function, which makes nested loops hard, while an iterator with two positions handles them easily. Also the rule of not changing a collection while iterating over it. Hook: a vending-machine or one-item-at-a-time picture for choosing how to walk through items. Core Why: key point 1 (generator). Gotcha: key point 2 (forEach vs iterator, nested loops, and the change-while-iterating warning). Emphasis: none (the professor did not explicitly say it is on the test). Left out: Kotlin sequence take function details, Ruby syntax, PHP, Python comprehension internals, and the class code in the JavaScript and Kotlin examples.",
+     "core_concept_identified": "反復処理は値を取り出す方法の選択"
+    },
+    "review_cards": [
+     {
+      "card_type": "hook",
+      "hero_emoji": "🍬",
+      "title": "一個ずつ出てくる自動販売機",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "前回は反復可能オブジェクトと反復子の基礎を学びましたね。今日は、その続きとして「どうやって値を一つずつ取り出すか」を見ていきます！"
+       },
+       {
+        "type": "quote",
+        "text": "**ボタンを押すたびに一個ずつ出てくる自動販売機**を想像してください。全部を一度に袋に詰めるのではなく、欲しいときに一個だけ出す。今日の主役はそんな仕組みです！"
+       }
+      ]
+     },
+     {
+      "card_type": "core_why",
+      "hero_emoji": "⚙️",
+      "title": "止まっては再開する関数",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "まずは**ジェネレーター (generator)** から。これは値を要求されたときだけ計算を進める関数です。値を返すときに **yield** で一時停止し、次の要求で続きから再開します。⟦s000028-s000029⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "ポイントは、関数の中で何を計算しているかを全部覚えておく必要がないことです。「次の一個をください」と言われるたびに、止まっていた場所から動き出します。⟦s000040⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "info",
+        "text": "ジェネレーターは、中身がたとえ無限に続く列でも、**必要な値だけを順番に作る**ことができます。Kotlinでは同じ仕組みを sequence と呼びます。⟦s000069-s000070⟧"
+       },
+       {
+        "type": "code",
+        "code_string": "for (word of gen(3)) { console.log(word); }",
+        "language": "javascript",
+        "explanation": "JavaScriptでは、ジェネレーターを普通のループで一つずつ取り出せます。⟦s000057-s000058⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "gotcha",
+      "hero_emoji": "🔁",
+      "title": "一方向か、ループの仕組みか",
+      "content_blocks": [
+       {
+        "type": "callout",
+        "alert_type": "warning",
+        "text": "ジェネレーターは**一方向にしか進めません**。次の値を出すことはできても、前の値に戻ることはできないのです。⟦s000105-s000112⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "次は関数を渡す方法です。forEach のようなメソッドにラムダ関数を渡すと、コレクション自身が中身を順番にたどり、一つずつ関数に渡してくれます。つまり、ループを書くのは**コレクションの側**なのです。⟦s000134-s000139⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "ところが、この方法では**二重ループ (nested loop)** が書きにくいという弱点があります。外側と内側で同じ位置を共有してしまうからです。一方、反復子を二つ用意すれば、それぞれ別の位置を指せるので、item i と item j を簡単に比べられます。⟦s000207-s000210⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "error",
+        "text": "反復の途中で要素を追加・削除するのは危険です。反復子が壊れて、思わぬ問題が起きるかもしれません。⟦s000196-s000199⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "next_action",
+      "hero_emoji": "🚀",
+      "title": "反復の地図を持ち帰ろう",
+      "content_blocks": [
+       {
+        "type": "list",
+        "items": [
+         "ジェネレーターは値を要求されるたびに一つずつ出し、一方向にしか進めない",
+         "forEach はコレクションが反復を担当し、関数を一つずつ渡す",
+         "二重ループには反復子を二つ使うと書きやすい",
+         "反復の途中で要素を変えると反復子が壊れるかもしれない"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "次は、**並行処理 (Concurrency)** と**非同期ランタイム (Asynchronous runtime)** に進みます。待ち時間をどう使うかという話になり、今日の「値を待って取り出す」という考え方がそのまま役立つはずです。"
+       },
+       {
+        "type": "paragraph",
+        "text": "ここにあるカードは大事なポイントだけをまとめたものです。全体の流れや細かい例は、詳しい講義ノート（Deep Notes）にすべて載っています。"
+       }
+      ]
+     }
+    ]
+   },
+   "output_text": null
+  }
+ ],
+ "result": [
+  {
+   "topic_evaluation": {
+    "micro_topics": [
+     {
+      "idx": 1,
+      "title": "ジェネレーターの基本と言語比較",
+      "summary": "JavaScriptとKotlinの例で、ジェネレーターが値を一つずつ返す仕組みを確認する。",
+      "start_sid": "s000027",
+      "end_sid": "s000091"
+     },
+     {
+      "idx": 2,
+      "title": "一方向の反復とリスト内包表記",
+      "summary": "ジェネレーターは一方向にしか進めず、Pythonの内包表記もジェネレーター風に実装されている。",
+      "start_sid": "s000096",
+      "end_sid": "s000120"
+     },
+     {
+      "idx": 3,
+      "title": "関数を渡す反復処理",
+      "summary": "forEachにラムダ関数を渡し、コレクション自身が反復を担当する仕組みを見る。",
+      "start_sid": "s000121",
+      "end_sid": "s000172"
+     },
+     {
+      "idx": 4,
+      "title": "反復中の変更と二重ループの限界",
+      "summary": "反復中の削除は反復子を壊す危険があり、一つの反復子は二重ループに向かないことを確認する。",
+      "start_sid": "s000173",
+      "end_sid": "s000241"
+     }
+    ],
+    "card_mapping_strategy": "Shape: a set of parallel approaches compared by their strengths and limits (ジェネレーター/イテレーター, 関数を渡すforEach). Key points: (1) the generator is a function that hands out values one at a time and resumes when asked, and it only goes one way; (2) forEach lets the collection drive the loop by taking a function, which makes nested loops hard, while an iterator with two positions handles them easily. Also the rule of not changing a collection while iterating over it. Hook: a vending-machine or one-item-at-a-time picture for choosing how to walk through items. Core Why: key point 1 (generator). Gotcha: key point 2 (forEach vs iterator, nested loops, and the change-while-iterating warning). Emphasis: none (the professor did not explicitly say it is on the test). Left out: Kotlin sequence take function details, Ruby syntax, PHP, Python comprehension internals, and the class code in the JavaScript and Kotlin examples.",
+    "core_concept_identified": "反復処理は値を取り出す方法の選択"
+   },
+   "review_cards": [
+    {
+     "card_type": "hook",
+     "hero_emoji": "🍬",
+     "title": "一個ずつ出てくる自動販売機",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "前回は反復可能オブジェクトと反復子の基礎を学びましたね。今日は、その続きとして「どうやって値を一つずつ取り出すか」を見ていきます！"
+      },
+      {
+       "type": "quote",
+       "text": "**ボタンを押すたびに一個ずつ出てくる自動販売機**を想像してください。全部を一度に袋に詰めるのではなく、欲しいときに一個だけ出す。今日の主役はそんな仕組みです！"
+      }
+     ]
+    },
+    {
+     "card_type": "core_why",
+     "hero_emoji": "⚙️",
+     "title": "止まっては再開する関数",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "まずは**ジェネレーター (generator)** から。これは値を要求されたときだけ計算を進める関数です。値を返すときに **yield** で一時停止し、次の要求で続きから再開します。⟦s000028-s000029⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "ポイントは、関数の中で何を計算しているかを全部覚えておく必要がないことです。「次の一個をください」と言われるたびに、止まっていた場所から動き出します。⟦s000040⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "info",
+       "text": "ジェネレーターは、中身がたとえ無限に続く列でも、**必要な値だけを順番に作る**ことができます。Kotlinでは同じ仕組みを sequence と呼びます。⟦s000069-s000070⟧"
+      },
+      {
+       "type": "code",
+       "code_string": "for (word of gen(3)) { console.log(word); }",
+       "language": "javascript",
+       "explanation": "JavaScriptでは、ジェネレーターを普通のループで一つずつ取り出せます。⟦s000057-s000058⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "gotcha",
+     "hero_emoji": "🔁",
+     "title": "一方向か、ループの仕組みか",
+     "content_blocks": [
+      {
+       "type": "callout",
+       "alert_type": "warning",
+       "text": "ジェネレーターは**一方向にしか進めません**。次の値を出すことはできても、前の値に戻ることはできないのです。⟦s000105-s000112⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "次は関数を渡す方法です。forEach のようなメソッドにラムダ関数を渡すと、コレクション自身が中身を順番にたどり、一つずつ関数に渡してくれます。つまり、ループを書くのは**コレクションの側**なのです。⟦s000134-s000139⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "ところが、この方法では**二重ループ (nested loop)** が書きにくいという弱点があります。外側と内側で同じ位置を共有してしまうからです。一方、反復子を二つ用意すれば、それぞれ別の位置を指せるので、item i と item j を簡単に比べられます。⟦s000207-s000210⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "error",
+       "text": "反復の途中で要素を追加・削除するのは危険です。反復子が壊れて、思わぬ問題が起きるかもしれません。⟦s000196-s000199⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "next_action",
+     "hero_emoji": "🚀",
+     "title": "反復の地図を持ち帰ろう",
+     "content_blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ジェネレーターは値を要求されるたびに一つずつ出し、一方向にしか進めない",
+        "forEach はコレクションが反復を担当し、関数を一つずつ渡す",
+        "二重ループには反復子を二つ使うと書きやすい",
+        "反復の途中で要素を変えると反復子が壊れるかもしれない"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "次は、**並行処理 (Concurrency)** と**非同期ランタイム (Asynchronous runtime)** に進みます。待ち時間をどう使うかという話になり、今日の「値を待って取り出す」という考え方がそのまま役立つはずです。"
+      },
+      {
+       "type": "paragraph",
+       "text": "ここにあるカードは大事なポイントだけをまとめたものです。全体の流れや細かい例は、詳しい講義ノート（Deep Notes）にすべて載っています。"
+      }
+     ]
+    }
+   ],
+   "topic_idx": 1
+  }
+ ]
+}

@@ -25,18 +25,18 @@ Tell similar cases apart by what the words say:
 
 ## Working on a task is not a star
 
-Most messages in this app are written while the student works on a task (homework, a class project, exam prep, setup). The work itself and the student's reactions while doing it are NOT stars:
-- asking for answers, hints, checks, explanations, summaries, or translations; pasting problems, code, logs, or documents; their own attempt at a solution; logistics (exam range, deadlines, setup steps);
-- progress and reactions inside the work: "done", "next", "it works!", "I solved it myself!", "the setup is finished", "this is hard", "I don't get any of it", "ugh", frustration or relief about one problem;
+A star captures this specific student beyond the act of studying—their own life, values, independent perspective, real-world connections, or genuine delight and curiosity that would still be true of them outside this one task. Effort or struggle to grasp the material itself—trying to understand, organize, or verify concepts in their own words, or feeling confused or frustrated by how hard a topic is—is normal studying, not a star:
+- engaging with the task or material: asking for an answer, a hint, a check, an explanation, a summary, a translation, or a lookup; pasting problems, code, logs, or documents; their own attempt at a solution; organizing, comparing, or paraphrasing concepts in their own words to verify understanding; logistics (exam range, deadlines, setup steps);
+- momentary reactions to the work: progress, relief, or frustration/confusion about how hard or unclear the material is ("done", "next", "it works!", "I solved it myself!", "the setup is finished", "this is hard", "this is so confusing", "I don't get any of it", "ugh", frustration or relief about one problem);
 - what they want to do next in the task ("next I want to start the implementation"): this is not an aspiration.
-A message written during a task still gives a star when the student ALSO says something about themselves beyond this task: their life situation (several deadlines at once, an event they are running), a habit, a worry about their future, a project of their own, or a milestone they tell as something that mattered to them (how an exam they worked hard for went). Make the star from that part only. Real fascination with an idea itself (not relief at getting it right) is still an interest.
+A message written during a task still gives a star when, alongside working on the material, the student steps outside it—sharing a life situation (several deadlines at once, an event they are running), a recurring habit, a worry about their future, a project of their own, a milestone they tell as something that mattered to them (how an exam they worked hard for went), or their own critical stance, skepticism, real-world connection, or genuine fascination with an idea. Make the star from that personal part only.
 
 ## What else is NOT a star
 
 - the subject matter itself, and anything only the assistant said or suggested unless the student clearly took it up as their own;
 - small talk with no signal about the student.
 Earlier rounds are context for understanding the new message (what "that" refers to). Never make a star from an earlier round, and never from the assistant's words.
-When you are unsure whether something is a star, make it and set its strength to weak. A feeling about a life situation the student describes is a star ("three deadlines this week and I'm drowning" is a weak experience). Return {"stars": []} when the message holds nothing about the student beyond the task (a greeting, a pasted problem, a request for an answer, "next", progress and reactions while working). Never invent: every child needs a quote from the new message.
+When genuinely torn on whether that personal element is present, make the star and set its strength to weak. A feeling about a life situation the student describes is a star ("three deadlines this week and I'm drowning" is a weak experience). Return {"stars": []} when the message stays inside understanding, checking, or reacting to the task or material (a greeting, a pasted problem, a request for an answer, checking understanding, "next", progress, or venting about how hard the material is). Never invent: every child needs a quote from the new message.
 
 ## Limits
 

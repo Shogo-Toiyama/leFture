@@ -320,7 +320,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiChatConsentDialogMessage =>
-      'チャットで入力した内容や添付した資料、質問に関係する講義ノートの一部は、回答を作るために、外部のAIサービス(Anthropic、Google、OpenAI)と検索サービス(Brave、Tavily)へ送信されます。氏名やメールアドレスは送信されません(入力した内容や資料に含まれる場合を除く)。';
+      'チャットで入力した内容や添付した資料、質問に関係する講義ノートの一部、およびプロフィールの一部(ユーザーネームなど)は、回答を作るために、外部のAIサービス(Anthropic、Google、OpenAI)と検索サービス(Brave、Tavily)へ送信されます。本名やメールアドレスは送信されません(入力した内容や資料に含まれる場合を除く)。';
 
   @override
   String get recordingDiscardButtonLabel => '録音を破棄';
@@ -913,6 +913,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get processingViewFailedTitle => '解析に失敗しました';
+
+  @override
+  String get taskFailureNoSpeechTitle => '音声が検出されませんでした';
+
+  @override
+  String get taskFailureNoSpeechMessage =>
+      'この録音からは話し声を聞き取れなかったため、解析できませんでした。マイクが講義の音声を拾えていたか確認してください。';
+
+  @override
+  String get taskFailureAudioNotUploadedTitle => '音声がアップロードされていません';
+
+  @override
+  String get taskFailureAudioNotUploadedMessage =>
+      'この講義の音声がまだサーバーに届いていません。アップロードが終わるまでアプリを開いたままにして、もう一度お試しください。';
 
   @override
   String get processingViewAnalyzingTitle => '講義を解析しています...';
@@ -1694,6 +1708,32 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get plansRestorePurchasesErrorMessage => '購入を復元できませんでした。もう一度お試しください。';
+
+  @override
+  String get plansRedeemCodeButton => 'コードを使う';
+
+  @override
+  String get plansRedeemCodeTitle => 'コードの引き換え';
+
+  @override
+  String get plansRedeemCodePendingMessage =>
+      'コードを引き換えました。プランに反映されるまで数分かかる場合があります。';
+
+  @override
+  String get plansRedeemCodeCheckingMessage => 'コードを確認しています…';
+
+  @override
+  String get plansRedeemCodeApplyingMessage => 'コードを受け付けました。プランを反映しています…';
+
+  @override
+  String get plansRedeemCodeNotDetectedMessage =>
+      'コードの引き換えを確認できませんでした。引き換えずに閉じた場合は、このままで問題ありません。引き換えた場合は「購入を復元」を押してください。';
+
+  @override
+  String get plansRedeemCodeCloseButton => '閉じる';
+
+  @override
+  String get plansRedeemCodeErrorMessage => 'コードの引き換えを開けませんでした。もう一度お試しください。';
 
   @override
   String get plansLoadError => 'プランを読み込めませんでした。もう一度お試しください。';
@@ -3343,6 +3383,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String aiChatCreditsUsed(String credits) {
     return '$creditsクレジット';
   }
+
+  @override
+  String get codeBlockCopy => 'コードをコピー';
+
+  @override
+  String get codeBlockCopied => 'コードをコピーしました';
 
   @override
   String get aiChatActionCopy => 'コピー';

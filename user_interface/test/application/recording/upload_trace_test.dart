@@ -25,7 +25,7 @@ void main() {
   });
 
   tearDown(() async {
-    DevLog.tap = null;
+    UploadTrace.dispose();
     await tmp.delete(recursive: true);
   });
 
@@ -41,9 +41,15 @@ void main() {
     expect(lines.contains('--- stop pressed, upload phase begins ---'), isTrue);
   });
 
-  test('finish removes the trace file (no reporter installed: send is a no-op)', () async {
+  test('failed save keeps its trace and outcome across a restart without a reporter', () async {
     await UploadTrace.begin('lec-2');
-    await UploadTrace.finish('lec-2');
-    expect(File('${tmp.path}/upload_traces/lec-2.log').existsSync(), isFalse);
+    DevLog.add('[SaveRecording] failed stage=finalize_master');
+    await UploadTrace.finish('lec-2', outcome: 'save_failed');
+    UploadTrace.dispose();
+    await UploadTrace.init();
+    expect(await File('${tmp.path}/upload_traces/lec-2.log').readAsString(),
+        contains('failed stage=finalize_master'));
+    expect(await File('${tmp.path}/upload_traces/lec-2.outcome').readAsString(),
+        'save_failed');
   });
 }

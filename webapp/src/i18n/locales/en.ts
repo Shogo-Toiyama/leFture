@@ -246,6 +246,10 @@ export const en = {
   // Processing View (aligned with Flutter)
   processingViewAnalyzingTitle: 'Analyzing lecture...',
   processingViewFailedTitle: 'Analysis failed',
+  taskFailureNoSpeechTitle: 'No speech detected',
+  taskFailureNoSpeechMessage: "We couldn't hear anyone speaking in this recording, so there's nothing to analyze. Check that the audio file contains the lecture.",
+  taskFailureAudioNotUploadedTitle: 'Audio not uploaded',
+  taskFailureAudioNotUploadedMessage: "This lecture's audio hasn't reached the server. Upload the recording again, then start the analysis.",
   processingViewStepsCompletedLabel: '{completed} / {total} steps completed',
   processingViewStopButton: 'Stop',
   processingViewStoppingLabel: 'Stopping...',
@@ -856,7 +860,7 @@ export const en = {
   // Profile → Plan → Done の5画面構成)
   onboardingGetStartedButton: 'Get started',
   onboardingIntroEyebrow: 'Welcome',
-  onboardingIntroTitle: "Let's set up your Orbit",
+  onboardingIntroTitle: "Let's set up leFture",
   onboardingIntroSubtitle: "A few quick steps and you'll be ready to record your first lecture.",
   onboardingIntroHint: 'Takes about 2 minutes',
   onboardingIntroStepLanguageTitle: 'Language',
@@ -878,7 +882,7 @@ export const en = {
   onboardingProfileDreamsTitle: 'Where are you headed?',
   onboardingProfileDreamsSubtitle: "Long-term goals, a dream career, anything you're working toward.",
   onboardingProfileDreamsHint: 'What are you working toward?',
-  onboardingProfileBioTitle: "Anything else that's you?",
+  onboardingProfileBioTitle: 'A little about you',
   onboardingProfileBioSubtitle: 'Your personality, values, or what you’re grinding on right now.',
   onboardingProfileBioHint: 'Who are you, what do you study, how do you like to learn?',
   onboardingProfileBioRequiredNote: 'Required — this is what makes your content actually personal.',
@@ -889,6 +893,7 @@ export const en = {
   onboardingPlanContinueWithCurrent: 'Continue with current plan',
   onboardingDoneTitle: "You're all set",
   onboardingDoneSubtitle: "Let's create a course and record your first lecture!",
+  onboardingCompletionSaveError: 'Could not save your progress. Please try again.',
 
   // Chat (横断チャットボット)
   chatTitle: 'Chat',
@@ -901,7 +906,7 @@ export const en = {
     "We've updated which AI services your recordings are sent to (OpenAI added). Please review the details and agree again.",
   aiConsentChatTitle: 'About AI Chat Data Processing',
   aiConsentChatMessage:
-    'What you type in the chat, files you attach, and the parts of your lecture notes that relate to your question are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your name and email address are not sent (unless they are in what you type or attach).',
+    'What you type in the chat, files you attach, the parts of your lecture notes that relate to your question, and some of your profile (such as your username) are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your full name and email address are not sent (unless they are in what you type or attach).',
   chatOpen: 'Open chat',
   chatPanelResize: 'Drag to resize the chat (double-click to reset)',
   chatNewConversation: 'New chat',
@@ -929,6 +934,8 @@ export const en = {
   chatStageOrganizingMaterials: 'Organizing relevant materials…',
   chatReconnecting: 'Connection lost. Waiting for the reply to finish…',
   chatCreditsUsed: '{credits} credits',
+  codeBlockCopy: 'Copy code',
+  codeBlockCopied: 'Code copied',
   chatActionCopy: 'Copy',
   chatActionCopied: 'Copied',
   chatActionMore: 'More',

@@ -8,6 +8,7 @@ import 'package:uuid/uuid.dart';
 import 'package:flutter_background/flutter_background.dart';
 import 'package:record/record.dart';
 import 'package:ffmpeg_kit_flutter_new_audio/ffmpeg_kit.dart';
+import 'package:ffmpeg_kit_flutter_new_audio/ffmpeg_kit_config.dart';
 import 'package:ffmpeg_kit_flutter_new_audio/ffmpeg_session.dart';
 import 'package:ffmpeg_kit_flutter_new_audio/ffprobe_kit.dart';
 import 'package:ffmpeg_kit_flutter_new_audio/return_code.dart';
@@ -371,21 +372,23 @@ class AudioRecorderService {
       throw StateError('Master raw audio file does not exist at $rawPath');
     }
 
-    // すでに出力ファイルが存在する場合は削除しておく
-    final m4aFile = File(m4aPath);
-    if (await m4aFile.exists()) {
-      await m4aFile.delete();
-    }
+    final retryFile = File('$m4aPath.retry.tmp');
 
     // 16kHz, 16-bit signed little-endian, mono raw pcm を aac 64kbps にエンコードするコマンド
     // -movflags +faststart: 索引(moov)を先頭に置き、再生側が途中から
     // ストリーミング再生できる形にする(サーバー側でも揃えるが、最初から揃えておく)。
-    final command = '-y -f s16le -ar 16000 -ac 1 -i "$rawPath" -c:a aac -b:a 64k -movflags +faststart "$m4aPath"';
+    final command = '-y -f s16le -ar 16000 -ac 1 -i "$rawPath" -c:a aac -b:a 64k -movflags +faststart -f mp4 "${retryFile.path}"';
     
-    final session = await FFmpegKit.execute(command);
-    final returnCode = await session.getReturnCode();
-
-    if (ReturnCode.isSuccess(returnCode)) {
+    try {
+      final session = await FFmpegKit.execute(command);
+      final returnCode = await session.getReturnCode();
+      if (!ReturnCode.isSuccess(returnCode)) {
+        final failStackTrace = await session.getFailStackTrace();
+        final logs = await session.getLogs();
+        final errorMsg = logs.map((l) => l.getMessage()).join('\n');
+        throw Exception('FFmpeg master audio encoding failed. ReturnCode: $returnCode.\nLogs:\n$errorMsg\nStackTrace: $failStackTrace');
+      }
+      await retryFile.rename(m4aPath);
       // 成功したら元の巨大なrawファイルは削除する
       try {
         await rawFile.delete();
@@ -394,11 +397,12 @@ class AudioRecorderService {
         debugPrint('⚠️ Failed to delete raw master file: $e');
       }
       return m4aPath;
-    } else {
-      final failStackTrace = await session.getFailStackTrace();
-      final logs = await session.getLogs();
-      final errorMsg = logs.map((l) => l.getMessage()).join('\n');
-      throw Exception('FFmpeg master audio encoding failed. ReturnCode: $returnCode.\nLogs:\n$errorMsg\nStackTrace: $failStackTrace');
+    } finally {
+      try {
+        if (await retryFile.exists()) await retryFile.delete();
+      } catch (error) {
+        DevLog.add('[ContinuousEncode] PCM retry temp cleanup failed: $error');
+      }
     }
   }
 
@@ -451,7 +455,9 @@ class AudioRecorderService {
   IOSink? _pipeSink;
   String? _pipeSinkLectureId;
   FFmpegSession? _pipeFfmpegSession;
-  Completer<FFmpegSession>? _pipeCompleter;
+  Future<void>? _pipeExecution;
+  int _pipeInputBytes = 0;
+  bool _pipeWriteFailed = false;
 
   // writeContinuousMasterDataの実行を直列化するための待ち行列。
   // appendMasterRawDataと同じ理由(連続する呼び出しが競合しないようにするため。
@@ -482,27 +488,21 @@ class AudioRecorderService {
         '-movflags +frag_keyframe+empty_moov+default_base_moof -frag_duration 2000000 '
         '-flush_packets 1 "$m4aPath"';
 
-    final completer = Completer<FFmpegSession>();
-    _pipeCompleter = completer;
-
-    DevLog.add('▶️ [ContinuousEncode] starting for $lectureId: $command');
-    final session = await FFmpegKit.executeAsync(
-      command,
-      (completedSession) {
-        if (!completer.isCompleted) completer.complete(completedSession);
-      },
-      null,
-      (stats) {
-        DevLog.add('📊 [ContinuousEncode] $lectureId: time=${stats.getTime()}ms size=${stats.getSize()}bytes');
-      },
-    );
+    final session = await FFmpegSession.create(FFmpegKitConfig.parseArguments(command));
     _pipeFfmpegSession = session;
-
-    // named pipeへのopenWrite()は、読み手(上のffmpeg)が既にpipeをopenして
-    // 待っていないとブロックする。executeAsyncは非同期にffmpegプロセスを
-    // 起動するだけで、ここで即座に読み手の準備が整っている保証は無いが、
-    // File.openWrite()自体は遅延オープンなDartの非同期IOなのでUIスレッドは
-    // ブロックしない。
+    _pipeInputBytes = 0;
+    _pipeWriteFailed = false;
+    // Android and iOS retain the native session on a worker and reply after
+    // execution. The event callback instead looks up the ID in bounded history.
+    final execution = FFmpegKitConfig.ffmpegExecute(session);
+    _pipeExecution = execution;
+    unawaited(execution.then<void>(
+      (_) => DevLog.add('[ContinuousEncode] native execution ended lecture=$lectureId session=${session.getSessionId()}'),
+      onError: (Object error, StackTrace stack) =>
+          DevLog.add('[ContinuousEncode] native execution failed lecture=$lectureId session=${session.getSessionId()} error=$error\n$stack'),
+    ));
+    DevLog.add('[ContinuousEncode] started lecture=$lectureId session=${session.getSessionId()}');
+    // File.openWrite is lazy. PCM can flow while the native worker reads it.
     _pipeSink = File(pipePath).openWrite();
     _pipeSinkLectureId = lectureId;
   }
@@ -510,10 +510,13 @@ class AudioRecorderService {
   /// 録音中の生PCMデータを継続エンコード中のパイプへ書き込む。
   /// [appendMasterRawData]と同じ直列化パターンを使う。
   Future<void> writeContinuousMasterData(Uint8List pcmData, String lectureId) {
+    if (_pipeSinkLectureId == lectureId) _pipeInputBytes += pcmData.length;
     final resultFuture = _pendingPipeWrite.catchError((_) {}).then(
           (_) => _writeContinuousMasterDataSerial(pcmData, lectureId),
         );
-    _pendingPipeWrite = resultFuture.catchError((_) {});
+    _pendingPipeWrite = resultFuture.catchError((Object error) {
+      _pipeWriteFailed = true;
+    });
     return resultFuture;
   }
 
@@ -545,7 +548,11 @@ class AudioRecorderService {
   /// オリジナルを残してログのみ出す(このステップが無くてもAndroidでは
   /// 一応読み込めるファイルであり、このメソッドの失敗でアップロード自体を
   /// 止めたくないため)。
-  Future<void> _remuxMasterM4aForSeekablePlayback(String m4aPath) async {
+  Future<bool> _remuxMasterM4aForSeekablePlayback(
+    String m4aPath, {
+    required String lectureId,
+    Duration? expectedDuration,
+  }) async {
     final fixedPath = '$m4aPath.faststart.tmp';
     final fixedFile = File(fixedPath);
     if (await fixedFile.exists()) await fixedFile.delete();
@@ -554,26 +561,43 @@ class AudioRecorderService {
     // ファイル名から出力コンテナ形式を判別できず失敗する
     // ("Unable to choose an output format")。拡張子に頼らず`-f mp4`で
     // 明示的に指定する。
-    final command = '-y -i "$m4aPath" -c copy -movflags +faststart -f mp4 "$fixedPath"';
-    final session = await FFmpegKit.execute(command);
-    final returnCode = await session.getReturnCode();
-
-    if (!ReturnCode.isSuccess(returnCode)) {
-      final logs = await session.getLogs();
-      final errorMsg = logs.map((l) => l.getMessage()).join('\n');
-      DevLog.add(
-        '⚠️ [AudioRecorder] faststart remux failed for $m4aPath '
-        '(keeping fragmented original — seeking may be slow/broken). '
-        'ReturnCode: $returnCode\nLogs:\n$errorMsg',
-      );
+    final command = '-y -xerror -i "$m4aPath" -map 0:a:0 -c copy -movflags +faststart -f mp4 "$fixedPath"';
+    try {
+      final remuxTime = Stopwatch()..start();
+      DevLog.add('[ContinuousEncode] remux started lecture=$lectureId');
+      final session = await FFmpegKit.execute(command);
+      DevLog.add('[ContinuousEncode] remux execution ended lecture=$lectureId session=${session.getSessionId()} elapsedMs=${remuxTime.elapsedMilliseconds}');
+      final returnCode = await session.getReturnCode();
+      DevLog.add('[ContinuousEncode] remux result lecture=$lectureId session=${session.getSessionId()} returnCode=$returnCode elapsedMs=${remuxTime.elapsedMilliseconds}');
+      if (!ReturnCode.isSuccess(returnCode)) {
+        final logs = await session.getLogs();
+        throw StateError('faststart remux returned $returnCode: ${logs.map((l) => l.getMessage()).join('\n')}');
+      }
+      if (expectedDuration != null) {
+        final probeTime = Stopwatch()..start();
+        DevLog.add('[ContinuousEncode] ffprobe started lecture=$lectureId expected=$expectedDuration');
+        final actual = await probeAudioDuration(fixedPath);
+        DevLog.add('[ContinuousEncode] ffprobe ended lecture=$lectureId actual=$actual elapsedMs=${probeTime.elapsedMilliseconds}');
+        // One AAC-LC frame at 16 kHz is 64 ms. Allow two frames of
+        // priming/padding and require a playable, nonempty recording.
+        if (actual == null || actual <= Duration.zero ||
+            (actual - expectedDuration).abs() > const Duration(milliseconds: 128)) {
+          throw StateError('master duration mismatch: expected=$expectedDuration actual=$actual');
+        }
+      }
+      await fixedFile.rename(m4aPath);
+      return true;
+    } catch (error, stack) {
+      DevLog.add('[ContinuousEncode] faststart remux failed: $error\n$stack');
+      if (expectedDuration != null) rethrow;
+      return false;
+    } finally {
       try {
         if (await fixedFile.exists()) await fixedFile.delete();
-      } catch (_) {}
-      return;
+      } catch (error) {
+        DevLog.add('[ContinuousEncode] temp cleanup failed: $error');
+      }
     }
-
-    await File(m4aPath).delete();
-    await fixedFile.rename(m4aPath);
   }
 
   /// 継続エンコードを確定する。パイプを閉じてffmpegへ入力終端(EOF)を伝え、
@@ -584,48 +608,47 @@ class AudioRecorderService {
     String lectureId, {
     Duration watchdogTimeout = const Duration(seconds: 20),
   }) async {
-    final completer = _pipeCompleter;
+    final execution = _pipeExecution;
     final session = _pipeFfmpegSession;
-    if (completer == null || session == null) {
+    if (execution == null || session == null || _pipeSinkLectureId != lectureId) {
       throw StateError(
         'finalizeContinuousMasterEncode called without an active session for $lectureId',
       );
     }
 
-    // 直列化キューに溜まっている書き込みが全て完了してからパイプを閉じる。
-    await _pendingPipeWrite.catchError((_) {});
-    await _pipeSink?.close();
-    _pipeSink = null;
-    _pipeSinkLectureId = null;
-
-    final watchdog = Timer(watchdogTimeout, () {
-      DevLog.add(
-        '⏱️ [ContinuousEncode] finalize watchdog fired (no completion for ${watchdogTimeout.inSeconds}s), '
-        'cancelling session for $lectureId',
-      );
-      final sessionId = session.getSessionId();
-      if (sessionId != null) FFmpegKit.cancel(sessionId);
-    });
-
-    final FFmpegSession completedSession;
+    final sessionId = session.getSessionId();
+    final elapsed = Stopwatch()..start();
+    var stage = 'drain_pipe';
+    var lateExit = false;
     try {
-      completedSession = await completer.future;
-    } finally {
-      watchdog.cancel();
+      DevLog.add('[ContinuousEncode] finalize lecture=$lectureId session=$sessionId inputBytes=$_pipeInputBytes stage=$stage');
+      await _pendingPipeWrite.timeout(watchdogTimeout);
+      stage = 'close_pipe';
+      DevLog.add('[ContinuousEncode] lecture=$lectureId stage=$stage elapsedMs=${elapsed.elapsedMilliseconds}');
+      await _pipeSink?.close().timeout(watchdogTimeout);
+      _pipeSink = null;
+      _pipeSinkLectureId = null;
+      stage = 'wait_native_exit';
+      DevLog.add('[ContinuousEncode] lecture=$lectureId stage=$stage elapsedMs=${elapsed.elapsedMilliseconds}');
+      await execution.timeout(watchdogTimeout);
+    } catch (error, stack) {
+      DevLog.add('[ContinuousEncode] finalize failed lecture=$lectureId session=$sessionId stage=$stage elapsedMs=${elapsed.elapsedMilliseconds} error=$error\n$stack');
+      if (sessionId != null) {
+        try {
+          await FFmpegKit.cancel(sessionId).timeout(const Duration(seconds: 2));
+        } catch (cancelError) {
+          DevLog.add('[ContinuousEncode] cancel failed session=$sessionId error=$cancelError');
+        }
+      }
+      // Recover only after native execution has stopped writing the file.
+      if (stage != 'wait_native_exit' || error is! TimeoutException) rethrow;
+      await execution.timeout(const Duration(seconds: 3));
+      lateExit = true;
+      DevLog.add('[ContinuousEncode] native exit confirmed after timeout session=$sessionId');
     }
 
     _pipeFfmpegSession = null;
-    _pipeCompleter = null;
-
-    final returnCode = await completedSession.getReturnCode();
-    if (!ReturnCode.isSuccess(returnCode)) {
-      final logs = await completedSession.getLogs();
-      final errorMsg = logs.map((l) => l.getMessage()).join('\n');
-      throw Exception(
-        'Continuous master encode failed. ReturnCode: $returnCode.\nLogs:\n$errorMsg',
-      );
-    }
-
+    _pipeExecution = null;
     final pipePath = await getMasterPipePath(lectureId);
     try {
       final pipeFile = File(pipePath);
@@ -635,13 +658,43 @@ class AudioRecorderService {
     }
 
     final m4aPath = await getMasterM4aPath(lectureId);
-    final remuxStartedAt = DateTime.now();
-    await _remuxMasterM4aForSeekablePlayback(m4aPath);
-    DevLog.add(
-      '🔧 [AudioRecorder] faststart remux for $lectureId took '
-      '${DateTime.now().difference(remuxStartedAt).inMilliseconds}ms',
-    );
-
+    final expectedDuration = pcmBytesToDuration(_pipeInputBytes);
+    try {
+      if (_pipeWriteFailed || expectedDuration == Duration.zero) {
+        throw StateError('incomplete PCM writes: bytes=$_pipeInputBytes writeFailed=$_pipeWriteFailed');
+      }
+      ReturnCode? returnCode;
+      try {
+        // This lookup is only for diagnostics and the encoder's exit status.
+        // The native execution Future above already acknowledged completion.
+        returnCode = await session.getReturnCode().timeout(const Duration(seconds: 2));
+      } catch (error) {
+        DevLog.add('[ContinuousEncode] exit status unavailable lecture=$lectureId session=$sessionId error=$error');
+      }
+      if (returnCode != null && !ReturnCode.isSuccess(returnCode)) {
+        throw StateError('FFmpeg returned $returnCode for master session $sessionId');
+      }
+      final requiresValidation = lateExit || returnCode == null;
+      if (requiresValidation) {
+        DevLog.add('[ContinuousEncode] validating master after native exit lecture=$lectureId session=$sessionId expected=$expectedDuration');
+      }
+      final remuxed = await _remuxMasterM4aForSeekablePlayback(
+        m4aPath, lectureId: lectureId,
+        expectedDuration: requiresValidation ? expectedDuration : null,
+      );
+      DevLog.add('[ContinuousEncode] master ready lecture=$lectureId session=$sessionId validated=$requiresValidation remuxed=$remuxed elapsedMs=${elapsed.elapsedMilliseconds}');
+    } catch (error, stack) {
+      DevLog.add('[ContinuousEncode] master recovery needed lecture=$lectureId session=$sessionId error=$error\n$stack');
+      final rawFile = File(await getMasterRawPath(lectureId));
+      if (_pipeInputBytes <= 0 || !await rawFile.exists() ||
+          await rawFile.length() != _pipeInputBytes) {
+        rethrow;
+      }
+      DevLog.add('[ContinuousEncode] retrying from complete PCM lecture=$lectureId bytes=$_pipeInputBytes');
+      final path = await encodeMasterRawToM4a(lectureId);
+      DevLog.add('[ContinuousEncode] PCM retry succeeded lecture=$lectureId elapsedMs=${elapsed.elapsedMilliseconds}');
+      return path;
+    }
     return m4aPath;
   }
 
@@ -659,7 +712,7 @@ class AudioRecorderService {
     _pipeSink = null;
     _pipeSinkLectureId = null;
     _pipeFfmpegSession = null;
-    _pipeCompleter = null;
+    _pipeExecution = null;
 
     try {
       final pipePath = await getMasterPipePath(lectureId);

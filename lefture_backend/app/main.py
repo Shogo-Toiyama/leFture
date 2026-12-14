@@ -80,6 +80,7 @@ from app.services.helpers.credits import (
 from app.services.helpers.helpers import _get_audio_duration_seconds
 from app.services.helpers import billing_webhook_log
 from app.services.helpers import store_reconcile
+from app.services.helpers.task_errors import PermanentTaskError, AUDIO_NOT_UPLOADED
 from app.services.helpers.plan_features import get_user_tier_level, has_feature, is_gating_disabled_for_user, FEATURE_REALTIME_TRANSCRIBE
 from app.services.tutorial_content import get_tutorial_content
 from app.services.knowledge_index import drain_knowledge_index_queue
@@ -559,6 +560,30 @@ async def start_analysis(payload: StartAnalysisRequest, request: Request):
             status_code=400,
             detail="Lecture must be assigned to a course before analysis can start."
         )
+
+    # 3.55 録音済み音声(プレレコ)で、音声ファイルがまだサーバーに無い。
+    # ここで受け付けるとTRANSCRIBE_MASTERが必ず失敗し、講義が「文字起こし中」の
+    # まま止まって見える(R2へのPUTが失敗してcomplete-master-audio-uploadが
+    # 呼ばれなかった場合など)。リアルタイム録音はチャンク側に音声があるので対象外。
+    # 別端末からの起動ではリアルタイム講義でもexpected_chunks=0で来ることがある
+    # (下の3.8でチャンク件数から引き上げられる)ので、サーバーにチャンクが
+    # 1つも無い場合だけ弾く。
+    if not lecture_row.get("audio_path") and payload.expected_chunks <= 0:
+        chunk_probe = await asyncio.to_thread(
+            lambda: admin_client.table("lecture_transcripts")
+                .select("id", count="exact")
+                .eq("lecture_id", payload.lecture_id)
+                .limit(1)
+                .execute()
+        )
+        if not (chunk_probe.count or 0):
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "error_code": AUDIO_NOT_UPLOADED,
+                    "message": "This lecture's audio hasn't been uploaded yet. Upload the recording, then start the analysis.",
+                },
+            )
 
     # 3.6 同じlecture_idのjobが既にあるか確認する(COMPLETEDも含めて全件見る)。
     old_jobs_res = await asyncio.to_thread(
@@ -1168,6 +1193,9 @@ async def billing_sync_store_subscription(request: Request):
         admin_client, user_id,
         min_interval_seconds=STORE_RECONCILE_MANUAL_INTERVAL_SECONDS,
         reason="manual",
+        # summary/patrolと共有するDBの枠を使わない(直前のsummaryに間引かれて
+        # 手動同期が捨てられないように。store_reconcile._LOCAL_MANUAL_CHECKED_AT参照)。
+        use_db_slot=False,
     )
     # クライアントには結果の種類だけ返す(内部のevent_id等は返さない)。
     return {"action": result.get("action"), "reason": result.get("reason")}
@@ -3723,9 +3751,24 @@ async def _run_worker_task(request: Request, payload: WorkerPayload, task_fn) ->
     Patrol(30分間隔)を待たずにその場で親ジョブをFAILEDにする。
     processing_tasks側は各task_fn内で既にFAILED記録済みなので、
     ここではjob側の判定だけ行う。
+
+    PermanentTaskError(無音・音声なし等、やり直しても結果が変わらない失敗)は
+    リトライ回数を待たずにその場でジョブをFAILEDにし、200を返して
+    Cloud Tasksの自動リトライを止める。
     """
     try:
         await task_fn(payload.job_id, payload.task_id)
+    except PermanentTaskError as e:
+        print(f"🛑 Permanent failure for job {payload.job_id} task {payload.task_id}: {e}")
+        admin_client = get_supabase_client()
+        await asyncio.to_thread(
+            lambda: admin_client.table("processing_jobs")
+                .update({"status": "FAILED", "updated_at": datetime.now(timezone.utc).isoformat()})
+                .eq("id", payload.job_id)
+                .not_.in_("status", ["COMPLETED", "FAILED"])
+                .execute()
+        )
+        return {"status": "failed", "error_code": e.code}
     except Exception:
         retry_count = int(request.headers.get("X-CloudTasks-TaskRetryCount", "0"))
         if retry_count >= CLOUD_TASKS_MAX_ATTEMPTS - 1:
@@ -4298,6 +4341,44 @@ async def _hard_delete_lecture(admin_client, uid: str, lecture_id: str) -> None:
     )
 
 
+_BULK_DELETE_CHUNK = 100  # in_() はURLのクエリに並ぶので、1回あたりのIDの数を抑える
+
+
+async def _hard_delete_lectures_bulk(admin_client, lecture_ids: list) -> None:
+    """
+    複数の講義を、子テーブル→講義本体の順で、テーブルごとに1回(100件ずつ)まとめて削除する。
+    _hard_delete_lecture と同じテーブル・同じ順番。R2のファイルは消さない(呼び出し側で
+    まとめて消す)。
+
+    アカウント削除で講義1件ずつ _hard_delete_lecture を呼ぶと、DBへの往復が講義1件あたり
+    11回 + R2 1回(1件あたり約1.7秒、2026-11-23 計測)順番に走り、講義16件以上でアプリの
+    30秒タイムアウトを超えていた(contents_generation/test_codes/account_delete_latency)。
+    """
+    chunks = [lecture_ids[i:i + _BULK_DELETE_CHUNK] for i in range(0, len(lecture_ids), _BULK_DELETE_CHUNK)]
+    for ids in chunks:
+        jobs_res = await asyncio.to_thread(
+            lambda ids=ids: admin_client.table("processing_jobs").select("id").in_("lecture_id", ids).execute()
+        )
+        job_ids = [j["id"] for j in (jobs_res.data or [])]
+        for i in range(0, len(job_ids), _BULK_DELETE_CHUNK):
+            await asyncio.to_thread(
+                lambda j=job_ids[i:i + _BULK_DELETE_CHUNK]:
+                    admin_client.table("processing_tasks").delete().in_("job_id", j).execute()
+            )
+    for table in (
+        "fun_facts", "review_cards", "deep_notes", "keywords",
+        "lecture_topics", "announcements", "lecture_transcripts", "processing_jobs",
+    ):
+        for ids in chunks:
+            await asyncio.to_thread(
+                lambda t=table, ids=ids: admin_client.table(t).delete().in_("lecture_id", ids).execute()
+            )
+    for ids in chunks:
+        await asyncio.to_thread(
+            lambda ids=ids: admin_client.table("lectures").delete().in_("id", ids).execute()
+        )
+
+
 async def _hard_delete_course(admin_client, uid: str, course_id: str) -> None:
     """
     コース1件を、配下の講義(_hard_delete_lectureで完全削除)・トピックマップ・
@@ -4335,15 +4416,16 @@ async def _hard_delete_user_data(admin_client, uid: str) -> None:
     admin_client.table("support_tickets").delete().eq("user_id", uid).execute()
     を追加する。
     """
-    # 1. ユーザーが所有する講義を全て列挙し、講義単位で完全削除
+    # 1. ユーザーが所有する講義を全て列挙し、テーブルごとにまとめて完全削除
     #    (子テーブル: fun_facts/review_cards/deep_notes/keywords/lecture_topics/
-    #     announcements/lecture_transcripts/processing_jobs/processing_tasks と
-    #     R2上の音声・生成物を _hard_delete_lecture 内で削除済み)
+    #     announcements/lecture_transcripts/processing_jobs/processing_tasks)。
+    #    R2上の音声・生成物({uid}/{lecture_id}/)は、最後の {uid}/ の一括削除で消える。
     lectures_res = await asyncio.to_thread(
         lambda: admin_client.table("lectures").select("id").eq("user_id", uid).execute()
     )
-    for row in (lectures_res.data or []):
-        await _hard_delete_lecture(admin_client, uid, row["id"])
+    lecture_ids = [row["id"] for row in (lectures_res.data or [])]
+    if lecture_ids:
+        await _hard_delete_lectures_bulk(admin_client, lecture_ids)
 
     # 2. 講義に紐づかないユーザー単位のお知らせ(lecture_idがNULLのもの)を削除
     await asyncio.to_thread(
@@ -4380,7 +4462,12 @@ async def _hard_delete_user_data(admin_client, uid: str) -> None:
         lambda: admin_client.table("user_profiles").delete().eq("id", uid).execute()
     )
 
-    # 6. R2上の {uid}/ 配下を丸ごと削除(講義単位の削除で取りこぼしたファイルの安全網)
+    # 5.5 ストア課金の突き合わせ状態(auth.usersへの外部キーが無く、削除後も行が残っていた)
+    await asyncio.to_thread(
+        lambda: admin_client.table("store_subscription_sync_state").delete().eq("user_id", uid).execute()
+    )
+
+    # 6. R2上の {uid}/ 配下を丸ごと削除(講義のファイルもここで消える)
     from app.core.r2_storage import storage_service
     await asyncio.to_thread(storage_service.delete_prefix, f"{uid}/")
 

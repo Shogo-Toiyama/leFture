@@ -771,13 +771,28 @@ class RecordingController extends _$RecordingController {
     // サーバーへ一切送られない(テスターの講義3件がこれで丸1日取り残された)。
     // iOSへ明示的に実行猶予(概ね30秒)を要求して、この区間を守る。
     final bgTaskId = await BackgroundTask.begin('lefture.finalizeRecording');
+    final elapsed = Stopwatch()..start();
+    var stage = 'trace_start';
 
     try {
+      if (lecture.isRealtime == true) {
+        final recent = DevLog.diagnosticLines;
+        await UploadTrace.begin(
+          lecture.id,
+          preamble: recent.length <= 150 ? recent : recent.sublist(recent.length - 150),
+        );
+      }
+      stage = 'stop_audio_stream';
+      DevLog.add('[SaveRecording] lecture=${lecture.id} stage=$stage realtime=${lecture.isRealtime} chunks=$_currentChunkIndex');
       await _audioStreamSub?.cancel();
       // Androidのforeground serviceはここでは畳まない。あちらでアプリを
       // 生かしているのはマイクではなくサービスなので、エンコードが終わるまで
       // 残す必要がある(下のfinallyで畳む)。
+      stage = 'stop_recorder';
+      DevLog.add('[SaveRecording] lecture=${lecture.id} stage=$stage elapsedMs=${elapsed.elapsedMilliseconds}');
       await _recorder.stop(releaseBackgroundService: false);
+      stage = 'stop_asr';
+      DevLog.add('[SaveRecording] lecture=${lecture.id} stage=$stage elapsedMs=${elapsed.elapsedMilliseconds}');
       await ref.read(liveAsrControllerProvider.notifier).stop();
       _timer?.cancel();
 
@@ -788,6 +803,8 @@ class RecordingController extends _$RecordingController {
       // (--dart-define=IS_TEST_MODE=true のビルドならDevLogオーバーレイで
       // 確認できる)。iOSの実行猶予は概ね30秒なので、ここが何秒かかっているかが
       // 再発リスクの直接の指標になる。
+      stage = 'finalize_master';
+      DevLog.add('[SaveRecording] lecture=${lecture.id} stage=$stage elapsedMs=${elapsed.elapsedMilliseconds}');
       final encodeStartedAt = DateTime.now();
       final masterM4aPath = await _recorder.finalizeContinuousMasterEncode(lecture.id);
       final encodeMs = DateTime.now().difference(encodeStartedAt).inMilliseconds;
@@ -805,17 +822,12 @@ class RecordingController extends _$RecordingController {
       String? finalChunkPath;
       double? finalChunkStartTime;
       double? finalChunkEndTime;
+      stage = 'final_chunk';
+      DevLog.add('[SaveRecording] lecture=${lecture.id} stage=$stage elapsedMs=${elapsed.elapsedMilliseconds}');
       // ★ onChunkReady/_pauseRecordingと同じゲートを通す。録音開始直後に
       // 保存された場合、まだ1件もチャンクが来ておらず、ここが「実際に
       // アップロードするかどうか」を初めて確定させる機会になりうる。
       if (await _confirmRealtimeBeforeFirstUpload()) {
-        // Realtime録音のアップロードは、完了までの全ログを成功・失敗を問わず
-        // 開発者へ送る(詳細はupload_trace.dart)。直前のDevLogも前置きに含める。
-        final recent = DevLog.diagnosticLines;
-        await UploadTrace.begin(
-          lecture.id,
-          preamble: recent.length <= 150 ? recent : recent.sublist(recent.length - 150),
-        );
         final finalFlushed = _chunker?.flush();
         if (finalFlushed != null && finalFlushed.data.isNotEmpty) {
           DevLog.add('[Chunker] Final chunk is ready! Size: ${finalFlushed.data.length} bytes (Start: ${finalFlushed.startTimeSec}s)');
@@ -847,6 +859,8 @@ class RecordingController extends _$RecordingController {
       // チャンク完了時に発火」判定はexpectedChunks==nullのまま素通りし、
       // 以降その講義では二度とaudio_uploadジョブが完了しないため再判定される
       // 機会が無かった(保存画面で数分悩んでから保存した場合は必ずこれに該当する)。
+      stage = 'enqueue_uploads';
+      DevLog.add('[SaveRecording] lecture=${lecture.id} stage=$stage elapsedMs=${elapsed.elapsedMilliseconds}');
       await finalizeRecordingUpload(
         repo: _repo,
         uploadManager: _uploadMgr,
@@ -863,8 +877,9 @@ class RecordingController extends _$RecordingController {
       _enterQueuedPhase();
 
     } catch (e, st) {
-      DevLog.add('🔴 [Upload] Save failed: $e\n$st');
+      DevLog.add('[SaveRecording] failed lecture=${lecture.id} stage=$stage elapsedMs=${elapsed.elapsedMilliseconds} error=$e\n$st');
       reportRawError(e, origin: 'recording_controller.upload', stack: st);
+      unawaited(UploadTrace.finish(lecture.id, outcome: 'save_failed'));
       state = state.copyWith(
         phase: RecordingPhase.error,
         errorMessage: 'Save failed: $e'

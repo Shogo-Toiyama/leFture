@@ -8,4 +8,4 @@ Output only the notes below, in English, whatever language the conversation is i
 - EARLIER MISTAKES: any statement in the assistant's earlier replies that was wrong and matters now, with the correction. If the student had it right before, say so.
 - CONVENTIONS: numbering, names, units, and reference points already used in the conversation that the reply must keep.
 - UNSURE: anything you are not certain about, and why.
-If <sources> are given, you may refer to their unit numbers (such as ‹2.5›) so the writer can cite them. Keep the notes under 300 words.
+If <sources> are given, you may refer to their unit numbers (such as ⟦2.5⟧) so the writer can cite them. Keep the notes under 300 words.

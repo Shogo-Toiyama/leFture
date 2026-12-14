@@ -11,6 +11,7 @@ from typing import Optional, List, Dict, Any
 
 from app.core.config import PROMPTS_DIR
 from app.core.supabase import get_supabase_client
+from app.services.helpers.markdown_fences import split_fenced_code
 
 
 async def _get_audio_duration_seconds(source: str) -> float:
@@ -637,19 +638,27 @@ def _merge_graph_mutation(current_graph: dict, mutations: dict, todays_topics: l
 _UNKNOWN_RECORDING_LANGUAGE_LABEL = "the same language as the original spoken audio (do not translate under any circumstances)"
 
 
-def _find_previous_lecture_id_sync(supabase, course_id: str | None, created_at: str | None) -> str | None:
+def _find_previous_lecture_id_sync(
+    supabase, course_id: str | None, lecture_datetime: str | None, created_at: str | None = None
+) -> str | None:
     """
-    同じcourse_id内で、created_atより古く・最新の(=直前の)Lecture IDを返す。
-    削除済みLectureは対象外。course_id/created_atが無ければ判定不能としてNone。
+    同じcourse_id内で、授業日(lecture_datetime)がこの講義より前で最新の(=直前の)Lecture IDを返す。
+    削除済みLectureは対象外。
+    作成日時(created_at)ではなく授業日で探す: 後から登録した過去の授業(例: 11/25の授業を12/2に登録)が
+    あると、作成日時の順では「前回」が別の講義になってしまう(2026-12-05に確認)。
+    lecture_datetimeが無いときだけ従来どおりcreated_atで探す。どちらも無ければ判定不能としてNone。
     """
-    if not course_id or not created_at:
+    if not course_id:
+        return None
+    column, value = ("lecture_datetime", lecture_datetime) if lecture_datetime else ("created_at", created_at)
+    if not value:
         return None
     prev_res = supabase.table("lectures")\
         .select("id")\
         .eq("course_id", course_id)\
         .is_("deleted_at", "null")\
-        .lt("created_at", created_at)\
-        .order("created_at", desc=True)\
+        .lt(column, value)\
+        .order(column, desc=True)\
         .limit(1)\
         .execute()
     return prev_res.data[0]["id"] if prev_res.data else None
@@ -658,10 +667,12 @@ def _find_previous_lecture_id_sync(supabase, course_id: str | None, created_at: 
 def _get_previous_lecture_id(lecture_id: str) -> str | None:
     """lecture_idだけから、直前のLecture IDを引く(course_id/created_atの取得込み)。"""
     supabase = get_supabase_client()
-    lec_res = supabase.table("lectures").select("course_id, created_at").eq("id", lecture_id).single().execute()
+    lec_res = supabase.table("lectures").select("course_id, lecture_datetime, created_at").eq("id", lecture_id).single().execute()
     if not lec_res.data:
         return None
-    return _find_previous_lecture_id_sync(supabase, lec_res.data.get("course_id"), lec_res.data.get("created_at"))
+    return _find_previous_lecture_id_sync(
+        supabase, lec_res.data.get("course_id"), lec_res.data.get("lecture_datetime"), lec_res.data.get("created_at")
+    )
 
 
 def _get_previous_lecture_topics(lecture_id: str) -> list[dict]:
@@ -770,11 +781,12 @@ def _get_sentence_review_context(lecture_id: str) -> tuple[str, str, str]:
         supabase = get_supabase_client()
 
         # 1. 今回の講義の course_id と created_at と recording_language を取得
-        lec_res = supabase.table("lectures").select("course_id, created_at, recording_language").eq("id", lecture_id).single().execute()
+        lec_res = supabase.table("lectures").select("course_id, lecture_datetime, created_at, recording_language").eq("id", lecture_id).single().execute()
         if not (lec_res and lec_res.data):
             return course_title, keywords_list, recording_language
 
         course_id = lec_res.data.get("course_id")
+        lecture_datetime = lec_res.data.get("lecture_datetime")
         created_at = lec_res.data.get("created_at")
         recording_language = lec_res.data.get("recording_language") or _UNKNOWN_RECORDING_LANGUAGE_LABEL
 
@@ -787,9 +799,9 @@ def _get_sentence_review_context(lecture_id: str) -> tuple[str, str, str]:
             except Exception:
                 pass
 
-        # 3. 直前の講義（同じ course_id 内で今回の講義より古く、最新のもの）の ID を取得
+        # 3. 直前の講義（同じ course_id 内で授業日が今回より前で、最新のもの）の ID を取得
         try:
-            prev_lecture_id = _find_previous_lecture_id_sync(supabase, course_id, created_at)
+            prev_lecture_id = _find_previous_lecture_id_sync(supabase, course_id, lecture_datetime, created_at)
             # 4. 直前講義のキーワード一覧を取得し、録音言語に合致する単語のみを抽出
             if prev_lecture_id:
                 kw_res = supabase.table("keywords")\
@@ -970,3 +982,63 @@ def _get_student_profile(uid: str) -> str:
         # フォールバック自体は残すが、失敗は必ずログに出す。
         print(f"[_get_student_profile] failed for uid={uid}, using fallback: {e}")
         return "A university student majoring in Computer Science interested in software engineering."
+
+
+_SID_DASH_CHARS = r"\-‐‑‒–—―−－~〜～"
+_SID_COMMA_CHARS = r",，、;；"
+_SID_COMMA_SPLIT_RE = re.compile(f"[{_SID_COMMA_CHARS}]")
+_STRICT_SID_ITEM_RE = re.compile(
+    rf"^\s*[sS]\s*(?:0\d{{1,5}}|\d{{4,6}})"
+    rf"(?:\s*[{_SID_DASH_CHARS}]\s*[sS]\s*(?:0\d{{1,5}}|\d{{4,6}}))?\s*$"
+)
+_LOOSE_SID_TOKEN_RE = re.compile(r"[sS]\s*\d{1,6}")
+_ALT_BRACKET_SID_RE = re.compile(r"〚([^〛\n]+)〛|\[\[([^\]\n]+)\]\]")
+_SINGLE_BRACKET_SID_RE = re.compile(r"(?<!\[)\[([^\[\]\n]+)\](?!\])")
+
+
+def is_strict_sid_body(body: str) -> bool:
+    """Return True if *body* consists solely of strict SID items (e.g. s000136-s000139)."""
+    parts = [p for p in _SID_COMMA_SPLIT_RE.split(body) if p.strip()]
+    if not parts:
+        return False
+    return all(_STRICT_SID_ITEM_RE.match(p) is not None for p in parts)
+
+
+def normalize_sid_citations(text: str) -> str:
+    """Normalize variant SID citation brackets (〚...〛, [[...]], strict [s...]) to ⟦...⟧."""
+    if not text:
+        return text
+
+    def _replace_alt(m: re.Match[str]) -> str:
+        inner = m.group(1) if m.group(1) is not None else m.group(2)
+        if inner and _LOOSE_SID_TOKEN_RE.search(inner):
+            return f"⟦{inner.strip()}⟧"
+        return m.group(0)
+
+    def _replace_single(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if is_strict_sid_body(inner):
+            return f"⟦{inner.strip()}⟧"
+        return m.group(0)
+
+    return "".join(
+        segment if fenced else _SINGLE_BRACKET_SID_RE.sub(
+            _replace_single, _ALT_BRACKET_SID_RE.sub(_replace_alt, segment)
+        )
+        for segment, fenced in split_fenced_code(text)
+    )
+
+
+def normalize_sid_citations_in_obj(obj: Any) -> Any:
+    """Recursively normalize SID citation brackets in strings inside dicts/lists."""
+    if isinstance(obj, str):
+        return normalize_sid_citations(obj)
+    if isinstance(obj, list):
+        return [normalize_sid_citations_in_obj(item) for item in obj]
+    if isinstance(obj, dict):
+        return {
+            key: value if obj.get("type") == "code" and key == "code_string"
+            else normalize_sid_citations_in_obj(value)
+            for key, value in obj.items()
+        }
+    return obj

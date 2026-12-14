@@ -1,3 +1,6 @@
+import { mapOutsideCodeFences } from '../../lib/markdownFences';
+import { MarkdownCodeBlock } from '../CodeBlock';
+import { rehypeCodeBlocks } from '../../lib/codeHighlight';
 import React, { useEffect, useId, useMemo, useRef } from 'react';
 import ReactMarkdown, { defaultUrlTransform } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -44,11 +47,12 @@ export const AnnotatedMarkdown: React.FC<AnnotatedMarkdownProps> = ({
     return () => layer.unregisterBlock(key);
   }, [layer, key, blockIdx, rawMarkdown]);
 
-  const preparedMarkdown = useMemo(() => prepareMath(markdown), [markdown]);
+  const preparedMarkdown = useMemo(() => mapOutsideCodeFences(markdown, prepareMath), [markdown]);
   const remarkPlugins = useMemo(() => [remarkGfm, remarkMath, remarkBracketEmphasis], []);
   const terms = useTermGlossary();
   const rehypePlugins = useMemo(
     () => [
+      rehypeCodeBlocks,
       // 用語マークはアノテーションより先に付ける(<mark>が用語spanの内側に入る)
       rehypeTermMarks(terms?.glossary ?? null, terms?.topicNumber ?? null),
       rehypeAnnotations(annotations),
@@ -64,6 +68,7 @@ export const AnnotatedMarkdown: React.FC<AnnotatedMarkdownProps> = ({
 
   const components = useMemo(
     () => ({
+      pre: MarkdownCodeBlock,
       img: ({ src, alt, ...props }: React.ComponentPropsWithoutRef<'img'>) => {
         if (src?.startsWith('figure:')) {
           const idx = Number(src.replace('figure:', ''));

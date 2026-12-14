@@ -1,0 +1,461 @@
+{
+  "timestamp_utc": "20261205_092014",
+  "tag": "dn_cpp",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "mode": "ws",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like an electric, warm, and passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and genuinely excited to make concepts click, with lively intonation and natural conversational pacing.",
+  "language_hint": "ja",
+  "text_chars": 422,
+  "input_text": "委譲の仕組みと具体例。\n\n集合（set）は同じ要素を二つ持てない、という性質をもちます。そこで、要素を並べて管理する Collection を内部に持ち、Set はその機能を転送する形で作ってみます。\n\nclass Collection {\npublic:\nvoid insert(int x);\nvoid erase(int x);\nint count(int x) const; // 指定した値が何個あるか\n};\n\nclass Set {\npublic:\nvoid add(int x) {\nif (c_.count(x) == 0) { // まだ入っていなければ\nc_.insert(x); // 内部のオブジェクトに任せる\n}\n}\nvoid erase(int x) {\nc_.erase(x); // 削除も内部に転送するだけ\n}\nprivate:\nCollection c_; // 委譲のための private メンバー\n};",
+  "output_audio_path": "results/20261205_092014_ws_dn_cpp_longanhuan_v3.1.mp3",
+  "audio_duration_sec": 43.872,
+  "rtf": 0.103,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 182,
+    "output_tokens": 547,
+    "input_cost_usd": 4.186e-05,
+    "output_cost_usd": 0.00102289,
+    "total_cost_usd": 0.00106475
+  },
+  "request_id": "72a1f9cf83a4491a9505f399efaaff16",
+  "streaming_direction": "output_only",
+  "ws_handshake_ms": 845.09,
+  "text_chunk_count": 1,
+  "text_input_done_ms": 0.39,
+  "chunk_count": 81,
+  "total_latency_ms": 4535.35,
+  "total_latency_sec": 4.535,
+  "ttfb_ms": 343.54,
+  "ttfb_sec": 0.344,
+  "audio_bytes": 877531,
+  "usage": {
+    "input_tokens": 182,
+    "output_tokens": 547,
+    "total_tokens": 729,
+    "characters": 469
+  },
+  "text_send_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 0.0,
+      "chars": 422,
+      "text": "委譲の仕組みと具体例。\n\n集合（set）は同じ要素を二つ持てない、という性質をもちます。そこで、要素を並べて管理する Collection を内部に持ち、Set はその機能を転送する形で作ってみます。\n\nclass Collection {\npublic:\nvoid insert(int x);\nvoid erase(int x);\nint count(int x) const; // 指定した値が何個あるか\n};\n\nclass Set {\npublic:\nvoid add(int x) {\nif (c_.count(x) == 0) { // まだ入っていなければ\nc_.insert(x); // 内部のオブジェクトに任せる\n}\n}\nvoid erase(int x) {\nc_.erase(x); // 削除も内部に転送するだけ\n}\nprivate:\nCollection c_; // 委譲のための private メンバー\n};"
+    }
+  ],
+  "audio_chunk_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 343.57,
+      "bytes": 7771
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 388.13,
+      "bytes": 7680
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 534.75,
+      "bytes": 8160
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 653.19,
+      "bytes": 15840
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 653.3,
+      "bytes": 8160
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 719.11,
+      "bytes": 15840
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 742.68,
+      "bytes": 8160
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 748.75,
+      "bytes": 8160
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 850.22,
+      "bytes": 15840
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 863.35,
+      "bytes": 8160
+    },
+    {
+      "chunk": 11,
+      "elapsed_ms": 967.61,
+      "bytes": 15840
+    },
+    {
+      "chunk": 12,
+      "elapsed_ms": 1056.9,
+      "bytes": 8160
+    },
+    {
+      "chunk": 13,
+      "elapsed_ms": 1178.25,
+      "bytes": 7680
+    },
+    {
+      "chunk": 14,
+      "elapsed_ms": 1199.69,
+      "bytes": 16320
+    },
+    {
+      "chunk": 15,
+      "elapsed_ms": 1214.82,
+      "bytes": 7680
+    },
+    {
+      "chunk": 16,
+      "elapsed_ms": 1274.75,
+      "bytes": 16320
+    },
+    {
+      "chunk": 17,
+      "elapsed_ms": 1296.98,
+      "bytes": 7680
+    },
+    {
+      "chunk": 18,
+      "elapsed_ms": 1334.78,
+      "bytes": 8160
+    },
+    {
+      "chunk": 19,
+      "elapsed_ms": 1398.4,
+      "bytes": 15840
+    },
+    {
+      "chunk": 20,
+      "elapsed_ms": 1416.02,
+      "bytes": 8160
+    },
+    {
+      "chunk": 21,
+      "elapsed_ms": 1482.39,
+      "bytes": 15840
+    },
+    {
+      "chunk": 22,
+      "elapsed_ms": 1494.87,
+      "bytes": 8160
+    },
+    {
+      "chunk": 23,
+      "elapsed_ms": 1533.8,
+      "bytes": 8160
+    },
+    {
+      "chunk": 24,
+      "elapsed_ms": 1595.2,
+      "bytes": 15840
+    },
+    {
+      "chunk": 25,
+      "elapsed_ms": 1701.95,
+      "bytes": 8160
+    },
+    {
+      "chunk": 26,
+      "elapsed_ms": 1702.2,
+      "bytes": 15840
+    },
+    {
+      "chunk": 27,
+      "elapsed_ms": 1702.5,
+      "bytes": 8160
+    },
+    {
+      "chunk": 28,
+      "elapsed_ms": 1733.17,
+      "bytes": 7680
+    },
+    {
+      "chunk": 29,
+      "elapsed_ms": 1796.17,
+      "bytes": 16320
+    },
+    {
+      "chunk": 30,
+      "elapsed_ms": 1815.78,
+      "bytes": 7680
+    },
+    {
+      "chunk": 31,
+      "elapsed_ms": 1874.39,
+      "bytes": 16320
+    },
+    {
+      "chunk": 32,
+      "elapsed_ms": 1894.85,
+      "bytes": 7680
+    },
+    {
+      "chunk": 33,
+      "elapsed_ms": 1933.8,
+      "bytes": 8160
+    },
+    {
+      "chunk": 34,
+      "elapsed_ms": 1993.17,
+      "bytes": 15840
+    },
+    {
+      "chunk": 35,
+      "elapsed_ms": 2018.99,
+      "bytes": 8160
+    },
+    {
+      "chunk": 36,
+      "elapsed_ms": 2073.15,
+      "bytes": 15840
+    },
+    {
+      "chunk": 37,
+      "elapsed_ms": 2096.9,
+      "bytes": 8160
+    },
+    {
+      "chunk": 38,
+      "elapsed_ms": 2134.2,
+      "bytes": 8160
+    },
+    {
+      "chunk": 39,
+      "elapsed_ms": 2228.12,
+      "bytes": 15840
+    },
+    {
+      "chunk": 40,
+      "elapsed_ms": 2228.23,
+      "bytes": 8160
+    },
+    {
+      "chunk": 41,
+      "elapsed_ms": 2273.16,
+      "bytes": 15840
+    },
+    {
+      "chunk": 42,
+      "elapsed_ms": 2295.12,
+      "bytes": 8160
+    },
+    {
+      "chunk": 43,
+      "elapsed_ms": 2335.06,
+      "bytes": 7680
+    },
+    {
+      "chunk": 44,
+      "elapsed_ms": 2396.99,
+      "bytes": 16320
+    },
+    {
+      "chunk": 45,
+      "elapsed_ms": 2413.92,
+      "bytes": 7680
+    },
+    {
+      "chunk": 46,
+      "elapsed_ms": 2473.78,
+      "bytes": 16320
+    },
+    {
+      "chunk": 47,
+      "elapsed_ms": 2496.06,
+      "bytes": 7680
+    },
+    {
+      "chunk": 48,
+      "elapsed_ms": 2534.08,
+      "bytes": 8160
+    },
+    {
+      "chunk": 49,
+      "elapsed_ms": 2596.57,
+      "bytes": 15840
+    },
+    {
+      "chunk": 50,
+      "elapsed_ms": 2618.38,
+      "bytes": 8160
+    },
+    {
+      "chunk": 51,
+      "elapsed_ms": 2752.08,
+      "bytes": 15840
+    },
+    {
+      "chunk": 52,
+      "elapsed_ms": 2752.39,
+      "bytes": 8160
+    },
+    {
+      "chunk": 53,
+      "elapsed_ms": 2752.77,
+      "bytes": 8160
+    },
+    {
+      "chunk": 54,
+      "elapsed_ms": 2793.88,
+      "bytes": 15840
+    },
+    {
+      "chunk": 55,
+      "elapsed_ms": 2815.19,
+      "bytes": 8160
+    },
+    {
+      "chunk": 56,
+      "elapsed_ms": 2875.01,
+      "bytes": 15840
+    },
+    {
+      "chunk": 57,
+      "elapsed_ms": 2899.41,
+      "bytes": 8160
+    },
+    {
+      "chunk": 58,
+      "elapsed_ms": 2934.24,
+      "bytes": 7680
+    },
+    {
+      "chunk": 59,
+      "elapsed_ms": 2995.62,
+      "bytes": 16320
+    },
+    {
+      "chunk": 60,
+      "elapsed_ms": 3018.68,
+      "bytes": 7680
+    },
+    {
+      "chunk": 61,
+      "elapsed_ms": 3088.56,
+      "bytes": 16320
+    },
+    {
+      "chunk": 62,
+      "elapsed_ms": 3101.41,
+      "bytes": 7680
+    },
+    {
+      "chunk": 63,
+      "elapsed_ms": 3140.0,
+      "bytes": 8160
+    },
+    {
+      "chunk": 64,
+      "elapsed_ms": 3273.39,
+      "bytes": 15840
+    },
+    {
+      "chunk": 65,
+      "elapsed_ms": 3273.47,
+      "bytes": 8160
+    },
+    {
+      "chunk": 66,
+      "elapsed_ms": 3332.48,
+      "bytes": 15840
+    },
+    {
+      "chunk": 67,
+      "elapsed_ms": 3428.41,
+      "bytes": 8160
+    },
+    {
+      "chunk": 68,
+      "elapsed_ms": 3538.31,
+      "bytes": 8160
+    },
+    {
+      "chunk": 69,
+      "elapsed_ms": 3688.55,
+      "bytes": 15840
+    },
+    {
+      "chunk": 70,
+      "elapsed_ms": 3842.57,
+      "bytes": 8160
+    },
+    {
+      "chunk": 71,
+      "elapsed_ms": 3929.99,
+      "bytes": 15840
+    },
+    {
+      "chunk": 72,
+      "elapsed_ms": 3983.05,
+      "bytes": 8160
+    },
+    {
+      "chunk": 73,
+      "elapsed_ms": 4044.5,
+      "bytes": 7680
+    },
+    {
+      "chunk": 74,
+      "elapsed_ms": 4136.86,
+      "bytes": 16320
+    },
+    {
+      "chunk": 75,
+      "elapsed_ms": 4187.24,
+      "bytes": 7680
+    },
+    {
+      "chunk": 76,
+      "elapsed_ms": 4321.62,
+      "bytes": 16320
+    },
+    {
+      "chunk": 77,
+      "elapsed_ms": 4322.02,
+      "bytes": 7680
+    },
+    {
+      "chunk": 78,
+      "elapsed_ms": 4337.15,
+      "bytes": 16320
+    },
+    {
+      "chunk": 79,
+      "elapsed_ms": 4339.13,
+      "bytes": 2880
+    },
+    {
+      "chunk": 80,
+      "elapsed_ms": 4342.42,
+      "bytes": 1440
+    },
+    {
+      "chunk": 81,
+      "elapsed_ms": 4345.89,
+      "bytes": 1440
+    }
+  ]
+}

@@ -701,7 +701,7 @@ abstract class AppLocalizations {
   /// Short body of the AI chat consent dialog.
   ///
   /// In en, this message translates to:
-  /// **'What you type in the chat, files you attach, and the parts of your lecture notes that relate to your question are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your name and email address are not sent (unless they are in what you type or attach).'**
+  /// **'What you type in the chat, files you attach, the parts of your lecture notes that relate to your question, and some of your profile (such as your username) are sent to outside AI services (Anthropic, Google, OpenAI) and search services (Brave, Tavily) to write the answer. Your full name and email address are not sent (unless they are in what you type or attach).'**
   String get aiChatConsentDialogMessage;
 
   /// Text button (with a trash icon) below the recording controls that opens the discard-recording confirmation dialog. Different from recordingDiscardConfirmButton, which is the dialog's own confirm action.
@@ -1732,6 +1732,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Analysis Failed'**
   String get processingViewFailedTitle;
+
+  /// Headline on the processing screen when analysis stopped because the recording contains no speech.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech detected'**
+  String get taskFailureNoSpeechTitle;
+
+  /// Explanation shown when analysis stopped because transcription found no speech. Retrying would give the same result, so no retry button is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t hear anyone speaking in this recording, so there\'s nothing to analyze. Check that the microphone picked up the lecture.'**
+  String get taskFailureNoSpeechMessage;
+
+  /// Headline on the processing screen when analysis stopped because the lecture's audio file never reached the server.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio not uploaded'**
+  String get taskFailureAudioNotUploadedTitle;
+
+  /// Shown when analysis cannot start or stopped because the lecture's audio file has not been uploaded to the server.
+  ///
+  /// In en, this message translates to:
+  /// **'This lecture\'s audio hasn\'t reached the server yet. Keep the app open until the upload finishes, then try again.'**
+  String get taskFailureAudioNotUploadedMessage;
 
   /// Headline shown on the processing screen while the lecture's analysis job is actively running.
   ///
@@ -3085,6 +3109,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t restore purchases. Please try again.'**
   String get plansRestorePurchasesErrorMessage;
+
+  /// iOS-only text link on the Plans page footer (next to Restore Purchases) that opens Apple's offer code redemption sheet, so a user can enter a promotional subscription code.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Code'**
+  String get plansRedeemCodeButton;
+
+  /// Title of dialogs shown after the user closes Apple's offer code redemption sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem Code'**
+  String get plansRedeemCodeTitle;
+
+  /// Dialog message shown when the App Store accepted the offer code but the new plan is not reflected on the account yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your code was redeemed. It may take a few minutes for your plan to update.'**
+  String get plansRedeemCodePendingMessage;
+
+  /// Progress dialog message shown after the user closes Apple's offer code sheet, while the app waits to see whether a code was redeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your code…'**
+  String get plansRedeemCodeCheckingMessage;
+
+  /// Progress dialog message shown once the redeemed code is detected, while the new plan is being applied to the account.
+  ///
+  /// In en, this message translates to:
+  /// **'Code accepted. Updating your plan…'**
+  String get plansRedeemCodeApplyingMessage;
+
+  /// Dialog message shown when the code redemption progress dialog finishes without detecting a new subscription (the user may have cancelled, or the purchase may need to be restored).
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t confirm a redeemed code. If you closed the code screen without redeeming, there\'s nothing to do. If you did redeem a code, tap Restore Purchases.'**
+  String get plansRedeemCodeNotDetectedMessage;
+
+  /// Button in the code redemption progress dialog that dismisses it and stops waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get plansRedeemCodeCloseButton;
+
+  /// Dialog message shown if opening Apple's offer code redemption sheet or checking its result fails with an unexpected error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open code redemption. Please try again.'**
+  String get plansRedeemCodeErrorMessage;
 
   /// Error message shown on the Plans page when the plan list or store pricing fails to load.
   ///
@@ -6115,6 +6187,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{credits} credits'**
   String aiChatCreditsUsed(String credits);
+
+  /// No description provided for @codeBlockCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get codeBlockCopy;
+
+  /// No description provided for @codeBlockCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get codeBlockCopied;
 
   /// AI chat. Ported from the web app string "chatActionCopy".
   ///

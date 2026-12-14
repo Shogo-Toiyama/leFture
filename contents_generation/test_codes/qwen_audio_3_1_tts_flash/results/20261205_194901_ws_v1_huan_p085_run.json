@@ -1,0 +1,111 @@
+{
+  "timestamp_utc": "20261205_194901",
+  "tag": "v1_huan_p085",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "mode": "ws",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like a calm, grounded, warm, yet passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and naturally enthusiastic without sounding shrill.",
+  "language_hint": "ja",
+  "text_chars": 23,
+  "input_text": "こんにちは！私はレフチャー！一緒に勉強しない？",
+  "output_audio_path": "results/20261205_194901_ws_v1_huan_p085_longanhuan_v3.1.mp3",
+  "audio_duration_sec": 5.976,
+  "rtf": 0.194,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 14,
+    "output_tokens": 53,
+    "input_cost_usd": 3.22e-06,
+    "output_cost_usd": 9.911e-05,
+    "total_cost_usd": 0.00010233
+  },
+  "request_id": "6d45e2aed816421ab03fd0e4fdd7e043",
+  "streaming_direction": "output_only",
+  "ws_handshake_ms": 1164.84,
+  "text_chunk_count": 1,
+  "text_input_done_ms": 0.27,
+  "chunk_count": 11,
+  "total_latency_ms": 1159.05,
+  "total_latency_sec": 1.159,
+  "ttfb_ms": 341.96,
+  "ttfb_sec": 0.342,
+  "audio_bytes": 119611,
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 53,
+    "total_tokens": 67,
+    "characters": 28
+  },
+  "text_send_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 0.0,
+      "chars": 23,
+      "text": "こんにちは！私はレフチャー！一緒に勉強しない？"
+    }
+  ],
+  "audio_chunk_timeline": [
+    {
+      "chunk": 1,
+      "elapsed_ms": 341.99,
+      "bytes": 9211
+    },
+    {
+      "chunk": 2,
+      "elapsed_ms": 429.89,
+      "bytes": 10560
+    },
+    {
+      "chunk": 3,
+      "elapsed_ms": 621.12,
+      "bytes": 11040
+    },
+    {
+      "chunk": 4,
+      "elapsed_ms": 689.68,
+      "bytes": 22080
+    },
+    {
+      "chunk": 5,
+      "elapsed_ms": 737.6,
+      "bytes": 11040
+    },
+    {
+      "chunk": 6,
+      "elapsed_ms": 856.09,
+      "bytes": 22080
+    },
+    {
+      "chunk": 7,
+      "elapsed_ms": 955.9,
+      "bytes": 11040
+    },
+    {
+      "chunk": 8,
+      "elapsed_ms": 957.8,
+      "bytes": 11520
+    },
+    {
+      "chunk": 9,
+      "elapsed_ms": 968.16,
+      "bytes": 6240
+    },
+    {
+      "chunk": 10,
+      "elapsed_ms": 968.45,
+      "bytes": 3360
+    },
+    {
+      "chunk": 11,
+      "elapsed_ms": 968.72,
+      "bytes": 1440
+    }
+  ]
+}

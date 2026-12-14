@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "20261205_082723",
+  "tag": "en_short_emotion",
+  "model": "qwen-audio-3.1-tts-flash",
+  "voice": "longanhuan_v3.1",
+  "mode": "http",
+  "region": "ap-southeast-1",
+  "workspace": null,
+  "format": "mp3",
+  "sample_rate": 24000,
+  "instruction": "Speak like an electric, warm, and passionate friend and teaching assistant sitting right beside a university student—approachable, encouraging, and genuinely excited to make concepts click, with lively intonation and natural conversational pacing.",
+  "language_hint": "en",
+  "text_chars": 215,
+  "input_text": "[sighing] Ugh, I know this proof looks super intimidating at first glance. [excited] Good news though—you actually only need two tiny rules to crack the whole thing! [laughing] Pretty wild how simple it gets, right?",
+  "output_audio_path": "results/20261205_082723_http_en_short_emotion_longanhuan_v3.1.mp3",
+  "audio_duration_sec": 15.264,
+  "rtf": 0.205,
+  "estimated_cost": {
+    "rate_per_1m_tokens_usd": {
+      "input": 0.23,
+      "output": 1.87
+    },
+    "input_tokens": 43,
+    "output_tokens": 190,
+    "input_cost_usd": 9.89e-06,
+    "output_cost_usd": 0.0003553,
+    "total_cost_usd": 0.00036519
+  },
+  "request_id": "66cdcdb3-b853-9b6e-b3fa-338690b1c9aa",
+  "audio_id": "audio_66cdcdb3-b853-9b6e-b3fa-338690b1c9aa",
+  "expires_at": 1796545644,
+  "api_latency_ms": 2370.19,
+  "api_latency_sec": 2.37,
+  "download_latency_ms": 754.85,
+  "download_latency_sec": 0.755,
+  "total_latency_ms": 3125.04,
+  "total_latency_sec": 3.125,
+  "ttfb_ms": null,
+  "ttfb_sec": null,
+  "audio_bytes": 305371,
+  "usage": {
+    "input_tokens": 43,
+    "output_tokens": 190,
+    "total_tokens": 233,
+    "characters": 215
+  }
+}

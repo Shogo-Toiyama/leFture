@@ -4,28 +4,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { CHAT_MENTION_RE, type ChatMessage } from '../../types/chat';
 import { ReportSheet } from '../ReportSheet';
 
-/** クリップボードへ書く。権限が無い・古い環境では、一時的なtextareaを選択してコピーする。 */
-async function writeClipboard(text: string): Promise<boolean> {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    document.body.appendChild(area);
-    area.select();
-    try {
-      return document.execCommand('copy');
-    } catch {
-      return false;
-    } finally {
-      document.body.removeChild(area);
-    }
-  }
-}
+import { writeClipboard } from '../../lib/clipboard';
 
 interface ChatMessageActionsProps {
   /** コピーする文字列(出典の印などの不要なラベルを取り除いた本文) */

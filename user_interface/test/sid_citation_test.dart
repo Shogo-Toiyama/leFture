@@ -92,4 +92,38 @@ void main() {
       );
     });
   });
+
+  group('一重カッコの厳格SID引用', () {
+    test('範囲・カンマ区切り・英数字直後を検出して除去できる', () {
+      const input =
+          'まとめられました。[s000136-s000139]\n'
+          '説明です。[s000191-s000194, s000197, s000377-s000378]\n'
+          'This is important[s000123].';
+      final parsed = parseSidCitations(input);
+      expect(parsed.length, 3);
+      expect(parsed[0].sids, [136, 137, 138, 139]);
+      expect(parsed[1].sids, [191, 192, 193, 194, 197, 377, 378]);
+      expect(parsed[2].sids, [123]);
+
+      expect(
+        stripSidCitations(input),
+        'まとめられました。\n説明です。\nThis is important.',
+      );
+    });
+
+    test('配列添字や数式・通常カッコ・閉じ忘れでは誤爆しない', () {
+      const safeText =
+          'arr[s0] + arr[s1] + [s1, s2] + [0, 1] + [a-b] + [s000123 see above] + [s000123';
+      expect(parseSidCitations(safeText), isEmpty);
+      expect(stripSidCitations(safeText), safeText);
+    });
+
+    test('通常カッコの内側にある二重カッコ引用も取りこぼさない', () {
+      const input = '[補足: ⟦s000042⟧]';
+      final parsed = parseSidCitations(input);
+      expect(parsed.length, 1);
+      expect(parsed.first.sids, [42]);
+      expect(stripSidCitations(input), '[補足:]');
+    });
+  });
 }

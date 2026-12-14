@@ -1,3 +1,6 @@
+import { mapOutsideCodeFences } from '../../lib/markdownFences';
+import { CodeBlockStreamingContext, MarkdownCodeBlock } from '../CodeBlock';
+import { rehypeCodeBlocks } from '../../lib/codeHighlight';
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -326,7 +329,7 @@ const UserMessage: React.FC<{
 
 // 回答本文のMarkdown: GFM(表など)と数式(KaTeX)
 const MARKDOWN_REMARK_PLUGINS = [remarkGfm, remarkMath, remarkBracketEmphasis];
-const MARKDOWN_REHYPE_PLUGINS = [rehypeKatex];
+const MARKDOWN_REHYPE_PLUGINS = [rehypeCodeBlocks, rehypeKatex];
 
 function canOpenCitation(citation: ChatCitation | undefined): boolean {
   return (
@@ -432,7 +435,7 @@ const AssistantMessage: React.FC<{
 
   // 数式(LaTeX)をremark-mathが読める形にそろえてから、引用をリンクにし、太字を直す(どちらも数式の中は触らない)
   const markdown = useMemo(
-    () => fixBoldPunctuationSpacing(linkifyCitations(prepareMath(message.content), refs)),
+    () => mapOutsideCodeFences(message.content, segment => fixBoldPunctuationSpacing(linkifyCitations(prepareMath(segment), refs))),
     [message.content, refs]
   );
 
@@ -519,46 +522,49 @@ const AssistantMessage: React.FC<{
   }
 
   const markdownBody = (
-    <div className={`chat-markdown ${isGenerating ? 'is-streaming' : ''}`}>
-      <ReactMarkdown
-        remarkPlugins={MARKDOWN_REMARK_PLUGINS}
-        rehypePlugins={MARKDOWN_REHYPE_PLUGINS}
-        components={{
-          a: ({ href, children }) => {
-            const parsed = parseCitationHref(href);
-            if (parsed !== null) {
-              const { ref, specs } = parsed;
-              const citation = byRef.get(ref);
+    <CodeBlockStreamingContext.Provider value={isGenerating}>
+      <div className={`chat-markdown ${isGenerating ? 'is-streaming' : ''}`}>
+        <ReactMarkdown
+          remarkPlugins={MARKDOWN_REMARK_PLUGINS}
+          rehypePlugins={MARKDOWN_REHYPE_PLUGINS}
+          components={{
+            pre: MarkdownCodeBlock,
+            a: ({ href, children }) => {
+              const parsed = parseCitationHref(href);
+              if (parsed !== null) {
+                const { ref, specs } = parsed;
+                const citation = byRef.get(ref);
+                return (
+                  <button
+                    type="button"
+                    className="chat-cite-marker"
+                    title={citation?.label}
+                    disabled={!canOpenCitation(citation)}
+                    // 押した引用の区切りをハイライトして見せる
+                    onClick={() => citation && setPreview({ citation, specs })}
+                  >
+                    {ref}
+                  </button>
+                );
+              }
               return (
-                <button
-                  type="button"
-                  className="chat-cite-marker"
-                  title={citation?.label}
-                  disabled={!canOpenCitation(citation)}
-                  // 押した引用の区切りをハイライトして見せる
-                  onClick={() => citation && setPreview({ citation, specs })}
-                >
-                  {ref}
-                </button>
+                <a href={href} target="_blank" rel="noreferrer">
+                  {children}
+                </a>
               );
-            }
-            return (
-              <a href={href} target="_blank" rel="noreferrer">
-                {children}
-              </a>
-            );
-          },
-          input: ({ node, ...props }) => {
-            if (props.type === 'checkbox') {
-              return <InteractiveCheckbox {...props} />;
-            }
-            return <input {...props} />;
-          },
-        }}
-      >
-        {markdown}
-      </ReactMarkdown>
-    </div>
+            },
+            input: ({ node, ...props }) => {
+              if (props.type === 'checkbox') {
+                return <InteractiveCheckbox {...props} />;
+              }
+              return <input {...props} />;
+            },
+          }}
+        >
+          {markdown}
+        </ReactMarkdown>
+      </div>
+    </CodeBlockStreamingContext.Provider>
   );
 
   return (

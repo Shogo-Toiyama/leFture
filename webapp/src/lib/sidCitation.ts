@@ -1,3 +1,5 @@
+import { fencedCodeRanges, mapOutsideCodeFences } from './markdownFences';
+
 /**
  * SID引用記法 (⟦s000010-s000012⟧) のパース/修復/除去。
  * user_interface/lib/core/utils/sid_citation.dart の移植。
@@ -15,7 +17,8 @@
  * 絶対に足さないこと。
  */
 
-const OPEN_BRACKETS = ['⟦', '〚', '[['];
+const OPEN_BRACKETS = ['⟦', '〚', '[[', '['];
+const DOUBLE_OPEN_BRACKETS = ['⟦', '〚', '[['];
 const CLOSE_BRACKETS = ['⟧', '〛', ']]'];
 const DASH_CHARS = '-‐‑‒–—―−－~〜～';
 const COMMA_CHARS = ',，、;；';
@@ -25,9 +28,19 @@ function escapeRegExp(s: string): string {
 }
 
 const OPEN_PATTERN = new RegExp(OPEN_BRACKETS.map(escapeRegExp).join('|'));
+const DOUBLE_OPEN_PATTERN = new RegExp(DOUBLE_OPEN_BRACKETS.map(escapeRegExp).join('|'));
 const CLOSE_PATTERN = new RegExp(CLOSE_BRACKETS.map(escapeRegExp).join('|'));
 const VALID_BODY_CHAR = new RegExp(`[sS0-9 \\t${DASH_CHARS}${COMMA_CHARS}]`);
 const SID_PATTERN = /[sS]\s*0*(\d{1,6})/;
+const STRICT_SID_ITEM_PATTERN = new RegExp(
+  `^\\s*[sS]\\s*(?:0\\d{1,5}|\\d{4,6})(?:\\s*[${DASH_CHARS}]\\s*[sS]\\s*(?:0\\d{1,5}|\\d{4,6}))?\\s*$`
+);
+
+function isStrictSidBody(body: string): boolean {
+  const parts = body.split(new RegExp(`[${COMMA_CHARS}]`)).filter((p) => p.trim().length > 0);
+  if (parts.length === 0) return false;
+  return parts.every((p) => STRICT_SID_ITEM_PATTERN.test(p));
+}
 
 export function formatSid(n: number): string {
   return `s${n.toString().padStart(6, '0')}`;
@@ -111,6 +124,8 @@ export interface SidCitation {
  */
 export function parseSidCitations(text: string): SidCitation[] {
   const results: SidCitation[] = [];
+  const fences = fencedCodeRanges(text);
+  let fenceIndex = 0;
   let searchStart = 0;
 
   while (searchStart < text.length) {
@@ -118,11 +133,51 @@ export function parseSidCitations(text: string): SidCitation[] {
     if (!openMatch) break;
 
     const openStart = searchStart + openMatch.index;
+    while (fenceIndex < fences.length && fences[fenceIndex].end <= openStart) fenceIndex++;
+    const fence = fences[fenceIndex];
+    if (fence && openStart >= fence.start) {
+      searchStart = fence.end;
+      continue;
+    }
     const bodyStart = openStart + openMatch[0].length;
+    const openToken = openMatch[0];
 
-    const rest = text.slice(bodyStart);
+    const rest = text.slice(bodyStart, fence?.start);
+
+    if (openToken === '[') {
+      // 一重カッコは厳格に閉じる ']' まで（改行や別の '[' を跨がない）かつ中身が厳格SIDのみの場合だけ採用する。
+      const closeIdx = rest.indexOf(']');
+      const newlineIdx = rest.indexOf('\n');
+      const nextSingleOpenIdx = rest.indexOf('[');
+      if (
+        closeIdx !== -1 &&
+        (newlineIdx === -1 || closeIdx < newlineIdx) &&
+        (nextSingleOpenIdx === -1 || closeIdx < nextSingleOpenIdx)
+      ) {
+        const bodyEnd = bodyStart + closeIdx;
+        const citationEnd = bodyEnd + 1;
+        const body = text.slice(bodyStart, bodyEnd);
+        if (isStrictSidBody(body)) {
+          const sids = parseSidBody(body);
+          if (sids.length > 0) {
+            results.push({
+              raw: text.slice(openStart, citationEnd),
+              start: openStart,
+              end: citationEnd,
+              sids,
+              sidStrings: sids.map(formatSid),
+            });
+            searchStart = citationEnd;
+            continue;
+          }
+        }
+      }
+      searchStart = openStart + 1;
+      continue;
+    }
+
     const closeMatch = CLOSE_PATTERN.exec(rest);
-    const nextOpenMatch = OPEN_PATTERN.exec(rest);
+    const nextOpenMatch = DOUBLE_OPEN_PATTERN.exec(rest);
 
     let bodyEnd: number;
     let citationEnd: number;
@@ -132,7 +187,7 @@ export function parseSidCitations(text: string): SidCitation[] {
     } else {
       // 閉じカッコが無いケースの修復
       let cursor = bodyStart;
-      while (cursor < text.length && VALID_BODY_CHAR.test(text[cursor])) cursor += 1;
+      while (cursor < (fence?.start ?? text.length) && VALID_BODY_CHAR.test(text[cursor])) cursor += 1;
       bodyEnd = cursor;
       citationEnd = cursor;
     }
@@ -231,7 +286,7 @@ const FIGURE_PLACEHOLDER_PATTERN = /<!--\s*FIGURE:[\s\S]*?-->/g;
  * 全体のtrim等は行わない。
  */
 export function stripFigurePlaceholders(text: string): string {
-  return text.replace(FIGURE_PLACEHOLDER_PATTERN, '');
+  return mapOutsideCodeFences(text, segment => segment.replace(FIGURE_PLACEHOLDER_PATTERN, ''));
 }
 
 /**
@@ -240,10 +295,10 @@ export function stripFigurePlaceholders(text: string): string {
  */
 export function replaceFigurePlaceholders(text: string): string {
   let index = 0;
-  return text.replace(FIGURE_PLACEHOLDER_PATTERN, () => {
+  return mapOutsideCodeFences(text, segment => segment.replace(FIGURE_PLACEHOLDER_PATTERN, () => {
     const replacement = `\n\n![figure](figure:${index})\n\n`;
     index += 1;
     return replacement;
-  });
+  }));
 }
 

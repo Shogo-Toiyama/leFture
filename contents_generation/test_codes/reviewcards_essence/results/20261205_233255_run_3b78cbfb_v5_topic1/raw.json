@@ -1,0 +1,310 @@
+{
+ "meta": {
+  "mode": "run",
+  "prompt_version": "v5",
+  "model": "anthropic/claude-haiku-5-5",
+  "lecture_id": "3b78cbfb-0c0f-59fc-8b64-ca68d2cc5715",
+  "topic": {
+   "idx": 1,
+   "title": "ジェネレーター、イテレーター、関数による反復処理",
+   "start_sid": "s000026",
+   "end_sid": "s000248"
+  },
+  "max_tokens_guard": 12000,
+  "reasoning_effort": "low",
+  "wall_seconds": 11.6,
+  "token_cost_usd": 0.00303
+ },
+ "calls": [
+  {
+   "model": "anthropic/claude-haiku-5-5",
+   "request_kwargs": {
+    "model": "anthropic/claude-haiku-5-5",
+    "temperature": 0.2,
+    "num_retries": 3,
+    "max_tokens": 12000,
+    "reasoning_effort": "low",
+    "thinking": {
+     "type": "adaptive",
+     "display": "summarized"
+    }
+   },
+   "system_chars": 23996,
+   "user_chars": 21591,
+   "elapsed_seconds": 11.04,
+   "input_tokens": 17416,
+   "output_tokens": 2078,
+   "finish_reason": "stop",
+   "json_parse_error": null,
+   "cost_usd": 0.00303,
+   "output_json": {
+    "topic_evaluation": {
+     "micro_topics": [
+      {
+       "idx": 1,
+       "title": "ジェネレーターの基本と一時停止",
+       "summary": "ジェネレーターは呼び出すと反復可能かつ反復子のオブジェクトを返し、yieldで値を一つずつ渡す。",
+       "start_sid": "s000027",
+       "end_sid": "s000059"
+      },
+      {
+       "idx": 2,
+       "title": "Kotlinのシーケンスと無限列",
+       "summary": "Kotlinでは同じ仕組みをシーケンスと呼び、反復子を明示的に取り出す必要があり、takeで有限に切り出せる。",
+       "start_sid": "s000062",
+       "end_sid": "s000096"
+      },
+      {
+       "idx": 3,
+       "title": "一方向の反復とクラス型反復子の違い",
+       "summary": "ジェネレーターは一方向にしか進めず、クラス型の反復子は前後に動かせる場合がある。",
+       "start_sid": "s000099",
+       "end_sid": "s000120"
+      },
+      {
+       "idx": 4,
+       "title": "関数渡しによるforEach",
+       "summary": "forEachは要素の反復をコンテナ側に任せ、関数を一つずつ要素に適用する。",
+       "start_sid": "s000121",
+       "end_sid": "s000173"
+      },
+      {
+       "idx": 5,
+       "title": "反復中の変更とネストの限界",
+       "summary": "反復中の要素変更は危険で、単一の位置情報しか持たないため同じ反復子でのネストは難しい。",
+       "start_sid": "s000174",
+       "end_sid": "s000241"
+      }
+     ],
+     "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ要求に応じて返す一方向の列であること、(2) 反復処理を関数に任せるforEachと、反復子を外から使う方式の違い、特にネストやコレクション変更の扱い。Shape: 並列の比較（反復の方法の比較）。Hook: 順番待ちの列の画像で、少しずつ値を渡す様子。Core Why: key point 1（ジェネレーターの一時停止と一方向性）。Gotcha: key point 2（forEachと反復子の比較、反復中の変更の危険とネストの難しさ）。Emphasis: none（講師が試験に出ると明言した箇所はないため）。Left out: 言語ごとの構文詳細、PHPの脆弱性の話、Haskellのtake関数の詳細。",
+     "core_concept_identified": "値を一つずつ渡す反復の方法比較"
+    },
+    "review_cards": [
+     {
+      "card_type": "hook",
+      "hero_emoji": "🎫",
+      "title": "順番待ちの整理券",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "前回は、値の列をひとつずつ取り出す反復可能オブジェクトと反復子、そして要求されたときだけ値を作るジェネレーターを学びましたね。"
+       },
+       {
+        "type": "quote",
+        "text": "反復は、窓口で整理券を一枚ずつ呼んでもらう順番待ちのようなもの。呼ばれるまで次の人は動かない！"
+       }
+      ]
+     },
+     {
+      "card_type": "core_why",
+      "hero_emoji": "⏸️",
+      "title": "止まっては進むジェネレーター",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "ジェネレーターは、関数でありながら値の列を作れる不思議な仕組みです。ここが面白いところで、関数を呼んでも中身は最初から動きません。⟦s000036⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "値が欲しくなると、ジェネレーターは **yield** のところまで走って、値をひとつ渡してから一時停止します。次に値を求められたら、止まった場所から再開するんです！⟦s000040⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "info",
+        "text": "ジェネレーターは **一方向** にしか進めません。次の値を返すだけで、前の値に戻ることはできないんです。⟦s000107⟧⟦s000108⟧"
+       },
+       {
+        "type": "code",
+        "code_string": "for word of gen(3) {\n  console.log(word);\n}",
+        "language": "javascript",
+        "explanation": "JavaScriptでは、ジェネレーターをループでそのまま使えます。⟦s000057⟧⟦s000058⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "gotcha",
+      "hero_emoji": "🔁",
+      "title": "関数に任せるか、自分で回すか",
+      "content_blocks": [
+       {
+        "type": "paragraph",
+        "text": "もうひとつの方法は、反復の仕事を関数に任せる **forEach** です。ここでは、要素を一つずつ取り出すループを書く代わりに、要素に対して行う処理を関数として渡します。⟦s000128⟧⟦s000131⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "コンテナは自分の中身の並びを知っているので、順番に回りながら渡された関数を各要素に適用します。⟦s000149⟧⟦s000161⟧"
+       },
+       {
+        "type": "callout",
+        "alert_type": "warning",
+        "text": "反復中に要素を追加したり削除したりすると、反復子が無効になってしまい、思わぬ問題が起きます。⟦s000197⟧⟦s000199⟧"
+       },
+       {
+        "type": "paragraph",
+        "text": "さらに、forEachでは二重ループ（ネスト）が書きにくいんです。反復子なら、iとjの二つを別々に持てるので、二つの要素を簡単に比べられます。⟦s000207⟧⟦s000210⟧"
+       }
+      ]
+     },
+     {
+      "card_type": "next_action",
+      "hero_emoji": "🚀",
+      "title": "地図と次への扉",
+      "content_blocks": [
+       {
+        "type": "list",
+        "items": [
+         "ジェネレーターは値を要求された分だけ一方向に生成する。",
+         "forEachは反復を関数に任せるが、ネストや要素の変更には注意が必要。"
+        ]
+       },
+       {
+        "type": "paragraph",
+        "text": "次は並行処理の話に進みます。反復の順番をどう管理するかという考え方が、同時に動く処理をどう扱うかにもつながっていくので、楽しみにしていてください！"
+       },
+       {
+        "type": "paragraph",
+        "text": "このカードは重要な要点だけをまとめたものです。詳しい全体像は、詳細ノート（Deep Notes）で確認してください。"
+       }
+      ]
+     }
+    ]
+   },
+   "output_text": null
+  }
+ ],
+ "result": [
+  {
+   "topic_evaluation": {
+    "micro_topics": [
+     {
+      "idx": 1,
+      "title": "ジェネレーターの基本と一時停止",
+      "summary": "ジェネレーターは呼び出すと反復可能かつ反復子のオブジェクトを返し、yieldで値を一つずつ渡す。",
+      "start_sid": "s000027",
+      "end_sid": "s000059"
+     },
+     {
+      "idx": 2,
+      "title": "Kotlinのシーケンスと無限列",
+      "summary": "Kotlinでは同じ仕組みをシーケンスと呼び、反復子を明示的に取り出す必要があり、takeで有限に切り出せる。",
+      "start_sid": "s000062",
+      "end_sid": "s000096"
+     },
+     {
+      "idx": 3,
+      "title": "一方向の反復とクラス型反復子の違い",
+      "summary": "ジェネレーターは一方向にしか進めず、クラス型の反復子は前後に動かせる場合がある。",
+      "start_sid": "s000099",
+      "end_sid": "s000120"
+     },
+     {
+      "idx": 4,
+      "title": "関数渡しによるforEach",
+      "summary": "forEachは要素の反復をコンテナ側に任せ、関数を一つずつ要素に適用する。",
+      "start_sid": "s000121",
+      "end_sid": "s000173"
+     },
+     {
+      "idx": 5,
+      "title": "反復中の変更とネストの限界",
+      "summary": "反復中の要素変更は危険で、単一の位置情報しか持たないため同じ反復子でのネストは難しい。",
+      "start_sid": "s000174",
+      "end_sid": "s000241"
+     }
+    ],
+    "card_mapping_strategy": "Key points: (1) ジェネレーターは値を一つずつ要求に応じて返す一方向の列であること、(2) 反復処理を関数に任せるforEachと、反復子を外から使う方式の違い、特にネストやコレクション変更の扱い。Shape: 並列の比較（反復の方法の比較）。Hook: 順番待ちの列の画像で、少しずつ値を渡す様子。Core Why: key point 1（ジェネレーターの一時停止と一方向性）。Gotcha: key point 2（forEachと反復子の比較、反復中の変更の危険とネストの難しさ）。Emphasis: none（講師が試験に出ると明言した箇所はないため）。Left out: 言語ごとの構文詳細、PHPの脆弱性の話、Haskellのtake関数の詳細。",
+    "core_concept_identified": "値を一つずつ渡す反復の方法比較"
+   },
+   "review_cards": [
+    {
+     "card_type": "hook",
+     "hero_emoji": "🎫",
+     "title": "順番待ちの整理券",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "前回は、値の列をひとつずつ取り出す反復可能オブジェクトと反復子、そして要求されたときだけ値を作るジェネレーターを学びましたね。"
+      },
+      {
+       "type": "quote",
+       "text": "反復は、窓口で整理券を一枚ずつ呼んでもらう順番待ちのようなもの。呼ばれるまで次の人は動かない！"
+      }
+     ]
+    },
+    {
+     "card_type": "core_why",
+     "hero_emoji": "⏸️",
+     "title": "止まっては進むジェネレーター",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "ジェネレーターは、関数でありながら値の列を作れる不思議な仕組みです。ここが面白いところで、関数を呼んでも中身は最初から動きません。⟦s000036⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "値が欲しくなると、ジェネレーターは **yield** のところまで走って、値をひとつ渡してから一時停止します。次に値を求められたら、止まった場所から再開するんです！⟦s000040⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "info",
+       "text": "ジェネレーターは **一方向** にしか進めません。次の値を返すだけで、前の値に戻ることはできないんです。⟦s000107⟧⟦s000108⟧"
+      },
+      {
+       "type": "code",
+       "code_string": "for word of gen(3) {\n  console.log(word);\n}",
+       "language": "javascript",
+       "explanation": "JavaScriptでは、ジェネレーターをループでそのまま使えます。⟦s000057⟧⟦s000058⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "gotcha",
+     "hero_emoji": "🔁",
+     "title": "関数に任せるか、自分で回すか",
+     "content_blocks": [
+      {
+       "type": "paragraph",
+       "text": "もうひとつの方法は、反復の仕事を関数に任せる **forEach** です。ここでは、要素を一つずつ取り出すループを書く代わりに、要素に対して行う処理を関数として渡します。⟦s000128⟧⟦s000131⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "コンテナは自分の中身の並びを知っているので、順番に回りながら渡された関数を各要素に適用します。⟦s000149⟧⟦s000161⟧"
+      },
+      {
+       "type": "callout",
+       "alert_type": "warning",
+       "text": "反復中に要素を追加したり削除したりすると、反復子が無効になってしまい、思わぬ問題が起きます。⟦s000197⟧⟦s000199⟧"
+      },
+      {
+       "type": "paragraph",
+       "text": "さらに、forEachでは二重ループ（ネスト）が書きにくいんです。反復子なら、iとjの二つを別々に持てるので、二つの要素を簡単に比べられます。⟦s000207⟧⟦s000210⟧"
+      }
+     ]
+    },
+    {
+     "card_type": "next_action",
+     "hero_emoji": "🚀",
+     "title": "地図と次への扉",
+     "content_blocks": [
+      {
+       "type": "list",
+       "items": [
+        "ジェネレーターは値を要求された分だけ一方向に生成する。",
+        "forEachは反復を関数に任せるが、ネストや要素の変更には注意が必要。"
+       ]
+      },
+      {
+       "type": "paragraph",
+       "text": "次は並行処理の話に進みます。反復の順番をどう管理するかという考え方が、同時に動く処理をどう扱うかにもつながっていくので、楽しみにしていてください！"
+      },
+      {
+       "type": "paragraph",
+       "text": "このカードは重要な要点だけをまとめたものです。詳しい全体像は、詳細ノート（Deep Notes）で確認してください。"
+      }
+     ]
+    }
+   ],
+   "topic_idx": 1
+  }
+ ]
+}

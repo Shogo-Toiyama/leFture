@@ -12,6 +12,7 @@ from app.services.helpers.helpers import (
     _build_bilingual_gloss_instruction,
     _render_conditional_sections,
     _get_previous_lecture_topics,
+    normalize_sid_citations_in_obj,
 )
 
 
@@ -21,7 +22,8 @@ def _keyword_strings(topic: Dict[str, Any]) -> List[str]:
     return [kw["keyword"] for kw in (topic.get("keywords") or []) if isinstance(kw, dict) and kw.get("keyword")]
 
 
-REVIEW_CARD_MODEL = "anthropic/claude-haiku-5-5"
+# 2026-11-23 Google課題の提出期間だけ一時的にGemini 4 Hydrogenへ差し替え(提出後にHaiku 5.5へ戻す。ユーザー判断)。
+REVIEW_CARD_MODEL = "gemini/gemini-4-hydrogen"  # 戻すとき: "anthropic/claude-haiku-5-5"
 # max_tokensは思考トークン込み。途中で切れるとJSONが壊れるので高めにとる
 # (2026-11 移行実験 contents_generation/test_codes/haiku_migration_tone で最大でも約5千トークン)。
 REVIEW_CARD_MAX_TOKENS = 32000
@@ -82,7 +84,7 @@ REVIEW_CARD_SCHEMA: Dict[str, Any] = {
                                     "alert_type": {"type": "string", "enum": ["info", "warning", "error"]},
                                     "text": _STR,
                                 }),
-                                _block_schema("code", ["code_string"],
+                                _block_schema("code", ["code_string", "language"],
                                               {"code_string": _STR, "language": _STR, "explanation": _STR}),
                                 _block_schema("list", ["items"], {"items": {"type": "array", "items": _STR}}),
                             ]
@@ -285,7 +287,7 @@ class ReviewCardGenerationService:
             )
 
             if not res.json_parse_error and res.output_json and _has_expected_cards(res.output_json):
-                result = res.output_json
+                result = normalize_sid_citations_in_obj(res.output_json)
                 result["topic_idx"] = topic_idx # 紐付け用
                 # ③ 成功したらR2にキャッシュ保存
                 await asyncio.to_thread(storage_service.save_json_cache, cache_path, result)

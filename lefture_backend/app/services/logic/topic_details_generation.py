@@ -3,13 +3,20 @@ import asyncio
 from typing import Any, Dict, List
 from app.core.r2_storage import storage_service
 from app.services.helpers.llm_unified import LLMOptions, Message, UnifiedLLM
-from app.services.helpers.helpers import _load_prompt, TaskLogger, _sid_to_int, _build_bilingual_gloss_instruction
+from app.services.helpers.helpers import (
+    _load_prompt,
+    TaskLogger,
+    _sid_to_int,
+    _build_bilingual_gloss_instruction,
+    normalize_sid_citations,
+)
 
 class TopicDetailGenerationService:
     def __init__(self, llm: UnifiedLLM, logger: TaskLogger):
         self.llm = llm
         self.logger = logger
-        self.model_alias = "anthropic/claude-haiku-5-5"
+        # 2026-11-23 Google課題の提出期間だけ一時的にHydrogen(提出後にHaiku 5.5へ戻す)
+        self.model_alias = "gemini/gemini-4-hydrogen"  # 戻すとき: "anthropic/claude-haiku-5-5"
 
     async def run_from_memory(
         self,
@@ -115,11 +122,22 @@ class TopicDetailGenerationService:
             trimmed_transcript = "\n".join(trimmed_lines)
             self.logger.log(f"   [Logic] Generating detail contents for Topic {topic_idx}: {topic_title}")
 
+            # キーワードは名前だけ渡す。定義文(有料プランのみ生成)は「講義では…示された」のような
+            # 書き方なので、DeepNotesにそのまま写り込んで授業への言及が増える(2026-12-05の実験で確認、
+            # contents_generation/test_codes/deepnote_intuition)。
+            topic_for_prompt = {
+                **topic,
+                "keywords": [
+                    k.get("keyword") if isinstance(k, dict) else k
+                    for k in (topic.get("keywords") or [])
+                ],
+            }
+
             messages = [
                 Message(role="system", content=prompt_template,
                         cache_control={"type": "ephemeral"} if use_prompt_cache else None),
                 Message(role="user", content=(
-                    f"Topic segment:\n{json.dumps(topic, ensure_ascii=False)}\n\n"
+                    f"Topic segment:\n{json.dumps(topic_for_prompt, ensure_ascii=False)}\n\n"
                     f"Partial transcript with scope markers:\n{trimmed_transcript}\n\n"
                     "Use [topic] lines as the primary content. "
                     "Use [context] lines only when they clarify the topic."
@@ -132,7 +150,7 @@ class TopicDetailGenerationService:
             if res.output_text:
                 detail = {
                     "topic_idx": topic_idx,
-                    "content": res.output_text
+                    "content": normalize_sid_citations(res.output_text)
                 }
                 # ③ 成功したらR2にキャッシュ保存
                 await asyncio.to_thread(storage_service.save_json_cache, cache_path, detail)

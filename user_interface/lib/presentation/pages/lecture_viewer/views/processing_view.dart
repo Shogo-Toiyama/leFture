@@ -7,6 +7,7 @@ import 'package:lefture/core/utils/dev_log.dart';
 import 'package:lefture/domain/entities/processing_task.dart';
 import 'package:lefture/l10n/generated/app_localizations.dart';
 import 'package:lefture/presentation/pages/lecture_viewer/views/pipeline_steps_list.dart';
+import 'package:lefture/presentation/pages/lecture_viewer/widgets/start_analysis_feedback.dart';
 import 'package:lefture/presentation/themes/app_colors.dart';
 import 'package:lefture/presentation/widgets/custom_dialog.dart';
 import 'package:lefture/presentation/widgets/snag_panel.dart';
@@ -33,6 +34,15 @@ class ProcessingView extends HookConsumerWidget {
         : ref.watch(jobTasksStreamProvider(job.id));
     final tasks = tasksAsync.asData?.value ?? const <ProcessingTask>[];
 
+    // やり直しても結果が変わらない失敗(無音・音声なし)。見出しと説明を専用にする。
+    final failureCode = jobFailed
+        ? tasks.map((t) => t.failureCode).firstWhere((c) => c != null, orElse: () => null)
+        : null;
+    final failureTitle = taskFailureTitle(l10n, failureCode);
+    final failureMessage = taskFailureMessage(l10n, failureCode);
+    // 無音の録音は最初からやり直しても同じ結果になるので、Start Overは出さない。
+    final canStartOver = failureCode != ProcessingTask.noSpeechDetected;
+
     final total = tasks.isEmpty ? processingTaskOrder.length : tasks.length;
     final completed = tasks.where((t) => t.isCompleted).length;
 
@@ -55,6 +65,8 @@ class ProcessingView extends HookConsumerWidget {
       restartState.value = true;
       try {
         await ref.read(lectureControllerProvider.notifier).startAnalysis(lectureId, force: true);
+        // startAnalysisは失敗しても投げないので、ここで状態を見て知らせる。
+        if (context.mounted) showStartAnalysisErrorIfAny(context, ref, l10n, origin: 'processing_view.startOver');
       } finally {
         if (context.mounted) restartState.value = false;
       }
@@ -149,13 +161,24 @@ class ProcessingView extends HookConsumerWidget {
               ),
               const SizedBox(height: 28),
               Text(
-                jobFailed ? l10n.processingViewFailedTitle : l10n.processingViewAnalyzingTitle,
+                jobFailed
+                    ? (failureTitle ?? l10n.processingViewFailedTitle)
+                    : l10n.processingViewAnalyzingTitle,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: AppColors.universe.textStarlight,
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                 ),
               ),
+              if (failureMessage != null) ...[
+                const SizedBox(height: 10),
+                Text(
+                  failureMessage,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: AppColors.universe.textComet, fontSize: 13, height: 1.4),
+                ),
+              ],
               const SizedBox(height: 8),
               Text(
                 l10n.processingViewStepsCompletedLabel(completed, total),
@@ -195,7 +218,7 @@ class ProcessingView extends HookConsumerWidget {
                     style: TextButton.styleFrom(foregroundColor: AppColors.universe.textComet),
                   ),
                 ),
-              ] else ...[
+              ] else if (canStartOver) ...[
                 Padding(
                   padding: const EdgeInsets.only(top: 14),
                   child: TextButton.icon(

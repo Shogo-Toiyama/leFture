@@ -7,6 +7,7 @@ import 'package:lefture/core/utils/markdown_bold_syntax.dart';
 import 'package:lefture/domain/entities/chat.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_colors.dart';
 import 'package:markdown/markdown.dart' as md;
+import 'package:lefture/presentation/widgets/code_block.dart';
 
 /// AIの回答(Markdown)の表示。GFM(表など)・数式・出典の印を描く。
 ///
@@ -23,6 +24,7 @@ class ChatMarkdown extends StatelessWidget {
     this.onCitationTap,
     this.onOpenLink,
     this.fontSize = 15,
+    this.streaming = false,
   });
 
   final String markdown;
@@ -33,6 +35,7 @@ class ChatMarkdown extends StatelessWidget {
   final void Function(ChatCitation citation, List<String> specs)? onCitationTap;
   final void Function(String url)? onOpenLink;
   final double fontSize;
+  final bool streaming;
 
   @override
   Widget build(BuildContext context) {
@@ -52,14 +55,19 @@ class ChatMarkdown extends StatelessWidget {
           height: 1.5,
         ),
       ),
-      checkboxBuilder: (value) => _InteractiveCheckbox(
-        initialValue: value,
-        colors: colors,
-      ),
+      checkboxBuilder: (value) =>
+          _InteractiveCheckbox(initialValue: value, colors: colors),
       extensionSet: md.ExtensionSet.gitHubFlavored,
       inlineSyntaxes: [...cjkSafeInlineSyntaxes, ChatMathInlineSyntax()],
-      blockSyntaxes: const [ChatMathBlockSyntax()],
+      blockSyntaxes: [
+        CodeFenceSyntax(markdown: prepared),
+        const ChatMathBlockSyntax(),
+      ],
       builders: {
+        'pre': CodeBlockBuilder(
+          dark: colors.sheet != ChatColors.paper.sheet,
+          streaming: streaming,
+        ),
         'math_inline': _MathBuilder(colors: colors, block: false),
         'math_block': _MathBuilder(colors: colors, block: true),
         'a': _LinkBuilder(
@@ -112,11 +120,7 @@ MarkdownStyleSheet chatMarkdownStyleSheet(ChatColors c, double fontSize) {
       backgroundColor: c.codeBackground,
     ),
     codeblockPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-    codeblockDecoration: BoxDecoration(
-      color: c.preBackground,
-      borderRadius: BorderRadius.circular(10),
-      border: Border.all(color: c.preBorder),
-    ),
+    codeblockDecoration: const BoxDecoration(),
     blockquote: base.copyWith(color: c.blockquoteText),
     blockquotePadding: const EdgeInsets.only(left: 12),
     blockquoteDecoration: BoxDecoration(
@@ -349,9 +353,9 @@ class _PlainCodeSyntaxHighlighter extends SyntaxHighlighter {
 
   @override
   TextSpan format(String source) => TextSpan(
-        style: style.copyWith(backgroundColor: Colors.transparent),
-        text: source,
-      );
+    style: style.copyWith(backgroundColor: Colors.transparent),
+    text: source,
+  );
 }
 
 /// タップでチェックの切り替えができるチェックボックス。
@@ -378,10 +382,14 @@ class _InteractiveCheckboxState extends State<_InteractiveCheckbox> {
     final isDark = c.sheet.computeLuminance() < 0.5;
     final borderColor = _checked
         ? c.link
-        : (isDark ? Colors.white.withValues(alpha: 0.5) : const Color(0x663E3228));
+        : (isDark
+              ? Colors.white.withValues(alpha: 0.5)
+              : const Color(0x663E3228));
     final bgColor = _checked
         ? c.link
-        : (isDark ? Colors.white.withValues(alpha: 0.08) : const Color(0x143E3228));
+        : (isDark
+              ? Colors.white.withValues(alpha: 0.08)
+              : const Color(0x143E3228));
 
     return GestureDetector(
       onTap: () => setState(() => _checked = !_checked),
@@ -395,10 +403,7 @@ class _InteractiveCheckboxState extends State<_InteractiveCheckbox> {
           decoration: BoxDecoration(
             color: bgColor,
             borderRadius: BorderRadius.circular(4),
-            border: Border.all(
-              color: borderColor,
-              width: 1.6,
-            ),
+            border: Border.all(color: borderColor, width: 1.6),
           ),
           child: _checked
               ? Icon(
@@ -412,4 +417,3 @@ class _InteractiveCheckboxState extends State<_InteractiveCheckbox> {
     );
   }
 }
-

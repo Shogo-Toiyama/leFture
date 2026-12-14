@@ -1,3 +1,6 @@
+import { mapOutsideCodeFences } from '../lib/markdownFences';
+import { MarkdownCodeBlock, ReviewCodeBlock } from './CodeBlock';
+import { rehypeCodeBlocks } from '../lib/codeHighlight';
 import React, { useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -36,9 +39,10 @@ export const ReviewCardBlockView: React.FC<ReviewCardBlockViewProps> = ({
       <div className="rc-code-explanation rcv-code-explanation">
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath, remarkBracketEmphasis]}
-          rehypePlugins={[rehypeKatex]}
+          rehypePlugins={[rehypeCodeBlocks, rehypeKatex]}
+          components={{ pre: MarkdownCodeBlock }}
         >
-          {prepareMath(stripSidCitations(block.explanation))}
+          {mapOutsideCodeFences(stripSidCitations(block.explanation), prepareMath)}
         </ReactMarkdown>
       </div>
     );
@@ -52,10 +56,8 @@ export const ReviewCardBlockView: React.FC<ReviewCardBlockViewProps> = ({
       );
     }
     return (
-      <AskOnlyRegion className="rc-block rc-block-code">
-        <pre>
-          <code>{block.code_string}</code>
-        </pre>
+      <AskOnlyRegion className="rc-block rc-block-code rc-block-code--highlighted">
+        <ReviewCodeBlock source={block.code_string ?? ''} language={block.language ?? ''} />
         {explanation}
       </AskOnlyRegion>
     );
