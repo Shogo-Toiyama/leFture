@@ -107,6 +107,11 @@ details.group[open] > summary::after { content: "－"; }
 
 textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-family: var(--f-mono); font-size: 11px; line-height: 1.5; resize: vertical; box-sizing: border-box; }
 .btnrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.gallery.small { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.gallery.small .card .t { font-size: 11px; }
+.hist { width: 100%; height: 120px; display: block; background: var(--panel-2); border: 1px solid var(--line); border-radius: 8px; }
+.real-toggles { display: grid; gap: 6px; }
+.real-sum { font-size: 12px; color: var(--muted); line-height: 1.6; margin: 0; white-space: pre-line; }
 .status { font-size: 12px; color: var(--accent); min-height: 1.4em; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
 </style>
@@ -132,6 +137,14 @@ textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px s
       </div>
     </section>
 
+    <section id="real-tray" hidden>
+      <div class="tray-head">
+        <h2 id="real-title">実データの星</h2>
+        <p>右の「実データ」タブの対応で描いています。押すと上に大きく表示します。</p>
+      </div>
+      <div class="gallery small" id="real-gallery"></div>
+    </section>
+
     <div class="tray-head">
       <h2>サンプルの星</h2>
       <p>タイトルと数は開発者のデータを元にした例です。押すと上に大きく表示します。</p>
@@ -143,6 +156,7 @@ textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px s
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-look" aria-selected="true" aria-controls="panel-look">見た目の土台</button>
       <button role="tab" id="tab-map" aria-selected="false" aria-controls="panel-map">データとの対応</button>
+      <button role="tab" id="tab-real" aria-selected="false" aria-controls="panel-real">実データ</button>
       <button role="tab" id="tab-io" aria-selected="false" aria-controls="panel-io">書き出し</button>
     </div>
     <div class="tabpanel" role="tabpanel" id="panel-look" aria-labelledby="tab-look">
@@ -152,6 +166,30 @@ textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px s
     <div class="tabpanel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" hidden>
       <p class="hint">条件ごとに、動かす見た目を1つ選びます。「強さ」は土台からどれだけ動かすか。種類のような条件は、値ごとに位置（0〜1）を決められます。「根拠の数 → 伴星の数」は1対1でそのまま数になります。</p>
       <div id="map-list" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-real" aria-labelledby="tab-real" hidden>
+      <p class="hint">本番の対応（計画 06 の 5-1）で、本物の星を並べます。土台は星の id から決まるランダム、データは偏らないところだけ。データは <code>export_real.py</code> が作る <code>data/real_*.json</code> です。</p>
+      <div class="btnrow">
+        <button class="chip-btn primary" id="real-persona">みお（作り物）</button>
+        <button class="chip-btn" id="real-dev">開発者本人</button>
+        <label class="chip-btn" for="real-file">ファイルから…</label>
+        <input type="file" id="real-file" accept=".json,application/json" hidden>
+      </div>
+      <div class="status" id="real-status" role="status"></div>
+      <div class="real-toggles">
+        <label class="toggle"><input type="checkbox" data-on="base" checked> 土台はランダム（プリセットを重み付きで選び、つまみを揺らす）</label>
+        <label class="toggle"><input type="checkbox" data-on="strength" checked> 強さ → 明るさ・光条の本数（チャット: いちばん強い子。講義: 控えめ）</label>
+        <label class="toggle"><input type="checkbox" data-on="size" checked> 子の数 → 大きさ（出どころの中での順位）</label>
+        <label class="toggle"><input type="checkbox" data-on="comp" checked> 子 → 伴星（数・大きさ＝強さ・色＝種類）</label>
+        <label class="toggle"><input type="checkbox" data-on="temp" checked> embedding の向き → 色温度（その人の主な軸2本、その人の中の順位）</label>
+        <label class="toggle"><input type="checkbox" data-on="group" checked> 星座の星はよく光る・星雲の星は少し光る</label>
+        <label class="toggle"><input type="checkbox" data-on="newborn" checked> 7日以内は生まれたて（瞬き＋うっすらリング）</label>
+      </div>
+      <p class="hint">色温度の分布（出どころ別）</p>
+      <canvas class="hist" id="hist-temp" role="img" aria-label="色温度の分布"></canvas>
+      <p class="hint">明るさの分布（明るさ × 光の強さ）</p>
+      <canvas class="hist" id="hist-bright" role="img" aria-label="明るさの分布"></canvas>
+      <p class="real-sum" id="real-sum"></p>
     </div>
     <div class="tabpanel" role="tabpanel" id="panel-io" aria-labelledby="tab-io" hidden>
       <p class="hint">今の土台と対応を JSON にしたものです。これを Claude に貼れば、そのまま設計に書き写せます。貼り付けて「読み込む」で戻すこともできます。</p>
@@ -613,12 +651,14 @@ textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px s
       const rad = Math.max(R * 1.65, R * effOrbit * (1 + (r() - 0.5) * 1.6 * effSpread));
       const ph = r() * TAU; const sp = (0.4 + r() * 0.8) * p.compSpeed / Math.sqrt(Math.max(0.2, rad / R));
       const incl = tilt + (r() - 0.5) * effSpread * 1.2; const th = ph + t * sp;
-      out.push({ x: rad * Math.cos(th), y: rad * Math.sin(th) * Math.cos(incl), z: Math.sin(th), size: R * p.compSize * sizeScale * (0.6 + r() * 0.8), hue: r() * 360, tw: r() * 10, a: alphaScale, R });
+      const own = p.compList && p.compList[i];
+      const sz = R * p.compSize * sizeScale * (0.6 + r() * 0.8), hu = r() * 360;
+      out.push({ x: rad * Math.cos(th), y: rad * Math.sin(th) * Math.cos(incl), z: Math.sin(th), size: own ? R * p.compSize * sizeScale * own.s : sz, hue: own ? own.hue : hu, mix: own ? own.mix : null, tw: r() * 10, a: alphaScale, R });
     }
     return out;
   }
   function drawComp(ctx, c, base, p, t) {
-    const col = mix(base, hsl2rgb(c.hue, 0.8, 0.65), p.compHueVar);
+    const col = mix(base, hsl2rgb(c.hue, 0.8, 0.65), c.mix != null ? c.mix : p.compHueVar);
     const tw = (0.75 + 0.25 * Math.sin(t * (1 + p.twinkleSpeed) + c.tw)) * c.a;
     const rr = c.size * 2.2;
     const g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, rr);
@@ -674,7 +714,8 @@ textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px s
     for (const v of views) {
       if (!v.visible || !v.S) continue;
       const s = v.getSample();
-      drawStar(v.ctx, v.S, effective(s), s ? hashStr(s.title) : hashStr("土台の星"), t);
+      if (s && s.real) drawStar(v.ctx, v.S, s.p, hashStr(s.id), t);
+      else drawStar(v.ctx, v.S, effective(s), s ? hashStr(s.title) : hashStr("土台の星"), t);
     }
     requestAnimationFrame(frame);
   }
@@ -698,7 +739,12 @@ textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px s
   });
   presetsEl.appendChild(rnd);
 
+  const esc = x => String(x).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   function tagsFor(s) {
+    if (s.real) return `<span class="tag src-${s.source}">${C.source.names[s.source] || esc(s.source)}</span><span class="tag">子 ${s.kids.length}</span>` +
+      (s._lv !== "lecture" ? `<span class="tag">強さ ${["", "弱", "中", "強"][s._lv]}</span>` : "") +
+      (s.group ? `<span class="tag">${s.group.type === "constellation" ? "星座" : "星雲"}: ${esc(s.group.name)}</span>` : "") +
+      (s._age <= 7 ? `<span class="tag">生まれたて ${s._age}日</span>` : "") + (s.p._preset ? `<span class="tag">${esc(s.p._preset)}</span>` : "");
     return `<span class="tag src-${s.source}">${C.source.names[s.source]}</span><span class="tag">${C.kind.names[s.kind]}</span>` +
       (s.source === "chat" ? `<span class="tag">根拠 ${s.evidence}</span><span class="tag">反応 ${C.reaction.names[s.reaction]}</span>` : `<span class="tag">${s.course}</span>`) +
       `<span class="tag">未来 ${s.future.toFixed(2)}</span>` + (s.revisit ? `<span class="tag">過去 ${s.revisit}日</span>` : "");
@@ -880,15 +926,166 @@ textarea { width: 100%; min-height: 260px; background: var(--sky); border: 1px s
   }
   $("io-reset").addEventListener("click", () => { state.base = { ...DEF }; state.map = defaultMap(); syncLook(); renderMap(); save(); refreshIO(); ioStatus.textContent = "最初の状態に戻しました"; });
 
+  // ------------------------------------------------------------ real data (plan 06, section 5-1)
+  // Base: a preset picked by weight from hash(id), with its knobs jittered in a safe range. Data drives only what cannot skew:
+  // children -> companions (1:1, size = strength, hue = kind), embedding direction -> colour temperature by the star's rank
+  // among this user's stars, membership -> glow, age <= 7 days -> newborn. Spike count, angle, spin and pattern stay random.
+  const REAL_PRESET_W = [["sun", 0.28], ["blue", 0.14], ["red", 0.14], ["dwarf", 0.12], ["pulsar", 0.06], ["proto", 0.08], ["binary", 0.06], ["cluster", 0.04], ["neon", 0.08]];
+  const KIND_HUE = { experience: 28, trait: 205, interest: 330, insight: 52, value: 140, aspiration: 275, idea: 175 };
+  const STRENGTH_SIZE = { weak: 0.6, medium: 1, strong: 1.45 };
+  const JITTER = { size: 0.15, bright: 0.15, glow: 0.2, glowStr: 0.15, corona: 0.25, coronaLen: 0.25, gran: 0.3 };
+  const TEMP_LO = 2500, TEMP_HI = 44000;
+  const real = { name: "", stars: [], on: { base: true, strength: true, size: true, comp: true, temp: true, group: true, newborn: true }, today: "" };
+  // Strength (2026-12-14, developer): chat = the strongest child (how clearly and strongly the student's own words said it).
+  // Lecture stars have no strength and should not shine much: a quiet level like a weak chat star.
+  const STRENGTH_LV = { weak: 1, medium: 2, strong: 3 };
+  const LOOK_BY_LV = {
+    lecture: { bright: [0.72, 0.9], glowStr: 0.45, spikes: [0, 0, 2] },
+    1: { bright: [0.72, 0.85], glowStr: 0.45, spikes: [0, 2, 2] },
+    2: { bright: [0.98, 1.1], glowStr: 0.65, spikes: [4] },
+    3: { bright: [1.3, 1.45], glowStr: 0.9, spikes: [6, 7, 8] },
+  };
+  const SIZE_LO = 0.6, SIZE_HI = 1.5;
+  const strengthLv = s => s.source === "lecture" ? "lecture" : Math.max(1, ...s.kids.map(k => STRENGTH_LV[k.strength] || 0));
+
+  function realBase(s) {
+    if (!real.on.base) return { ...DEF, _preset: "" };
+    const r = mulberry32(hashStr("base:" + s.id));
+    let u = r(), acc = 0, id = "sun";
+    for (const [k, w] of REAL_PRESET_W) { acc += w; if (u <= acc) { id = k; break; } }
+    const pr = PRESETS.find(x => x.id === id);
+    const b = { ...DEF, ...pr.o };
+    for (const k in JITTER) b[k] = clamp(b[k] * (1 + (r() * 2 - 1) * JITTER[k]), P[k].min, P[k].max);
+    b.spikes = pickSpikes(r()); b.spikeRot = Math.round(r() * 180); b.spin = +(r() * 0.6 - 0.3).toFixed(2); b.granScale = +(2 + r() * 8).toFixed(1);
+    b.comp = 0; b._preset = pr.name;
+    return b;
+  }
+  function realParams(s) {
+    const p = realBase(s);
+    if (real.on.temp) p.temp = Math.round(TEMP_LO + s._rank * (TEMP_HI - TEMP_LO));
+    if (real.on.strength) {
+      const L = LOOK_BY_LV[s._lv], r = mulberry32(hashStr("strength:" + s.id));
+      p.bright = L.bright[0] + r() * (L.bright[1] - L.bright[0]); p.glowStr = L.glowStr; p.spikes = L.spikes[Math.floor(r() * L.spikes.length)];
+    }
+    if (real.on.size) p.size = SIZE_LO + s._sizeRank * (SIZE_HI - SIZE_LO);
+    if (real.on.comp && s.kids.length) {
+      const r = mulberry32(hashStr("kids:" + s.id));
+      p.comp = Math.min(P.comp.max, s.kids.length);
+      p.compSize = 0.12;
+      p.compList = s.kids.map(k => KIND_HUE[k.kind] != null
+        ? { s: STRENGTH_SIZE[k.strength] || 1, hue: KIND_HUE[k.kind] + (r() - 0.5) * 16, mix: 0.7 }
+        : { s: 1, hue: r() * 360, mix: 0.15 });  // lecture children: medium, close to the parent's colour
+    }
+    if (real.on.group && s.group) {
+      if (s.group.type === "constellation") {
+        p.glow = clamp(p.glow * 1.5, 0, P.glow.max); p.glowStr = clamp(p.glowStr + 0.35, 0, P.glowStr.max);
+        p.bright = clamp(p.bright * 1.2, 0, P.bright.max); p.spikes = Math.max(p.spikes, 4); p.spikeLen = clamp(p.spikeLen * 1.4 + 0.3, 0, P.spikeLen.max);
+      } else {
+        p.glow = clamp(p.glow * 1.2, 0, P.glow.max); p.glowStr = clamp(p.glowStr + 0.15, 0, P.glowStr.max);
+      }
+    }
+    if (real.on.newborn && s._age <= 7) {
+      const f = clamp(1 - s._age / 7);
+      p.twinkle = Math.max(p.twinkle, 0.3 + 0.45 * f);
+      if (p.ring < 0.05 && f > 0) Object.assign(p, { ring: 0.55 * f, ringTone: 0.15, ringWidth: 0.9, ringSize: 2.6, ringTilt: 76 });
+      enforceMotionLimits(p, "twinkle");
+    }
+    enforceMotionLimits(p);
+    return p;
+  }
+  const dayNum = d => Math.round(Date.parse(d + "T00:00:00Z") / 86400000);
+  function loadReal(obj, label) {
+    const list = (obj && obj.stars) || [];
+    if (!list.length || !list[0].id || !list[0].proj) throw new Error("stars（id, proj を持つ星）が見つかりません");
+    real.name = label;
+    real.today = list.map(x => x.day).sort().slice(-1)[0];
+    const order = list.map((x, i) => [Math.atan2(x.proj[1], x.proj[0]), i]).sort((a, b) => a[0] - b[0]);
+    const rank = new Array(list.length); order.forEach(([, i], k) => { rank[i] = (k + 0.5) / list.length; });
+    real.stars = list.map((x, i) => ({ ...x, real: true, kids: x.kids || [], _rank: rank[i], _age: dayNum(real.today) - dayNum(x.day) }));
+    for (const st of real.stars) st._lv = strengthLv(st);
+    // size: rank of the child count among the stars of the same source (ties share the middle rank), so lecture stars
+    // (5-6 topics) are not all big and chat stars (1-2 children) not all small
+    for (const src of new Set(real.stars.map(st => st.source))) {
+      const grp = real.stars.filter(st => st.source === src), m = grp.length;
+      for (const st of grp) {
+        const below = grp.filter(o => o.kids.length < st.kids.length).length, same = grp.filter(o => o.kids.length === st.kids.length).length;
+        st._sizeRank = m > 1 ? (below + (same - 1) / 2) / (m - 1) : 0.5;
+      }
+    }
+    for (const st of real.stars) st.p = realParams(st);
+    renderRealGallery(); drawHists();
+    $("real-status").textContent = `${label}: ${real.stars.length} 個を読み込みました`;
+  }
+  function recomputeReal() { for (const st of real.stars) st.p = realParams(st); drawHists(); for (const card of $("real-gallery").children) card.querySelector(".tags").innerHTML = tagsFor(card._star); if (state.selected && state.selected.real) updatePreviewInfo(); }
+  function renderRealGallery() {
+    for (let i = views.length - 1; i >= 0; i--) if (views[i].real) views.splice(i, 1);
+    const g = $("real-gallery"); g.innerHTML = "";
+    $("real-tray").hidden = !real.stars.length;
+    $("real-title").textContent = `実データの星（${real.name}、${real.stars.length} 個、今日＝${real.today}）`;
+    for (const st of real.stars) {
+      const card = document.createElement("button"); card.className = "card"; card.dataset.title = st.title; card.setAttribute("aria-pressed", "false"); card._star = st;
+      const cv = document.createElement("canvas"); cv.setAttribute("role", "img"); cv.setAttribute("aria-label", st.title);
+      const t = document.createElement("div"); t.className = "t"; t.textContent = st.title;
+      const tg = document.createElement("div"); tg.className = "tags"; tg.innerHTML = tagsFor(st);
+      card.append(cv, t, tg); g.appendChild(card);
+      card.addEventListener("click", () => { state.selected = st; updatePreviewInfo(); window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" }); });
+      addView(cv, () => st).real = true;
+    }
+  }
+  function hist(canvas, series, bins, lo, hi, fmt) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), w = canvas.getBoundingClientRect().width || 280, h = 120;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    const counts = series.map(sr => { const c = new Array(bins).fill(0); for (const v of sr.values) c[Math.min(bins - 1, Math.max(0, Math.floor((v - lo) / (hi - lo) * bins)))]++; return c; });
+    const tot = counts[0].map((_, i) => counts.reduce((a, c) => a + c[i], 0)); const mx = Math.max(1, ...tot);
+    const padB = 16, bw = (w - 8) / bins;
+    for (let i = 0; i < bins; i++) {
+      let y = h - padB;
+      series.forEach((sr, si) => { const bh = (counts[si][i] / mx) * (h - padB - 10); ctx.fillStyle = sr.color; ctx.fillRect(4 + i * bw + 1, y - bh, bw - 2, bh); y -= bh; });
+    }
+    ctx.fillStyle = "#8f97bc"; ctx.font = "10px system-ui, sans-serif"; ctx.textBaseline = "bottom";
+    ctx.fillText(fmt(lo), 4, h - 2); ctx.textAlign = "right"; ctx.fillText(fmt(hi), w - 4, h - 2);
+    ctx.textAlign = "left"; let x = 8; ctx.textBaseline = "top";
+    for (const sr of series) { ctx.fillStyle = sr.color; ctx.fillRect(x, 4, 8, 8); ctx.fillStyle = "#e8ebf7"; ctx.fillText(`${sr.label} ${sr.values.length}`, x + 11, 3); x += 14 + ctx.measureText(`${sr.label} ${sr.values.length}`).width + 10; }
+  }
+  function drawHists() {
+    if (!real.stars.length) return;
+    const by = src => real.stars.filter(st => st.source === src);
+    const srcs = [["lecture", "講義", "#9cc8ff"], ["chat", "チャット", "#ffc89a"]].filter(([k]) => by(k).length);
+    hist($("hist-temp"), srcs.map(([k, l, c]) => ({ label: l, color: c, values: by(k).map(st => st.p.temp) })), 12, TEMP_LO, TEMP_HI, v => `${Math.round(v / 1000)}k K`);
+    const br = st => st.p.bright * (0.5 + st.p.glowStr);
+    hist($("hist-bright"), srcs.map(([k, l, c]) => ({ label: l, color: c, values: by(k).map(br) })), 12, 0, 4, v => v.toFixed(1));
+    const presets = {}; for (const st of real.stars) presets[st.p._preset || "土台のまま"] = (presets[st.p._preset || "土台のまま"] || 0) + 1;
+    const nC = real.stars.filter(st => st.group && st.group.type === "constellation").length, nN = real.stars.filter(st => st.group && st.group.type === "nebula").length;
+    const nNew = real.stars.filter(st => st._age <= 7).length, nComp = real.stars.reduce((a, st) => a + (st.p.comp || 0), 0);
+    $("real-sum").textContent = `プリセットの内訳: ${Object.entries(presets).map(([k, v]) => `${k} ${v}`).join("、")}\n星座の星 ${nC}、星雲の星 ${nN}、生まれたて（7日以内）${nNew}、伴星の合計 ${nComp}`;
+  }
+  async function fetchReal(file, label) {
+    try { const r = await fetch(file, { cache: "no-store" }); if (!r.ok) throw new Error(String(r.status)); loadReal(await r.json(), label); }
+    catch (e) { $("real-status").textContent = `${file} を読めませんでした（${e.message}）。ローカルサーバーで開くか、「ファイルから…」で選んでください`; }
+  }
+  $("real-persona").addEventListener("click", () => fetchReal("data/real_persona.json", "みお"));
+  $("real-dev").addEventListener("click", () => fetchReal("data/real_dev.json", "開発者本人"));
+  $("real-file").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0]; if (!file) return;
+    file.text().then(t => loadReal(JSON.parse(t), file.name)).catch(err => { $("real-status").textContent = `読み込めませんでした: ${err.message}`; });
+  });
+  for (const el of document.querySelectorAll("[data-on]")) el.addEventListener("change", () => { real.on[el.dataset.on] = el.checked; recomputeReal(); });
+  window.addEventListener("resize", () => drawHists());
+
   // ------------------------------------------------------------ tabs
-  const tabs = ["look", "map", "io"];
+  const tabs = ["look", "map", "real", "io"];
   function showTab(name) {
     for (const t of tabs) { $(`tab-${t}`).setAttribute("aria-selected", String(t === name)); $(`panel-${t}`).hidden = t !== name; }
     if (name === "io") refreshIO();
+    if (name === "real") drawHists();
   }
   for (const t of tabs) $(`tab-${t}`).addEventListener("click", () => showTab(t));
 
   syncLook(); renderMap(); refreshIO(); updatePreviewInfo();
+  // ?real=persona|dev opens the real-data tab with that file (handy when served locally)
+  const qp = new URLSearchParams(location.search).get("real");
+  if (qp === "persona" || qp === "dev") { showTab("real"); fetchReal(`data/real_${qp}.json`, qp === "persona" ? "みお" : "開発者本人"); }
   requestAnimationFrame(frame);
 })();
 </script>
