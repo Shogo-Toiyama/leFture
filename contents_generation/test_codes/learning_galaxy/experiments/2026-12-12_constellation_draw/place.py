@@ -45,7 +45,7 @@ SCHEMA_V2 = {"type": "object", "properties": {
 }, "required": ["reading", "points", "lines"]}
 # v3 (2026-12-13): frame first, then features; examples unrelated to the test drawings; a self-check without the drawing
 SCHEMA_V3 = {**SCHEMA_V2, "properties": {**SCHEMA_V2["properties"], "check": {"type": "string"}}, "required": ["reading", "points", "lines", "check"]}
-PROMPTS = {"v1": ("constellation_place_prompt.txt", SCHEMA), "v2": ("constellation_place_prompt_v2.txt", SCHEMA_V2), "v3": ("constellation_place_prompt_v3.txt", SCHEMA_V3)}
+PROMPTS = {"v1": ("constellation_place_prompt.txt", SCHEMA), "v2": ("constellation_place_prompt_v2.txt", SCHEMA_V2), "v3": ("constellation_place_prompt_v3.txt", SCHEMA_V3), "v4": ("constellation_place_prompt_v4.txt", SCHEMA_V3), "v5": ("constellation_place_prompt_v5.txt", SCHEMA_V3)}
 
 
 def user_prompt(motif, count, raw):
@@ -65,16 +65,24 @@ async def call(model, system, user, schema):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--live", action="store_true"); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--model", default="gpt-6-luna"); ap.add_argument("--prompt", default="v1", choices=list(PROMPTS)); ap.add_argument("--cases", default="main", choices=["main", "extra", "all"]); ap.add_argument("--only", help="run just this case name")
+    ap.add_argument("--art", help="custom case: a drawing json (path relative to this folder)"); ap.add_argument("--motif"); ap.add_argument("--count", type=int); ap.add_argument("--name", default="custom"); ap.add_argument("--prev", help="grow: an earlier place json whose stars and lines are kept")
     a = ap.parse_args()
     pfile, schema = PROMPTS[a.prompt]
     system = (HERE / "prompts" / pfile).read_text(encoding="utf-8")
+    prev = None
+    if a.prev:
+        system += (HERE / "prompts" / "constellation_place_grow_addon_v1.txt").read_text(encoding="utf-8")
+        prev = json.loads((HERE / a.prev).read_text(encoding="utf-8"))["output_raw"]
     pin, pout = PRICES[a.model]; tag = a.model.split("/")[-1]; stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     total = 0.0
     cases = {"main": CASES, "extra": EXTRA_CASES, "all": CASES + EXTRA_CASES}[a.cases]
     cases = [c for c in cases if not a.only or c[0] == a.only]
+    if a.art: cases = [(a.name, a.motif, a.count, a.art)]
     for name, motif, count, src in cases:
         raw_art = json.loads((HERE / src).read_text(encoding="utf-8"))["output_raw"]
         user = user_prompt(motif, count, raw_art)
+        if prev:
+            user += "\nPREVIOUS (" + str(len(prev["points"])) + " stars):\n" + "\n".join(f'{p["n"]} {p["name"]} ({p["x"]},{p["y"]})' for p in prev["points"]) + "\nPREVIOUS LINES: " + ", ".join(f'{l["a"]}-{l["b"]} {l["part"]}' for l in prev["lines"]) + "\n"
         ids = [f"s{k + 1}" for k in range(count)]
         est = (len(system) + len(user)) / 2.6
         print(f"== {name}: est. input ~{int(est)} tokens; cost est ${est * pin / 1e6 + 500 * pout / 1e6:.5f} .. ${est * pin / 1e6 + 2500 * pout / 1e6:.5f}")
@@ -94,17 +102,23 @@ def main():
             jsonschema.validate(r.output_json, schema)
             out = R.assign({**raw_art, "points": [{k: p[k] for k in ("n", "x", "y")} for p in r.output_json["points"]], "lines": [{k: l[k] for k in ("a", "b")} for l in r.output_json["lines"]]}, ids, "s1")
             res = R.checks(out, ids, "s1")
+            if prev:
+                newp = {p["n"]: p for p in r.output_json["points"]}
+                res["prev_moved"] = {p["n"]: round(((newp[p["n"]]["x"] - p["x"]) ** 2 + (newp[p["n"]]["y"] - p["y"]) ** 2) ** 0.5, 1) if p["n"] in newp else None for p in prev["points"]}
+                kept = {(min(l["a"], l["b"]), max(l["a"], l["b"])) for l in r.output_json["lines"]}
+                res["prev_lines_kept"] = sum((min(l["a"], l["b"]), max(l["a"], l["b"])) in kept for l in prev["lines"]); res["prev_lines"] = len(prev["lines"])
         except Exception as e:
             res = {"schema_valid": False, "error": str(e)[:300]}
         rec = {"model": a.model, "prompt": a.prompt, "reasoning": "low", "art_from": src, "latency_s": secs, "tokens": {"in": r.input_tokens, "out": r.output_tokens},
                "cost_usd": cost, "finish": r.finish_reason, "checks": res, "output_raw": r.output_json}
-        base = HERE / "results" / f"{stamp}_place{'' if a.prompt == 'v1' else '_' + a.prompt}_{name}_{tag}"
+        base = HERE / "results" / f"{stamp}_place{'' if a.prompt == 'v1' else '_' + a.prompt}{'_grow' if prev else ''}_{name}_{tag}"
         base.with_suffix(".json").write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
         if out:
             R.render(out, ids, "s1", base.with_suffix(".png"))
             R.render({**out, "art": [], "dots": []}, ids, "s1", base.parent / (base.name + "_stars_only.png"))
         fails = [k for k, v in res.items() if v is False]
         print(f"  {secs}s in {r.input_tokens} out {r.output_tokens} ${cost} fails {fails}")
+        if prev: print("  prev_moved", res.get("prev_moved"), "lines kept", res.get("prev_lines_kept"), "/", res.get("prev_lines"))
     if a.live: print(f"total ${total:.6f}")
 
 

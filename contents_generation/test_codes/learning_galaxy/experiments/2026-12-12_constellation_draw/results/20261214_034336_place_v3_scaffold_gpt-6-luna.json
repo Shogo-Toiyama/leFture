@@ -1,0 +1,154 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v3",
+ "reasoning": "low",
+ "art_from": "results/20261214_034306_live_scaffold_gpt-6.1-terra.json",
+ "latency_s": 8.26,
+ "tokens": {
+  "in": 2082,
+  "out": 1141
+ },
+ "cost_usd": 0.000779,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 42,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 8,
+   "medium": 21,
+   "thin": 13
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 7,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 134,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 192.4,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.92,
+   0.98
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s3": 0.0,
+   "s1": 0.0,
+   "s5": 0.0,
+   "s6": 0.0,
+   "s4": 0.0,
+   "s7": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "reading": "The drawing shows a scaffold with three upright standards: two on the front plane and a third set back to the right. Horizontal ledgers tie the standards together at the top and at the working platform, while diagonal cross-bracing stiffens the bays; the frame is a tall, stepped structure with a broad front and a narrower side in perspective.",
+  "points": [
+   {
+    "n": 0,
+    "name": "front-left top joint",
+    "x": 180,
+    "y": 220
+   },
+   {
+    "n": 1,
+    "name": "front-right top joint",
+    "x": 650,
+    "y": 220
+   },
+   {
+    "n": 2,
+    "name": "rear top joint",
+    "x": 820,
+    "y": 130
+   },
+   {
+    "n": 3,
+    "name": "front-left platform joint",
+    "x": 180,
+    "y": 490
+   },
+   {
+    "n": 4,
+    "name": "front-right platform joint",
+    "x": 650,
+    "y": 490
+   },
+   {
+    "n": 5,
+    "name": "rear platform joint",
+    "x": 820,
+    "y": 400
+   },
+   {
+    "n": 6,
+    "name": "front-left foot",
+    "x": 180,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "front top ledger"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "top side ledger"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "part": "front-left upright"
+   },
+   {
+    "a": 1,
+    "b": 4,
+    "part": "front-right upright"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "part": "rear upright"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "front platform ledger"
+   },
+   {
+    "a": 4,
+    "b": 5,
+    "part": "side platform ledger"
+   },
+   {
+    "a": 3,
+    "b": 6,
+    "part": "front-left lower upright"
+   }
+  ],
+  "check": "The stars and lines alone read as a stepped scaffold frame with three uprights and two tied levels; I kept the main frame simple rather than adding lines for the diagonal bracing."
+ }
+}

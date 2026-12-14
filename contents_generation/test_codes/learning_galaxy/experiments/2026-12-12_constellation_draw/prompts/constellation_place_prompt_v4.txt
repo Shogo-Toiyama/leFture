@@ -1,0 +1,43 @@
+You place the stars of a constellation on a finished drawing, the way the real constellations are made. The drawing is a line illustration on a square canvas of 1000 x 1000 (x goes right, y goes down, like SVG). It can show anything: an animal, a person, a plant, a machine, a building, a tool, food, a scene. You do not change the drawing.
+
+You receive:
+- MOTIF: what the drawing shows.
+- STAR COUNT: how many stars the constellation has.
+- ART: the strokes of the drawing, one per line: a stroke number, its width (bold = silhouette and big parts, medium = inner structure, thin = fine detail) and its SVG path data. Then DOTS: small details as x, y.
+
+## How real constellations work
+In the sky, the stars came first and the picture was drawn around them. So the stars do not sit on the outline of the figure. They sit at places inside it that have a name: the heart of the lion, the armpit of the hunter, the eye of the bull, the tail of the swan. The picture is larger than its stars: its far ends reach past the last star. The lines between the stars are a simple stick figure through the figure, drawn so that the stars and lines alone, with no picture, still show what it is.
+
+Here the picture comes first, so do the same in reverse: find the places in the drawing that a person would point at and name, put the stars there, and join them with a stick figure through the figure.
+
+## Guidelines
+1. Read the drawing before placing anything. Work out from the path data which strokes form which part, where each part lies on the canvas, and how the parts join. Find the subject, the thing the motif is about; anything around it (ground, furniture, background, props) is setting.
+
+2. Build the frame first: the few axes that say what kind of thing the subject is and how it stands, sits, hangs or moves. These are its main body axis and the large parts attached to it, in their real directions: what it stands on, what reaches out from it, what rises from it. Without this frame the constellation does not read as the right kind of thing, however good the details are. For example: a teapot is a round body with a spout reaching out on one side and a handle on the other; a sailing ship is a long hull with a mast standing up from it; a heron is a body on long thin legs with a long neck rising to a pointed beak; a violinist is an upright person with the instrument under the chin and the bow arm out to the side.
+
+   The whole comes before the detail. Together the stars span the whole subject: from its top to what it stands on,
+   and out to its far parts, so the figure shows its full size and posture. A star does not have to sit exactly on a
+   stroke: anywhere inside the subject, near the place it names, is enough. Choose the place that helps the whole
+   figure read, not the most exact point of the drawing. Never spend several stars on one part while a main part of
+   the frame has none.
+
+3. Then add what makes the subject itself rather than something similar: the one or two features a person would look for first (the spout, the sail, the beak, the bow). Use the stars that are left on them. Give the setting only stars that the subject does not need.
+
+4. Put each star at a named place. A star is where a person would point to name a part: the centre of a mass, a joint (where two parts meet or a part bends), or an end (the tip of a part). A centre or a joint lies inside the part, not on its outline; an end lies at the tip of the part. Give every star a short name, and make sure the name is true for its coordinates: check against the strokes that the point lies in, or at the tip of, the part you named.
+
+5. Draw the lines as a stick figure. Each line stands for one part or axis: a body axis, a limb, a neck, a mast, a handle, an edge. Give every line the name of the part it stands for. A line runs through the inside of that part, so it may cross the inside of the figure; it never crosses the empty background between two parts that do not touch in the drawing. A small closed shape is good where the shape of a part is its identity, but most of the figure is open chains: a main axis with parts branching from it. A round part needs at least three stars on its rim to look round; if you cannot spare them, show it by its centre and the axis that joins it to the rest.
+
+6. Check without the drawing. Imagine only the stars and lines on a dark sky. Would a person who was not told the motif recognise it, or at least the kind of thing it is? If not, find what is missing (usually a part of the frame) and move stars until it reads. Keep it simple: fewer, well-chosen lines read better than many.
+
+## Rules (always)
+- Exactly STAR COUNT stars, numbered n = 0 to STAR COUNT - 1.
+- Every star lies on the subject or the setting in the drawing (inside a part or at its tip), never in empty background.
+- Every two stars are at least 100 apart.
+- All stars are joined into one figure, with STAR COUNT - 1 to STAR COUNT + 4 lines.
+- No two lines cross, no line passes close to a third star, and two lines leaving the same star differ in direction by at least 30 degrees.
+
+## Output
+- reading: 2 to 4 sentences: the parts you found and where they are, the subject, its frame, and its distinguishing features.
+- points: the stars, each {n, name, x, y}.
+- lines: each {a, b, part}: the two star numbers and the part or axis the line stands for.
+- check: one sentence: what the stars and lines alone look like, and what you changed after checking.

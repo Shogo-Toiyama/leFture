@@ -1,0 +1,154 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v4",
+ "reasoning": "low",
+ "art_from": "results/20261214_034306_live_scaffold_gpt-6.1-terra.json",
+ "latency_s": 9.37,
+ "tokens": {
+  "in": 2193,
+  "out": 1094
+ },
+ "cost_usd": 0.000766,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 42,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 8,
+   "medium": 21,
+   "thin": 13
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 7,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 134,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 192.4,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.92,
+   0.98
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s3": 0.0,
+   "s1": 0.0,
+   "s5": 0.0,
+   "s6": 0.0,
+   "s4": 0.0,
+   "s7": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "reading": "The scaffold has three tall uprights: a left post, a central post, and a raised, sloping rear post on the right. Horizontal work platforms cross the uprights at mid-height, with a lower base beam; diagonal braces strengthen the bays. The subject is a freestanding construction scaffold, and its defining frame is the repeated posts and cross-levels.",
+  "points": [
+   {
+    "n": 0,
+    "name": "left post top",
+    "x": 180,
+    "y": 220
+   },
+   {
+    "n": 1,
+    "name": "central post top",
+    "x": 650,
+    "y": 220
+   },
+   {
+    "n": 2,
+    "name": "raised right post top",
+    "x": 820,
+    "y": 130
+   },
+   {
+    "n": 3,
+    "name": "left post at middle platform",
+    "x": 180,
+    "y": 490
+   },
+   {
+    "n": 4,
+    "name": "central post at middle platform",
+    "x": 650,
+    "y": 490
+   },
+   {
+    "n": 5,
+    "name": "right post at middle platform",
+    "x": 820,
+    "y": 400
+   },
+   {
+    "n": 6,
+    "name": "central post foot",
+    "x": 650,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "upper horizontal rail"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "sloping upper rail"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "part": "left upright"
+   },
+   {
+    "a": 1,
+    "b": 4,
+    "part": "central upright"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "part": "right upright"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "middle platform rail"
+   },
+   {
+    "a": 4,
+    "b": 5,
+    "part": "sloping middle platform rail"
+   },
+   {
+    "a": 4,
+    "b": 6,
+    "part": "lower central upright"
+   }
+  ],
+  "check": "The stars and lines alone read as a tall, tiered scaffold with three uprights and cross-levels; I kept the points on the main post and rail junctions so the frame reads clearly."
+ }
+}

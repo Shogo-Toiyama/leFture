@@ -1,0 +1,144 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v5",
+ "reasoning": "low",
+ "art_from": "results/20261212_214945_live_fox_gpt-6.1-terra.json",
+ "latency_s": 7.43,
+ "tokens": {
+  "in": 2778,
+  "out": 999
+ },
+ "cost_usd": 0.000777,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 39,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 11,
+   "thin": 19
+  },
+  "art_dashed": 0,
+  "art_filled": 2,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 156,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 140.4,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.76,
+   0.46
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s3": 4.8,
+   "s5": 4.6,
+   "s4": 64.3,
+   "s2": 9.0,
+   "s1": 14.4,
+   "s7": 2.8,
+   "s6": 6.4
+  },
+  "max_star_to_art_distance": 64.3,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The fox faces right, with a large bushy tail extending left, a long torso across the middle, and a pointed muzzle and upright ears at the right. Its frame runs from tail through rump and body to shoulder and head, with the two long legs descending from the rump and shoulder. The pointed ears and muzzle distinguish the head, while the tail gives the fox its characteristic silhouette.",
+  "points": [
+   {
+    "n": 0,
+    "name": "tail",
+    "x": 170,
+    "y": 500
+   },
+   {
+    "n": 1,
+    "name": "rump",
+    "x": 350,
+    "y": 570
+   },
+   {
+    "n": 2,
+    "name": "body",
+    "x": 510,
+    "y": 530
+   },
+   {
+    "n": 3,
+    "name": "shoulder",
+    "x": 680,
+    "y": 470
+   },
+   {
+    "n": 4,
+    "name": "head",
+    "x": 820,
+    "y": 460
+   },
+   {
+    "n": 5,
+    "name": "foreleg",
+    "x": 670,
+    "y": 730
+   },
+   {
+    "n": 6,
+    "name": "hindleg",
+    "x": 385,
+    "y": 720
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "tail to rump"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "back and torso"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "torso to shoulder"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "neck and head"
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "part": "foreleg"
+   },
+   {
+    "a": 1,
+    "b": 6,
+    "part": "hindleg"
+   }
+  ],
+  "check": "The stars and lines alone show a right-facing, long-bodied animal with a bushy tail and two descending legs; I kept the branches attached to the nearest body stars so the lines do not cross."
+ }
+}

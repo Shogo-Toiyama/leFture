@@ -1,0 +1,180 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v4",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 12.85,
+ "tokens": {
+  "in": 2915,
+  "out": 1418
+ },
+ "cost_usd": 0.001001,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 115.4,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 9,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 1,
+  "no_crossings": false,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 1,
+  "no_narrow_angles": false,
+  "star_cover_w_h": [
+   0.77,
+   0.62
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 69.9,
+   "s2": 7.6,
+   "s3": 0.8,
+   "s5": 1.3,
+   "s6": 1.1,
+   "s8": 0.0,
+   "s10": 0.5,
+   "s9": 2.2,
+   "s4": 28.7,
+   "s7": 18.0
+  },
+  "max_star_to_art_distance": 69.9,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The armchair fills the broad outer shape: its high back is behind the reader, with padded arms at either side and a seat below. The seated person occupies the centre, with the head above the open book, hands holding it, and legs extending down to the feet. The book held open across the lap is the distinguishing feature; the chair’s back and arms establish the seated posture.",
+  "points": [
+   {
+    "n": 0,
+    "name": "chair back",
+    "x": 340,
+    "y": 350
+   },
+   {
+    "n": 1,
+    "name": "head",
+    "x": 505,
+    "y": 350
+   },
+   {
+    "n": 2,
+    "name": "book centre",
+    "x": 500,
+    "y": 520
+   },
+   {
+    "n": 3,
+    "name": "left hand",
+    "x": 375,
+    "y": 550
+   },
+   {
+    "n": 4,
+    "name": "right hand",
+    "x": 630,
+    "y": 550
+   },
+   {
+    "n": 5,
+    "name": "lap",
+    "x": 500,
+    "y": 640
+   },
+   {
+    "n": 6,
+    "name": "left foot",
+    "x": 420,
+    "y": 745
+   },
+   {
+    "n": 7,
+    "name": "right foot",
+    "x": 610,
+    "y": 740
+   },
+   {
+    "n": 8,
+    "name": "left chair arm",
+    "x": 260,
+    "y": 540
+   },
+   {
+    "n": 9,
+    "name": "right chair arm",
+    "x": 785,
+    "y": 560
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "seated figure axis"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "head to book"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "left hand and book"
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "part": "right hand and book"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "part": "book to lap"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "left leg to foot"
+   },
+   {
+    "a": 5,
+    "b": 7,
+    "part": "right leg to foot"
+   },
+   {
+    "a": 0,
+    "b": 8,
+    "part": "chair back to left arm"
+   },
+   {
+    "a": 0,
+    "b": 9,
+    "part": "chair back to right arm"
+   }
+  ],
+  "check": "The stars and lines alone suggest a seated reader holding an open book, framed by the chair’s back and arms; I kept the chair arms branching from the back and gave the reader’s head, book, lap, and feet distinct stars."
+ }
+}

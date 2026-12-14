@@ -1,0 +1,795 @@
+{
+ "model": "gpt-6.1-terra",
+ "reasoning": "low",
+ "latency_s": 23.68,
+ "tokens": {
+  "in": 1581,
+  "out": 1698
+ },
+ "cost_usd": 0.010071,
+ "cost_usd_billing_engine": 0.000707,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 42,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 8,
+   "medium": 21,
+   "thin": 13
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 7,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 134,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 192.4,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 8,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.92,
+   0.98
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 0.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s7": 0.0,
+   "s6": 0.0,
+   "s1": 0.0,
+   "s5": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "A scaffold is seen from slightly above and to one side, with a broad front face and a narrower right-hand face. Tubular uprights, diagonal braces, joint collars and a planked platform give the structure depth and a practical construction-site appearance.",
+  "art": [
+   {
+    "d": "M180,220 L650,220 L820,130",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,220 L180,800 L650,800 L820,710 L820,130",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,220 L650,800",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,225 L168,803 L180,810 L180,800",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,225 L180,217 L191,222 L191,232",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M638,225 L638,790",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,220 L661,225 L661,794 L650,800",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M809,136 L809,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,130 L830,135 L830,706 L820,710",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,231 L638,231",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,231 L809,151",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,786 L638,786",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,782 L809,703",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,245 L638,774",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,774 L638,245",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M199,245 L638,766",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M199,774 L638,255",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,240 L809,690",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,773 L809,158",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M667,242 L814,682",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M667,771 L814,160",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,490 L650,490 L820,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,490 L180,507 L650,507 L820,417 L820,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,490 L350,400 L820,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M220,490 L390,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M320,490 L490,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,490 L590,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M520,490 L690,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,490 L790,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,480 L307,450 M342,431 L381,410",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M446,477 L503,447 M528,433 L566,413",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,276 L191,276 L191,291 L168,291 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M638,276 L661,276 L661,291 L638,291 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,728 L191,728 L191,743 L168,743 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M638,728 L661,728 L661,743 L638,743 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M809,186 L830,180 L830,195 L809,201 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M809,649 L830,643 L830,658 L809,664 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M151,810 L201,810 L211,817 L160,817 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M631,800 L672,800 L682,807 L641,807 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M805,710 L837,710 L847,716 L815,716 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M408,503 L426,503 M578,503 L594,503",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M331,400 L180,480",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 176,
+    "y": 283,
+    "r": 3
+   },
+   {
+    "x": 650,
+    "y": 283,
+    "r": 3
+   },
+   {
+    "x": 176,
+    "y": 735,
+    "r": 3
+   },
+   {
+    "x": 650,
+    "y": 735,
+    "r": 3
+   },
+   {
+    "x": 820,
+    "y": 190,
+    "r": 3
+   },
+   {
+    "x": 820,
+    "y": 653,
+    "r": 3
+   },
+   {
+    "x": 415,
+    "y": 509,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 180,
+    "y": 220
+   },
+   {
+    "n": 1,
+    "x": 650,
+    "y": 220
+   },
+   {
+    "n": 2,
+    "x": 650,
+    "y": 490
+   },
+   {
+    "n": 3,
+    "x": 650,
+    "y": 800
+   },
+   {
+    "n": 4,
+    "x": 180,
+    "y": 800
+   },
+   {
+    "n": 5,
+    "x": 820,
+    "y": 130
+   },
+   {
+    "n": 6,
+    "x": 820,
+    "y": 710
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   },
+   {
+    "a": 4,
+    "b": 0
+   },
+   {
+    "a": 1,
+    "b": 5
+   },
+   {
+    "a": 5,
+    "b": 6
+   },
+   {
+    "a": 6,
+    "b": 3
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A scaffold is seen from slightly above and to one side, with a broad front face and a narrower right-hand face. Tubular uprights, diagonal braces, joint collars and a planked platform give the structure depth and a practical construction-site appearance.",
+  "art": [
+   {
+    "d": "M180,220 L650,220 L820,130",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,220 L180,800 L650,800 L820,710 L820,130",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,220 L650,800",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,225 L168,803 L180,810 L180,800",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,225 L180,217 L191,222 L191,232",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M638,225 L638,790",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,220 L661,225 L661,794 L650,800",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M809,136 L809,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M820,130 L830,135 L830,706 L820,710",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,231 L638,231",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,231 L809,151",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,786 L638,786",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,782 L809,703",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,245 L638,774",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M191,774 L638,245",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M199,245 L638,766",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M199,774 L638,255",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,240 L809,690",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M661,773 L809,158",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M667,242 L814,682",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M667,771 L814,160",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,490 L650,490 L820,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,490 L180,507 L650,507 L820,417 L820,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180,490 L350,400 L820,400",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M220,490 L390,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M320,490 L490,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,490 L590,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M520,490 L690,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M620,490 L790,400",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,480 L307,450 M342,431 L381,410",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M446,477 L503,447 M528,433 L566,413",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,276 L191,276 L191,291 L168,291 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M638,276 L661,276 L661,291 L638,291 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M168,728 L191,728 L191,743 L168,743 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M638,728 L661,728 L661,743 L638,743 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M809,186 L830,180 L830,195 L809,201 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M809,649 L830,643 L830,658 L809,664 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M151,810 L201,810 L211,817 L160,817 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M631,800 L672,800 L682,807 L641,807 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M805,710 L837,710 L847,716 L815,716 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M408,503 L426,503 M578,503 L594,503",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M331,400 L180,480",
+    "w": "thin",
+    "dash": true,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 176,
+    "y": 283,
+    "r": 3
+   },
+   {
+    "x": 650,
+    "y": 283,
+    "r": 3
+   },
+   {
+    "x": 176,
+    "y": 735,
+    "r": 3
+   },
+   {
+    "x": 650,
+    "y": 735,
+    "r": 3
+   },
+   {
+    "x": 820,
+    "y": 190,
+    "r": 3
+   },
+   {
+    "x": 820,
+    "y": 653,
+    "r": 3
+   },
+   {
+    "x": 415,
+    "y": 509,
+    "r": 3
+   }
+  ],
+  "points": [
+   {
+    "id": "s2",
+    "x": 180,
+    "y": 220
+   },
+   {
+    "id": "s3",
+    "x": 650,
+    "y": 220
+   },
+   {
+    "id": "s4",
+    "x": 650,
+    "y": 490
+   },
+   {
+    "id": "s7",
+    "x": 650,
+    "y": 800
+   },
+   {
+    "id": "s6",
+    "x": 180,
+    "y": 800
+   },
+   {
+    "id": "s1",
+    "x": 820,
+    "y": 130
+   },
+   {
+    "id": "s5",
+    "x": 820,
+    "y": 710
+   }
+  ],
+  "lines": [
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s2"
+   },
+   {
+    "a": "s3",
+    "b": "s1"
+   },
+   {
+    "a": "s1",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s7"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

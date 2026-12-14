@@ -1,0 +1,144 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v4",
+ "reasoning": "low",
+ "art_from": "results/20261212_214945_live_fox_gpt-6.1-terra.json",
+ "latency_s": 8.61,
+ "tokens": {
+  "in": 2703,
+  "out": 1041
+ },
+ "cost_usd": 0.000791,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 39,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 9,
+   "medium": 11,
+   "thin": 19
+  },
+  "art_dashed": 0,
+  "art_filled": 2,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 156,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 110.5,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 6,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.85,
+   0.51
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s5": 13.8,
+   "s7": 7.2,
+   "s6": 63.1,
+   "s4": 1.2,
+   "s1": 0.1,
+   "s2": 7.2,
+   "s3": 0.4
+  },
+  "max_star_to_art_distance": 63.1,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The fox faces right, with a large bushy tail extending left, a long body across the middle, and legs reaching down to the ground. Its frame runs from tail through haunch, torso, and shoulder to the head; the tall pointed ears and long muzzle distinguish it as a fox.",
+  "points": [
+   {
+    "n": 0,
+    "name": "Tail",
+    "x": 180,
+    "y": 500
+   },
+   {
+    "n": 1,
+    "name": "Haunch",
+    "x": 370,
+    "y": 600
+   },
+   {
+    "n": 2,
+    "name": "Torso",
+    "x": 520,
+    "y": 530
+   },
+   {
+    "n": 3,
+    "name": "Shoulder",
+    "x": 665,
+    "y": 480
+   },
+   {
+    "n": 4,
+    "name": "Ear",
+    "x": 750,
+    "y": 300
+   },
+   {
+    "n": 5,
+    "name": "Head",
+    "x": 790,
+    "y": 450
+   },
+   {
+    "n": 6,
+    "name": "Muzzle",
+    "x": 900,
+    "y": 460
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "tail to haunch"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "body axis"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "body axis to shoulder"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "neck and ear"
+   },
+   {
+    "a": 3,
+    "b": 5,
+    "part": "neck to head"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "muzzle"
+   }
+  ],
+  "check": "The stars and lines alone suggest a fox with a long tail, body, pointed ear, and muzzle; I kept the frame focused on those features rather than spending a star on a leg."
+ }
+}
