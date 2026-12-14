@@ -1,0 +1,6 @@
+
+## Preview mode (this call only)
+This is a one-time preview of the student's galaxy as it is today, not the usual step-by-step growth. Do not wait for
+more stars: give birth now to every nebula the stars already support, even if the pattern is still young (at least
+{MIN_STARS} stars each, every member clearly sharing the root). "When in doubt, wait" does not apply here. The Pain rule
+still holds: a painful star joins only with its turn. Stars that fit no nebula stay waiting.

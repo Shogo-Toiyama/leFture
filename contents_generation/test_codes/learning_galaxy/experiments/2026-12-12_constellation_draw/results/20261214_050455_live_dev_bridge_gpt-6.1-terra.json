@@ -1,0 +1,579 @@
+{
+ "model": "gpt-6.1-terra",
+ "reasoning": "low",
+ "latency_s": 20.59,
+ "tokens": {
+  "in": 1579,
+  "out": 1528
+ },
+ "cost_usd": 0.009219,
+ "cost_usd_billing_engine": 0.000614,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 31,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 6,
+   "medium": 11,
+   "thin": 14
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 143,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 360.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 4,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.88,
+   0.81
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s4": 0.0,
+   "s1": 0.0,
+   "s2": 0.0,
+   "s3": 0.0,
+   "s5": 0.0
+  },
+  "max_star_to_art_distance": 0.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true
+ },
+ "output_raw": {
+  "drawing_plan": "A simple stone bridge is seen nearly side-on, with a level deck and two broad piers framing a single open arch. Masonry joints, coping stones and a few worn edges give the sturdy structure material and depth while leaving the span uncluttered.",
+  "art": [
+   {
+    "d": "M90,380 L910,380 L910,420 L90,420 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M110,380 L110,355 L890,355 L890,380",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,420 L140,800 L240,800 L240,700 C240,590 355,485 500,485 C645,485 760,590 760,700 L760,800 L860,800 L860,420",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M240,700 C240,590 355,485 500,485 C645,485 760,590 760,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M240,650 C264,537 369,451 500,451 C631,451 736,537 760,650",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M125,800 L255,800 L255,825 L125,825 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M745,800 L875,800 L875,825 L745,825 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,760 L240,760",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,680 L240,680",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,600 L240,600",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,520 L240,520",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,450 L240,450 L240,650",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,760 L860,760",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,680 L860,680",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,600 L860,600",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,520 L860,520",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,450 L860,450",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M190,760 L190,800 M165,680 L165,760 M215,600 L215,680 M175,520 L175,600 M210,450 L210,520",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M810,760 L810,800 M835,680 L835,760 M785,600 L785,680 M825,520 L825,600 M790,450 L790,520",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M253,611 L280,624 M281,555 L307,575 M320,511 L341,537 M373,478 L388,508 M435,458 L442,491 M500,451 L500,485",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M565,458 L558,491 M627,478 L612,508 M680,511 L659,537 M719,555 L693,575 M747,611 L720,624",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M200,355 L200,380 M310,355 L310,380 M420,355 L420,380 M530,355 L530,380 M640,355 L640,380 M750,355 L750,380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M155,389 L845,389",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M267,433 L733,433",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M155,470 L155,505 M155,615 L155,655 M155,705 L155,744",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M845,470 L845,505 M845,615 L845,655 M845,705 L845,744",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150,809 L226,809 M774,809 L850,809",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,650 C289,568 375,492 465,482",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,482 C625,492 711,568 730,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M166,565 L176,562 L180,566 M814,721 L824,718 L830,721",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M223,796 L230,789 M775,793 L783,797",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 183,
+    "y": 640,
+    "r": 2
+   },
+   {
+    "x": 207,
+    "y": 720,
+    "r": 2
+   },
+   {
+    "x": 802,
+    "y": 555,
+    "r": 2
+   },
+   {
+    "x": 833,
+    "y": 780,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "n": 0,
+    "x": 140,
+    "y": 800
+   },
+   {
+    "n": 1,
+    "x": 140,
+    "y": 420
+   },
+   {
+    "n": 2,
+    "x": 500,
+    "y": 420
+   },
+   {
+    "n": 3,
+    "x": 860,
+    "y": 420
+   },
+   {
+    "n": 4,
+    "x": 860,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1
+   },
+   {
+    "a": 1,
+    "b": 2
+   },
+   {
+    "a": 2,
+    "b": 3
+   },
+   {
+    "a": 3,
+    "b": 4
+   }
+  ]
+ },
+ "output_assigned": {
+  "drawing_plan": "A simple stone bridge is seen nearly side-on, with a level deck and two broad piers framing a single open arch. Masonry joints, coping stones and a few worn edges give the sturdy structure material and depth while leaving the span uncluttered.",
+  "art": [
+   {
+    "d": "M90,380 L910,380 L910,420 L90,420 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M110,380 L110,355 L890,355 L890,380",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,420 L140,800 L240,800 L240,700 C240,590 355,485 500,485 C645,485 760,590 760,700 L760,800 L860,800 L860,420",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M240,700 C240,590 355,485 500,485 C645,485 760,590 760,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M240,650 C264,537 369,451 500,451 C631,451 736,537 760,650",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M125,800 L255,800 L255,825 L125,825 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M745,800 L875,800 L875,825 L745,825 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,760 L240,760",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,680 L240,680",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,600 L240,600",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,520 L240,520",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M140,450 L240,450 L240,650",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,760 L860,760",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,680 L860,680",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,600 L860,600",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,520 L860,520",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M760,450 L860,450",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M190,760 L190,800 M165,680 L165,760 M215,600 L215,680 M175,520 L175,600 M210,450 L210,520",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M810,760 L810,800 M835,680 L835,760 M785,600 L785,680 M825,520 L825,600 M790,450 L790,520",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M253,611 L280,624 M281,555 L307,575 M320,511 L341,537 M373,478 L388,508 M435,458 L442,491 M500,451 L500,485",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M565,458 L558,491 M627,478 L612,508 M680,511 L659,537 M719,555 L693,575 M747,611 L720,624",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M200,355 L200,380 M310,355 L310,380 M420,355 L420,380 M530,355 L530,380 M640,355 L640,380 M750,355 L750,380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M155,389 L845,389",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M267,433 L733,433",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M155,470 L155,505 M155,615 L155,655 M155,705 L155,744",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M845,470 L845,505 M845,615 L845,655 M845,705 L845,744",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150,809 L226,809 M774,809 L850,809",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,650 C289,568 375,492 465,482",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,482 C625,492 711,568 730,650",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M166,565 L176,562 L180,566 M814,721 L824,718 L830,721",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M223,796 L230,789 M775,793 L783,797",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 183,
+    "y": 640,
+    "r": 2
+   },
+   {
+    "x": 207,
+    "y": 720,
+    "r": 2
+   },
+   {
+    "x": 802,
+    "y": 555,
+    "r": 2
+   },
+   {
+    "x": 833,
+    "y": 780,
+    "r": 2
+   }
+  ],
+  "points": [
+   {
+    "id": "s4",
+    "x": 140,
+    "y": 800
+   },
+   {
+    "id": "s1",
+    "x": 140,
+    "y": 420
+   },
+   {
+    "id": "s2",
+    "x": 500,
+    "y": 420
+   },
+   {
+    "id": "s3",
+    "x": 860,
+    "y": 420
+   },
+   {
+    "id": "s5",
+    "x": 860,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": "s4",
+    "b": "s1"
+   },
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   }
+  ],
+  "numbering_ok": true
+ }
+}

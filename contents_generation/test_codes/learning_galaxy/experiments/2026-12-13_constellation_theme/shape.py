@@ -18,7 +18,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 DATA = HERE.parent / "2026-12-13_nebula_cluster" / "inputs"
 PRICES = {"gpt-6-luna": (0.10, 0.50), "anthropic/claude-haiku-5-5": (0.10, 0.50), "gpt-6.1-terra": (1.0, 5.0), "gemini/gemini-4-hydrogen": (1.50, 7.50)}
-PROMPTS = {"v1": "constellation_shape_prompt_v1.txt", "v2": "constellation_shape_prompt_v2.txt", "v3": "constellation_shape_prompt_v3.txt", "v4": "constellation_shape_prompt_v4.txt"}
+PROMPTS = {"v1": "constellation_shape_prompt_v1.txt", "v2": "constellation_shape_prompt_v2.txt", "v3": "constellation_shape_prompt_v3.txt", "v4": "constellation_shape_prompt_v4.txt", "v5": "constellation_shape_prompt_v5.txt"}
 SCHEMA = {"type": "object", "additionalProperties": False,
           "required": ["shape_check", "kept", "shape", "distance", "name", "story", "motif_en"],
           "properties": {"shape_check": {"type": "string"}, "kept": {"type": "boolean"}, "shape": {"type": "string"},
@@ -41,11 +41,12 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--live", action="store_true"); ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--model", default="gpt-6-luna"); ap.add_argument("--prompt", default="v1", choices=list(PROMPTS))
     ap.add_argument("--find", default=None, help="find_v2 result json (default: the latest)")
+    ap.add_argument("--user", default="persona")
     ap.add_argument("--only", default=None, help="comma-separated case names to run")
     a = ap.parse_args()
-    find = pathlib.Path(a.find) if a.find else sorted((HERE / "results").glob("*_find_v2_persona_*.json"))[-1]
+    find = pathlib.Path(a.find) if a.find else sorted((HERE / "results").glob(f"*_find_v*_{a.user}_*.json"))[-1]
     cons = json.loads(find.read_text(encoding="utf-8"))["constellations"]
-    data = json.loads((DATA / "persona.json").read_text(encoding="utf-8"))
+    data = json.loads((DATA / f"{a.user}.json").read_text(encoding="utf-8"))
     chat = sorted([s for s in data["stars"] if s["source"] == "chat"], key=lambda s: (s["day"], s["id"]))
     by = {f"S{k + 1:02d}": s for k, s in enumerate(chat)}
     system = (HERE / "prompts" / PROMPTS[a.prompt]).read_text(encoding="utf-8")
@@ -92,7 +93,7 @@ def main():
     if not a.live:
         return
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S"); tag = a.model.split("/")[-1]
-    base = HERE / "results" / f"{stamp}_shape_{a.prompt}_{tag}"
+    base = HERE / "results" / f"{stamp}_shape_{a.prompt}_{a.user}_{tag}"
     base.with_suffix(".md").write_text("\n".join(L + ["", f"合計 ${total:.6f}"]) + "\n", encoding="utf-8")
     base.with_suffix(".json").write_text(json.dumps({"model": a.model, "prompt": a.prompt, "find": find.name, "cost_usd": round(total, 6), "cases": recs}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"total ${total:.6f} -> {base.name}.md")

@@ -1,0 +1,64 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v2",
+ "cost_usd": 0.001181,
+ "weeks": [
+  {
+   "week": 1,
+   "end": "2026-12-10",
+   "tokens": {
+    "in": 4060,
+    "out": 834
+   },
+   "log": [],
+   "output_raw": {
+    "notes": "ものを作る場面では、形にしたり使う人の引っかかりを直したりする動きが見えます。また、考えを整理して理解しようとする動きもあります。ただ、まとまりとして結ぶには、場面や日をまたいで同じ動きが十分に表れているとは言い切れません。",
+    "action_stars": [
+     "S04",
+     "S05",
+     "S06",
+     "S08",
+     "S09",
+     "S11",
+     "S15",
+     "S27",
+     "S28"
+    ],
+    "joins": [],
+    "births": []
+   }
+  }
+ ],
+ "constellations": [],
+ "action_seen": {
+  "S01": false,
+  "S02": false,
+  "S03": false,
+  "S04": true,
+  "S05": true,
+  "S06": true,
+  "S07": false,
+  "S08": true,
+  "S09": true,
+  "S10": false,
+  "S11": true,
+  "S12": false,
+  "S13": false,
+  "S14": false,
+  "S15": true,
+  "S16": false,
+  "S17": false,
+  "S18": false,
+  "S19": false,
+  "S20": false,
+  "S21": false,
+  "S22": false,
+  "S23": false,
+  "S24": false,
+  "S25": false,
+  "S26": false,
+  "S27": true,
+  "S28": true,
+  "S29": false
+ }
+}

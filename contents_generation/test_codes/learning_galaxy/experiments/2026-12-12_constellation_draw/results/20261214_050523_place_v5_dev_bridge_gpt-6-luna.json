@@ -1,0 +1,125 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v5",
+ "reasoning": "low",
+ "art_from": "results/20261214_050455_live_dev_bridge_gpt-6.1-terra.json",
+ "latency_s": 6.32,
+ "tokens": {
+  "in": 2350,
+  "out": 724
+ },
+ "cost_usd": 0.000597,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 31,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 6,
+   "medium": 11,
+   "thin": 14
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 143,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 200.2,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 5,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.76,
+   0.43
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s1": 11.0,
+   "s4": 0.0,
+   "s3": 0.0,
+   "s5": 0.0,
+   "s2": 11.0
+  },
+  "max_star_to_art_distance": 11.0,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false
+ },
+ "output_raw": {
+  "reading": "The bridge has a broad, level deck across the upper part of the drawing, with two substantial supports descending near either end. A shallow arch rises between the supports, peaking at the centre beneath the deck; the repeated braces and footing details reinforce the supports.",
+  "points": [
+   {
+    "n": 0,
+    "name": "left deck",
+    "x": 200,
+    "y": 400
+   },
+   {
+    "n": 1,
+    "name": "left support",
+    "x": 190,
+    "y": 600
+   },
+   {
+    "n": 2,
+    "name": "arch crown",
+    "x": 500,
+    "y": 485
+   },
+   {
+    "n": 3,
+    "name": "right support",
+    "x": 810,
+    "y": 600
+   },
+   {
+    "n": 4,
+    "name": "right deck",
+    "x": 800,
+    "y": 400
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 4,
+    "part": "level bridge deck"
+   },
+   {
+    "a": 0,
+    "b": 1,
+    "part": "left support"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "left half of arch"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "right half of arch"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "right support"
+   }
+  ],
+  "check": "The stars and lines alone read as a level bridge deck on two supports, with an arch between them; I used the two inner support-to-crown lines to show the arch without crossing the deck axis."
+ }
+}

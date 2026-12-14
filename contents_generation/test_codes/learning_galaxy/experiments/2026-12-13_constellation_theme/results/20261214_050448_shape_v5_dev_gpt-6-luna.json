@@ -1,0 +1,29 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v5",
+ "find": "20261214_051000_find_byhand_dev.json",
+ "cost_usd": 0.000849,
+ "cases": [
+  {
+   "case": "K1",
+   "used": [],
+   "latency_s": 8.91,
+   "tokens": {
+    "in": 1786,
+    "out": 725
+   },
+   "cost_usd": 0.0008489929225190542,
+   "schema_valid": true,
+   "reused": false,
+   "output_raw": {
+    "shape_check": "橋は、困っている人が迷わず渡れる道を自分の手で架けるという動きを表し、形だけでその意味が伝わります。身近な人の困りごとを見つけて、使う人が余計なことを考えずに済むように仕上げる姿にも合っています。",
+    "kept": true,
+    "shape": "橋",
+    "distance": 2,
+    "name": "橋座",
+    "story": "橋は、離れた場所のあいだに渡れる道を架け、向こう側へ迷わず進めるようにします。お父さんが動画を探すときの困りごとに気づいたあなたは、複数のサービスをまとめて検索できるアプリを形にしました。使う人の気持ちを考えながら、長押しの操作にある摩擦も見つけて直しました。紙や段ボール、粘土や木材からソフトウェアまで作り続けてきたことからも、ものを作ること自体を大切にしている様子が伝わります。あなたには使う人の不便を見過ごせない気持ちがあり、自分の手で形にして、相手が安心して使える状態へとつなげていく傾向があります。",
+    "motif_en": "Draw a simple side-view bridge with two sturdy supports and a clear arched or gently level span. Keep the outline bold and recognisable, with open space along the bridge for the stars."
+   }
+  }
+ ]
+}

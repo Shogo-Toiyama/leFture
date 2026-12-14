@@ -1,0 +1,7 @@
+{"note": "Hand-made by Claude on 2026-12-14 at the developer's request: an exception for the developer's account only (the find stage did not give birth: the making stars span 4 days, mostly one conversation). Fields as find v4 outputs.",
+ "constellations": [{"id": "K1", "born": "2026-12-10",
+  "sentence": "身近な人の困りごとを見つけたら、自分の手で形にして、使う人が余計なことを考えずに済むところまで仕上げる",
+  "shape": "手づくりの橋", "shape_reason": "困っている人の前に、迷わず渡れる道を自分の手で架ける",
+  "kind": "how", "center": "love_of_thing",
+  "scenes": ["家族の困りごと", "自分のアプリ", "これまでのものづくり"],
+  "members": ["S04", "S05", "S06", "S08", "S09"], "main_star": "S05", "turn": []}]}

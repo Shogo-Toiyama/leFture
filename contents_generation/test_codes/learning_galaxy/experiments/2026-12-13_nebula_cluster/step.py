@@ -21,8 +21,9 @@ from datetime import date, datetime
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 PRICES = {"gpt-6-luna": (0.10, 0.50), "anthropic/claude-haiku-5-5": (0.10, 0.50), "gpt-6.1-terra": (1.0, 5.0), "gemini/gemini-4-hydrogen": (1.50, 7.50)}  # $/M (see constellation results md)
-PROMPTS = {"v2": "nebula_step_prompt_v2.txt", "v3": "nebula_step_prompt_v3.txt", "v4": "nebula_step_prompt_v4.txt", "v5": "nebula_step_prompt_v5.txt", "v6": "nebula_step_prompt_v6.txt", "v7": "nebula_step_prompt_v7.txt"}
+PROMPTS = {"v2": "nebula_step_prompt_v2.txt", "v3": "nebula_step_prompt_v3.txt", "v4": "nebula_step_prompt_v4.txt", "v5": "nebula_step_prompt_v5.txt", "v6": "nebula_step_prompt_v6.txt", "v7": "nebula_step_prompt_v7.txt", "v8": "nebula_step_prompt_v8.txt", "v9": "nebula_step_prompt_v9.txt"}
 STEP_EVERY, SHOW, MIN_STARS, MIN_WEEKS, MAX_OUT = 10, 6, 8, 3, 4000
+MIN_DAYS = 0  # v8: 5 stars on 3+ days replaces 8 stars over 3+ weeks (2026-12-14)
 MAX_BIRTHS = 1  # v3: at most one birth per call (0 = no limit)
 IDS = {"type": "array", "items": {"type": "string"}}
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["notes", "candidates", "joins", "births", "not_inner", "waiting"], "properties": {
@@ -72,12 +73,12 @@ def apply(out, nebulae, waiting, new, by, log):
         weeks = {week(by[i]) for i in m}
         if MAX_BIRTHS and len(nebulae) - start >= MAX_BIRTHS:
             log.append(f"birth rejected (max {MAX_BIRTHS} per call): {b['name']}")
-        elif len(m) >= MIN_STARS and len(weeks) >= MIN_WEEKS:
+        elif len(m) >= MIN_STARS and len(weeks) >= MIN_WEEKS and len({by[i]["day"] for i in m}) >= MIN_DAYS:
             nid = f"N{len(nebulae) + 1}"
             nebulae.append({"id": nid, "name": b["name"], "summary": b["summary"], "turn": b["turn"], "members": m, "born": max(by[i]["day"] for i in m), "born_step_end": new[-1]["day"]})
             ids[nid] = nebulae[-1]; placed |= set(m)
         else:
-            log.append(f"birth rejected by gate ({len(m)} stars, {len(weeks)} weeks): {b['name']}")
+            log.append(f"birth rejected by gate ({len(m)} stars, {len(weeks)} weeks, {len({by[i]['day'] for i in m})} days): {b['name']}")
     not_inner = set(out["not_inner"]) & set(new_ids) - placed
     listed = placed | not_inner | set(out["waiting"])
     missing = [i for i in new_ids if i not in listed]
@@ -91,18 +92,30 @@ def main():
     ap.add_argument("--model", default="gpt-6-luna"); ap.add_argument("--prompt", default="v7", choices=list(PROMPTS))
     ap.add_argument("--user", default="persona")
     ap.add_argument("--tag", default="", help="suffix for the result file name (e.g. run1)")
+    ap.add_argument("--preview", action="store_true", help="append prompts/nebula_preview_addon_v1.txt and send all stars in one call")
+    ap.add_argument("--min-stars", type=int, default=None, help="preview only: relax the birth gate on stars (production: 8)")
+    ap.add_argument("--min-weeks", type=int, default=None, help="preview only: relax the birth gate on weeks (production: 3)")
     a = ap.parse_args()
-    global MAX_BIRTHS, SCHEMA
-    if a.prompt in ("v2", "v5", "v6", "v7"):  # v2/v5: no per-call birth limit, no candidates list (as first run)
+    global MAX_BIRTHS, SCHEMA, MIN_WEEKS, MIN_STARS, STEP_EVERY
+    global MIN_DAYS
+    if a.prompt in ("v8", "v9"):
+        MIN_STARS, MIN_WEEKS, MIN_DAYS = 5, 1, 3
+    MIN_STARS = MIN_STARS if a.min_stars is None else a.min_stars
+    MIN_WEEKS = MIN_WEEKS if a.min_weeks is None else a.min_weeks
+    if a.prompt in ("v2", "v5", "v6", "v7", "v8", "v9"):  # v2/v5: no per-call birth limit, no candidates list (as first run)
         MAX_BIRTHS = 0
         SCHEMA = {**SCHEMA, "required": [k for k in SCHEMA["required"] if k != "candidates"],
                   "properties": {k: v for k, v in SCHEMA["properties"].items() if k != "candidates"}}
-    system = (HERE / "prompts" / PROMPTS[a.prompt]).read_text(encoding="utf-8").replace("{MIN_STARS}", str(MIN_STARS)).replace("{MIN_WEEKS}", str(MIN_WEEKS))
+    system = (HERE / "prompts" / PROMPTS[a.prompt]).read_text(encoding="utf-8").replace("{MIN_STARS}", str(MIN_STARS)).replace("{MIN_WEEKS}", str(MIN_WEEKS)).replace("{MIN_DAYS}", str(MIN_DAYS))
+    if a.preview:
+        system += (HERE / "prompts" / "nebula_preview_addon_v1.txt").read_text(encoding="utf-8").replace("{MIN_STARS}", str(MIN_STARS))
     data = json.loads((HERE / "inputs" / f"{a.user}.json").read_text(encoding="utf-8"))
     chat = sorted([s for s in data["stars"] if s["source"] == "chat"], key=lambda s: (s["day"], s["id"]))
     for k, s in enumerate(chat):
         s["h"] = f"S{k + 1:02d}"
     by = {s["h"]: s for s in chat}
+    if a.preview:
+        STEP_EVERY = len(chat)
     steps = [chat[i:i + STEP_EVERY] for i in range(0, len(chat), STEP_EVERY)]
     pin, pout = PRICES[a.model]
     if a.live:

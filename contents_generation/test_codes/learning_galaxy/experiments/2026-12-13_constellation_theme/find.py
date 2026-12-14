@@ -23,7 +23,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[4]
 DATA = HERE.parent / "2026-12-13_nebula_cluster" / "inputs"
 PRICES = {"gpt-6-luna": (0.10, 0.50), "anthropic/claude-haiku-5-5": (0.10, 0.50), "gpt-6.1-terra": (1.0, 5.0), "gemini/gemini-4-hydrogen": (1.50, 7.50)}
-PROMPTS = {"v1": "constellation_find_prompt_v1.txt", "v2": "constellation_find_prompt_v2.txt"}
+PROMPTS = {"v1": "constellation_find_prompt_v1.txt", "v2": "constellation_find_prompt_v2.txt", "v3": "constellation_find_prompt_v3.txt", "v4": "constellation_find_prompt_v4.txt"}
 # v2: hand-made answer key for "action stars" (Claude, 2026-12-13; see ground_truth_persona.md). AMBIG is not scored.
 ACTION_TRUE = {"S10", "S15", "S25", "S43", "S50", "S62", "S69", "S03", "S08", "S13", "S16", "S17", "S23", "S34", "S40", "S47",
                "S52", "S59", "S71", "S01", "S04", "S24", "S35", "S48", "S60", "S55", "S58", "S70"}
@@ -66,13 +66,25 @@ def main():
     ap.add_argument("--model", default="gpt-6-luna"); ap.add_argument("--prompt", default="v1", choices=list(PROMPTS))
     ap.add_argument("--user", default="persona"); ap.add_argument("--tag", default="")
     ap.add_argument("--nebulae", help="a step_*.json from ../2026-12-13_nebula_cluster/results to pass as NEBULAE (v2)")
+    ap.add_argument("--preview", action="store_true", help="append prompts/constellation_find_preview_addon_v1.txt, one call with all stars, up to 2 births")
+    ap.add_argument("--min-span-days", type=int, default=None, help="preview only: relax the birth gate on span (production: 21)")
     a = ap.parse_args()
-    global SCHEMA
-    if a.prompt == "v2":
+    global SCHEMA, MIN_SPAN_DAYS, MIN_SCENES
+    MIN_SPAN_DAYS = MIN_SPAN_DAYS if a.min_span_days is None else a.min_span_days
+    if a.prompt in ("v2", "v3", "v4"):
         SCHEMA = SCHEMA_V2
+    if a.prompt in ("v3", "v4") and a.min_span_days is None:
+        MIN_SPAN_DAYS = 7  # v3 (2026-12-14): 7 days instead of 21
+    if a.prompt == "v4":
+        MIN_SCENES = 1  # v4 (2026-12-14): one thing that is part of who they are may fill a constellation
     neb = json.loads(pathlib.Path(a.nebulae).read_text(encoding="utf-8"))["nebulae"] if a.nebulae else []
     action_seen = {}
     system = (HERE / "prompts" / PROMPTS[a.prompt]).read_text(encoding="utf-8")
+    if a.preview:
+        system += (HERE / "prompts" / "constellation_find_preview_addon_v1.txt").read_text(encoding="utf-8")
+    if a.prompt == "v2" and MIN_SPAN_DAYS < 21:  # preview: drop the span rule from the prompt too
+        assert "on at least 3 different days spanning at least 3 weeks" in system
+        system = system.replace("on at least 3 different days spanning at least 3 weeks", "on at least 3 different days")
     data = json.loads((DATA / f"{a.user}.json").read_text(encoding="utf-8"))
     chat = sorted([s for s in data["stars"] if s["source"] == "chat"], key=lambda s: (s["day"], s["id"]))
     lectures = {s["lecture"]: s for s in data["stars"] if s["source"] == "lecture"}
@@ -84,6 +96,8 @@ def main():
     while d < last:
         ends.append(d); d += timedelta(days=7)
     ends.append(last)
+    if a.preview:
+        ends = [last]
     pin, pout = PRICES[a.model]
     if a.live:
         sys.path.insert(0, str(ROOT / "lefture_backend"))
@@ -97,7 +111,7 @@ def main():
         placed = {i for c in cons for i in c["members"]}
         free = [s for s in chat if date.fromisoformat(s["day"]) <= end and s["h"] not in placed]
         p = []
-        if a.prompt == "v2":
+        if a.prompt in ("v2", "v3", "v4"):
             nv = [n for n in neb if n.get("born_step_end", n["born"]) <= str(end)]
             p += ["NEBULAE:" + ("" if nv else " (none yet)")] + [f"- {n['name']}: {n['summary']}" for n in nv] + [""]
         p += ["CONSTELLATIONS:" + ("" if cons else " (none yet)")]
@@ -110,7 +124,7 @@ def main():
         log, r, secs = [], None, 0
         if not a.live:
             out = {"notes": "x", "joins": [], "births": []}
-            if a.prompt == "v2":
+            if a.prompt in ("v2", "v3", "v4"):
                 out["action_stars"] = []
             jsonschema.validate(out, SCHEMA)
         else:
@@ -144,7 +158,7 @@ def main():
             days = sorted({by[i]["day"] for i in m})
             span = (date.fromisoformat(days[-1]) - date.fromisoformat(days[0])).days if days else 0
             why = []
-            if n > 0: why.append("more than one birth")
+            if n > (1 if a.preview else 0): why.append("too many births")
             if not MIN_STARS <= len(m) <= MAX_STARS: why.append(f"{len(m)} stars")
             if len(set(b["scenes"])) < MIN_SCENES: why.append(f"{len(set(b['scenes']))} scenes")
             if len(days) < MIN_DAYS or span < MIN_SPAN_DAYS: why.append(f"{len(days)} days, span {span}")
@@ -172,7 +186,7 @@ def main():
         cap = len(c["members"]) // 2  # lecture stars <= 1/3 of the whole  ->  <= half of the chat stars
         summary += [f"### {c['id']}（誕生 {c['born']}、{c['kind']}・{c['center']}、星 {len(c['members'])}、テーマ {dict(Counter(by[i]['theme'] or '-' for i in c['members']))}）",
                     c.get("sentence", c.get("theme")) + (f"（{c['shape']}座: {c['shape_reason']}）" if "shape" in c else ""), f"主星: {label(by[c['main_star']])}", f"刺さった講義（上限 {cap}）: {stuck[:cap]}"]
-    if a.prompt == "v2" and a.live:
+    if a.prompt in ("v2", "v3", "v4") and a.live and a.user == "persona":  # the answer key is for the persona only
         scored = [i for i in by if i not in AMBIG]
         pred = {i for i in scored if action_seen.get(i)}
         tp = len(pred & ACTION_TRUE); fp = sorted(pred - ACTION_TRUE); fn = sorted(ACTION_TRUE - pred)
