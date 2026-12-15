@@ -1280,6 +1280,61 @@ def _lecture_heading(lec: MapLecture) -> str:
     return f"{lec.title or 'Untitled lecture'}{when}"
 
 
+# コース全体のアナウンスを1回開いたときに見せる量(estimate_tokensの概算)。以前は講義ごとに10件で切っていたが、
+# 初回の講義(授業の進め方の説明)は20件を超えることがあり、「クイズの範囲と形式」のような試験に関わる
+# INFOが落ちていた。全件でも約3,000〜7,000トークン(2026-12-07、1コースの全件を実測)なので、件数ではなく
+# トークンで管理し、超えるときだけ優先度の低いものから落とす。
+COURSE_ANNOUNCEMENTS_MAX_TOKENS = 9000
+
+
+def _announcement_priority(t: Optional[str]) -> int:
+    return {"HINT": 0, "EVENT": 1, "TODO": 2, "INFO": 3}.get((t or "").upper(), 4)
+
+
+def _announcement_line(item: dict) -> str:
+    itype = (item.get("type") or "INFO").upper()
+    ititle = (item.get("title") or "").strip()
+    idesc = (item.get("description") or "").strip()
+    loc = f" (Ref: {item['location']})" if item.get("location") else ""
+    return f"- **[{itype}] {ititle}**: {idesc}{loc}"
+
+
+def select_course_announcements(groups: list[list[dict]], max_tokens: int = COURSE_ANNOUNCEMENTS_MAX_TOKENS) -> list[list[dict]]:
+    """
+    講義ごとのアナウンスの並び(groups)から、見せるものを選ぶ。講義の中は HINT → EVENT → TODO → INFO の順。
+    同じ講義の中の同一内容(種類・題名・本文が同じ)は1件にまとめる。全体がmax_tokensを超えるときだけ、
+    優先度の低いものから(同じ優先度なら、残りの件数が多い講義から)落とす。通常は何も落とさない。
+    """
+    kept: list[list[dict]] = []
+    for items in groups:
+        seen: set = set()
+        out: list[dict] = []
+        for it in sorted(items, key=lambda it: _announcement_priority(it.get("type"))):
+            key = ((it.get("type") or "").upper(), (it.get("title") or "").strip(), (it.get("description") or "").strip())
+            if key in seen:
+                continue
+            seen.add(key)
+            out.append(it)
+        kept.append(out)
+
+    costs = [[estimate_tokens(_announcement_line(it)) for it in out] for out in kept]
+    total = sum(sum(c) for c in costs)
+    while total > max_tokens:
+        victim = None  # (優先度, 残りの件数, 講義の位置)が最大のものから落とす
+        for gi, out in enumerate(kept):
+            if not out:
+                continue
+            cand = (_announcement_priority(out[-1].get("type")), len(out), gi)
+            if victim is None or cand > victim:
+                victim = cand
+        if victim is None:
+            break
+        gi = victim[2]
+        kept[gi].pop()
+        total -= costs[gi].pop()
+    return kept
+
+
 def _lecture_lines(lines: list, labels: bool) -> str:
     """文字列と講義(MapLecture=見出し)の並びを本文にする。labels=Trueなら探索役向けに呼び名をつける。"""
     out = []
@@ -1609,23 +1664,13 @@ async def open_handle(
         for a in anns:
             anns_by_lec.setdefault(a["lecture_id"], []).append(a)
 
-        def _type_pri(t: str) -> int:
-            return {"HINT": 0, "EVENT": 1, "TODO": 2, "INFO": 3}.get((t or "").upper(), 4)
-
         has_any = False
-        for x in course.lectures:
-            items = anns_by_lec.get(x.id, [])
-            if not items:
-                continue
+        with_items = [x for x in course.lectures if anns_by_lec.get(x.id)]
+        selected = select_course_announcements([anns_by_lec[x.id] for x in with_items])
+        for x, items in zip(with_items, selected):
             has_any = True
             lines.append(x)  # 講義の見出し(_lecture_lines が呼び名つき/名前だけに書き分ける)
-            sorted_items = sorted(items, key=lambda it: _type_pri(it.get("type")))
-            for item in sorted_items[:10]:
-                itype = (item.get("type") or "INFO").upper()
-                ititle = (item.get("title") or "").strip()
-                idesc = (item.get("description") or "").strip()
-                loc = f" (Ref: {item['location']})" if item.get("location") else ""
-                lines.append(f"- **[{itype}] {ititle}**: {idesc}{loc}")
+            lines.extend(_announcement_line(item) for item in items)
 
         if not has_any:
             lines.append("(No announcements recorded for this course.)")
@@ -1683,15 +1728,7 @@ async def open_handle(
         if not anns:
             lines.append("(No announcements recorded for this lecture.)")
         else:
-            def _type_pri(t: str) -> int:
-                return {"HINT": 0, "EVENT": 1, "TODO": 2, "INFO": 3}.get((t or "").upper(), 4)
-            sorted_items = sorted(anns, key=lambda it: _type_pri(it.get("type")))
-            for item in sorted_items:
-                itype = (item.get("type") or "INFO").upper()
-                ititle = (item.get("title") or "").strip()
-                idesc = (item.get("description") or "").strip()
-                loc = f" (Ref: {item['location']})" if item.get("location") else ""
-                lines.append(f"- **[{itype}] {ititle}**: {idesc}{loc}")
+            lines.extend(_announcement_line(item) for item in select_course_announcements([anns], max_tokens=10**9)[0])
         body = "\n".join(lines)
         return Opened(
             handle=handle,
