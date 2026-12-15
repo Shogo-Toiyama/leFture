@@ -1,19 +1,21 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ChevronLeft, PanelRightClose, PanelRightOpen, X } from 'lucide-react';
+import { ChevronLeft, ChevronUp, PanelRightClose, PanelRightOpen, X } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { SpaceEngine, drawConstellationThumb, drawThumb, type Rect, type WarpPoint } from '../../lib/space/spaceEngine';
 import { fetchGalaxyGroups, visibleGroups, type GalaxyGroup } from '../../lib/space/galaxyGroups';
 import { fetchGalaxyStarList } from '../../lib/space/galaxyStarList';
 import { KIND_COLOR, type GalaxyStar } from '../../lib/space/starLook';
 import { rgba } from '../../lib/space/starForgeCore';
+import { drawNebulaThumb } from '../../lib/space/nebulaThumb';
 import { onSessionReset } from '../../lib/sessionCache';
 
 /**
  * 星空View(計画 06 の 4)。銀河ページでズームの上限を越えて広げる/「星空へ」でワープして入る。
  * 図鑑のタブ: 星座・星雲・星(0個のタブは出さない)。星雲・星座は galaxy_groups から(設計 07)。
  * - 図鑑: スマホ = ボトムシート(最小/半分/全体)、PC(幅1024px以上)= 右サイドバー 360px
- * - 詳細カード: 星の名前・説明・日付・子(伴星)の一覧・出どころへのリンク
+ * - 詳細カード: 星の名前・説明・日付・子(伴星)の一覧・出どころへのリンク。星雲・星座は物語・まとめ・仲間の星。
+ *   幅が狭いときは、はじめは見出しと説明だけ(FoldCard)。上へスワイプ・下へのホイール・「続きを見る」で残りが出る
  * - 戻る: 左上のボタン / 星空の端でさらに引く → 逆ワープで銀河へ
  */
 
@@ -193,18 +195,35 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
   const selected = selectedId ? byId.get(selectedId) ?? null : null;
   const selectedGroup = selectedGroupId ? groupById.get(selectedGroupId) ?? null : null;
 
+  const selRef = useRef({ star: selectedId, group: selectedGroupId });
+  selRef.current = { star: selectedId, group: selectedGroupId };
+
+  // 飛ぶ先は、カードが出て図鑑が下がった後の見える所の真ん中にする(描き直しの後に測ってから飛ぶ)
   const select = useCallback((id: string | null, fly = true) => {
     setSelectedId(id);
     if (id) setSelectedGroupId(null);
-    engineRef.current?.select(id, fly);
+    engineRef.current?.select(id, false);
     if (id && !wideRef.current) setSheet('peek');
+    if (id && fly) requestAnimationFrame(() => engineRef.current?.select(id, true));
   }, []);
 
   const selectGroup = useCallback((id: string | null, fly = true) => {
     setSelectedGroupId(id);
     if (id) setSelectedId(null);
-    engineRef.current?.selectGroup(id, fly);
+    engineRef.current?.selectGroup(id, false);
     if (id && !wideRef.current) setSheet('peek');
+    if (id && fly) requestAnimationFrame(() => engineRef.current?.selectGroup(id, true));
+  }, []);
+
+  // カードを広げた・たたんだ: 高さが変わり終わってから、見える所の真ん中へ寄せ直す
+  const refly = useCallback((what: { star: string } | { group: string }) => {
+    window.setTimeout(() => {
+      const e = engineRef.current;
+      if (!e) return;
+      if ('star' in what) {
+        if (selRef.current.star === what.star) e.select(what.star, true);
+      } else if (selRef.current.group === what.group) e.selectGroup(what.group, true);
+    }, 240);
   }, []);
 
   // 空のタップ・カードの × でも、エンジンの選択を合わせる
@@ -365,132 +384,245 @@ export const SpaceView: React.FC<SpaceViewProps> = ({ userId, warpPoints, onExit
       )}
 
       {showUI && selected && (
-        <div
-          ref={detailRef}
+        <FoldCard
+          key={selected.id}
+          cardRef={detailRef}
           className={`space-detail${wide ? ' is-wide' : ''}${!wide && sheet !== 'peek' ? ' is-tucked' : ''}`}
-          role="dialog"
-          aria-label={selected.title}
-        >
-          <button type="button" className="space-detail-close" onClick={() => setSelectedId(null)} aria-label={t('spaceClose')}>
-            <X size={20} />
-          </button>
-          <div className="space-detail-head">
-            <canvas ref={detailCanvasRef} />
-            <div>
-              <h2>{selected.title}</h2>
-              <div className="space-detail-meta">
-                {t('spaceStarMeta', {
-                  date: formatDate(selected.occurredAt, { year: 'numeric', month: 'short', day: 'numeric' }),
-                  source: sourceLabel(selected),
-                  n: formatNumber(1 + selected.children.length),
-                })}
-              </div>
-            </div>
-          </div>
-          {selected.description && <p className="space-detail-desc">{selected.description}</p>}
-          {(groupsOfStar.get(selected.id) ?? []).length > 0 && (
-            <div className="space-detail-links">
-              {(groupsOfStar.get(selected.id) ?? []).map((g) => (
-                <button key={g.id} type="button" className="space-chip space-chip-group" onClick={() => { setTab(g.kind); selectGroup(g.id); }}>
-                  {t(g.kind === 'constellation' ? 'spaceInConstellation' : 'spaceInNebula', { name: g.name })}
-                </button>
-              ))}
-            </div>
-          )}
-          {selected.children.length > 0 && (
-            <div className="space-kids">
-              {selected.children.map((c, i) => {
-                const strength = c.attributes?.strength;
-                return (
-                  <div className="space-kid" key={i}>
-                    <span className="space-kid-kind" style={{ background: rgba(KIND_COLOR[c.kind] ?? [200, 210, 235], 1) }}>
-                      {KIND_KEYS[c.kind] ? t(KIND_KEYS[c.kind] as Parameters<typeof t>[0]) : c.kind}
-                    </span>
-                    {c.title}
-                    {strength && (
-                      <span className="space-kid-strength" title={t('spaceStrength')}>
-                        {strength === 'strong' ? '●●●' : strength === 'medium' ? '●●○' : '●○○'}
-                      </span>
-                    )}
-                    {c.quote && <span className="space-kid-quote">「{c.quote}」</span>}
+          label={selected.title}
+          compact={!wide}
+          onClose={() => setSelectedId(null)}
+          onExpandChange={() => refly({ star: selected.id })}
+          head={
+            <>
+              <div className="space-detail-head">
+                <canvas ref={detailCanvasRef} />
+                <div>
+                  <h2>{selected.title}</h2>
+                  <div className="space-detail-meta">
+                    {t('spaceStarMeta', {
+                      date: formatDate(selected.occurredAt, { year: 'numeric', month: 'short', day: 'numeric' }),
+                      source: sourceLabel(selected),
+                      n: formatNumber(1 + selected.children.length),
+                    })}
                   </div>
-                );
-              })}
-            </div>
-          )}
-          {selected.sourceId && (
-            <div className="space-detail-links">
-              <button
-                type="button"
-                className="space-chip"
-                onClick={() => navigate(selected.source === 'lecture' ? `/lectures/${selected.sourceId}` : `/chat/${selected.sourceId}`)}
-              >
-                {selected.source === 'lecture' ? t('spaceOpenLecture') : t('spaceOpenThread')}
-              </button>
-            </div>
-          )}
-        </div>
+                </div>
+              </div>
+            </>
+          }
+          desc={selected.description}
+          rest={
+            (groupsOfStar.get(selected.id) ?? []).length > 0 || selected.children.length > 0 || selected.sourceId ? (
+              <>
+                {(groupsOfStar.get(selected.id) ?? []).length > 0 && (
+                  <div className="space-detail-links">
+                    {(groupsOfStar.get(selected.id) ?? []).map((g) => (
+                      <button key={g.id} type="button" className="space-chip space-chip-group" onClick={() => { setTab(g.kind); selectGroup(g.id); }}>
+                        {t(g.kind === 'constellation' ? 'spaceInConstellation' : 'spaceInNebula', { name: g.name })}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {selected.children.length > 0 && (
+                  <div className="space-kids">
+                    {selected.children.map((c, i) => {
+                      const strength = c.attributes?.strength;
+                      return (
+                        <div className="space-kid" key={i}>
+                          <span className="space-kid-kind" style={{ background: rgba(KIND_COLOR[c.kind] ?? [200, 210, 235], 1) }}>
+                            {KIND_KEYS[c.kind] ? t(KIND_KEYS[c.kind] as Parameters<typeof t>[0]) : c.kind}
+                          </span>
+                          {c.title}
+                          {strength && (
+                            <span className="space-kid-strength" title={t('spaceStrength')}>
+                              {strength === 'strong' ? '●●●' : strength === 'medium' ? '●●○' : '●○○'}
+                            </span>
+                          )}
+                          {c.quote && <span className="space-kid-quote">「{c.quote}」</span>}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+                {selected.sourceId && (
+                  <div className="space-detail-links">
+                    <button
+                      type="button"
+                      className="space-chip"
+                      onClick={() => navigate(selected.source === 'lecture' ? `/lectures/${selected.sourceId}` : `/chat/${selected.sourceId}`)}
+                    >
+                      {selected.source === 'lecture' ? t('spaceOpenLecture') : t('spaceOpenThread')}
+                    </button>
+                  </div>
+                )}
+              </>
+            ) : null
+          }
+        />
       )}
 
       {showUI && selectedGroup && !selected && (
-        <div
-          ref={detailRef}
+        <FoldCard
+          key={selectedGroup.id}
+          cardRef={detailRef}
           className={`space-detail${wide ? ' is-wide' : ''}${!wide && sheet !== 'peek' ? ' is-tucked' : ''}`}
-          role="dialog"
-          aria-label={selectedGroup.name}
-        >
-          <button type="button" className="space-detail-close" onClick={() => selectGroup(null, false)} aria-label={t('spaceClose')}>
-            <X size={20} />
-          </button>
-          <div className="space-detail-head">
-            {selectedGroup.kind === 'constellation' ? (
-              <ConstellationThumb group={selectedGroup} size={84} />
-            ) : (
-              <span className="space-nebula-swatch is-large" style={{ background: nebulaSwatch(selectedGroup, engineRef.current) }} aria-hidden="true" />
-            )}
-            <div>
-              <h2>{selectedGroup.name}</h2>
-              <div className="space-detail-meta">
-                {t(selectedGroup.kind === 'constellation' ? 'spaceConstellationMeta' : 'spaceNebulaMeta', {
-                  date: formatDate(selectedGroup.bornAt, { year: 'numeric', month: 'short', day: 'numeric' }),
-                  n: formatNumber(selectedGroup.members.length),
-                })}
+          label={selectedGroup.name}
+          compact={!wide}
+          onClose={() => selectGroup(null, false)}
+          onExpandChange={() => refly({ group: selectedGroup.id })}
+          head={
+            <>
+              <div className="space-detail-head">
+                {selectedGroup.kind === 'constellation' ? (
+                  <ConstellationThumb group={selectedGroup} size={84} />
+                ) : (
+                  <NebulaThumb group={selectedGroup} engine={engineRef.current} size={84} />
+                )}
+                <div>
+                  <h2>{selectedGroup.name}</h2>
+                  <div className="space-detail-meta">
+                    {t(selectedGroup.kind === 'constellation' ? 'spaceConstellationMeta' : 'spaceNebulaMeta', {
+                      date: formatDate(selectedGroup.bornAt, { year: 'numeric', month: 'short', day: 'numeric' }),
+                      n: formatNumber(selectedGroup.members.length),
+                    })}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-          {selectedGroup.story && <p className="space-detail-desc">{selectedGroup.story}</p>}
-          {selectedGroup.summary && <p className="space-detail-summary">{selectedGroup.summary}</p>}
-          <div className="space-group-stars">
-            {[...selectedGroup.members]
-              .sort((a, b) => (a.role === 'core' ? -1 : b.role === 'core' ? 1 : 0))
-              .map((m) => {
-                const st = byId.get(m.starId);
-                if (!st) return null;
-                return (
-                  <button key={m.starId} type="button" className="space-group-star" onClick={() => { setTab('star'); select(m.starId); }}>
-                    {m.role === 'core' && <span className="space-role">{t('spaceCoreStar')}</span>}
-                    {m.role === 'turn' && <span className="space-role">{t('spaceTurnStar')}</span>}
-                    {st.title}
-                  </button>
-                );
-              })}
-          </div>
-        </div>
+            </>
+          }
+          desc={selectedGroup.story || selectedGroup.summary}
+          rest={
+            <>
+              {selectedGroup.story && selectedGroup.summary && <p className="space-detail-summary">{selectedGroup.summary}</p>}
+              <div className="space-group-stars">
+                {[...selectedGroup.members]
+                  .sort((a, b) => (a.role === 'core' ? -1 : b.role === 'core' ? 1 : 0))
+                  .map((m) => {
+                    const st = byId.get(m.starId);
+                    if (!st) return null;
+                    return (
+                      <button key={m.starId} type="button" className="space-group-star" onClick={() => { setTab('star'); select(m.starId); }}>
+                        {m.role === 'core' && <span className="space-role">{t('spaceCoreStar')}</span>}
+                        {m.role === 'turn' && <span className="space-role">{t('spaceTurnStar')}</span>}
+                        {st.title}
+                      </button>
+                    );
+                  })}
+              </div>
+            </>
+          }
+        />
       )}
     </div>
   );
 };
 
-/** 星雲の色見本: メンバーの星の色を混ぜたぼかし */
-function nebulaSwatch(g: GalaxyGroup, engine: SpaceEngine | null): string {
-  const cols = g.members
-    .slice(0, 3)
+/**
+ * 詳細カードの共通の形: 見出し + 説明(たたむ間は4行まで)+ 残り。
+ * compact(幅が狭いとき)は、はじめは見出しと説明だけ。続きの頭を薄く見せ、「続きを見る」を出す。
+ * 開く: 上へスワイプ・下へのホイール・つまみ・「続きを見る」。閉じる: 一番上で下へスワイプ・上へのホイール・つまみ。
+ * 別の星・まとまりに変わったら、key で作り直してたたんだ状態に戻す。
+ */
+const FoldCard: React.FC<{
+  cardRef: React.RefObject<HTMLDivElement | null>;
+  className: string;
+  label: string;
+  compact: boolean;
+  onClose: () => void;
+  onExpandChange: (open: boolean) => void;
+  head: React.ReactNode;
+  desc?: string | null;
+  rest: React.ReactNode | null;
+}> = ({ cardRef, className, label, compact, onClose, onExpandChange, head, desc, rest }) => {
+  const { t } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const touch = useRef<{ y: number; top: number } | null>(null);
+  const wheel = useRef({ sum: 0, at: 0 });
+  const hasMore = rest != null;
+  const folded = compact && hasMore && !open;
+  const setOpenTo = (v: boolean) => {
+    if (v === open || !hasMore) return;
+    setOpen(v);
+    if (!v && cardRef.current) cardRef.current.scrollTop = 0;
+    onExpandChange(v);
+  };
+  const atTop = () => (cardRef.current?.scrollTop ?? 0) <= 0;
+  return (
+    <div
+      ref={cardRef}
+      className={`${className}${compact ? ' is-compact' : ''}${folded ? ' is-folded' : ''}${compact && open ? ' is-open' : ''}`}
+      role="dialog"
+      aria-label={label}
+      onTouchStart={(e) => {
+        if (!compact) return;
+        touch.current = { y: e.touches[0].clientY, top: cardRef.current?.scrollTop ?? 0 };
+      }}
+      onTouchEnd={(e) => {
+        const st = touch.current;
+        touch.current = null;
+        if (!compact || !st) return;
+        const dy = e.changedTouches[0].clientY - st.y;
+        if (!open && dy < -40) setOpenTo(true);
+        else if (open && st.top <= 0 && atTop() && dy > 50) setOpenTo(false);
+      }}
+      onWheel={(e) => {
+        if (!compact || !hasMore) return;
+        const w = wheel.current;
+        const now = performance.now();
+        if (now - w.at > 300) w.sum = 0;
+        w.at = now;
+        w.sum += e.deltaY;
+        if (!open && w.sum > 40) {
+          w.sum = 0;
+          setOpenTo(true);
+        } else if (open && atTop() && w.sum < -40) {
+          w.sum = 0;
+          setOpenTo(false);
+        }
+      }}
+    >
+      {compact && hasMore && (
+        <button type="button" className="space-fold-grab" onClick={() => setOpenTo(!open)} aria-label={open ? t('spaceCardLess') : t('spaceCardMore')} aria-expanded={open}>
+          <span />
+        </button>
+      )}
+      <button type="button" className="space-detail-close" onClick={onClose} aria-label={t('spaceClose')}>
+        <X size={20} />
+      </button>
+      {head}
+      {desc && <p className={`space-detail-desc${folded ? ' is-clamped' : ''}`}>{desc}</p>}
+      {hasMore &&
+        (folded ? (
+          <>
+            <div className="space-fold-peek" aria-hidden="true" inert>
+              {rest}
+            </div>
+            <button type="button" className="space-fold-more" onClick={() => setOpenTo(true)}>
+              <ChevronUp size={16} aria-hidden="true" />
+              {t('spaceCardMore')}
+            </button>
+          </>
+        ) : (
+          <div className={compact ? 'space-fold-rest' : undefined}>{rest}</div>
+        ))}
+    </div>
+  );
+};
+
+/** 星雲のサムネイル: メンバーの星の色を重ねた雲(球ではなく、ちぎれたモヤ) */
+const NebulaThumb: React.FC<{ group: GalaxyGroup; engine: SpaceEngine | null; size: number }> = ({ group, engine, size }) => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const cols = group.members
+    .slice(0, 4)
     .map((m) => engine?.lookOf(m.starId)?.base)
     .filter((c): c is [number, number, number] => !!c);
-  const c = cols.length ? cols : [[150, 170, 255] as [number, number, number]];
-  const stops = c.map((x, i) => `${rgba(x, 0.75)} ${Math.round((i / Math.max(1, c.length - 1)) * 60)}%`).join(', ');
-  return `radial-gradient(circle at 40% 40%, ${stops}, rgba(20,24,60,0) 75%)`;
-}
+  const colKey = cols.map((c) => c.join(',')).join('|');
+  useEffect(() => {
+    if (ref.current) drawNebulaThumb(ref.current, group.id, cols, size);
+    // cols は colKey から決まる
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [group.id, colKey, size]);
+  return <canvas ref={ref} className="space-nebula-thumb" style={{ width: size, height: size }} aria-hidden="true" />;
+};
 
 const ConstellationThumb: React.FC<{ group: GalaxyGroup; size: number }> = ({ group, size }) => {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -511,7 +643,7 @@ const GroupRow: React.FC<{
     {group.kind === 'constellation' ? (
       <ConstellationThumb group={group} size={44} />
     ) : (
-      <span className="space-nebula-swatch" style={{ background: nebulaSwatch(group, engineRef.current) }} aria-hidden="true" />
+      <NebulaThumb group={group} engine={engineRef.current} size={44} />
     )}
     <span className="space-row-body">
       <span className="space-row-title">{group.name}</span>

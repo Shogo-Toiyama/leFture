@@ -22031,6 +22031,80 @@ button.ai-forget-btn { align-self: flex-start; background: rgba(229, 57, 53, 0.1
   pointer-events: none;
 }
 
+/* 幅が狭いときの詳細カード: はじめは見出しと説明だけ(FoldCard)。広げると見出しの下まで使う */
+.space-detail.is-compact {
+  padding-top: 1.1rem;
+}
+
+.space-detail.is-folded {
+  overflow: hidden;
+}
+
+.space-detail.is-open {
+  max-height: calc(100% - 96px - 10px - 84px - env(safe-area-inset-top, 0px));
+}
+
+.space-fold-grab {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 64px;
+  height: 18px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.space-fold-grab span {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(200, 210, 255, 0.35);
+}
+
+.space-detail-desc.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* たたんでいる間: 続きの頭を少しだけ薄く見せる */
+.space-fold-peek {
+  height: 40px;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+}
+
+.space-fold-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #b9c4ee;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.space-fold-more:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.space-fold-rest {
+  animation: space-rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 @keyframes space-rise {
   from {
     opacity: 0;
@@ -22137,18 +22211,11 @@ button.ai-forget-btn { align-self: flex-start; background: rgba(229, 57, 53, 0.1
   background: rgba(20, 28, 70, 0.55);
 }
 
-.space-nebula-swatch {
+.space-row canvas.space-nebula-thumb,
+.space-detail-head canvas.space-nebula-thumb {
   flex: none;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  filter: blur(1px);
-}
-
-.space-nebula-swatch.is-large {
-  width: 84px;
-  height: 84px;
-  filter: blur(2px);
+  border-radius: 10px;
+  background: rgba(10, 14, 38, 0.85);
 }
 
 .space-detail-summary {
@@ -22207,3 +22274,28 @@ button.ai-forget-btn { align-self: flex-start; background: rgba(229, 57, 53, 0.1
     animation: none;
   }
 }
+
+/* チャットの色(設定シートの3択) */
+.chat-theme-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+.chat-theme-option {
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  padding: 0.75rem 0.4rem; border-radius: 12px; border: 1px solid var(--glass-border);
+  background: transparent; color: var(--comet); font-size: 0.8rem; font-weight: 600; cursor: pointer;
+}
+.chat-theme-option:hover { background: var(--glass-low); color: var(--starlight); }
+.chat-theme-option.is-selected { border-color: var(--deep-gold, #c9a45c); color: var(--starlight); background: rgba(255, 255, 255, 0.06); }
+.chat-theme-option:focus-visible { outline: 2px solid var(--deep-gold, #c9a45c); outline-offset: 2px; }
+
+/* 全画面チャットのダーク(.is-paper の逆。中身の色は元からダーク用) */
+.chat-fullscreen.is-dark {
+  display: flex; flex-direction: column; width: 100%;
+  min-height: 100vh; min-height: 100dvh;
+  background: var(--void); color: var(--starlight); color-scheme: dark;
+}
+.chat-fullscreen.is-dark.is-thread { height: 100vh; height: 100dvh; overflow: hidden; }
+.chat-fullscreen.is-dark .chat-fullscreen-topbar { background: var(--void); border-bottom: 1px solid var(--glass-border); }
+.chat-fullscreen.is-dark .chat-fullscreen-back-btn { color: var(--starlight); }
+.chat-fullscreen.is-dark .chat-fullscreen-back-btn:hover { background: rgba(255, 255, 255, 0.08); }
+.chat-fullscreen.is-dark .chat-fullscreen-back-link { color: var(--comet); }
+.chat-fullscreen.is-dark .chat-fullscreen-back-link:hover { color: var(--starlight); }
+.chat-fullscreen.is-dark .chat-fullscreen-thread-title { color: var(--starlight); }
