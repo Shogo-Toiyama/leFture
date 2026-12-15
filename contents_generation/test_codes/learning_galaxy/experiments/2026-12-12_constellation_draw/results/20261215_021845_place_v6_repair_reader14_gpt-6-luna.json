@@ -1,0 +1,236 @@
+{
+ "repair_of": "results/20261214_230827_place_v6_reader14_gpt-6-luna.json",
+ "model": "gpt-6-luna",
+ "prompt": "v6",
+ "reasoning": "low",
+ "art_from": "results/20261212_215018_live_reader_gpt-6.1-terra.json",
+ "latency_s": 13.23,
+ "tokens": {
+  "in": 3505,
+  "out": 1675
+ },
+ "cost_usd": 0.001188,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 13,
+   "medium": 12,
+   "thin": 11
+  },
+  "art_dashed": 1,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 204,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 65.2,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 14,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.76,
+   0.81
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s2": 14.3,
+   "s3": 4.7,
+   "s4": 4.3,
+   "s6": 2.8,
+   "s5": 1.0,
+   "s10": 1.2,
+   "s9": 0.0,
+   "s12": 4.3,
+   "s13": 2.2,
+   "s1": 5.4,
+   "s7": 32.1,
+   "s8": 7.0,
+   "s11": 19.6,
+   "s14": 0.0
+  },
+  "max_star_to_art_distance": 32.1,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true,
+  "min_distance_rule": 60
+ },
+ "output_raw": {
+  "type": "object",
+  "reading": "The person sits centrally, with the head above the torso, arms reaching toward the open book, and legs extending down to the feet. The armchair surrounds the seated figure: its back rises behind the person, armrests flank the seat, and supports descend below it. The book held in both hands is the distinguishing feature.",
+  "points": [
+   {
+    "n": 0,
+    "name": "head",
+    "x": 510,
+    "y": 345
+   },
+   {
+    "n": 1,
+    "name": "torso",
+    "x": 500,
+    "y": 455
+   },
+   {
+    "n": 2,
+    "name": "left elbow",
+    "x": 370,
+    "y": 520
+   },
+   {
+    "n": 3,
+    "name": "right elbow",
+    "x": 645,
+    "y": 520
+   },
+   {
+    "n": 4,
+    "name": "book centre",
+    "x": 505,
+    "y": 520
+   },
+   {
+    "n": 5,
+    "name": "left hand",
+    "x": 420,
+    "y": 600
+   },
+   {
+    "n": 6,
+    "name": "right hand",
+    "x": 583,
+    "y": 599
+   },
+   {
+    "n": 7,
+    "name": "left foot",
+    "x": 420,
+    "y": 740
+   },
+   {
+    "n": 8,
+    "name": "right foot",
+    "x": 610,
+    "y": 740
+   },
+   {
+    "n": 9,
+    "name": "chair back",
+    "x": 340,
+    "y": 285
+   },
+   {
+    "n": 10,
+    "name": "left armrest",
+    "x": 260,
+    "y": 545
+   },
+   {
+    "n": 11,
+    "name": "right armrest",
+    "x": 780,
+    "y": 550
+   },
+   {
+    "n": 12,
+    "name": "seat",
+    "x": 520,
+    "y": 700
+   },
+   {
+    "n": 13,
+    "name": "chair base",
+    "x": 500,
+    "y": 800
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "head and torso axis"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "left upper arm"
+   },
+   {
+    "a": 2,
+    "b": 5,
+    "part": "left forearm to book"
+   },
+   {
+    "a": 1,
+    "b": 3,
+    "part": "right upper arm"
+   },
+   {
+    "a": 3,
+    "b": 6,
+    "part": "right forearm to book"
+   },
+   {
+    "a": 5,
+    "b": 4,
+    "part": "left hand holding book"
+   },
+   {
+    "a": 4,
+    "b": 6,
+    "part": "right hand holding book"
+   },
+   {
+    "a": 1,
+    "b": 9,
+    "part": "torso toward chair back"
+   },
+   {
+    "a": 12,
+    "b": 7,
+    "part": "seat to left foot"
+   },
+   {
+    "a": 12,
+    "b": 8,
+    "part": "seat to right foot"
+   },
+   {
+    "a": 9,
+    "b": 10,
+    "part": "left side of chair back to armrest"
+   },
+   {
+    "a": 10,
+    "b": 12,
+    "part": "left armrest to seat"
+   },
+   {
+    "a": 12,
+    "b": 11,
+    "part": "seat to right armrest"
+   },
+   {
+    "a": 12,
+    "b": 13,
+    "part": "chair base support"
+   }
+  ],
+  "check": "Replaced line 1–12, which passed too close to star 4, with 1–9; the figure remains connected through the existing chair-back and armrest lines, and the replacement line stays clear of non-endpoint stars."
+ }
+}

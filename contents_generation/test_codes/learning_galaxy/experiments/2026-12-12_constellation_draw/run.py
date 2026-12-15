@@ -56,6 +56,13 @@ SCHEMA = {"type": "object", "properties": {
     "points": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}, "x": {"type": "number"}, "y": {"type": "number"}}, "required": ["n", "x", "y"]}},
     "lines": {"type": "array", "items": {"type": "object", "properties": {"a": {"type": "integer"}, "b": {"type": "integer"}}, "required": ["a", "b"]}},
 }, "required": ["drawing_plan", "art", "dots", "points", "lines"]}
+# draw+place v1 (2026-12-15): Terra draws and places in one call with the place v6 guidelines and rules
+SCHEMA_DP = {"type": "object", "properties": {**SCHEMA["properties"], "reading": {"type": "string"}, "check": {"type": "string"},
+    "points": {"type": "array", "items": {"type": "object", "properties": {"n": {"type": "integer"}, "name": {"type": "string"}, "x": {"type": "number"}, "y": {"type": "number"}}, "required": ["n", "name", "x", "y"]}},
+    "lines": {"type": "array", "items": {"type": "object", "properties": {"a": {"type": "integer"}, "b": {"type": "integer"}, "part": {"type": "string"}}, "required": ["a", "b", "part"]}},
+}, "required": ["drawing_plan", "art", "dots", "reading", "points", "lines", "check"]}
+DRAWPLACE = False
+DRAWPLACE_FILE = "constellation_draw_place_prompt_v2.txt"  # v2 (2026-12-15): one star is set aside for the main feature
 
 
 def load_members() -> list[dict]:
@@ -74,12 +81,15 @@ def load_members() -> list[dict]:
 
 
 def build_prompts(members):
-    example = (HERE / "prompts" / "example_format.json").read_text(encoding="utf-8").strip()
-    system = (HERE / "prompts" / "constellation_draw_prompt.txt").read_text(encoding="utf-8").replace("${EXAMPLE}", example)
+    example = (HERE / "prompts" / ("example_format_v2.json" if DRAWPLACE else "example_format.json")).read_text(encoding="utf-8").strip()
+    system = (HERE / "prompts" / (DRAWPLACE_FILE if DRAWPLACE else "constellation_draw_prompt.txt")).read_text(encoding="utf-8").replace("${EXAMPLE}", example)
     core = next(m for m in members if m["title"] == CASE["core_title"])
     user = (HERE / "prompts" / "constellation_draw_input.txt").read_text(encoding="utf-8")
     for k, v in {"MOTIF": CASE["motif"], "COUNT": str(len(members))}.items():
         user = user.replace("${" + k + "}", v)
+    if DRAWPLACE:
+        from place import min_distance
+        user += f"MIN STAR DISTANCE: {min_distance(len(members))}\n"
     return system, user, core["id"]
 
 
@@ -318,7 +328,9 @@ async def live(system, user):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--live", action="store_true"); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--model"); ap.add_argument("--motif"); ap.add_argument("--count", type=int); ap.add_argument("--name", default="umbrella"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--live", action="store_true"); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--model"); ap.add_argument("--motif"); ap.add_argument("--count", type=int); ap.add_argument("--name", default="umbrella"); ap.add_argument("--drawplace", action="store_true", help="draw+place v1 prompt (place v6 rules)"); a = ap.parse_args()
+    global DRAWPLACE, SCHEMA
+    if a.drawplace: DRAWPLACE = True; SCHEMA = SCHEMA_DP
     global MODEL
     MODEL = a.model or MODEL
     global PRICE_IN, PRICE_OUT
@@ -337,7 +349,9 @@ def main():
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     RES = HERE / "results"
     if not a.live:
-        raw = mock_answer(ids, core_id); jsonschema.validate(raw, SCHEMA); out = assign(raw, ids, core_id)
+        raw = mock_answer(ids, core_id)
+        if DRAWPLACE: raw = {**raw, "reading": "x", "check": "x", "points": [{**q, "name": "x"} for q in raw["points"]], "lines": [{**l, "part": "x"} for l in raw["lines"]]}; print("SYSTEM tail:", system[-300:].replace(chr(10), " / ")); print("USER:", user)
+        jsonschema.validate(raw, SCHEMA); out = assign(raw, ids, core_id)
         print("DRY-RUN mock (hand-drawn umbrella sample, numbered format) checks:", json.dumps(checks(out, ids, core_id), ensure_ascii=False))
         render(out, ids, core_id, RES / f"{stamp}_dryrun_mock.png"); print("rendered dry-run picture:", (RES / f"{stamp}_dryrun_mock.png").exists())
         bad = {**out, "lines": out["lines"] + [{"a": out["points"][3]["id"], "b": out["points"][4]["id"]}]}
@@ -349,12 +363,17 @@ def main():
     raw = r.output_json; out = None
     try:
         jsonschema.validate(raw, SCHEMA); out = assign(raw, ids, core_id); res = checks(out, ids, core_id)
+        if DRAWPLACE:
+            import place as P
+            v6 = P.checks_v6(out, ids); art_ok = all(res[k] for k in ("art_stroke_count_ok", "art_path_syntax_ok", "art_inside_canvas", "dots_ok"))
+            res["v6_min_distance_rule"] = v6["min_distance_rule"]; res["v6_place_pass"] = v6["all_machine_checks_pass"]; res["v6_art_pass"] = art_ok
+            res["v6_violations"] = P.violations(raw, len(ids)); res["all_machine_checks_pass"] = v6["all_machine_checks_pass"] and art_ok
     except Exception as e:
         res = {"schema_valid": False, "error": str(e)[:300], "json_error": r.json_parse_error}
     record = {"model": MODEL, "reasoning": EFFORT, "latency_s": secs, "tokens": {"in": r.input_tokens, "out": r.output_tokens}, "cost_usd": round(r.input_tokens * PRICE_IN + r.output_tokens * PRICE_OUT, 6), "cost_usd_billing_engine": cost, "cost_source": "tokens x web price",
               "finish": r.finish_reason, "checks": res, "output_raw": raw, "output_assigned": out}
-    (RES / f"{stamp}_live_{a.name}_{tag}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
-    if out and res.get("schema_valid"): render(out, ids, core_id, RES / f"{stamp}_live_{a.name}_{tag}.png")
+    (RES / f"{stamp}_live{'_drawplace' if DRAWPLACE else ''}_{a.name}_{tag}.json").write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+    if out and res.get("schema_valid"): render(out, ids, core_id, RES / f"{stamp}_live{'_drawplace' if DRAWPLACE else ''}_{a.name}_{tag}.png"); render({**out, "art": [], "dots": []}, ids, core_id, RES / f"{stamp}_live{'_drawplace' if DRAWPLACE else ''}_{a.name}_{tag}_stars_only.png")
     print(json.dumps({k: record[k] for k in ("latency_s", "tokens", "cost_usd", "finish", "checks")}, ensure_ascii=False, indent=1))
     if isinstance(raw, dict): print("drawing_plan:", raw.get("drawing_plan"))
 

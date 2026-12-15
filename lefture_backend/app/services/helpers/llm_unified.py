@@ -56,6 +56,10 @@ PRICE_MATRIX = {
         # 代替として採用（安価かつ知識ワーク系ベンチマークで上回るため）。
         # 自動でキャッシュに書き込まれ、書き込みは通常入力の1.25倍(272K以下の短文脈の価格)。
         "gpt-6-luna": {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125},
+        # 2026-10-26リリース。Learning Galaxy の星座の作画と配置(1回で)に使う。2026-12-15 に価格を検索で確認
+        # (OpenAI の価格を引く複数の集計サイトが一致: $1 / $5、キャッシュ読み $0.05。272K トークン以下の短文脈の価格)。
+        # キャッシュ書き込みは保持時間で単価が変わるので書かない(通常入力の単価で計算 = 安全側)。
+        "gpt-6.1-terra": {"input": 1.00, "output": 5.00, "cache_read": 0.05},
         # 2026-10-07リリース。チャットの回答役(2026-10-07にLunaから変更)。プロンプトが10万トークンを超えると、
         # そのリクエストは入力も出力も5倍の単価になる(long_context)。回答役はchat_serviceの
         # ANSWER_MAX_INPUT_ESTIMATEで超えないように組み立てる。
@@ -500,7 +504,7 @@ def _cache_token_counts(usage: Any) -> tuple[int, int]:
     return read, write
 
 
-_REASONING_EFFORT_PASSTHROUGH_MODELS = frozenset({"gpt-6-luna"})
+_REASONING_EFFORT_PASSTHROUGH_MODELS = frozenset({"gpt-6-luna", "gpt-6.1-terra"})
 
 
 async def _until_stopped(response: Any, stop_wait: "Optional[asyncio.Future]") -> AsyncIterator[Any]:
@@ -601,7 +605,7 @@ class UnifiedLLM:
         # gpt-6-luna 等のOpenAI推論モデルは reasoning_effort が有効な場合、
         # temperature は 1 (デフォルト) 以外を渡すと 400 エラーになるため除外する。
         is_openai_reasoning = (
-            ("gpt-6-luna" in model or "o1" in model or "o3" in model)
+            ("gpt-6-luna" in model or "gpt-6.1-terra" in model or "o1" in model or "o3" in model)
             and options.reasoning_effort != "none"
         )
         if is_openai_reasoning:

@@ -1,0 +1,614 @@
+{
+ "model": "gpt-6.1-terra",
+ "reasoning": "low",
+ "latency_s": 27.71,
+ "tokens": {
+  "in": 2695,
+  "out": 1518
+ },
+ "cost_usd": 0.010285,
+ "cost_usd_billing_engine": 0.000827,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 36,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 7,
+   "medium": 12,
+   "thin": 17
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 0,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 123,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 300.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 4,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.75,
+   0.75
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 20.0,
+   "s2": 20.0,
+   "s3": 20.0,
+   "s4": 15.0,
+   "s5": 15.0
+  },
+  "max_star_to_art_distance": 20.0,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true,
+  "v6_min_distance_rule": 100,
+  "v6_place_pass": true,
+  "v6_art_pass": true,
+  "v6_violations": []
+ },
+ "output_raw": {
+  "drawing_plan": "Show a masonry bridge in side view, with a level deck resting on two broad piers and a clear arch beneath it. Bold outlines establish the structure, while restrained stone joints and coping details give it weight without crowding the span.",
+  "art": [
+   {
+    "d": "M110 290 L890 290 L890 365 L110 365 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 365 L260 365 L260 605 Q500 220 740 605 L740 365 L850 365 L850 800 L740 800 L740 605",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260 605 L260 800 L150 800 L150 365",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M135 800 L275 800 L275 830 L135 830 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M725 800 L865 800 L865 830 L725 830 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M100 270 L900 270 L900 290 L100 290 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M112 310 L888 310",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M112 352 L888 352",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M170 365 L170 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M830 365 L830 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 445 L260 445",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 525 L260 525",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 605 L260 605",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 685 L260 685",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 765 L260 765",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 445 L850 445",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 525 L850 525",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 605 L850 605",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 685 L850 685",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 765 L850 765",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M210 365 L210 445 M190 445 L190 525 M220 525 L220 605 M190 605 L190 685 M220 685 L220 765 M190 765 L190 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M790 365 L790 445 M810 445 L810 525 M780 525 L780 605 M810 605 L810 685 M780 685 L780 765 M810 765 L810 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260 605 Q500 220 740 605",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260 550 Q500 165 740 550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M290 559 L275 515",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M330 508 L308 468",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375 466 L353 427",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420 437 L405 395",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M470 419 L466 380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M530 419 L534 380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M580 437 L595 395",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M625 466 L647 427",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670 508 L692 468",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M710 559 L725 515",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M160 278 L250 278 M310 278 L400 278 M460 278 L550 278 M610 278 L700 278 M760 278 L850 278",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180 717 L195 714 M815 555 L827 552",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [],
+  "reading": "The level deck runs across the upper part of the picture, supported by two broad masonry piers. The open arch curves between the piers; the stars trace the deck and both supports.",
+  "points": [
+   {
+    "n": 0,
+    "name": "left deck over pier",
+    "x": 200,
+    "y": 330
+   },
+   {
+    "n": 1,
+    "name": "middle of deck",
+    "x": 500,
+    "y": 330
+   },
+   {
+    "n": 2,
+    "name": "right deck over pier",
+    "x": 800,
+    "y": 330
+   },
+   {
+    "n": 3,
+    "name": "left pier base",
+    "x": 200,
+    "y": 750
+   },
+   {
+    "n": 4,
+    "name": "right pier base",
+    "x": 800,
+    "y": 750
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "left half of deck"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "right half of deck"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "part": "left support"
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "part": "right support"
+   }
+  ],
+  "check": "The stars and lines alone form a level bridge on two supports; I kept the deck split at its centre to make the span clear."
+ },
+ "output_assigned": {
+  "drawing_plan": "Show a masonry bridge in side view, with a level deck resting on two broad piers and a clear arch beneath it. Bold outlines establish the structure, while restrained stone joints and coping details give it weight without crowding the span.",
+  "art": [
+   {
+    "d": "M110 290 L890 290 L890 365 L110 365 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 365 L260 365 L260 605 Q500 220 740 605 L740 365 L850 365 L850 800 L740 800 L740 605",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260 605 L260 800 L150 800 L150 365",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M135 800 L275 800 L275 830 L135 830 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M725 800 L865 800 L865 830 L725 830 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M100 270 L900 270 L900 290 L100 290 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M112 310 L888 310",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M112 352 L888 352",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M170 365 L170 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M830 365 L830 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 445 L260 445",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 525 L260 525",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 605 L260 605",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 685 L260 685",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M150 765 L260 765",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 445 L850 445",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 525 L850 525",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 605 L850 605",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 685 L850 685",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M740 765 L850 765",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M210 365 L210 445 M190 445 L190 525 M220 525 L220 605 M190 605 L190 685 M220 685 L220 765 M190 765 L190 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M790 365 L790 445 M810 445 L810 525 M780 525 L780 605 M810 605 L810 685 M780 685 L780 765 M810 765 L810 800",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260 605 Q500 220 740 605",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M260 550 Q500 165 740 550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M290 559 L275 515",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M330 508 L308 468",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M375 466 L353 427",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420 437 L405 395",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M470 419 L466 380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M530 419 L534 380",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M580 437 L595 395",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M625 466 L647 427",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M670 508 L692 468",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M710 559 L725 515",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M160 278 L250 278 M310 278 L400 278 M460 278 L550 278 M610 278 L700 278 M760 278 L850 278",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M180 717 L195 714 M815 555 L827 552",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [],
+  "reading": "The level deck runs across the upper part of the picture, supported by two broad masonry piers. The open arch curves between the piers; the stars trace the deck and both supports.",
+  "points": [
+   {
+    "id": "s1",
+    "x": 200,
+    "y": 330
+   },
+   {
+    "id": "s2",
+    "x": 500,
+    "y": 330
+   },
+   {
+    "id": "s3",
+    "x": 800,
+    "y": 330
+   },
+   {
+    "id": "s4",
+    "x": 200,
+    "y": 750
+   },
+   {
+    "id": "s5",
+    "x": 800,
+    "y": 750
+   }
+  ],
+  "lines": [
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s1",
+    "b": "s4"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   }
+  ],
+  "check": "The stars and lines alone form a level bridge on two supports; I kept the deck split at its centre to make the span clear.",
+  "numbering_ok": true
+ }
+}

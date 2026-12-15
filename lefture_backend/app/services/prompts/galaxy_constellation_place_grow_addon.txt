@@ -1,0 +1,12 @@
+
+## This constellation has grown
+The constellation was placed before with fewer stars; PREVIOUS lists those stars (n, name, x, y) and their lines.
+The student already knows that shape, so it must stay recognisably the same figure.
+- Keep every previous star at its place (the same x, y) and keep its name. Move a previous star only when the new
+  stars cannot fit otherwise, and then as little as you can; never move the main frame.
+- Place only the new stars: use them for the parts of the frame or the distinguishing features that the smaller
+  constellation had to leave out.
+- Keep the previous lines; add lines to join the new stars. Remove a previous line only when a new star splits it
+  (a line A-B becomes A-new-B).
+- Number the stars 0 to STAR COUNT - 1: the previous stars keep their numbers, the new stars come after them.
+- All the rules above still hold.

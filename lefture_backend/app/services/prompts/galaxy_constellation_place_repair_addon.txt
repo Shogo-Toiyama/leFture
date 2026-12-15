@@ -1,0 +1,4 @@
+
+
+## Repair
+This time you also receive YOUR PREVIOUS ANSWER and PROBLEMS: the rules your previous answer broke, found by measuring its coordinates. Fix every problem in PROBLEMS. Keep the rest of the figure as it is where you can: the same stars at the same named places and the same lines, moving only the stars and changing only the lines that the problems need. A fix must not break another rule: after moving a star, measure its distance to every other star and to every line again. In check, say what you changed for each problem.

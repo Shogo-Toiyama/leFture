@@ -1,0 +1,121 @@
+{
+ "model": "gpt-6-luna",
+ "prompt": "v6",
+ "reasoning": "low",
+ "art_from": "results/20261214_050455_live_dev_bridge_gpt-6.1-terra.json",
+ "latency_s": 13.31,
+ "tokens": {
+  "in": 2432,
+  "out": 1442
+ },
+ "cost_usd": 0.000964,
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 31,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 6,
+   "medium": 11,
+   "thin": 14
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 143,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 70.7,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 4,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.76,
+   0.55
+  ],
+  "stars_cover_object": false,
+  "star_to_art_distance": {
+   "s1": 1.0,
+   "s3": 0.0,
+   "s4": 0.0,
+   "s2": 0.0,
+   "s5": 0.0
+  },
+  "max_star_to_art_distance": 1.0,
+  "stars_on_art": true,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": false,
+  "min_distance_rule": 100
+ },
+ "output_raw": {
+  "reading": "The drawing shows a broad stone roadway and parapet across the top, supported by thick piers at either side. A large rounded arch spans between the piers, with a patterned band following its curve; the bridge’s frame is its horizontal deck, two supports, and central arch crown.",
+  "points": [
+   {
+    "n": 0,
+    "name": "roadway centre",
+    "x": 500,
+    "y": 390
+   },
+   {
+    "n": 1,
+    "name": "left pier",
+    "x": 190,
+    "y": 600
+   },
+   {
+    "n": 2,
+    "name": "right pier",
+    "x": 810,
+    "y": 600
+   },
+   {
+    "n": 3,
+    "name": "arch crown",
+    "x": 500,
+    "y": 465
+   },
+   {
+    "n": 4,
+    "name": "left arch spring",
+    "x": 240,
+    "y": 650
+   }
+  ],
+  "lines": [
+   {
+    "a": 1,
+    "b": 0,
+    "part": "left half of the bridge deck"
+   },
+   {
+    "a": 0,
+    "b": 2,
+    "part": "right half of the bridge deck"
+   },
+   {
+    "a": 1,
+    "b": 4,
+    "part": "left pier and arch junction"
+   },
+   {
+    "a": 4,
+    "b": 3,
+    "part": "left side of the stone arch"
+   }
+  ],
+  "check": "The stars and lines alone suggest a deck on two supports with a rising arch; I kept the lines within the deck, pier, and arch rather than adding a line across the open archway."
+ }
+}

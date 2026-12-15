@@ -97,6 +97,7 @@ from app.services.chat_screen import SCREEN_KINDS, ScreenRef
 from app.services.chat_stop import request_local_stop
 from app.services.chat_summary import run_fold as run_chat_summary_fold, get_thread_notes
 from app.services import profile_store
+from app.services import galaxy_groups
 
 # チュートリアル講義のトピック画像(固定4枚)。ユーザーごとに/seed-tutorialが
 # R2の自分専用領域へ複製する(共有フォルダにはできない事情はseed_tutorial参照)。
@@ -200,6 +201,9 @@ PROFILE_TASK_MAX_ATTEMPTS = int(os.getenv("PROFILE_TASK_MAX_ATTEMPTS", "3"))
 # patrolが1回に積む上限(導入直後や、patrolが止まっていた後の一気読みを防ぐ)
 PROFILE_PATROL_MAX_THREADS = int(os.getenv("PROFILE_PATROL_MAX_THREADS", "50"))
 PROFILE_OBSERVE_IDLE_MINUTES = int(os.getenv("PROFILE_OBSERVE_IDLE_MINUTES", "30"))
+# Learning Galaxy の星雲・星座を作るタスクのキュー。別に作るまでは自分像プロフィールと同じキューを使う。
+GALAXY_GROUPS_QUEUE_NAME = os.getenv("GALAXY_GROUPS_QUEUE_NAME", PROFILE_QUEUE_NAME)
+GALAXY_GROUPS_TASK_MAX_ATTEMPTS = int(os.getenv("GALAXY_GROUPS_TASK_MAX_ATTEMPTS", "2"))
 AUDIO_CHUNKS_RETENTION_DAYS = int(os.getenv("AUDIO_CHUNKS_RETENTION_DAYS", "7"))
 CLOUD_RUN_URL = os.getenv("CLOUD_RUN_URL")
 SERVICE_ACCOUNT_EMAIL = os.getenv("SERVICE_ACCOUNT_EMAIL")
@@ -263,6 +267,10 @@ class ProfileObservePayload(BaseModel):
 
 class ProfileConsolidatePayload(BaseModel):
     """Cloud Tasks から /worker/profile-consolidate に渡されるデータ"""
+    user_id: str
+
+class GalaxyGroupsPayload(BaseModel):
+    """Cloud Tasks から /worker/galaxy-groups に渡されるデータ"""
     user_id: str
 
 class ClaimPlanRequest(BaseModel):
@@ -3739,6 +3747,27 @@ async def enqueue_profile_consolidate_task(user_id: str) -> None:
     await _enqueue_profile_task("/worker/profile-consolidate", {"user_id": user_id}, f"profile-consolidate-{user_id}")
 
 
+async def enqueue_galaxy_groups_task(user_id: str) -> None:
+    """星雲・星座を作るタスク(1人1件)を積む。同じ人・同じ時間帯の二重enqueueは名前で弾く。"""
+    if not (PROJECT_ID and CLOUD_RUN_URL and SERVICE_ACCOUNT_EMAIL):
+        raise RuntimeError("❌ Missing Environment Variables for Cloud Tasks enqueue!")
+    parent = client.queue_path(PROJECT_ID, REGION, GALAXY_GROUPS_QUEUE_NAME)
+    task = {
+        "name": client.task_path(PROJECT_ID, REGION, GALAXY_GROUPS_QUEUE_NAME, f"galaxy-groups-{user_id}-{_dedup_bucket()}"),
+        "http_request": {
+            "http_method": tasks_v2.HttpMethod.POST,
+            "url": f"{CLOUD_RUN_URL}/worker/galaxy-groups",
+            "headers": {"Content-Type": "application/json", **internal_task_headers()},
+            "body": json.dumps({"user_id": user_id}).encode(),
+            "oidc_token": {"service_account_email": SERVICE_ACCOUNT_EMAIL, "audience": CLOUD_RUN_URL},
+        },
+    }
+    try:
+        await asyncio.to_thread(client.create_task, request={"parent": parent, "task": task})
+    except AlreadyExists:
+        pass
+
+
 # ---------------------------------------------------------
 # 2. 【裏の顔: 職人たちの部屋】Cloud Tasks から呼ばれる専用エンドポイント
 # ---------------------------------------------------------
@@ -3910,6 +3939,25 @@ async def worker_profile_consolidate(payload: ProfileConsolidatePayload, request
         retry_count = int(request.headers.get("X-CloudTasks-TaskRetryCount", "0"))
         if retry_count >= PROFILE_TASK_MAX_ATTEMPTS - 1:
             print(f"❌ [profile-consolidate] giving up on user {payload.user_id} after {retry_count + 1} attempts: {e}")
+            return {"status": "gave_up"}
+        raise
+
+
+@app.post("/worker/galaxy-groups", dependencies=[Depends(require_internal_caller)])
+async def worker_galaxy_groups(payload: GalaxyGroupsPayload, request: Request):
+    """
+    Learning Galaxy の星雲・星座(app/services/galaxy_groups.py)。1人分: 星雲 → 星座。
+    最初に nebula_step の実行記録を書くので、失敗しても次に回るのは GALAXY_GROUPS_INTERVAL_DAYS 日後
+    (同じ失敗で LLM を何度も呼ばない)。LLM の失敗はタスクの中で記録して200を返す。
+    """
+    if not galaxy_groups.galaxy_groups_enabled():
+        return {"status": "disabled"}
+    try:
+        return await galaxy_groups.run_user(payload.user_id)
+    except Exception as e:
+        retry_count = int(request.headers.get("X-CloudTasks-TaskRetryCount", "0"))
+        if retry_count >= GALAXY_GROUPS_TASK_MAX_ATTEMPTS - 1:
+            print(f"❌ [galaxy-groups] giving up on user {payload.user_id} after {retry_count + 1} attempts: {e}")
             return {"status": "gave_up"}
         raise
 
@@ -4851,6 +4899,22 @@ async def _patrol_enqueue_profile_extraction() -> dict:
     return {"observe_enqueued": observe, "consolidate_enqueued": consolidate_}
 
 
+async def _patrol_enqueue_galaxy_groups() -> dict:
+    """
+    Learning Galaxy: 前回から GALAXY_GROUPS_INTERVAL_DAYS 日たち、新しいチャットの星があり、作り始める条件を
+    満たした人を、前回が古い順に GALAXY_GROUPS_PATROL_MAX_USERS 人まで積む(積めなかった人は次の巡回で拾う)。
+    """
+    if not galaxy_groups.galaxy_groups_enabled():
+        return {"status": "disabled"}
+    admin_client = get_supabase_client()
+    users = await asyncio.to_thread(galaxy_groups.list_due_users, admin_client)
+    enqueued = 0
+    for user_id in users:
+        await enqueue_galaxy_groups_task(user_id)
+        enqueued += 1
+    return {"enqueued": enqueued}
+
+
 # 将来ここに追加していく（例）:
 # async def _patrol_collect_error_reports() -> dict: ...
 
@@ -5204,6 +5268,7 @@ PATROL_CHECKS = [
     ("reconcile_cross_platform_subscriptions", _patrol_reconcile_cross_platform_subscriptions),
     ("fail_stale_chat_messages", _patrol_fail_stale_chat_messages),
     ("enqueue_profile_extraction", _patrol_enqueue_profile_extraction),
+    ("enqueue_galaxy_groups", _patrol_enqueue_galaxy_groups),
 ]
 
 

@@ -1,0 +1,590 @@
+{
+ "model": "gpt-6.1-terra",
+ "reasoning": "low",
+ "latency_s": 26.2,
+ "tokens": {
+  "in": 2786,
+  "out": 1510
+ },
+ "cost_usd": 0.010336,
+ "cost_usd_billing_engine": 0.000782,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 34,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 6,
+   "medium": 11,
+   "thin": 17
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 0,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 117,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 310.0,
+  "points_far_enough": true,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 4,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 0,
+  "no_crossings": true,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.81,
+   0.79
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 10.0,
+   "s2": 6.6,
+   "s3": 10.0,
+   "s4": 15.0,
+   "s5": 15.0
+  },
+  "max_star_to_art_distance": 15.0,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true,
+  "v6_min_distance_rule": 100,
+  "v6_place_pass": true,
+  "v6_art_pass": true,
+  "v6_violations": []
+ },
+ "output_raw": {
+  "drawing_plan": "Show the bridge almost side-on, with a shallow top surface giving the deck some depth. Two broad masonry piers carry a level roadway and a single open arch; block joints and coping stones give the structure weight without crowding its span.",
+  "art": [
+   {
+    "d": "M120,405 L158,380 L845,380 L885,405 L885,470 L120,470 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M120,405 L885,405",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M120,450 L885,450",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,470 L145,825 L235,825 L235,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,700 L765,825 L855,825 L855,470",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M235,700 C265,600 355,510 500,510 C645,510 735,600 765,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M235,655 C275,565 370,485 500,485 C630,485 725,565 765,655",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M130,825 L245,825 L245,850 L130,850 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M755,825 L870,825 L870,850 L755,850 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,550 L235,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,625 L235,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,700 L235,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,775 L235,775",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,550 L855,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,625 L855,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,700 L855,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,775 L855,775",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M190,470 L190,550 M175,550 L175,625 M207,625 L207,700 M180,700 L180,775 M205,775 L205,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M810,470 L810,550 M795,550 L795,625 M827,625 L827,700 M800,700 L800,775 M825,775 L825,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,610 L280,634",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,555 L320,582",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M355,518 L370,547",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,493 L428,523",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,485 L500,510",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M580,493 L572,523",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M645,518 L630,547",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,555 L680,582",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M745,610 L720,634",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M160,392 L840,392",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,405 L250,450 M355,405 L355,450 M460,405 L460,450 M565,405 L565,450 M670,405 L670,450 M775,405 L775,450",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M155,805 L155,790 M155,605 L155,590",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M845,805 L845,790 M845,605 L845,590",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M211,735 L218,742 L213,749",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M790,580 L797,586 L794,593",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [],
+  "reading": "The long level deck runs across the top of the bridge, with a broad pier at each end. A single masonry arch opens between the piers; the deck and the two descending supports form the main frame.",
+  "points": [
+   {
+    "n": 0,
+    "name": "left deck bearing",
+    "x": 190,
+    "y": 440
+   },
+   {
+    "n": 1,
+    "name": "midspan",
+    "x": 500,
+    "y": 440
+   },
+   {
+    "n": 2,
+    "name": "right deck bearing",
+    "x": 810,
+    "y": 440
+   },
+   {
+    "n": 3,
+    "name": "left pier foot",
+    "x": 190,
+    "y": 810
+   },
+   {
+    "n": 4,
+    "name": "right pier foot",
+    "x": 810,
+    "y": 810
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "left half of deck"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "right half of deck"
+   },
+   {
+    "a": 0,
+    "b": 3,
+    "part": "left pier"
+   },
+   {
+    "a": 2,
+    "b": 4,
+    "part": "right pier"
+   }
+  ],
+  "check": "The stars and lines alone form a level bridge on two supports; I kept the span open and used the middle star to make its length clear."
+ },
+ "output_assigned": {
+  "drawing_plan": "Show the bridge almost side-on, with a shallow top surface giving the deck some depth. Two broad masonry piers carry a level roadway and a single open arch; block joints and coping stones give the structure weight without crowding its span.",
+  "art": [
+   {
+    "d": "M120,405 L158,380 L845,380 L885,405 L885,470 L120,470 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M120,405 L885,405",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M120,450 L885,450",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,470 L145,825 L235,825 L235,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,700 L765,825 L855,825 L855,470",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M235,700 C265,600 355,510 500,510 C645,510 735,600 765,700",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M235,655 C275,565 370,485 500,485 C630,485 725,565 765,655",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M130,825 L245,825 L245,850 L130,850 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M755,825 L870,825 L870,850 L755,850 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,550 L235,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,625 L235,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,700 L235,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M145,775 L235,775",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,550 L855,550",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,625 L855,625",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,700 L855,700",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M765,775 L855,775",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M190,470 L190,550 M175,550 L175,625 M207,625 L207,700 M180,700 L180,775 M205,775 L205,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M810,470 L810,550 M795,550 L795,625 M827,625 L827,700 M800,700 L800,775 M825,775 L825,825",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,610 L280,634",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M300,555 L320,582",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M355,518 L370,547",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,493 L428,523",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M500,485 L500,510",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M580,493 L572,523",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M645,518 L630,547",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M700,555 L680,582",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M745,610 L720,634",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M160,392 L840,392",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M250,405 L250,450 M355,405 L355,450 M460,405 L460,450 M565,405 L565,450 M670,405 L670,450 M775,405 L775,450",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M155,805 L155,790 M155,605 L155,590",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M845,805 L845,790 M845,605 L845,590",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M211,735 L218,742 L213,749",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M790,580 L797,586 L794,593",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [],
+  "reading": "The long level deck runs across the top of the bridge, with a broad pier at each end. A single masonry arch opens between the piers; the deck and the two descending supports form the main frame.",
+  "points": [
+   {
+    "id": "s1",
+    "x": 190,
+    "y": 440
+   },
+   {
+    "id": "s2",
+    "x": 500,
+    "y": 440
+   },
+   {
+    "id": "s3",
+    "x": 810,
+    "y": 440
+   },
+   {
+    "id": "s4",
+    "x": 190,
+    "y": 810
+   },
+   {
+    "id": "s5",
+    "x": 810,
+    "y": 810
+   }
+  ],
+  "lines": [
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s1",
+    "b": "s4"
+   },
+   {
+    "a": "s3",
+    "b": "s5"
+   }
+  ],
+  "check": "The stars and lines alone form a level bridge on two supports; I kept the span open and used the middle star to make its length clear.",
+  "numbering_ok": true
+ }
+}

@@ -1,0 +1,986 @@
+{
+ "model": "gpt-6.1-terra",
+ "reasoning": "low",
+ "latency_s": 77.36,
+ "tokens": {
+  "in": 2667,
+  "out": 3617
+ },
+ "cost_usd": 0.020752,
+ "cost_usd_billing_engine": 0.002315,
+ "cost_source": "tokens x web price",
+ "finish": "stop",
+ "checks": {
+  "schema_valid": true,
+  "art_strokes": 47,
+  "art_stroke_count_ok": true,
+  "art_widths_used": {
+   "bold": 14,
+   "medium": 14,
+   "thin": 19
+  },
+  "art_dashed": 0,
+  "art_filled": 0,
+  "dots": 4,
+  "dots_ok": true,
+  "art_path_syntax_ok": true,
+  "art_inside_canvas": true,
+  "numbering_ok": true,
+  "art_commands_total": 269,
+  "one_point_per_star": true,
+  "inside_square": true,
+  "min_point_distance": 85.0,
+  "points_far_enough": false,
+  "lines_valid_ids": true,
+  "no_duplicate_lines": true,
+  "line_count": 14,
+  "line_count_ok": true,
+  "one_connected_figure": true,
+  "line_crossings": 1,
+  "no_crossings": false,
+  "points_near_other_lines": 0,
+  "no_line_through_a_point": true,
+  "narrow_angle_pairs": 0,
+  "no_narrow_angles": true,
+  "star_cover_w_h": [
+   0.65,
+   0.84
+  ],
+  "stars_cover_object": true,
+  "star_to_art_distance": {
+   "s1": 8.1,
+   "s2": 6.0,
+   "s3": 6.3,
+   "s7": 3.8,
+   "s9": 1.7,
+   "s10": 0.4,
+   "s8": 0.9,
+   "s6": 11.4,
+   "s4": 8.7,
+   "s5": 39.5,
+   "s11": 1.5,
+   "s12": 8.2,
+   "s13": 2.1,
+   "s14": 0.7
+  },
+  "max_star_to_art_distance": 39.5,
+  "stars_on_art": false,
+  "looks_like_the_motif_and_as_rich_as_the_reference": "human (look at the picture)",
+  "all_machine_checks_pass": true,
+  "v6_min_distance_rule": 60,
+  "v6_place_pass": true,
+  "v6_art_pass": true,
+  "v6_violations": []
+ },
+ "output_raw": {
+  "drawing_plan": "Show the reader from a slightly elevated three-quarter view, seated deep in a cushioned armchair with an open book held across the lap. The bowed head, bent arms, overlapping pages, trouser folds and upholstered seams will make the pose and materials legible.",
+  "art": [
+   {
+    "d": "M250,610 C205,560 200,310 229,179 C240,112 291,79 365,86 L655,86 C730,88 770,129 778,204 L786,558",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,418 C250,315 254,220 273,165 C284,133 314,120 358,120 L656,120 C714,120 741,145 746,203 L748,402",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,360 C281,329 311,313 350,316",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M607,317 C657,307 710,319 742,346",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M221,415 C191,411 167,429 162,460 L156,670 C156,711 176,733 215,738 L298,738 L316,627 L302,456 C300,429 281,416 255,415 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M163,471 C177,446 203,440 234,443 L263,444 C283,445 296,455 302,473",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M176,486 C179,531 176,622 172,668",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M746,408 C775,397 810,403 826,426 C838,444 840,470 839,496 L835,667 C833,709 810,727 774,728 L730,726 L722,604 L730,449 C731,430 736,417 746,408 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M731,455 C748,434 790,426 818,440 C829,446 835,458 839,475",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M297,616 C353,601 407,604 463,611 M645,616 C679,610 704,611 727,621",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M294,691 C351,711 420,715 480,712 M674,708 C697,707 715,703 732,696",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M215,738 L222,820 Q224,835 241,835 L264,835 L275,738 M744,727 L756,821 Q758,834 774,834 L798,834 L808,720",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M238,748 L243,818 M770,740 L777,818",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M419,157 C423,111 449,92 482,94 C520,95 544,121 542,157 L533,207 C528,237 510,260 483,263 C458,262 436,244 426,216 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,174 C408,154 416,120 434,106 C456,86 488,84 512,97 C532,106 545,129 542,151 C526,143 514,131 505,120 C487,139 454,149 421,150 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M428,140 C440,117 457,109 476,106 M454,131 C474,126 488,117 494,108 M511,112 C525,121 532,131 535,143",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M427,174 C417,166 412,178 417,193 C420,203 425,207 431,205",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M525,169 Q535,165 536,174 M436,175 Q447,168 458,172",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M475,175 L470,198 Q476,203 483,202 M472,220 Q485,226 497,218",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M448,239 L448,276 M511,247 L514,278",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M448,270 C430,278 408,286 391,302 C380,321 378,350 386,383 L399,465 M514,273 C537,278 558,288 572,307 L583,389",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M447,274 Q477,305 514,274 M447,274 L468,313 L482,294 L497,312 L514,274",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M391,303 C367,310 348,336 337,369 L320,420 C314,438 321,454 338,462 L402,494 M406,322 C392,349 379,384 370,414 L420,471",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M338,376 Q347,382 361,383 M322,425 Q337,435 353,434 M373,420 Q382,438 399,449",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M572,307 C596,310 617,322 637,342 L690,377 C704,386 708,402 699,419 L670,471 M556,326 C575,349 598,366 626,381 L665,404 L640,456",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M633,345 Q629,359 621,370 M677,375 Q677,390 669,397 M687,423 Q681,435 674,440",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M402,492 C409,480 417,471 427,469 L448,475 L459,492 L452,503 L432,507 L416,502 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M417,485 L439,490 M414,493 L436,498 M427,478 L445,484",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M618,471 C626,458 641,450 650,455 L669,468 L666,486 L650,494 L631,488 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M637,466 L654,475 M633,473 L651,482 M631,480 L643,487",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M425,449 C463,437 506,443 535,464 C563,443 601,438 644,449 L635,532 C600,525 565,531 536,549 C506,532 469,526 434,534 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,464 L536,549 M432,456 C470,448 504,451 530,469 M540,469 C568,450 603,449 637,456",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M439,534 L439,543 C471,536 506,542 536,557 C568,540 599,535 633,541 L635,532",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M454,467 Q483,463 512,474 M454,477 Q485,474 510,483 M454,488 Q483,485 508,493 M454,500 Q484,497 511,505 M454,512 Q482,509 510,517",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M557,476 Q587,464 618,467 M558,486 Q586,476 618,478 M558,496 Q590,485 616,489 M559,507 Q589,498 615,500 M560,518 Q588,509 612,512",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,506 C396,540 402,573 417,597 Q446,616 492,612 L558,606",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M397,534 Q410,543 427,546 M405,568 Q430,579 451,577",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M418,595 C405,613 406,639 425,650 C458,668 503,674 547,678 L630,694 C650,698 675,687 681,668 C686,649 674,631 655,624 L559,594",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M478,613 Q515,622 547,637 M515,651 Q556,647 593,661 M636,629 Q647,640 648,652",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M636,692 C638,731 648,776 665,816 L718,820 C725,769 719,723 681,668",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,705 Q668,718 686,720 M658,756 Q674,762 700,758 M665,798 Q687,804 713,799",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M665,815 C664,832 665,847 678,855 C700,865 749,866 793,859 C810,856 815,844 801,835 C778,824 748,821 718,817",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M676,843 C707,851 756,851 803,844 M701,825 Q713,832 720,837 M716,824 Q728,831 734,836",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M436,654 C423,692 415,732 419,769 L461,785 C480,749 501,714 529,676",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M419,768 C407,781 400,798 408,807 C422,821 453,830 481,829 C497,828 500,818 486,808 L461,785",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M423,796 Q448,811 481,817 M430,687 Q442,700 458,704",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M208,706 Q228,714 253,711 M787,691 Q803,686 814,675",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 450,
+    "y": 179,
+    "r": 3
+   },
+   {
+    "x": 521,
+    "y": 177,
+    "r": 3
+   },
+   {
+    "x": 286,
+    "y": 150,
+    "r": 2
+   },
+   {
+    "x": 720,
+    "y": 150,
+    "r": 2
+   }
+  ],
+  "reading": "The reader sits within the high chair back, with the head bowed above the torso and the arms bending around an open book. The hips, projecting knee and descending leg complete the seated frame; the chair and the partly hidden second leg surround it.",
+  "points": [
+   {
+    "n": 0,
+    "name": "head",
+    "x": 480,
+    "y": 190
+   },
+   {
+    "n": 1,
+    "name": "neck",
+    "x": 480,
+    "y": 280
+   },
+   {
+    "n": 2,
+    "name": "left shoulder",
+    "x": 400,
+    "y": 320
+   },
+   {
+    "n": 3,
+    "name": "left elbow",
+    "x": 345,
+    "y": 430
+   },
+   {
+    "n": 4,
+    "name": "left hand",
+    "x": 425,
+    "y": 490
+   },
+   {
+    "n": 5,
+    "name": "book gutter",
+    "x": 535,
+    "y": 500
+   },
+   {
+    "n": 6,
+    "name": "right hand",
+    "x": 645,
+    "y": 475
+   },
+   {
+    "n": 7,
+    "name": "right elbow",
+    "x": 685,
+    "y": 400
+   },
+   {
+    "n": 8,
+    "name": "right shoulder",
+    "x": 565,
+    "y": 320
+   },
+   {
+    "n": 9,
+    "name": "chest",
+    "x": 490,
+    "y": 390
+   },
+   {
+    "n": 10,
+    "name": "hip",
+    "x": 480,
+    "y": 610
+   },
+   {
+    "n": 11,
+    "name": "knee",
+    "x": 650,
+    "y": 660
+   },
+   {
+    "n": 12,
+    "name": "ankle",
+    "x": 690,
+    "y": 820
+   },
+   {
+    "n": 13,
+    "name": "toe",
+    "x": 790,
+    "y": 845
+   }
+  ],
+  "lines": [
+   {
+    "a": 0,
+    "b": 1,
+    "part": "head and neck"
+   },
+   {
+    "a": 1,
+    "b": 2,
+    "part": "left shoulder"
+   },
+   {
+    "a": 2,
+    "b": 3,
+    "part": "left upper arm"
+   },
+   {
+    "a": 3,
+    "b": 4,
+    "part": "left forearm"
+   },
+   {
+    "a": 4,
+    "b": 5,
+    "part": "left page"
+   },
+   {
+    "a": 5,
+    "b": 6,
+    "part": "right page"
+   },
+   {
+    "a": 6,
+    "b": 7,
+    "part": "right forearm"
+   },
+   {
+    "a": 7,
+    "b": 8,
+    "part": "right upper arm"
+   },
+   {
+    "a": 8,
+    "b": 1,
+    "part": "right shoulder"
+   },
+   {
+    "a": 1,
+    "b": 9,
+    "part": "upper torso"
+   },
+   {
+    "a": 9,
+    "b": 10,
+    "part": "torso behind book"
+   },
+   {
+    "a": 10,
+    "b": 11,
+    "part": "thigh"
+   },
+   {
+    "a": 11,
+    "b": 12,
+    "part": "lower leg"
+   },
+   {
+    "a": 12,
+    "b": 13,
+    "part": "foot"
+   }
+  ],
+  "check": "The stars alone suggest a seated reader holding a book, with one leg descending to a foot; I kept the torso axis clear of the hand and book stars."
+ },
+ "output_assigned": {
+  "drawing_plan": "Show the reader from a slightly elevated three-quarter view, seated deep in a cushioned armchair with an open book held across the lap. The bowed head, bent arms, overlapping pages, trouser folds and upholstered seams will make the pose and materials legible.",
+  "art": [
+   {
+    "d": "M250,610 C205,560 200,310 229,179 C240,112 291,79 365,86 L655,86 C730,88 770,129 778,204 L786,558",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M255,418 C250,315 254,220 273,165 C284,133 314,120 358,120 L656,120 C714,120 741,145 746,203 L748,402",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M270,360 C281,329 311,313 350,316",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M607,317 C657,307 710,319 742,346",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M221,415 C191,411 167,429 162,460 L156,670 C156,711 176,733 215,738 L298,738 L316,627 L302,456 C300,429 281,416 255,415 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M163,471 C177,446 203,440 234,443 L263,444 C283,445 296,455 302,473",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M176,486 C179,531 176,622 172,668",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M746,408 C775,397 810,403 826,426 C838,444 840,470 839,496 L835,667 C833,709 810,727 774,728 L730,726 L722,604 L730,449 C731,430 736,417 746,408 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M731,455 C748,434 790,426 818,440 C829,446 835,458 839,475",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M297,616 C353,601 407,604 463,611 M645,616 C679,610 704,611 727,621",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M294,691 C351,711 420,715 480,712 M674,708 C697,707 715,703 732,696",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M215,738 L222,820 Q224,835 241,835 L264,835 L275,738 M744,727 L756,821 Q758,834 774,834 L798,834 L808,720",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M238,748 L243,818 M770,740 L777,818",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M419,157 C423,111 449,92 482,94 C520,95 544,121 542,157 L533,207 C528,237 510,260 483,263 C458,262 436,244 426,216 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M420,174 C408,154 416,120 434,106 C456,86 488,84 512,97 C532,106 545,129 542,151 C526,143 514,131 505,120 C487,139 454,149 421,150 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M428,140 C440,117 457,109 476,106 M454,131 C474,126 488,117 494,108 M511,112 C525,121 532,131 535,143",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M427,174 C417,166 412,178 417,193 C420,203 425,207 431,205",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M525,169 Q535,165 536,174 M436,175 Q447,168 458,172",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M475,175 L470,198 Q476,203 483,202 M472,220 Q485,226 497,218",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M448,239 L448,276 M511,247 L514,278",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M448,270 C430,278 408,286 391,302 C380,321 378,350 386,383 L399,465 M514,273 C537,278 558,288 572,307 L583,389",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M447,274 Q477,305 514,274 M447,274 L468,313 L482,294 L497,312 L514,274",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M391,303 C367,310 348,336 337,369 L320,420 C314,438 321,454 338,462 L402,494 M406,322 C392,349 379,384 370,414 L420,471",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M338,376 Q347,382 361,383 M322,425 Q337,435 353,434 M373,420 Q382,438 399,449",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M572,307 C596,310 617,322 637,342 L690,377 C704,386 708,402 699,419 L670,471 M556,326 C575,349 598,366 626,381 L665,404 L640,456",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M633,345 Q629,359 621,370 M677,375 Q677,390 669,397 M687,423 Q681,435 674,440",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M402,492 C409,480 417,471 427,469 L448,475 L459,492 L452,503 L432,507 L416,502 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M417,485 L439,490 M414,493 L436,498 M427,478 L445,484",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M618,471 C626,458 641,450 650,455 L669,468 L666,486 L650,494 L631,488 Z",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M637,466 L654,475 M633,473 L651,482 M631,480 L643,487",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M425,449 C463,437 506,443 535,464 C563,443 601,438 644,449 L635,532 C600,525 565,531 536,549 C506,532 469,526 434,534 Z",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M535,464 L536,549 M432,456 C470,448 504,451 530,469 M540,469 C568,450 603,449 637,456",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M439,534 L439,543 C471,536 506,542 536,557 C568,540 599,535 633,541 L635,532",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M454,467 Q483,463 512,474 M454,477 Q485,474 510,483 M454,488 Q483,485 508,493 M454,500 Q484,497 511,505 M454,512 Q482,509 510,517",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M557,476 Q587,464 618,467 M558,486 Q586,476 618,478 M558,496 Q590,485 616,489 M559,507 Q589,498 615,500 M560,518 Q588,509 612,512",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M400,506 C396,540 402,573 417,597 Q446,616 492,612 L558,606",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M397,534 Q410,543 427,546 M405,568 Q430,579 451,577",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M418,595 C405,613 406,639 425,650 C458,668 503,674 547,678 L630,694 C650,698 675,687 681,668 C686,649 674,631 655,624 L559,594",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M478,613 Q515,622 547,637 M515,651 Q556,647 593,661 M636,629 Q647,640 648,652",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M636,692 C638,731 648,776 665,816 L718,820 C725,769 719,723 681,668",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M650,705 Q668,718 686,720 M658,756 Q674,762 700,758 M665,798 Q687,804 713,799",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M665,815 C664,832 665,847 678,855 C700,865 749,866 793,859 C810,856 815,844 801,835 C778,824 748,821 718,817",
+    "w": "bold",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M676,843 C707,851 756,851 803,844 M701,825 Q713,832 720,837 M716,824 Q728,831 734,836",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M436,654 C423,692 415,732 419,769 L461,785 C480,749 501,714 529,676",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M419,768 C407,781 400,798 408,807 C422,821 453,830 481,829 C497,828 500,818 486,808 L461,785",
+    "w": "medium",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M423,796 Q448,811 481,817 M430,687 Q442,700 458,704",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   },
+   {
+    "d": "M208,706 Q228,714 253,711 M787,691 Q803,686 814,675",
+    "w": "thin",
+    "dash": false,
+    "fill": false
+   }
+  ],
+  "dots": [
+   {
+    "x": 450,
+    "y": 179,
+    "r": 3
+   },
+   {
+    "x": 521,
+    "y": 177,
+    "r": 3
+   },
+   {
+    "x": 286,
+    "y": 150,
+    "r": 2
+   },
+   {
+    "x": 720,
+    "y": 150,
+    "r": 2
+   }
+  ],
+  "reading": "The reader sits within the high chair back, with the head bowed above the torso and the arms bending around an open book. The hips, projecting knee and descending leg complete the seated frame; the chair and the partly hidden second leg surround it.",
+  "points": [
+   {
+    "id": "s1",
+    "x": 480,
+    "y": 190
+   },
+   {
+    "id": "s2",
+    "x": 480,
+    "y": 280
+   },
+   {
+    "id": "s3",
+    "x": 400,
+    "y": 320
+   },
+   {
+    "id": "s7",
+    "x": 345,
+    "y": 430
+   },
+   {
+    "id": "s9",
+    "x": 425,
+    "y": 490
+   },
+   {
+    "id": "s10",
+    "x": 535,
+    "y": 500
+   },
+   {
+    "id": "s8",
+    "x": 645,
+    "y": 475
+   },
+   {
+    "id": "s6",
+    "x": 685,
+    "y": 400
+   },
+   {
+    "id": "s4",
+    "x": 565,
+    "y": 320
+   },
+   {
+    "id": "s5",
+    "x": 490,
+    "y": 390
+   },
+   {
+    "id": "s11",
+    "x": 480,
+    "y": 610
+   },
+   {
+    "id": "s12",
+    "x": 650,
+    "y": 660
+   },
+   {
+    "id": "s13",
+    "x": 690,
+    "y": 820
+   },
+   {
+    "id": "s14",
+    "x": 790,
+    "y": 845
+   }
+  ],
+  "lines": [
+   {
+    "a": "s1",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s3"
+   },
+   {
+    "a": "s3",
+    "b": "s7"
+   },
+   {
+    "a": "s7",
+    "b": "s9"
+   },
+   {
+    "a": "s9",
+    "b": "s10"
+   },
+   {
+    "a": "s10",
+    "b": "s8"
+   },
+   {
+    "a": "s8",
+    "b": "s6"
+   },
+   {
+    "a": "s6",
+    "b": "s4"
+   },
+   {
+    "a": "s4",
+    "b": "s2"
+   },
+   {
+    "a": "s2",
+    "b": "s5"
+   },
+   {
+    "a": "s5",
+    "b": "s11"
+   },
+   {
+    "a": "s11",
+    "b": "s12"
+   },
+   {
+    "a": "s12",
+    "b": "s13"
+   },
+   {
+    "a": "s13",
+    "b": "s14"
+   }
+  ],
+  "check": "The stars alone suggest a seated reader holding a book, with one leg descending to a foot; I kept the torso axis clear of the hand and book stars.",
+  "numbering_ok": true
+ }
+}
