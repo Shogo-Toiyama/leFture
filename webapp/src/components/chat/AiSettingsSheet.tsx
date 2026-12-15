@@ -5,6 +5,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { selfPortraitApi, shortDate, type AiMemory } from '../../lib/selfPortrait';
 import { getChatThreadNotes } from '../../lib/chat';
 import type { ChatThreadNotes } from '../../types/chat';
+import { ChatThemePicker } from './ChatThemePicker';
 
 /**
  * AIチャット設定(チャットパネル右上のボタンから開くシート)。
@@ -167,6 +168,10 @@ export const AiSettingsSheet: React.FC<{
           </div>
         )) : <p className="ai-memo-empty">{memory ? t('aiMemoEmpty') : '…'}</p>}
         <p className="ai-memo-note">{t('aiMemoOneTimeNote')}</p>
+
+        {/* チャットの色(優先度は低いので、リンク集の直前) */}
+        <div className="ai-settings-section">{t('chatThemeSection')}</div>
+        <ChatThemePicker />
 
         <div className="ai-settings-section">{t('aiMoreSection')}</div>
         <Link to="/account/ai-notes" className="ai-settings-link" onClick={onNavigate}>

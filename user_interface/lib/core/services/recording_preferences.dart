@@ -8,6 +8,7 @@ class RecordingPreferences {
   static const String _keyAutoStartAnalysis = 'recording_auto_start_analysis';
   static const String _keyRecordingLanguage = 'recording_language';
   static const String _keyDisplayLanguage = 'display_language';
+  static const String _keyChatTheme = 'chat_theme';
   static const String _keyAutoPausedAsrGroupKeys = 'asr_auto_paused_group_keys';
   static const String _keyHasSeenIntroduction = 'has_seen_introduction';
   static const String _keyHasSeenRecordingConsentNotice = 'has_seen_recording_consent_notice';
@@ -26,6 +27,18 @@ class RecordingPreferences {
   /// SharedPreferences を初期化（アプリ起動時に一度呼ぶ）
   Future<void> init() async {
     _prefs = await SharedPreferences.getInstance();
+  }
+
+  /// AIチャットの色テーマ('light' / 'dark')。未設定(null)は「ページに合わせる」。
+  String? getChatTheme() => _prefs.getString(_keyChatTheme);
+
+  /// AIチャットの色テーマを保存する。null(ページに合わせる)なら消す。
+  Future<void> setChatTheme(String? value) async {
+    if (value == null) {
+      await _prefs.remove(_keyChatTheme);
+    } else {
+      await _prefs.setString(_keyChatTheme, value);
+    }
   }
 
   /// Realtime Transcribe の設定を取得（デフォルト: false）

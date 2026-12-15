@@ -23,6 +23,7 @@ import 'package:lefture/presentation/widgets/ai_chat/chat_page_context.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_sheet_handle.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_sheet_physics.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_thread_list_view.dart';
+import 'package:lefture/presentation/widgets/ai_chat/chat_theme.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_world.dart';
 import 'package:lefture/presentation/widgets/sheet_style.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -127,6 +128,7 @@ void closeAiChatSheet({bool animate = true}) =>
 bool _chatNotAllowedAt(String path) {
   const blocked = [
     AppRoutes.recording,
+    AppRoutes.learningGalaxy,
     AppRoutes.welcome,
     AppRoutes.introduction,
     AppRoutes.signIn,
@@ -195,7 +197,12 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet>
   ChatSelection? _selection;
 
   // 見ているページ(ページを移ると、色・講義のチップなども今のページに追従する)
-  late ChatWorld _world = widget.world;
+  late ChatWorld _pageWorld = widget.world;
+
+  /// 実際に使う世界。ページの世界に、設定(ページに合わせる/ライト/ダーク)を重ねる。
+  /// 設定が変わるとbuildで見ているので、すぐ切り替わる。
+  ChatWorld get _world =>
+      resolveChatWorld(ref.read(chatThemeProvider), _pageWorld);
   String? _lectureId;
   String? _lectureTitle;
   // コースの画面から開いたときのコース(講義を見ているときはnull)。外すのは講義のチップと同じフラグ
@@ -381,7 +388,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet>
   void _onPageChanged(ChatPageContext page) {
     _screen = page.screen;
     // 宇宙の画面ならダーク、紙の画面(Deep Notesなど)ならライトに切り替わる
-    _world = page.world;
+    _pageWorld = page.world;
     _onCourseChanged(page);
     if (page.lectureId == _lectureId) {
       if (mounted) setState(() {});
@@ -525,6 +532,7 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    ref.watch(chatThemeProvider);
     final colors = ChatColors.of(_world);
     final conversationState = ref.watch(chatConversationProvider);
     final isHistory = _view == _SheetView.history;

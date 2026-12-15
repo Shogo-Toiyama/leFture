@@ -13,6 +13,7 @@ import { ChatHeaderMenu } from './ChatHeaderMenu';
 import { ChatConversation } from './ChatConversation';
 import { ChatPlanNotice } from './ChatPlanNotice';
 import { ChatThreadList } from './ChatThreadList';
+import { resolveChatPaper, useChatTheme } from '../../lib/chatTheme';
 
 /**
  * チャットの右側パネル(狭い画面ではボトムシート)の中身。
@@ -73,10 +74,14 @@ export const ChatPanel: React.FC<{ stacked: boolean }> = ({ stacked }) => {
   const isHistory = panel.view === 'history';
   const isNewConversation = !isHistory && !panel.threadId;
   const isWide = !stacked;
-  const isPaper = Boolean(
-    location.pathname.includes('/review-cards') ||
-    location.pathname.includes('/deep-notes') ||
-    location.pathname.includes('/transcript')
+  const [themePref] = useChatTheme();
+  const isPaper = resolveChatPaper(
+    themePref,
+    Boolean(
+      location.pathname.includes('/review-cards') ||
+      location.pathname.includes('/deep-notes') ||
+      location.pathname.includes('/transcript')
+    ),
   );
 
   return (

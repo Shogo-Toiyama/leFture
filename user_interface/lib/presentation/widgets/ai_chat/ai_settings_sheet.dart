@@ -11,6 +11,7 @@ import 'package:lefture/infrastructure/chat/chat_repository.dart';
 import 'package:lefture/l10n/generated/app_localizations.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_colors.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_draft_sheets.dart';
+import 'package:lefture/presentation/widgets/ai_chat/chat_theme.dart';
 import 'package:lefture/presentation/widgets/ai_chat/chat_world.dart';
 
 /// AIチャット設定(チャットのヘッダーのボタンから開くシート。webappの AiSettingsSheet)。
@@ -355,6 +356,17 @@ class _AiSettingsSheet extends HookConsumerWidget {
                       fontSize: 12,
                       height: 1.5,
                     ),
+                  ),
+                ),
+                // チャットの色(優先度は低いので、リンク集の直前)
+                section(l.chatThemeSection),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 6, 20, 0),
+                  child: ChatThemePicker(
+                    textColor: c.strongText,
+                    mutedColor: c.stageText,
+                    borderColor: c.bubbleBorder,
+                    accentColor: c.accent,
                   ),
                 ),
                 section(l.aiMoreSection),

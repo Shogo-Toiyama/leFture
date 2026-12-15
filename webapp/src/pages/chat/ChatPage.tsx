@@ -12,6 +12,7 @@ import { ChatPlanNotice } from '../../components/chat/ChatPlanNotice';
 import { AiSettingsSheet } from '../../components/chat/AiSettingsSheet';
 import { ChatHeaderMenu } from '../../components/chat/ChatHeaderMenu';
 import { AppTopbar } from '../../components/AppTopbar';
+import { resolveChatPaper, useChatTheme } from '../../lib/chatTheme';
 
 /**
  * 会話の置き場(専用ページ)。
@@ -68,6 +69,8 @@ function navigateOutOfChat(navigate: (to: string) => void) {
 
 const ChatListView: React.FC = () => {
   const { t } = useLanguage();
+  const [themePref] = useChatTheme();
+  const paper = resolveChatPaper(themePref, true);
   const navigate = useNavigate();
   const { threads, loading, error, refetch, rename, remove } = useChatThreads();
   const [aiSettingsOpen, setAiSettingsOpen] = useState(false);
@@ -82,8 +85,8 @@ const ChatListView: React.FC = () => {
   }, [navigate]);
 
   return (
-    <div className="chat-fullscreen is-paper">
-      <AppTopbar variant="light" />
+    <div className={`chat-fullscreen ${paper ? 'is-paper' : 'is-dark'}`}>
+      <AppTopbar variant={paper ? 'light' : 'dark'} />
       <header className="chat-fullscreen-topbar">
         <div className="chat-fullscreen-topbar-left">
           <button
@@ -151,6 +154,8 @@ const ChatListView: React.FC = () => {
 
 const ChatThreadView: React.FC<{ threadId: string | null }> = ({ threadId }) => {
   const { t } = useLanguage();
+  const [themePref] = useChatTheme();
+  const paper = resolveChatPaper(themePref, true);
   const navigate = useNavigate();
   const [title, setTitle] = useState<string | null>(null);
   const [attachmentListOpen, setAttachmentListOpen] = useState(false);
@@ -176,8 +181,8 @@ const ChatThreadView: React.FC<{ threadId: string | null }> = ({ threadId }) => 
   }, [navigate, threadId]);
 
   return (
-    <div className="chat-fullscreen is-thread is-paper">
-      <AppTopbar variant="light" />
+    <div className={`chat-fullscreen is-thread ${paper ? 'is-paper' : 'is-dark'}`}>
+      <AppTopbar variant={paper ? 'light' : 'dark'} />
       <header className="chat-fullscreen-topbar">
         <div className="chat-fullscreen-topbar-left">
           <Link to="/chat" className="chat-fullscreen-back-link" aria-label={t('chatHistory')}>

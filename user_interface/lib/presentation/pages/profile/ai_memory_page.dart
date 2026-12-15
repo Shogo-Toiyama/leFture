@@ -11,6 +11,7 @@ import 'package:lefture/domain/entities/self_portrait.dart';
 import 'package:lefture/l10n/generated/app_localizations.dart';
 import 'package:lefture/presentation/pages/profile/self_portrait/sp_common.dart';
 import 'package:lefture/presentation/themes/app_colors.dart';
+import 'package:lefture/presentation/widgets/ai_chat/chat_theme.dart';
 
 /// AIチャット設定(ページ版。webappの AiMemoryPage):
 /// 話し方の覚え書き(Style)の管理と、AIのメモ(AI Notes)のサマリー・一括消去・詳細ページへのリンク。
@@ -249,6 +250,20 @@ class AiMemoryPage extends HookConsumerWidget {
                         ),
                       ],
                     ],
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                // 3. チャットの色(優先度は低いので一番下)
+                SpSectionLabel(l.chatThemeSection),
+                SpCard(
+                  padding: const EdgeInsets.all(16),
+                  child: ChatThemePicker(
+                    textColor: spText,
+                    mutedColor: spMuted,
+                    borderColor: Colors.white.withValues(alpha: 0.12),
+                    accentColor: AppColors.starGold,
                   ),
                 ),
               ],

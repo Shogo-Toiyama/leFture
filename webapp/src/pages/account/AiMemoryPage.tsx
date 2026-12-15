@@ -5,6 +5,7 @@ import { useLanguage } from '../../i18n/LanguageContext';
 import { ConfirmModal } from '../../components/modals/ConfirmModal';
 import { ProfileSkeleton } from '../../components/account/ProfileSkeleton';
 import { selfPortraitApi, type AiMemory } from '../../lib/selfPortrait';
+import { ChatThemePicker } from '../../components/chat/ChatThemePicker';
 
 /**
  * AIチャット設定(ページ版):
@@ -128,6 +129,12 @@ export const AiMemoryPage: React.FC = () => {
             </p>
           </div>
         )}
+      </div>
+
+      {/* 3. チャットの色(優先度は低いので一番下) */}
+      <p className="glass-section-label" style={{ marginTop: '2rem' }}>{t('chatThemeSection')}</p>
+      <div className="glass-card" style={{ padding: '1.25rem' }}>
+        <ChatThemePicker />
       </div>
 
       <ConfirmModal

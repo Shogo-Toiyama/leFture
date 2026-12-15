@@ -67,7 +67,10 @@ const ChatDock: React.FC = () => {
   const location = useLocation();
   const stacked = useMediaQuery(STACKED_PANELS_QUERY);
   const onChatPage = location.pathname === '/chat' || location.pathname.startsWith('/chat/');
-  const docked = panel.isOpen && !stacked && !onChatPage;
+  // 銀河ページではチャットをほぼ使わないので、ボタンもパネルも出さない
+  const onGalaxyPage = location.pathname === '/galaxy' || location.pathname.startsWith('/galaxy/');
+  const chatHidden = onChatPage || onGalaxyPage;
+  const docked = panel.isOpen && !stacked && !chatHidden;
 
   // 好みの幅(保存する値)と、いま画面に収まる幅。画面が狭い間は丸めて使い、広がったら好みの幅に戻る
   const [preferredWidth, setPreferredWidth] = useState(loadDockWidth);
@@ -75,7 +78,7 @@ const ChatDock: React.FC = () => {
   const dockWidth = clampDockWidth(preferredWidth, viewportWidth);
 
   // 右下のボタンが出ている間は、既存の右下のボタン(コース画面)をその左へずらす
-  const fabVisible = !panel.isOpen && !onChatPage;
+  const fabVisible = !panel.isOpen && !chatHidden;
   useEffect(() => {
     const root = document.documentElement;
     if (fabVisible) root.style.setProperty('--chat-fab-clearance', `${CHAT_FAB_CLEARANCE_PX}px`);
@@ -116,10 +119,10 @@ const ChatDock: React.FC = () => {
     }
   }, [location, onChatPage]);
 
-  // 専用ページでは会話がページそのものなので、パネルは閉じてボタンも出さない
+  // 専用ページでは会話がページそのものなので、パネルは閉じてボタンも出さない(銀河ページも同様に閉じる)
   useEffect(() => {
-    if (onChatPage && panel.isOpen) panel.close();
-  }, [onChatPage, panel]);
+    if (chatHidden && panel.isOpen) panel.close();
+  }, [chatHidden, panel]);
 
   // 全画面チャットの「縮小」ボタンから戻ってきた場合、パネルを開く
   useEffect(() => {
@@ -139,7 +142,7 @@ const ChatDock: React.FC = () => {
     }
   }, [onChatPage, panel]);
 
-  if (onChatPage) return null;
+  if (chatHidden) return null;
 
   return (
     <>
