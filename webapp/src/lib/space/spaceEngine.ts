@@ -135,6 +135,9 @@ const hit = (a: number[], b: number[]) => a[0] < b[0] + b[2] && b[0] < a[0] + a[
 const WARP_IN = 1.1;
 const WARP_OUT = 1.1;
 const FADE = 0.3;
+// 星が「光の玉」から「工房と同じ見た目(光条つき)」へ移り変わる大きさ(px)の範囲
+const DETAIL_FROM = 5;
+const DETAIL_TO = 14;
 const OVER_THRESHOLD = Math.log(1.35);
 const LABEL_FONT = "12px 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif";
 const GROUP_FONT = "600 15px 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif";
@@ -776,7 +779,9 @@ export class SpaceEngine {
       vis.push(s);
     }
     vis.sort((a, b) => b.pr![2] - a.pr![2]);
-    const bigOnes = new Set(vis.filter((s) => s.px >= 9).slice(-this.bigBuf.length));
+    // 近い星は工房と同じ描き方に切り替わる。切り替えは一瞬ではなく、
+    // 見た目の大きさが DETAIL_FROM〜DETAIL_TO の間で、光の玉から少しずつ移り変わる。
+    const bigOnes = new Set(vis.filter((s) => s.px >= DETAIL_FROM).slice(-this.bigBuf.length));
     let bi = 0;
     for (const s of vis) {
       const [x, y] = s.pr!;
@@ -798,6 +803,14 @@ export class SpaceEngine {
       if (bigOnes.has(s) && bi < this.bigBuf.length) {
         // 近い星: 工房と同じ描き方
         const buf = this.bigBuf[bi++];
+        const dk = smooth(DETAIL_FROM, DETAIL_TO, R);
+        if (dk < 1) {
+          // 工房の見た目が濃くなる分だけ、遠景用の光の玉を薄くする(足すと明るさがほぼ一定)
+          const gs0 = Math.max(2.2, R * 7) * Math.sqrt(B);
+          ctx.globalAlpha = clamp(B) * (1 - dk);
+          ctx.drawImage(glowSprite(L.base), x - gs0 / 2, y - gs0 / 2, gs0, gs0);
+          ctx.globalAlpha = 1;
+        }
         const P0 = L.p;
         const S = R / (0.075 * P0.size);
         const ext = R * 1.15 * Math.max(
@@ -826,7 +839,7 @@ export class SpaceEngine {
         bx.fillStyle = fm;
         bx.fillRect(0, 0, Pd, Pd);
         bx.globalCompositeOperation = 'source-over';
-        ctx.globalAlpha = alpha;
+        ctx.globalAlpha = alpha * dk;
         ctx.drawImage(buf.c, x - P / 2, y - P / 2, P, P);
         ctx.globalAlpha = 1;
         drawCompanions(ctx, x, y, R, L, t, alpha);
