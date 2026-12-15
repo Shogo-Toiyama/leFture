@@ -1,5 +1,6 @@
 import type { ChatDraftAttachment, ChatFileDraft } from '../types/chat';
 import type { ComposerMention } from './chatMentions';
+import { onSessionReset } from './sessionCache';
 
 /**
  * 入力欄の中身を、入力欄が作り直される一瞬だけメモリに預ける(ChatComposer)。
@@ -24,6 +25,21 @@ const listeners = new Set<(localId: string, patch: Partial<ChatFileDraft>) => vo
 /** 準備中に外したファイル・止めるための合図(入力欄が作り直されても効くように、ここに置く)。 */
 export const removedFileDrafts = new Set<string>();
 export const fileDraftAborters = new Map<string, AbortController>();
+
+// ログアウト・ユーザーが変わったときは、入力途中の文字と準備中のアップロードを捨てる
+onSessionReset(() => {
+  snapshots.clear();
+  for (const ctrl of fileDraftAborters.values()) ctrl.abort();
+  fileDraftAborters.clear();
+  removedFileDrafts.clear();
+  // チャットを開く前にいたページ・開くパネルの記憶(ChatHost / ChatPage)も、前の人のものなので消す
+  try {
+    sessionStorage.removeItem('chat_origin_url');
+    sessionStorage.removeItem('open_chat_panel');
+  } catch {
+    // プライベートブラウジング等で使えないときは何もしない
+  }
+});
 
 export function saveComposerSnapshot(key: string, snapshot: Omit<ComposerSnapshot, 'savedAt'>): void {
   if (!snapshot.value && snapshot.drafts.length === 0) {

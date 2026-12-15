@@ -7,6 +7,7 @@ import { fetchGalaxyGroups, visibleGroups, type GalaxyGroup } from '../../lib/sp
 import { fetchGalaxyStarList } from '../../lib/space/galaxyStarList';
 import { KIND_COLOR, type GalaxyStar } from '../../lib/space/starLook';
 import { rgba } from '../../lib/space/starForgeCore';
+import { onSessionReset } from '../../lib/sessionCache';
 
 /**
  * 星空View(計画 06 の 4)。銀河ページでズームの上限を越えて広げる/「星空へ」でワープして入る。
@@ -30,6 +31,9 @@ interface SpaceViewProps {
 }
 
 let cache: { userId: string; stars: GalaxyStar[]; groups: GalaxyGroup[] } | null = null;
+onSessionReset(() => {
+  cache = null;
+});
 
 const KIND_KEYS: Record<string, string> = {
   experience: 'spaceKindExperience',

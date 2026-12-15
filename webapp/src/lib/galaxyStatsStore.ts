@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { onSessionReset } from './sessionCache';
 
 export interface GalaxyStarsBreakdown {
   total: number;
@@ -43,6 +44,12 @@ function set(next: GalaxyStatsSnapshot) {
   snapshot = next;
   for (const listener of listeners) listener();
 }
+
+// ログアウト・ユーザーが変わったときは、前の人の値を捨てる(取りかけの結果も無効にする)
+onSessionReset(() => {
+  requestId++;
+  set({ userId: null, stars: null, activity: null, reloading: false, fetchedAt: null });
+});
 
 export function subscribeGalaxyStats(listener: () => void): () => void {
   listeners.add(listener);

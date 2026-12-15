@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getChatAttachmentFileUrl } from '../lib/chat';
+import { onSessionReset } from '../lib/sessionCache';
 
 /**
  * 添付した画像の資料を表示するURL(チップの小さな見本・一覧に使う)。署名付きURLは10分で切れるので、
@@ -8,6 +9,10 @@ import { getChatAttachmentFileUrl } from '../lib/chat';
 const CACHE_MS = 9 * 60 * 1000;
 const cache = new Map<string, { url: string; expires: number }>();
 const inflight = new Map<string, Promise<string>>();
+onSessionReset(() => {
+  cache.clear();
+  inflight.clear();
+});
 
 function fetchUrl(attachmentId: string): Promise<string> {
   const hit = cache.get(attachmentId);
