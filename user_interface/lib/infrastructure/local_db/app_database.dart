@@ -477,7 +477,7 @@ class LocalChatMessages extends Table {
 ///
 /// 星を数えるのはいつもサーバー(get_my_galaxy_star_counts)。ここは、開いた瞬間に前回の数で
 /// Homeの銀河を描くためと、星が生まれた直後に数をその場で足して見せるためだけに持つ。
-/// 星そのものはローカルに持たない(2026-11-28 の決定)。
+/// 星そのものは星空View 用に LocalGalaxyStars に持つ(2026-12-15 から。それまでは持たなかった)。
 class LocalGalaxyStates extends Table {
   TextColumn get userId => text()();
   // 集めた星の数(親＋子の合計)
@@ -494,6 +494,35 @@ class LocalGalaxyStates extends Table {
 
   @override
   Set<Column> get primaryKey => {userId};
+}
+
+/// 星空View の星(Supabase の galaxy_stars の写し。1行 = 生きていて銀河に加わっている星1つ)。
+/// 星空を開いた瞬間に通信を待たずに描くため(2026-12-15 の決定。11-28 の「星そのものは持たない」を改めた)。
+/// サーバーの行(星空で読む列だけ)をそのまま JSON で持つ。embedding は持たない。
+/// [hidden] は、講義かそのコースがゴミ箱にある講義の星(前回の同期で調べた値)。
+class LocalGalaxyStars extends Table {
+  TextColumn get userId => text()();
+  TextColumn get id => text()();
+  // サーバーの updated_at(この値が変わった星だけ取り直す)
+  TextColumn get updatedAt => text()();
+  BoolColumn get hidden => boolean().withDefault(const Constant(false))();
+  TextColumn get rowJson => text()();
+
+  @override
+  Set<Column> get primaryKey => {userId, id};
+}
+
+/// 星空View の星雲・星座(galaxy_groups の写し)。仲間(galaxy_group_members)は [membersJson] にまとめて持つ。
+class LocalGalaxyGroups extends Table {
+  TextColumn get userId => text()();
+  TextColumn get id => text()();
+  TextColumn get updatedAt => text()();
+  TextColumn get rowJson => text()();
+  // [{"star_id": "...", "role": "core"}, ...]
+  TextColumn get membersJson => text().withDefault(const Constant('[]'))();
+
+  @override
+  Set<Column> get primaryKey => {userId, id};
 }
 
 // ===== ローカルキャッシュファイルの容量管理 =====
@@ -610,6 +639,8 @@ class LocalErrorReports extends Table {
     LocalChatThreads,
     LocalChatMessages,
     LocalGalaxyStates,
+    LocalGalaxyStars,
+    LocalGalaxyGroups,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -619,7 +650,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 29;
+  int get schemaVersion => 30;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -853,6 +884,12 @@ class AppDatabase extends _$AppDatabase {
         // どちらも null 可の列の追加なので、既存の行には触れない。
         await m.addColumn(localGalaxyStates, localGalaxyStates.activityStatsJson);
         await m.addColumn(localGalaxyStates, localGalaxyStates.activityCountedAt);
+      }
+      if (from < 30) {
+        // バージョン30: 星空View の星と星雲・星座の写し(LocalGalaxyStars / LocalGalaxyGroups)を新設。
+        // 新テーブルの追加なので既存データには一切触れない。
+        await m.createTable(localGalaxyStars);
+        await m.createTable(localGalaxyGroups);
       }
     },
   );

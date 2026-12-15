@@ -98,3 +98,6 @@ contents_generation/test_codes/audio_script_llm/results/*.pcm
 contents_generation/test_codes/deepnote_intuition/inputs/
 # reviewcards_essence: raw inputs (production transcript and cards)
 contents_generation/test_codes/reviewcards_essence/inputs/
+
+# Learning Galaxy: web/Flutter render comparison images (tools/galaxy_space/compare/run.mjs + space_render_compare_test.dart)
+tools/galaxy_space/compare/out/

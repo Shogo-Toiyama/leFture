@@ -4537,6 +4537,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiSettingsTitle => 'What the AI remembers';
 
   @override
+  String get chatThemeSection => 'Chat appearance';
+
+  @override
+  String get chatThemePage => 'Match page';
+
+  @override
+  String get chatThemeLight => 'Light';
+
+  @override
+  String get chatThemeDark => 'Dark';
+
+  @override
+  String get chatThemeNote =>
+      'Match page uses a light chat on reading pages and a dark chat elsewhere. Saved on this device.';
+
+  @override
   String get aiSettingsPageTitle => 'AI chat settings';
 
   @override
@@ -4863,4 +4879,137 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galaxyReloadTooltip => 'Reload';
+
+  @override
+  String get spaceToSpace => 'Into the stars';
+
+  @override
+  String get spaceBackToGalaxy => 'Back to the galaxy';
+
+  @override
+  String get spaceLoading => 'Loading your stars…';
+
+  @override
+  String get spaceLoadError => 'Could not load your stars.';
+
+  @override
+  String get spaceEmpty => 'No stars yet.';
+
+  @override
+  String get spaceTitle => 'Starry sky';
+
+  @override
+  String spaceStarCount(String n) {
+    return '$n stars';
+  }
+
+  @override
+  String get spaceIndexTitle => 'Star index';
+
+  @override
+  String get spaceIndexToggle => 'Show or hide the index';
+
+  @override
+  String get spaceTabStars => 'Stars';
+
+  @override
+  String get spaceSearchPlaceholder => 'Search stars';
+
+  @override
+  String get spaceFilterAll => 'All';
+
+  @override
+  String get spaceSourceLecture => 'Lecture';
+
+  @override
+  String get spaceSourceChat => 'Chat';
+
+  @override
+  String spaceStarNote(String main, String comp) {
+    return '$main main stars, $comp companions (listed by main star)';
+  }
+
+  @override
+  String get spaceCardMore => 'Show more';
+
+  @override
+  String get spaceCardLess => 'Show less';
+
+  @override
+  String get spaceClose => 'Close';
+
+  @override
+  String spaceStarMeta(String date, String source, String n) {
+    return '$date · $source · $n stars';
+  }
+
+  @override
+  String get spaceStrength => 'Strength';
+
+  @override
+  String get spaceOpenLecture => 'Open the lecture';
+
+  @override
+  String get spaceOpenThread => 'Open the chat';
+
+  @override
+  String get spaceKindExperience => 'Experience';
+
+  @override
+  String get spaceKindTrait => 'Trait';
+
+  @override
+  String get spaceKindValue => 'Value';
+
+  @override
+  String get spaceKindInterest => 'Interest';
+
+  @override
+  String get spaceKindIdea => 'Idea';
+
+  @override
+  String get spaceKindAspiration => 'Goal';
+
+  @override
+  String get spaceKindInsight => 'Insight';
+
+  @override
+  String get spaceKindTopic => 'Topic';
+
+  @override
+  String get spaceTabConstellations => 'Constellations';
+
+  @override
+  String get spaceTabNebulae => 'Nebulae';
+
+  @override
+  String spaceGroupMeta(String date, String n) {
+    return '$date · $n stars';
+  }
+
+  @override
+  String spaceConstellationMeta(String date, String n) {
+    return 'Born $date · $n stars';
+  }
+
+  @override
+  String spaceNebulaMeta(String date, String n) {
+    return 'Born $date · $n stars';
+  }
+
+  @override
+  String spaceInConstellation(String name) {
+    return 'Constellation: $name';
+  }
+
+  @override
+  String spaceInNebula(String name) {
+    return 'Nebula: $name';
+  }
+
+  @override
+  String get spaceCoreStar => 'Main star';
+
+  @override
+  String get spaceTurnStar => 'Turning point';
 }

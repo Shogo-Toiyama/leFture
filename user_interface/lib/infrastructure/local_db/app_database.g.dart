@@ -14421,6 +14421,729 @@ class LocalGalaxyStatesCompanion extends UpdateCompanion<LocalGalaxyState> {
   }
 }
 
+class $LocalGalaxyStarsTable extends LocalGalaxyStars
+    with TableInfo<$LocalGalaxyStarsTable, LocalGalaxyStar> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalGalaxyStarsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _hiddenMeta = const VerificationMeta('hidden');
+  @override
+  late final GeneratedColumn<bool> hidden = GeneratedColumn<bool>(
+    'hidden',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("hidden" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _rowJsonMeta = const VerificationMeta(
+    'rowJson',
+  );
+  @override
+  late final GeneratedColumn<String> rowJson = GeneratedColumn<String>(
+    'row_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    id,
+    updatedAt,
+    hidden,
+    rowJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_galaxy_stars';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalGalaxyStar> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('hidden')) {
+      context.handle(
+        _hiddenMeta,
+        hidden.isAcceptableOrUnknown(data['hidden']!, _hiddenMeta),
+      );
+    }
+    if (data.containsKey('row_json')) {
+      context.handle(
+        _rowJsonMeta,
+        rowJson.isAcceptableOrUnknown(data['row_json']!, _rowJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rowJsonMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId, id};
+  @override
+  LocalGalaxyStar map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalGalaxyStar(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      hidden: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}hidden'],
+      )!,
+      rowJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}row_json'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalGalaxyStarsTable createAlias(String alias) {
+    return $LocalGalaxyStarsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalGalaxyStar extends DataClass implements Insertable<LocalGalaxyStar> {
+  final String userId;
+  final String id;
+  final String updatedAt;
+  final bool hidden;
+  final String rowJson;
+  const LocalGalaxyStar({
+    required this.userId,
+    required this.id,
+    required this.updatedAt,
+    required this.hidden,
+    required this.rowJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['id'] = Variable<String>(id);
+    map['updated_at'] = Variable<String>(updatedAt);
+    map['hidden'] = Variable<bool>(hidden);
+    map['row_json'] = Variable<String>(rowJson);
+    return map;
+  }
+
+  LocalGalaxyStarsCompanion toCompanion(bool nullToAbsent) {
+    return LocalGalaxyStarsCompanion(
+      userId: Value(userId),
+      id: Value(id),
+      updatedAt: Value(updatedAt),
+      hidden: Value(hidden),
+      rowJson: Value(rowJson),
+    );
+  }
+
+  factory LocalGalaxyStar.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalGalaxyStar(
+      userId: serializer.fromJson<String>(json['userId']),
+      id: serializer.fromJson<String>(json['id']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      hidden: serializer.fromJson<bool>(json['hidden']),
+      rowJson: serializer.fromJson<String>(json['rowJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'id': serializer.toJson<String>(id),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'hidden': serializer.toJson<bool>(hidden),
+      'rowJson': serializer.toJson<String>(rowJson),
+    };
+  }
+
+  LocalGalaxyStar copyWith({
+    String? userId,
+    String? id,
+    String? updatedAt,
+    bool? hidden,
+    String? rowJson,
+  }) => LocalGalaxyStar(
+    userId: userId ?? this.userId,
+    id: id ?? this.id,
+    updatedAt: updatedAt ?? this.updatedAt,
+    hidden: hidden ?? this.hidden,
+    rowJson: rowJson ?? this.rowJson,
+  );
+  LocalGalaxyStar copyWithCompanion(LocalGalaxyStarsCompanion data) {
+    return LocalGalaxyStar(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      id: data.id.present ? data.id.value : this.id,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      hidden: data.hidden.present ? data.hidden.value : this.hidden,
+      rowJson: data.rowJson.present ? data.rowJson.value : this.rowJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalGalaxyStar(')
+          ..write('userId: $userId, ')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('hidden: $hidden, ')
+          ..write('rowJson: $rowJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(userId, id, updatedAt, hidden, rowJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalGalaxyStar &&
+          other.userId == this.userId &&
+          other.id == this.id &&
+          other.updatedAt == this.updatedAt &&
+          other.hidden == this.hidden &&
+          other.rowJson == this.rowJson);
+}
+
+class LocalGalaxyStarsCompanion extends UpdateCompanion<LocalGalaxyStar> {
+  final Value<String> userId;
+  final Value<String> id;
+  final Value<String> updatedAt;
+  final Value<bool> hidden;
+  final Value<String> rowJson;
+  final Value<int> rowid;
+  const LocalGalaxyStarsCompanion({
+    this.userId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.hidden = const Value.absent(),
+    this.rowJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalGalaxyStarsCompanion.insert({
+    required String userId,
+    required String id,
+    required String updatedAt,
+    this.hidden = const Value.absent(),
+    required String rowJson,
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       id = Value(id),
+       updatedAt = Value(updatedAt),
+       rowJson = Value(rowJson);
+  static Insertable<LocalGalaxyStar> custom({
+    Expression<String>? userId,
+    Expression<String>? id,
+    Expression<String>? updatedAt,
+    Expression<bool>? hidden,
+    Expression<String>? rowJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (id != null) 'id': id,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (hidden != null) 'hidden': hidden,
+      if (rowJson != null) 'row_json': rowJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalGalaxyStarsCompanion copyWith({
+    Value<String>? userId,
+    Value<String>? id,
+    Value<String>? updatedAt,
+    Value<bool>? hidden,
+    Value<String>? rowJson,
+    Value<int>? rowid,
+  }) {
+    return LocalGalaxyStarsCompanion(
+      userId: userId ?? this.userId,
+      id: id ?? this.id,
+      updatedAt: updatedAt ?? this.updatedAt,
+      hidden: hidden ?? this.hidden,
+      rowJson: rowJson ?? this.rowJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (hidden.present) {
+      map['hidden'] = Variable<bool>(hidden.value);
+    }
+    if (rowJson.present) {
+      map['row_json'] = Variable<String>(rowJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalGalaxyStarsCompanion(')
+          ..write('userId: $userId, ')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('hidden: $hidden, ')
+          ..write('rowJson: $rowJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LocalGalaxyGroupsTable extends LocalGalaxyGroups
+    with TableInfo<$LocalGalaxyGroupsTable, LocalGalaxyGroup> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LocalGalaxyGroupsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _userIdMeta = const VerificationMeta('userId');
+  @override
+  late final GeneratedColumn<String> userId = GeneratedColumn<String>(
+    'user_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rowJsonMeta = const VerificationMeta(
+    'rowJson',
+  );
+  @override
+  late final GeneratedColumn<String> rowJson = GeneratedColumn<String>(
+    'row_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _membersJsonMeta = const VerificationMeta(
+    'membersJson',
+  );
+  @override
+  late final GeneratedColumn<String> membersJson = GeneratedColumn<String>(
+    'members_json',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('[]'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    userId,
+    id,
+    updatedAt,
+    rowJson,
+    membersJson,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'local_galaxy_groups';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LocalGalaxyGroup> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('user_id')) {
+      context.handle(
+        _userIdMeta,
+        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_userIdMeta);
+    }
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('row_json')) {
+      context.handle(
+        _rowJsonMeta,
+        rowJson.isAcceptableOrUnknown(data['row_json']!, _rowJsonMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rowJsonMeta);
+    }
+    if (data.containsKey('members_json')) {
+      context.handle(
+        _membersJsonMeta,
+        membersJson.isAcceptableOrUnknown(
+          data['members_json']!,
+          _membersJsonMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {userId, id};
+  @override
+  LocalGalaxyGroup map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LocalGalaxyGroup(
+      userId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}user_id'],
+      )!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      rowJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}row_json'],
+      )!,
+      membersJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}members_json'],
+      )!,
+    );
+  }
+
+  @override
+  $LocalGalaxyGroupsTable createAlias(String alias) {
+    return $LocalGalaxyGroupsTable(attachedDatabase, alias);
+  }
+}
+
+class LocalGalaxyGroup extends DataClass
+    implements Insertable<LocalGalaxyGroup> {
+  final String userId;
+  final String id;
+  final String updatedAt;
+  final String rowJson;
+  final String membersJson;
+  const LocalGalaxyGroup({
+    required this.userId,
+    required this.id,
+    required this.updatedAt,
+    required this.rowJson,
+    required this.membersJson,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['user_id'] = Variable<String>(userId);
+    map['id'] = Variable<String>(id);
+    map['updated_at'] = Variable<String>(updatedAt);
+    map['row_json'] = Variable<String>(rowJson);
+    map['members_json'] = Variable<String>(membersJson);
+    return map;
+  }
+
+  LocalGalaxyGroupsCompanion toCompanion(bool nullToAbsent) {
+    return LocalGalaxyGroupsCompanion(
+      userId: Value(userId),
+      id: Value(id),
+      updatedAt: Value(updatedAt),
+      rowJson: Value(rowJson),
+      membersJson: Value(membersJson),
+    );
+  }
+
+  factory LocalGalaxyGroup.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LocalGalaxyGroup(
+      userId: serializer.fromJson<String>(json['userId']),
+      id: serializer.fromJson<String>(json['id']),
+      updatedAt: serializer.fromJson<String>(json['updatedAt']),
+      rowJson: serializer.fromJson<String>(json['rowJson']),
+      membersJson: serializer.fromJson<String>(json['membersJson']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'userId': serializer.toJson<String>(userId),
+      'id': serializer.toJson<String>(id),
+      'updatedAt': serializer.toJson<String>(updatedAt),
+      'rowJson': serializer.toJson<String>(rowJson),
+      'membersJson': serializer.toJson<String>(membersJson),
+    };
+  }
+
+  LocalGalaxyGroup copyWith({
+    String? userId,
+    String? id,
+    String? updatedAt,
+    String? rowJson,
+    String? membersJson,
+  }) => LocalGalaxyGroup(
+    userId: userId ?? this.userId,
+    id: id ?? this.id,
+    updatedAt: updatedAt ?? this.updatedAt,
+    rowJson: rowJson ?? this.rowJson,
+    membersJson: membersJson ?? this.membersJson,
+  );
+  LocalGalaxyGroup copyWithCompanion(LocalGalaxyGroupsCompanion data) {
+    return LocalGalaxyGroup(
+      userId: data.userId.present ? data.userId.value : this.userId,
+      id: data.id.present ? data.id.value : this.id,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      rowJson: data.rowJson.present ? data.rowJson.value : this.rowJson,
+      membersJson: data.membersJson.present
+          ? data.membersJson.value
+          : this.membersJson,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalGalaxyGroup(')
+          ..write('userId: $userId, ')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowJson: $rowJson, ')
+          ..write('membersJson: $membersJson')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(userId, id, updatedAt, rowJson, membersJson);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LocalGalaxyGroup &&
+          other.userId == this.userId &&
+          other.id == this.id &&
+          other.updatedAt == this.updatedAt &&
+          other.rowJson == this.rowJson &&
+          other.membersJson == this.membersJson);
+}
+
+class LocalGalaxyGroupsCompanion extends UpdateCompanion<LocalGalaxyGroup> {
+  final Value<String> userId;
+  final Value<String> id;
+  final Value<String> updatedAt;
+  final Value<String> rowJson;
+  final Value<String> membersJson;
+  final Value<int> rowid;
+  const LocalGalaxyGroupsCompanion({
+    this.userId = const Value.absent(),
+    this.id = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowJson = const Value.absent(),
+    this.membersJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  LocalGalaxyGroupsCompanion.insert({
+    required String userId,
+    required String id,
+    required String updatedAt,
+    required String rowJson,
+    this.membersJson = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : userId = Value(userId),
+       id = Value(id),
+       updatedAt = Value(updatedAt),
+       rowJson = Value(rowJson);
+  static Insertable<LocalGalaxyGroup> custom({
+    Expression<String>? userId,
+    Expression<String>? id,
+    Expression<String>? updatedAt,
+    Expression<String>? rowJson,
+    Expression<String>? membersJson,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (userId != null) 'user_id': userId,
+      if (id != null) 'id': id,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowJson != null) 'row_json': rowJson,
+      if (membersJson != null) 'members_json': membersJson,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  LocalGalaxyGroupsCompanion copyWith({
+    Value<String>? userId,
+    Value<String>? id,
+    Value<String>? updatedAt,
+    Value<String>? rowJson,
+    Value<String>? membersJson,
+    Value<int>? rowid,
+  }) {
+    return LocalGalaxyGroupsCompanion(
+      userId: userId ?? this.userId,
+      id: id ?? this.id,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowJson: rowJson ?? this.rowJson,
+      membersJson: membersJson ?? this.membersJson,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (userId.present) {
+      map['user_id'] = Variable<String>(userId.value);
+    }
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (rowJson.present) {
+      map['row_json'] = Variable<String>(rowJson.value);
+    }
+    if (membersJson.present) {
+      map['members_json'] = Variable<String>(membersJson.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LocalGalaxyGroupsCompanion(')
+          ..write('userId: $userId, ')
+          ..write('id: $id, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowJson: $rowJson, ')
+          ..write('membersJson: $membersJson, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -14464,6 +15187,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       $LocalChatMessagesTable(this);
   late final $LocalGalaxyStatesTable localGalaxyStates =
       $LocalGalaxyStatesTable(this);
+  late final $LocalGalaxyStarsTable localGalaxyStars = $LocalGalaxyStarsTable(
+    this,
+  );
+  late final $LocalGalaxyGroupsTable localGalaxyGroups =
+      $LocalGalaxyGroupsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -14491,6 +15219,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     localChatThreads,
     localChatMessages,
     localGalaxyStates,
+    localGalaxyStars,
+    localGalaxyGroups,
   ];
 }
 
@@ -21786,6 +22516,445 @@ typedef $$LocalGalaxyStatesTableProcessedTableManager =
       LocalGalaxyState,
       PrefetchHooks Function()
     >;
+typedef $$LocalGalaxyStarsTableCreateCompanionBuilder =
+    LocalGalaxyStarsCompanion Function({
+      required String userId,
+      required String id,
+      required String updatedAt,
+      Value<bool> hidden,
+      required String rowJson,
+      Value<int> rowid,
+    });
+typedef $$LocalGalaxyStarsTableUpdateCompanionBuilder =
+    LocalGalaxyStarsCompanion Function({
+      Value<String> userId,
+      Value<String> id,
+      Value<String> updatedAt,
+      Value<bool> hidden,
+      Value<String> rowJson,
+      Value<int> rowid,
+    });
+
+class $$LocalGalaxyStarsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyStarsTable> {
+  $$LocalGalaxyStarsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get hidden => $composableBuilder(
+    column: $table.hidden,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rowJson => $composableBuilder(
+    column: $table.rowJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalGalaxyStarsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyStarsTable> {
+  $$LocalGalaxyStarsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get hidden => $composableBuilder(
+    column: $table.hidden,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rowJson => $composableBuilder(
+    column: $table.rowJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalGalaxyStarsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyStarsTable> {
+  $$LocalGalaxyStarsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get hidden =>
+      $composableBuilder(column: $table.hidden, builder: (column) => column);
+
+  GeneratedColumn<String> get rowJson =>
+      $composableBuilder(column: $table.rowJson, builder: (column) => column);
+}
+
+class $$LocalGalaxyStarsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalGalaxyStarsTable,
+          LocalGalaxyStar,
+          $$LocalGalaxyStarsTableFilterComposer,
+          $$LocalGalaxyStarsTableOrderingComposer,
+          $$LocalGalaxyStarsTableAnnotationComposer,
+          $$LocalGalaxyStarsTableCreateCompanionBuilder,
+          $$LocalGalaxyStarsTableUpdateCompanionBuilder,
+          (
+            LocalGalaxyStar,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalGalaxyStarsTable,
+              LocalGalaxyStar
+            >,
+          ),
+          LocalGalaxyStar,
+          PrefetchHooks Function()
+        > {
+  $$LocalGalaxyStarsTableTableManager(
+    _$AppDatabase db,
+    $LocalGalaxyStarsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalGalaxyStarsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalGalaxyStarsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalGalaxyStarsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<bool> hidden = const Value.absent(),
+                Value<String> rowJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalGalaxyStarsCompanion(
+                userId: userId,
+                id: id,
+                updatedAt: updatedAt,
+                hidden: hidden,
+                rowJson: rowJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required String id,
+                required String updatedAt,
+                Value<bool> hidden = const Value.absent(),
+                required String rowJson,
+                Value<int> rowid = const Value.absent(),
+              }) => LocalGalaxyStarsCompanion.insert(
+                userId: userId,
+                id: id,
+                updatedAt: updatedAt,
+                hidden: hidden,
+                rowJson: rowJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalGalaxyStarsTable, LocalGalaxyStar>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalGalaxyStarsTable,
+                    LocalGalaxyStar
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalGalaxyStarsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalGalaxyStarsTable,
+      LocalGalaxyStar,
+      $$LocalGalaxyStarsTableFilterComposer,
+      $$LocalGalaxyStarsTableOrderingComposer,
+      $$LocalGalaxyStarsTableAnnotationComposer,
+      $$LocalGalaxyStarsTableCreateCompanionBuilder,
+      $$LocalGalaxyStarsTableUpdateCompanionBuilder,
+      (
+        LocalGalaxyStar,
+        BaseReferences<_$AppDatabase, $LocalGalaxyStarsTable, LocalGalaxyStar>,
+      ),
+      LocalGalaxyStar,
+      PrefetchHooks Function()
+    >;
+typedef $$LocalGalaxyGroupsTableCreateCompanionBuilder =
+    LocalGalaxyGroupsCompanion Function({
+      required String userId,
+      required String id,
+      required String updatedAt,
+      required String rowJson,
+      Value<String> membersJson,
+      Value<int> rowid,
+    });
+typedef $$LocalGalaxyGroupsTableUpdateCompanionBuilder =
+    LocalGalaxyGroupsCompanion Function({
+      Value<String> userId,
+      Value<String> id,
+      Value<String> updatedAt,
+      Value<String> rowJson,
+      Value<String> membersJson,
+      Value<int> rowid,
+    });
+
+class $$LocalGalaxyGroupsTableFilterComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyGroupsTable> {
+  $$LocalGalaxyGroupsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rowJson => $composableBuilder(
+    column: $table.rowJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get membersJson => $composableBuilder(
+    column: $table.membersJson,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$LocalGalaxyGroupsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyGroupsTable> {
+  $$LocalGalaxyGroupsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get userId => $composableBuilder(
+    column: $table.userId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rowJson => $composableBuilder(
+    column: $table.rowJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get membersJson => $composableBuilder(
+    column: $table.membersJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$LocalGalaxyGroupsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LocalGalaxyGroupsTable> {
+  $$LocalGalaxyGroupsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => column);
+
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get rowJson =>
+      $composableBuilder(column: $table.rowJson, builder: (column) => column);
+
+  GeneratedColumn<String> get membersJson => $composableBuilder(
+    column: $table.membersJson,
+    builder: (column) => column,
+  );
+}
+
+class $$LocalGalaxyGroupsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LocalGalaxyGroupsTable,
+          LocalGalaxyGroup,
+          $$LocalGalaxyGroupsTableFilterComposer,
+          $$LocalGalaxyGroupsTableOrderingComposer,
+          $$LocalGalaxyGroupsTableAnnotationComposer,
+          $$LocalGalaxyGroupsTableCreateCompanionBuilder,
+          $$LocalGalaxyGroupsTableUpdateCompanionBuilder,
+          (
+            LocalGalaxyGroup,
+            BaseReferences<
+              _$AppDatabase,
+              $LocalGalaxyGroupsTable,
+              LocalGalaxyGroup
+            >,
+          ),
+          LocalGalaxyGroup,
+          PrefetchHooks Function()
+        > {
+  $$LocalGalaxyGroupsTableTableManager(
+    _$AppDatabase db,
+    $LocalGalaxyGroupsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LocalGalaxyGroupsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LocalGalaxyGroupsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$LocalGalaxyGroupsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> userId = const Value.absent(),
+                Value<String> id = const Value.absent(),
+                Value<String> updatedAt = const Value.absent(),
+                Value<String> rowJson = const Value.absent(),
+                Value<String> membersJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalGalaxyGroupsCompanion(
+                userId: userId,
+                id: id,
+                updatedAt: updatedAt,
+                rowJson: rowJson,
+                membersJson: membersJson,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String userId,
+                required String id,
+                required String updatedAt,
+                required String rowJson,
+                Value<String> membersJson = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => LocalGalaxyGroupsCompanion.insert(
+                userId: userId,
+                id: id,
+                updatedAt: updatedAt,
+                rowJson: rowJson,
+                membersJson: membersJson,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$LocalGalaxyGroupsTable, LocalGalaxyGroup>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LocalGalaxyGroupsTable,
+                    LocalGalaxyGroup
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$LocalGalaxyGroupsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LocalGalaxyGroupsTable,
+      LocalGalaxyGroup,
+      $$LocalGalaxyGroupsTableFilterComposer,
+      $$LocalGalaxyGroupsTableOrderingComposer,
+      $$LocalGalaxyGroupsTableAnnotationComposer,
+      $$LocalGalaxyGroupsTableCreateCompanionBuilder,
+      $$LocalGalaxyGroupsTableUpdateCompanionBuilder,
+      (
+        LocalGalaxyGroup,
+        BaseReferences<
+          _$AppDatabase,
+          $LocalGalaxyGroupsTable,
+          LocalGalaxyGroup
+        >,
+      ),
+      LocalGalaxyGroup,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -21834,4 +23003,8 @@ class $AppDatabaseManager {
       $$LocalChatMessagesTableTableManager(_db, _db.localChatMessages);
   $$LocalGalaxyStatesTableTableManager get localGalaxyStates =>
       $$LocalGalaxyStatesTableTableManager(_db, _db.localGalaxyStates);
+  $$LocalGalaxyStarsTableTableManager get localGalaxyStars =>
+      $$LocalGalaxyStarsTableTableManager(_db, _db.localGalaxyStars);
+  $$LocalGalaxyGroupsTableTableManager get localGalaxyGroups =>
+      $$LocalGalaxyGroupsTableTableManager(_db, _db.localGalaxyGroups);
 }

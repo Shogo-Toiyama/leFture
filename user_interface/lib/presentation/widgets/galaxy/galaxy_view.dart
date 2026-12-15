@@ -7,6 +7,7 @@ import 'package:lefture/application/galaxy/galaxy_data_provider.dart';
 import 'package:lefture/application/galaxy/galaxy_state_provider.dart';
 import 'package:lefture/presentation/themes/app_colors.dart';
 import 'package:lefture/presentation/widgets/galaxy/galaxy_star_coverage.dart';
+import 'package:lefture/presentation/widgets/galaxy_space/space_engine.dart' show WarpPoint;
 
 // 定数はクラスの外に出しておくとコンパイル時定数として扱われやすい
 // ピンチで寄れる範囲の既定(成長プレビュー以外の画面はこれまでどおり)。
@@ -23,6 +24,9 @@ const double _inertiaSmoothing = 0.35; // ドラッグ中の角速度を追跡�
 const double _inertiaDecay = 0.94; // 1フレームごとの減衰率
 const double _inertiaStopThresholdSq = 2.5e-7; // これ未満の角速度になったら慣性を止める
 
+// 上限の 1.35 倍ぶん広げたら星空へ(計画 06 の 4-0。Web の GalaxyView と同じ)
+final double _warpOverThreshold = math.log(1.35);
+
 class GalaxyView extends ConsumerStatefulWidget {
   const GalaxyView({
     super.key,
@@ -33,7 +37,15 @@ class GalaxyView extends ConsumerStatefulWidget {
     this.zoom,
     this.minZoom = _defaultMinZoom,
     this.maxZoom = _defaultMaxZoom,
+    this.onZoomInfo,
+    this.onWarpRequest,
   });
+
+  /// ズームの上限に対する様子。nearMax = 上限の80%以上(「星空へ」ボタンを出す)、over = 上限を越えて広げた量(0〜1)
+  final void Function(bool nearMax, double over)? onZoomInfo;
+
+  /// 上限を越えてさらに広げ切った(星空へワープする)。null なら上限で止まるだけ
+  final VoidCallback? onWarpRequest;
 
   /// 銀河生成パラメーター。
   final GalaxyConfig config;
@@ -80,6 +92,11 @@ class GalaxyViewState extends ConsumerState<GalaxyView> with SingleTickerProvide
   // 指を離した瞬間、この値を引き継いで減衰させながら回転を続ける。
   v.Vector3 _spinVector = v.Vector3.zero();
 
+  // 上限を越えて広げた量(log)。指を止めると少しずつ戻る
+  double _over = 0;
+  DateTime _lastOverAt = DateTime.fromMillisecondsSinceEpoch(0);
+  (bool, double) _lastInfo = (false, 0);
+
   @override
   void initState() {
     super.initState();
@@ -93,6 +110,11 @@ class GalaxyViewState extends ConsumerState<GalaxyView> with SingleTickerProvide
     if (!mounted) return;
     if ((_frame++ & 1) == 1) return; // 30FPS制限
     t += 1 / 30;
+    if (_over > 0 && DateTime.now().difference(_lastOverAt).inMilliseconds > 180) {
+      _over *= math.exp(-(1 / 30) * 7);
+      if (_over < 1e-3) _over = 0;
+      _reportZoom();
+    }
 
     final state = ref.read(galaxyStateProvider);
     if (!userInteracting) {
@@ -150,7 +172,18 @@ class GalaxyViewState extends ConsumerState<GalaxyView> with SingleTickerProvide
     // Zoom
     const zoomSensitivity = 0.05;
     final s = math.pow(d.scale, zoomSensitivity).toDouble();
-    newZoom = (newZoom * s).clamp(widget.minZoom, widget.maxZoom);
+    final wanted = newZoom * s;
+    if (widget.onWarpRequest != null && wanted > widget.maxZoom && newZoom >= widget.maxZoom - 1e-6) {
+      _over += math.log(wanted / widget.maxZoom);
+      _lastOverAt = DateTime.now();
+      if (_over >= _warpOverThreshold) {
+        _over = 0;
+        widget.onWarpRequest!();
+      }
+    } else if (wanted < newZoom) {
+      _over = 0;
+    }
+    newZoom = wanted.clamp(widget.minZoom, widget.maxZoom);
 
     // Rotation (トラックボール/アークボール方式)
     // 画面上のドラッグ前後の点を仮想球面上の3D点に投影し、その2点間の回転を
@@ -188,7 +221,66 @@ class GalaxyViewState extends ConsumerState<GalaxyView> with SingleTickerProvide
       camRot: newCamRot,
       zoom: newZoom,
     );
+    _reportZoom(newZoom);
     setState(() {});
+  }
+
+  void _reportZoom([double? zoom]) {
+    final cb = widget.onZoomInfo;
+    if (cb == null) return;
+    final z = zoom ?? ref.read(galaxyStateProvider).zoom;
+    final info = (z >= widget.maxZoom * 0.8, (_over / _warpOverThreshold).clamp(0.0, 1.0));
+    if (info.$1 != _lastInfo.$1 || (info.$2 - _lastInfo.$2).abs() > 0.02 || (info.$2 == 0 && _lastInfo.$2 != 0)) {
+      _lastInfo = info;
+      cb(info.$1, info.$2);
+    }
+  }
+
+  /// 星空から戻ったとき: ズームを上限の手前(82%)に戻し、貯めた量を消す
+  void settleAfterReturn() {
+    _over = 0;
+    final zoom = widget.maxZoom * 0.82;
+    ref.read(galaxyStateProvider.notifier).setZoom(zoom);
+    _reportZoom(zoom);
+  }
+
+  /// いま画面に描いている銀河の星(投影した位置・色・明るさ・大きさ)。星空へワープするときに使う。
+  /// 位置と明るさの式は _GalaxyPainter と同じ。
+  List<WarpPoint> warpSnapshot() {
+    final data = _lastData;
+    final size = _viewSize;
+    if (data == null || size.isEmpty) return const [];
+    final state = ref.read(galaxyStateProvider);
+    final zoom = widget.zoom ?? state.zoom;
+    final center = Offset(size.width * 0.5, size.height * 0.52);
+    final screenMin = math.min(size.width, size.height);
+    final densityScale = screenMin / 380.0;
+    const fov = 1.2;
+    final scale = screenMin * 0.38 * zoom;
+    final z01 = ((zoom - _fadeMinZoom) / (_fadeMaxZoom - _fadeMinZoom)).clamp(0.0, 1.0).toDouble();
+    final zoomT = ((zoom - 0.6) / 2.4).clamp(0.0, 1.0);
+    final zoomBoost = 0.55 + 0.9 * math.pow(zoomT, 2.2);
+    final baseAlphaFactor = 0.3 + 0.5 * z01;
+    final m = (v.Matrix4.identity()..setRotation(state.camRot.asRotationMatrix())).storage;
+    final out = <WarpPoint>[];
+    for (final s in data.stars) {
+      final p = s.pos;
+      final rotX = m[0] * p.x + m[4] * p.y + m[8] * p.z + m[12];
+      final rotY = m[1] * p.x + m[5] * p.y + m[9] * p.z + m[13];
+      final rotZ = m[2] * p.x + m[6] * p.y + m[10] * p.z + m[14];
+      final z = rotZ + 2.5;
+      if (z <= 0.2) continue;
+      final x2 = (rotX / (z * fov)) * scale + center.dx;
+      final y2 = (rotY / (z * fov)) * scale + center.dy;
+      if (x2 < -20 || x2 > size.width + 20 || y2 < -20 || y2 > size.height + 20) continue;
+      final sizePx = (s.size / z) * zoomBoost * densityScale * widget.starScale;
+      if (sizePx < 0.2) continue;
+      final alpha = (s.bright / math.pow(z, 0.8) * baseAlphaFactor * (0.6 + 0.4 * widget.starScale)).clamp(0.3, 1.0) * s.opacity;
+      if (alpha < 0.01) continue;
+      final c = _GalaxyPainter._starPalette[s.type];
+      out.add(WarpPoint(x2, y2, [c.r * 255, c.g * 255, c.b * 255], alpha, (sizePx * 2 * 1.2 * 0.3).clamp(0.4, 1.6)));
+    }
+    return out;
   }
 
   /// 画面ローカル座標を、ウィジェット中心を原点とする仮想楕円体面上の

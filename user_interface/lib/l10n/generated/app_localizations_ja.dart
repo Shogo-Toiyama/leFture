@@ -4336,6 +4336,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get aiSettingsTitle => 'AIが覚えていること';
 
   @override
+  String get chatThemeSection => 'チャットの見た目';
+
+  @override
+  String get chatThemePage => 'ページに合わせる';
+
+  @override
+  String get chatThemeLight => 'ライト';
+
+  @override
+  String get chatThemeDark => 'ダーク';
+
+  @override
+  String get chatThemeNote =>
+      '「ページに合わせる」は、読書画面ではライト、それ以外ではダークで表示します。この端末に保存されます。';
+
+  @override
   String get aiSettingsPageTitle => 'AIチャット設定';
 
   @override
@@ -4655,4 +4671,137 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get galaxyReloadTooltip => '更新';
+
+  @override
+  String get spaceToSpace => '星空へ';
+
+  @override
+  String get spaceBackToGalaxy => '銀河へ戻る';
+
+  @override
+  String get spaceLoading => '星を読み込んでいます…';
+
+  @override
+  String get spaceLoadError => '星を読み込めませんでした。';
+
+  @override
+  String get spaceEmpty => 'まだ星がありません。';
+
+  @override
+  String get spaceTitle => '星空';
+
+  @override
+  String spaceStarCount(String n) {
+    return '$n 個の星';
+  }
+
+  @override
+  String get spaceIndexTitle => '図鑑';
+
+  @override
+  String get spaceIndexToggle => '図鑑を開く・閉じる';
+
+  @override
+  String get spaceTabStars => '星';
+
+  @override
+  String get spaceSearchPlaceholder => '星をさがす';
+
+  @override
+  String get spaceFilterAll => 'すべて';
+
+  @override
+  String get spaceSourceLecture => '講義';
+
+  @override
+  String get spaceSourceChat => 'チャット';
+
+  @override
+  String spaceStarNote(String main, String comp) {
+    return '主星 $main・伴星 $comp（一覧は主星ごと）';
+  }
+
+  @override
+  String get spaceCardMore => '続きを見る';
+
+  @override
+  String get spaceCardLess => '小さくする';
+
+  @override
+  String get spaceClose => '閉じる';
+
+  @override
+  String spaceStarMeta(String date, String source, String n) {
+    return '$date・$source・星 $n個';
+  }
+
+  @override
+  String get spaceStrength => '強さ';
+
+  @override
+  String get spaceOpenLecture => '講義を開く';
+
+  @override
+  String get spaceOpenThread => 'スレッドを開く';
+
+  @override
+  String get spaceKindExperience => '経験';
+
+  @override
+  String get spaceKindTrait => '性格・クセ';
+
+  @override
+  String get spaceKindValue => '価値観';
+
+  @override
+  String get spaceKindInterest => '興味';
+
+  @override
+  String get spaceKindIdea => 'アイデア';
+
+  @override
+  String get spaceKindAspiration => '目標';
+
+  @override
+  String get spaceKindInsight => '気づき';
+
+  @override
+  String get spaceKindTopic => 'トピック';
+
+  @override
+  String get spaceTabConstellations => '星座';
+
+  @override
+  String get spaceTabNebulae => '星雲';
+
+  @override
+  String spaceGroupMeta(String date, String n) {
+    return '$date・星 $n個';
+  }
+
+  @override
+  String spaceConstellationMeta(String date, String n) {
+    return '$date 誕生・星 $n個';
+  }
+
+  @override
+  String spaceNebulaMeta(String date, String n) {
+    return '$date 誕生・星 $n個';
+  }
+
+  @override
+  String spaceInConstellation(String name) {
+    return '星座: $name';
+  }
+
+  @override
+  String spaceInNebula(String name) {
+    return '星雲: $name';
+  }
+
+  @override
+  String get spaceCoreStar => '主星';
+
+  @override
+  String get spaceTurnStar => '転機';
 }

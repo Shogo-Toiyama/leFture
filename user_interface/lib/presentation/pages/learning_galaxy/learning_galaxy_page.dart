@@ -15,6 +15,8 @@ import 'package:lefture/infrastructure/galaxy/galaxy_activity_stats_repository.d
 import 'package:lefture/l10n/generated/app_localizations.dart';
 import 'package:lefture/presentation/pages/learning_galaxy/galaxy_lab_page.dart' show kGalaxyPageEnabled;
 import 'package:lefture/presentation/themes/app_colors.dart';
+import 'package:lefture/presentation/widgets/galaxy_space/galaxy_space_view.dart';
+import 'package:lefture/presentation/widgets/galaxy_space/space_engine.dart' show WarpPoint;
 import 'package:lefture/presentation/widgets/galaxy/galaxy_activity_card.dart';
 import 'package:lefture/presentation/widgets/galaxy/galaxy_stats_sheet.dart';
 import 'package:lefture/presentation/widgets/galaxy/galaxy_view.dart';
@@ -30,6 +32,22 @@ class LearningGalaxyPage extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final showOverlay = useState(false);
+    // 星空View(銀河ページの上に重ねて出す。計画 07 の 5)。入っている間は、ワープを始めたときの銀河の星を持つ
+    final space = useState<List<WarpPoint>?>(null);
+    final inSpace = space.value != null;
+    final galaxyKey = useMemoized(GlobalKey<GalaxyViewState>.new);
+    // ズームの上限に対する様子(nearMax: 「星空へ」を出す、over: 上限を越えて広げた量 0〜1)
+    final zoomInfo = useState<(bool, double)>((false, 0));
+    void enterSpace() {
+      if (space.value != null) return;
+      space.value = galaxyKey.currentState?.warpSnapshot() ?? const [];
+    }
+
+    void exitedSpace() {
+      space.value = null;
+      zoomInfo.value = (false, 0);
+      galaxyKey.currentState?.settleAfterReturn();
+    }
     final earned = ref.watch(galaxyStarCountProvider);
     final userId = ref.watch(currentUserProvider)?.id;
     final stats = ref.watch(galaxyActivityStatsProvider);
@@ -69,6 +87,9 @@ class LearningGalaxyPage extends HookConsumerWidget {
                 duration: const Duration(milliseconds: 600),
                 opacity: earned == null ? 0.0 : 1.0,
                 child: GalaxyView(
+                  key: galaxyKey,
+                  onZoomInfo: kSpaceViewEnabled ? (nearMax, over) => zoomInfo.value = (nearMax, over) : null,
+                  onWarpRequest: kSpaceViewEnabled ? enterSpace : null,
                   config: config,
                   glowScale: look.glow,
                   starScale: look.starScale,
@@ -85,10 +106,10 @@ class LearningGalaxyPage extends HookConsumerWidget {
             left: 0,
             right: 0,
             child: IgnorePointer(
-              ignoring: !showOverlay.value,
+              ignoring: !showOverlay.value || inSpace,
               child: AnimatedOpacity(
                 duration: const Duration(milliseconds: 400),
-                opacity: showOverlay.value ? 1.0 : 0.0,
+                opacity: showOverlay.value && !inSpace ? 1.0 : 0.0,
                 child: Container(
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
@@ -180,7 +201,7 @@ class LearningGalaxyPage extends HookConsumerWidget {
                 offset: showOverlay.value && stats != null ? Offset.zero : const Offset(0, 0.2),
                 child: AnimatedOpacity(
                   duration: const Duration(milliseconds: 400),
-                  opacity: showOverlay.value && stats != null ? 1.0 : 0.0,
+                  opacity: showOverlay.value && stats != null && !inSpace ? 1.0 : 0.0,
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                     child: stats == null
@@ -194,6 +215,44 @@ class LearningGalaxyPage extends HookConsumerWidget {
               ),
             ),
           ),
+
+          // ズームの上限を越えて広げている間、縁がうっすら青白く光る(「この先がある」)
+          if (!inSpace && zoomInfo.value.$2 > 0)
+            Positioned.fill(
+              child: IgnorePointer(child: Opacity(opacity: zoomInfo.value.$2.clamp(0.0, 1.0), child: const WarpEdgeGlow())),
+            ),
+
+          // 「星空へ」: ズームが上限の80%を越えたら出る
+          if (kSpaceViewEnabled && !inSpace)
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 152,
+              child: SafeArea(
+                top: false,
+                child: Center(
+                  child: IgnorePointer(
+                    ignoring: !zoomInfo.value.$1,
+                    child: AnimatedSlide(
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.ease,
+                      offset: zoomInfo.value.$1 ? Offset.zero : const Offset(0, 0.2),
+                      child: AnimatedOpacity(
+                        duration: const Duration(milliseconds: 300),
+                        opacity: zoomInfo.value.$1 ? 1 : 0,
+                        child: _ToSpaceButton(label: l10n.spaceToSpace, onTap: enterSpace),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+
+          // 星空View(図鑑・詳細カードができるまでは開発ビルドだけ)
+          if (space.value case final points?)
+            Positioned.fill(
+              child: GalaxySpaceView(warpPoints: points, onExited: exitedSpace),
+            ),
         ],
       ),
     );
@@ -201,6 +260,41 @@ class LearningGalaxyPage extends HookConsumerWidget {
 
   void _openDetails(BuildContext context, GalaxyActivityStats stats) {
     showGalaxyStatsSheet(context, stats: stats);
+  }
+}
+
+/// 星空View を出すか。2026-12-15 に実機で確かめて、本番ビルドでも出すようにした(それまでは開発ビルドだけ)。
+/// 止めたいときは false にする(銀河ページのズームしすぎ・「星空へ」ボタンからの入口ごと消える)
+const bool kSpaceViewEnabled = true;
+
+/// 「星空へ」(Web の .galaxy-to-space と同じ見た目)
+class _ToSpaceButton extends StatelessWidget {
+  const _ToSpaceButton({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(999),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+        child: Material(
+          color: const Color(0xBF1E285A),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(999),
+            side: const BorderSide(color: Color(0x80A0BEFF)),
+          ),
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 21, vertical: 10),
+              child: Text(label, style: const TextStyle(color: Colors.white, fontSize: 14.5, letterSpacing: 0.9)),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 

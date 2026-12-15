@@ -7850,6 +7850,36 @@ abstract class AppLocalizations {
   /// **'What the AI remembers'**
   String get aiSettingsTitle;
 
+  /// AI chat settings: section label for choosing the chat color theme (match page / light / dark).
+  ///
+  /// In en, this message translates to:
+  /// **'Chat appearance'**
+  String get chatThemeSection;
+
+  /// AI chat appearance option: the chat follows the page it is opened on (light on reading pages, dark elsewhere).
+  ///
+  /// In en, this message translates to:
+  /// **'Match page'**
+  String get chatThemePage;
+
+  /// AI chat appearance option: always light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get chatThemeLight;
+
+  /// AI chat appearance option: always dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get chatThemeDark;
+
+  /// AI chat settings: explanation under the chat appearance options.
+  ///
+  /// In en, this message translates to:
+  /// **'Match page uses a light chat on reading pages and a dark chat elsewhere. Saved on this device.'**
+  String get chatThemeNote;
+
   /// AI self-portrait / AI memory. Ported from the web app string "aiSettingsPageTitle".
   ///
   /// In en, this message translates to:
@@ -8449,6 +8479,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reload'**
   String get galaxyReloadTooltip;
+
+  /// Galaxy page menu item that opens the starry-sky view, where each collected star can be seen up close.
+  ///
+  /// In en, this message translates to:
+  /// **'Into the stars'**
+  String get spaceToSpace;
+
+  /// Top-left button in the starry-sky view that returns to the galaxy page.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the galaxy'**
+  String get spaceBackToGalaxy;
+
+  /// Shown in the starry-sky view while the stars are loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your stars…'**
+  String get spaceLoading;
+
+  /// Shown in the starry-sky view when the stars could not be loaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your stars.'**
+  String get spaceLoadError;
+
+  /// Shown in the starry-sky view when the user has no stars yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No stars yet.'**
+  String get spaceEmpty;
+
+  /// Heading of the starry-sky view.
+  ///
+  /// In en, this message translates to:
+  /// **'Starry sky'**
+  String get spaceTitle;
+
+  /// Total number of stars (main stars plus companions) under the starry-sky heading. n is already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} stars'**
+  String spaceStarCount(String n);
+
+  /// Title of the star index (the sheet or side panel listing stars, constellations and nebulae).
+  ///
+  /// In en, this message translates to:
+  /// **'Star index'**
+  String get spaceIndexTitle;
+
+  /// Accessibility label of the button that opens or closes the index side panel.
+  ///
+  /// In en, this message translates to:
+  /// **'Show or hide the index'**
+  String get spaceIndexToggle;
+
+  /// Index tab listing every star.
+  ///
+  /// In en, this message translates to:
+  /// **'Stars'**
+  String get spaceTabStars;
+
+  /// Placeholder of the search field in the star index.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stars'**
+  String get spaceSearchPlaceholder;
+
+  /// Filter chip showing stars from every source.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get spaceFilterAll;
+
+  /// Source label: the star came from a lecture.
+  ///
+  /// In en, this message translates to:
+  /// **'Lecture'**
+  String get spaceSourceLecture;
+
+  /// Source label: the star came from an AI chat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get spaceSourceChat;
+
+  /// Note under the star filters: counts of main stars and companion stars. main and comp are already formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{main} main stars, {comp} companions (listed by main star)'**
+  String spaceStarNote(String main, String comp);
+
+  /// Accessibility label of the grabber on a collapsed star card; swiping up or tapping shows the rest of the card.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get spaceCardMore;
+
+  /// Accessibility label of the grabber on an expanded star card; swiping down or tapping shrinks it back to title and summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get spaceCardLess;
+
+  /// Accessibility label of the close button on a detail card.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get spaceClose;
+
+  /// Meta line on a star detail card: date, source and number of stars (main plus companions).
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {source} · {n} stars'**
+  String spaceStarMeta(String date, String source, String n);
+
+  /// Accessibility label of the strength dots on a companion star.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get spaceStrength;
+
+  /// Button on a star card that opens the lecture the star came from.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the lecture'**
+  String get spaceOpenLecture;
+
+  /// Button on a star card that opens the chat the star came from.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the chat'**
+  String get spaceOpenThread;
+
+  /// Kind label of a companion star: experience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get spaceKindExperience;
+
+  /// Kind label of a companion star: trait.
+  ///
+  /// In en, this message translates to:
+  /// **'Trait'**
+  String get spaceKindTrait;
+
+  /// Kind label of a companion star: value.
+  ///
+  /// In en, this message translates to:
+  /// **'Value'**
+  String get spaceKindValue;
+
+  /// Kind label of a companion star: interest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get spaceKindInterest;
+
+  /// Kind label of a companion star: idea.
+  ///
+  /// In en, this message translates to:
+  /// **'Idea'**
+  String get spaceKindIdea;
+
+  /// Kind label of a companion star: aspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal'**
+  String get spaceKindAspiration;
+
+  /// Kind label of a companion star: insight.
+  ///
+  /// In en, this message translates to:
+  /// **'Insight'**
+  String get spaceKindInsight;
+
+  /// Kind label of a companion star from a lecture topic.
+  ///
+  /// In en, this message translates to:
+  /// **'Topic'**
+  String get spaceKindTopic;
+
+  /// Index tab listing constellations.
+  ///
+  /// In en, this message translates to:
+  /// **'Constellations'**
+  String get spaceTabConstellations;
+
+  /// Index tab listing nebulae.
+  ///
+  /// In en, this message translates to:
+  /// **'Nebulae'**
+  String get spaceTabNebulae;
+
+  /// Meta line on a constellation or nebula row: birth date and number of stars.
+  ///
+  /// In en, this message translates to:
+  /// **'{date} · {n} stars'**
+  String spaceGroupMeta(String date, String n);
+
+  /// Meta line on a constellation card: birth date and number of stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Born {date} · {n} stars'**
+  String spaceConstellationMeta(String date, String n);
+
+  /// Meta line on a nebula card: birth date and number of stars.
+  ///
+  /// In en, this message translates to:
+  /// **'Born {date} · {n} stars'**
+  String spaceNebulaMeta(String date, String n);
+
+  /// Chip on a star card linking to the constellation the star belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Constellation: {name}'**
+  String spaceInConstellation(String name);
+
+  /// Chip on a star card linking to the nebula the star belongs to.
+  ///
+  /// In en, this message translates to:
+  /// **'Nebula: {name}'**
+  String spaceInNebula(String name);
+
+  /// Role tag of a constellation's main star.
+  ///
+  /// In en, this message translates to:
+  /// **'Main star'**
+  String get spaceCoreStar;
+
+  /// Role tag of a turning-point star in a nebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Turning point'**
+  String get spaceTurnStar;
 }
 
 class _AppLocalizationsDelegate
